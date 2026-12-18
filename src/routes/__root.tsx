@@ -15,6 +15,16 @@ import { SITE_URL } from '@/lib/constants/site';
 
 import styles from '../styles.css?url';
 
+// Design direction contract, emitted as an HTML comment so it survives the production build.
+const DIRECTION_CONTRACT = `<!--
+THESIS: Mue is published like a photography annual: every page is a spread built on real, credited Mue photography. Refuses the centred-headline, screenshot-in-a-card, icon-grid landing page.
+OWN-WORLD: Gloss white or press-black ground; Mue orange #FF5C25 owns whole fields (cover frame, spine, back cover) with ink type on it; Archivo set wide and heavy as masthead, normal width for reading; photographer credits as plate captions; 2px ink rules open every section; small 6px trim radius.
+STORY: Visitors see Mue working (a live new tab), understand it is free, open and private, see real setups, then install from their browser's row.
+FIRST VIEWPORT: Orange frame around a full-bleed Mue photo; live greeting and clock centred as the masthead; cover line bottom-left with Get Started (Mue logo gradient) and Try it now; live quote bottom-right; frame band below carries plate credit, photo turn controls and widget toggles.
+FORM: The Photo Annual, candidate 4 of 7; seed cc72475a.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->`;
+
 // Prevents flash of wrong theme before React hydrates
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');var d=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.classList.toggle('dark',d==='dark')}catch(e){}})();`;
 
@@ -69,6 +79,7 @@ function RootComponent() {
         <WebSiteJsonLd />
       </head>
       <body className="antialiased">
+        <div hidden dangerouslySetInnerHTML={{ __html: DIRECTION_CONTRACT }} />
         <ThemeProvider>
           <Suspense fallback={null}>
             <EmbedProvider>

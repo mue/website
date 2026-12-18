@@ -30,10 +30,9 @@ function DemoPage() {
 
   return (
     <div className="relative flex min-h-[calc(100vh-80px)] flex-col overflow-hidden">
-      <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[70vh] bg-[radial-gradient(ellipse_at_top,_rgba(255,92,37,0.15)_0%,_transparent_65%)] blur-3xl" />
 
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-5 px-6 py-6">
-        <div className="overflow-hidden rounded-2xl border border-border shadow-sm dark:border-white/10 dark:shadow-[0_40px_100px_-20px_rgba(0,0,0,0.6)] dark:ring-1 dark:ring-white/[0.06]">
+        <div className="overflow-hidden rounded-md border border-border shadow-sm dark:border-white/10 dark:ring-1 dark:ring-white/[0.06]">
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-border bg-muted/40 px-4 py-2.5 dark:border-white/[0.08] dark:bg-white/[0.04]">
             <div className="flex items-center gap-1.5">
               <TooltipProvider delayDuration={300}>
@@ -82,7 +81,7 @@ function DemoPage() {
 
           {isMobile ? (
             <div className="flex flex-col items-center justify-center gap-4 px-6 py-16 text-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-muted">
+              <div className="flex h-14 w-14 items-center justify-center rounded-md bg-muted">
                 <Monitor className="h-7 w-7 text-muted-foreground" />
               </div>
               <div>

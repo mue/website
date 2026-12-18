@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 
-import { Palette, CheckCircle2, XCircle } from 'lucide-react';
+import { CheckCircle2, XCircle } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { BrandColorCard } from '@/components/branding/brand-color-card';
@@ -62,19 +62,13 @@ export const Route = createFileRoute('/branding')({
 function BrandingPage() {
   return (
     <div className="relative min-h-[calc(100vh-80px)] overflow-hidden">
-      <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[100vh] bg-[radial-gradient(ellipse_at_top,_rgba(255,92,37,0.12)_0%,_transparent_60%)] blur-3xl" />
 
       <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
-        <header className="mb-16 text-center">
-          <div className="mb-4 flex justify-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-gradient-to-br from-[#FF5C25]/20 to-[#FF456E]/20">
-              <Palette className="h-6 w-6 text-[#FF5C25]" />
-            </div>
-          </div>
-          <h1 className="text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+        <header className="mb-14 border-b border-border pb-10">
+          <h1 className="font-display text-balance text-[2.75rem] text-foreground sm:text-6xl lg:text-7xl">
             Brand Guidelines
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-pretty text-base text-muted-foreground sm:text-lg">
+          <p className="mt-6 max-w-2xl text-pretty text-base text-muted-foreground sm:text-lg">
             Logos, colors, and usage guidelines for representing Mue consistently across all
             contexts.
           </p>
@@ -127,7 +121,7 @@ function BrandingPage() {
               We use purpose-chosen fonts that balance personality with readability.
             </p>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-border bg-background/60 p-6">
+              <div className="rounded-md border border-border bg-background/60 p-6">
                 <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                   Primary font
                 </p>
@@ -139,7 +133,7 @@ function BrandingPage() {
                 </p>
                 <p className="mt-2 text-sm text-muted-foreground">Headings and display text</p>
               </div>
-              <div className="rounded-2xl border border-border bg-background/60 p-6">
+              <div className="rounded-md border border-border bg-background/60 p-6">
                 <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                   Body font
                 </p>
@@ -157,7 +151,7 @@ function BrandingPage() {
               Follow these guidelines to keep the Mue brand consistent and recognizable.
             </p>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-border bg-background/60 p-6">
+              <div className="rounded-md border border-border bg-background/60 p-6">
                 <h3 className="mb-4 flex items-center gap-2 font-semibold text-foreground">
                   <CheckCircle2 className="h-5 w-5 text-green-500" /> Do
                 </h3>
@@ -170,7 +164,7 @@ function BrandingPage() {
                   ))}
                 </ul>
               </div>
-              <div className="rounded-2xl border border-border bg-background/60 p-6">
+              <div className="rounded-md border border-border bg-background/60 p-6">
                 <h3 className="mb-4 flex items-center gap-2 font-semibold text-foreground">
                   <XCircle className="h-5 w-5 text-red-500" /> Don&apos;t
                 </h3>
@@ -188,7 +182,7 @@ function BrandingPage() {
 
           <div className="h-px bg-border" />
 
-          <div className="rounded-2xl border border-border bg-muted/30 p-8 text-center">
+          <div className="rounded-md border border-border bg-muted/30 p-8 text-center">
             <h3 className="text-xl font-semibold text-foreground">Need something else?</h3>
             <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
               If you need additional brand assets or have questions about using our brand, reach

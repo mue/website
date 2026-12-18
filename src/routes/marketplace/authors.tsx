@@ -71,7 +71,7 @@ function AuthorsPage() {
       />
 
       <header className="space-y-3">
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+        <h1 className="font-display text-[2.25rem] text-foreground md:text-[2.75rem]">
           All Authors
         </h1>
         <p className="text-muted-foreground text-base md:text-lg">
@@ -85,7 +85,7 @@ function AuthorsPage() {
           <Link
             key={author.slug}
             to={`/marketplace/author/${encodeURIComponent(author.slug)}` as any}
-            className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-border bg-card/70 shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"
+            className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-md border border-border bg-card/70 shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"
           >
             <div className="flex flex-col items-center gap-4 p-6">
               <div className="relative h-20 w-20 overflow-hidden rounded-full border-2 border-border/60 bg-muted">

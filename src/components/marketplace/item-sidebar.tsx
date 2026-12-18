@@ -37,9 +37,9 @@ export function ItemSidebar({
   return (
     <aside className="space-y-4 lg:space-y-6">
       <div className="lg:sticky lg:top-24 space-y-4 lg:space-y-6">
-        <div className="flex flex-col gap-6 rounded-2xl border border-border bg-card/80 p-6 shadow-lg backdrop-blur-sm">
+        <div className="flex flex-col gap-6 rounded-md border border-border bg-card p-6 shadow-lg">
           <div className="flex flex-col items-center gap-4 text-center">
-            <div className="relative h-24 w-24 overflow-hidden rounded-2xl border-2 border-border/60 bg-muted shadow-md">
+            <div className="relative h-24 w-24 overflow-hidden rounded-md border-2 border-border/60 bg-muted shadow-md">
               {data.icon_url ? (
                 <img
                   src={data.icon_url}
@@ -54,14 +54,14 @@ export function ItemSidebar({
             </div>
 
             <div className="space-y-2">
-              <h1 className="text-2xl font-bold tracking-tight">{data.display_name}</h1>
+              <h1 className="font-display text-[1.75rem]">{data.display_name}</h1>
               {!isEmbed && (
                 <Link
                   to={embedUrl(`/marketplace?type=${data.type}`, isEmbed, isPreview, true) as any}
                 >
                   <Badge
                     variant="secondary"
-                    className="cursor-pointer text-xs capitalize transition hover:bg-primary/10 hover:text-primary"
+                    className="cursor-pointer text-xs capitalize transition hover:bg-primary/10 hover:text-brand-ink"
                   >
                     {data.type!.replace(/_/g, ' ')}
                   </Badge>
@@ -84,7 +84,7 @@ export function ItemSidebar({
                       isPreview,
                     ) as any
                   }
-                  className="hover:text-primary hover:underline transition"
+                  className="hover:text-brand-ink hover:underline transition"
                 >
                   {data.author}
                 </Link>
@@ -153,7 +153,7 @@ export function ItemSidebar({
         </div>
 
         {data.in_collections && data.in_collections.length > 0 && (
-          <div className="rounded-2xl border border-border bg-card/80 p-6 shadow-lg backdrop-blur-sm">
+          <div className="rounded-md border border-border bg-card p-6 shadow-lg">
             <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
               Collections
             </h2>
@@ -171,7 +171,7 @@ export function ItemSidebar({
                 >
                   <Badge
                     variant="outline"
-                    className="cursor-pointer transition hover:bg-primary/10 hover:text-primary"
+                    className="cursor-pointer transition hover:bg-primary/10 hover:text-brand-ink"
                   >
                     {collection.display_name}
                   </Badge>

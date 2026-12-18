@@ -28,7 +28,7 @@ export function CreateAddonSkeleton() {
         {/* addon type cards */}
         <div className="grid gap-3 sm:grid-cols-3">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="rounded-xl border border-border p-5">
+            <div key={i} className="rounded-md border border-border p-5">
               <Skeleton className="mb-3 h-10 w-10 rounded-lg" />
               <Skeleton className="mb-1.5 h-4 w-24" />
               <Skeleton className="h-3 w-36" />

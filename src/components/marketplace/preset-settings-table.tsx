@@ -51,7 +51,7 @@ export function PresetSettingsTable({ settings }: PresetSettingsTableProps) {
           <TableBody>
             {displayedSettings.map(([key, value]) => (
               <TableRow key={key}>
-                <TableCell className="align-top font-mono font-semibold text-primary max-w-[200px] break-words">
+                <TableCell className="align-top font-mono font-semibold text-brand-ink max-w-[200px] break-words">
                   {key}
                 </TableCell>
                 <TableCell className="align-top break-words font-mono text-sm max-w-[400px]">

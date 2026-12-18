@@ -80,7 +80,7 @@ function CollectionPage() {
           ]}
         />
 
-        <header className="overflow-hidden rounded-3xl border border-border bg-card/80 shadow-sm">
+        <header className="overflow-hidden rounded-md border border-border bg-card shadow-sm">
           <div className="grid grid-cols-[140px_1fr] lg:grid-cols-[2fr_3fr]">
             <div className="relative min-h-[140px] lg:aspect-auto lg:min-h-[220px]">
               {data.img ? (
@@ -97,7 +97,7 @@ function CollectionPage() {
             <div className="flex flex-col gap-3 p-4 pr-5 lg:gap-5 lg:p-8">
               <div className="space-y-1.5 lg:space-y-3">
                 <Badge variant="secondary">Collection</Badge>
-                <h1 className="text-xl font-semibold tracking-tight text-foreground lg:text-3xl lg:md:text-4xl">
+                <h1 className="font-display text-2xl text-foreground lg:text-[2.75rem]">
                   {data.display_name}
                 </h1>
                 {data.description && (
@@ -117,7 +117,7 @@ function CollectionPage() {
                 {data.news_link && (
                   <Link
                     to={data.news_link as any}
-                    className="text-primary underline-offset-4 hover:underline"
+                    className="text-brand-ink underline-offset-4 hover:underline"
                   >
                     Read announcement
                   </Link>
@@ -150,7 +150,7 @@ function CollectionPage() {
             href="https://github.com/mue/marketplace"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-primary underline-offset-4 hover:underline"
+            className="text-brand-ink underline-offset-4 hover:underline"
           >
             Mue GitHub
           </a>

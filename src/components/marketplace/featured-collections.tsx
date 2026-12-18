@@ -44,7 +44,7 @@ export default function FeaturedCollections({
           <CarouselItem key={collection.name}>
             <article
               className={cn(
-                'overflow-hidden rounded-2xl border border-border bg-card/80 shadow-sm',
+                'overflow-hidden rounded-md border border-border bg-card shadow-sm',
                 isEmbed && 'rounded-lg',
               )}
             >
@@ -131,8 +131,8 @@ export default function FeaturedCollections({
         ))}
       </CarouselContent>
 
-      <CarouselPrevious className="left-4 bg-background/80 backdrop-blur-sm border-border/60 hover:bg-background" />
-      <CarouselNext className="right-4 bg-background/80 backdrop-blur-sm border-border/60 hover:bg-background" />
+      <CarouselPrevious className="left-4 bg-background/80 border-border/60 hover:bg-background" />
+      <CarouselNext className="right-4 bg-background/80 border-border/60 hover:bg-background" />
     </Carousel>
   );
 }

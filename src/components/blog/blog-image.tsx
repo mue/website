@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 
 import { cn } from '@/lib/utils';
 import { BLOG_IMAGE_GRADIENTS, blogImageGradientIndex } from '@/lib/gradients';
@@ -30,6 +30,16 @@ export function BlogImage({
 }: BlogImageProps) {
   const [error, setError] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  // A server-rendered image can finish loading before hydration, so onLoad never fires.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img?.complete) {
+      if (img.naturalWidth > 0) setLoaded(true);
+      else setError(true);
+    }
+  }, [src]);
 
   const identifier = alt || src;
   const gradClass = useMemo(
@@ -38,7 +48,7 @@ export function BlogImage({
   );
 
   const radiusClass =
-    shape === 'circle' ? 'rounded-full' : shape === 'square' ? 'rounded-none' : 'rounded-xl';
+    shape === 'circle' ? 'rounded-full' : shape === 'square' ? 'rounded-none' : 'rounded-md';
 
   const ratioClass = useMemo(() => {
     if (!aspectRatio) return null;
@@ -65,6 +75,7 @@ export function BlogImage({
     >
       {!error && (
         <img
+          ref={imgRef}
           src={src}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}

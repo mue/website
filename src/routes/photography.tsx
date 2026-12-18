@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 
-import { Camera, Upload, Heart, Globe, Users, Image as ImageIcon } from 'lucide-react';
+import { Upload, Image as ImageIcon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { PhotoShowcase } from '@/components/photography/photo-showcase';
@@ -21,31 +21,23 @@ export const Route = createFileRoute('/photography')({
 function PhotographyPage() {
   return (
     <div className="relative min-h-screen overflow-hidden">
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-20 h-[80vh] bg-[radial-gradient(circle_at_top,_rgba(255,92,37,0.15)_0%,_transparent_60%)] blur-3xl" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-20 h-[60vh] bg-[radial-gradient(circle_at_bottom,_rgba(255,69,110,0.12)_0%,_transparent_50%)] blur-3xl" />
 
       <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32">
-        <header className="mb-16 text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.32em] text-primary">
-            <Camera className="h-3 w-3" />
-            <span>Photography</span>
-            <span className="h-1 w-1 rounded-full bg-primary" />
-            <span>Showcase</span>
-          </div>
+        <header className="mb-14 border-b border-border pb-10">
 
-          <h1 className="text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+          <h1 className="font-display text-balance text-[2.75rem] text-foreground sm:text-6xl lg:text-7xl">
             Every tab tells a story
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-pretty text-base text-muted-foreground sm:text-lg">
+          <p className="mt-6 max-w-2xl text-pretty text-base text-muted-foreground sm:text-lg">
             Behind every beautiful Mue background is a talented photographer capturing the world
             through their lens.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button asChild size="lg">
               <Link to="#contribute">
-                <Upload className="mr-2 h-4 w-4" />
+                <Upload className="h-4 w-4" />
                 Become a Contributor
               </Link>
             </Button>
@@ -55,118 +47,99 @@ function PhotographyPage() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <ImageIcon className="mr-2 h-4 w-4" />
+                <ImageIcon className="h-4 w-4" />
                 API Documentation
               </a>
             </Button>
           </div>
         </header>
 
-        <div className="mb-16 grid gap-6 sm:grid-cols-3">
-          <div className="rounded-2xl border border-border bg-card/50 p-6 text-center backdrop-blur">
-            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-              <Globe className="h-6 w-6 text-primary" />
+        <dl className="mb-16 grid gap-8 sm:grid-cols-3">
+          {[
+            ['Worldwide', 'From photographers across the globe'],
+            ['Community Driven', 'Built by passionate creators'],
+            ['Always Free', 'Open source and accessible to all'],
+          ].map(([title, text]) => (
+            <div key={title} className="border-t border-border pt-4">
+              <dt className="font-display text-2xl">{title}</dt>
+              <dd className="mt-2 text-muted-foreground">{text}</dd>
             </div>
-            <p className="text-2xl font-semibold text-foreground">Worldwide</p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              From photographers across the globe
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-border bg-card/50 p-6 text-center backdrop-blur">
-            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-              <Users className="h-6 w-6 text-primary" />
-            </div>
-            <p className="text-2xl font-semibold text-foreground">Community Driven</p>
-            <p className="mt-1 text-sm text-muted-foreground">Built by passionate creators</p>
-          </div>
-
-          <div className="rounded-2xl border border-border bg-card/50 p-6 text-center backdrop-blur">
-            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-              <Heart className="h-6 w-6 text-primary" />
-            </div>
-            <p className="text-2xl font-semibold text-foreground">Always Free</p>
-            <p className="mt-1 text-sm text-muted-foreground">Open source and accessible to all</p>
-          </div>
-        </div>
+          ))}
+        </dl>
 
         <PhotoShowcase />
 
         <div id="contribute" className="mt-24 scroll-mt-24">
-          <div className="rounded-3xl border border-border bg-gradient-to-br from-card/80 to-card/40 p-8 backdrop-blur sm:p-12">
-            <div className="mx-auto max-w-3xl text-center">
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.32em] text-primary">
-                <Camera className="h-3 w-3" />
-                <span>Join Us</span>
-              </div>
+          <div className="rounded-xl bg-brand p-8 text-ink sm:p-14">
+            <div className="max-w-3xl">
 
-              <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              <h2 className="font-display text-[2.25rem] sm:text-5xl">
                 Share your vision with millions
               </h2>
 
-              <p className="mt-4 text-base text-muted-foreground sm:text-lg">
+              <p className="mt-4 text-lg text-ink/80">
                 We&apos;re always looking for talented photographers to contribute to Mue&apos;s
                 background collection.
               </p>
 
               <div className="mt-8 space-y-6">
                 <div className="grid gap-4 text-left sm:grid-cols-2">
-                  <div className="rounded-xl border border-border bg-background/60 p-5">
-                    <h3 className="mb-2 font-semibold text-foreground">
+                  <div className="border-t border-ink/25 pt-4">
+                    <h3 className="mb-3 font-bold">
                       What we&apos;re looking for
                     </h3>
-                    <ul className="space-y-2 text-sm text-muted-foreground">
+                    <ul className="space-y-2 text-[0.9375rem] text-ink/85">
                       <li className="flex items-start gap-2">
-                        <span className="mt-0.5 text-primary">•</span>
+                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />
                         <span>High-resolution images (minimum 1920x1080)</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <span className="mt-0.5 text-primary">•</span>
+                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />
                         <span>Original photography you own the rights to</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <span className="mt-0.5 text-primary">•</span>
+                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />
                         <span>Landscapes, nature, urban scenes, and more</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <span className="mt-0.5 text-primary">•</span>
+                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />
                         <span>Images that inspire focus and creativity</span>
                       </li>
                     </ul>
                   </div>
 
-                  <div className="rounded-xl border border-border bg-background/60 p-5">
-                    <h3 className="mb-2 font-semibold text-foreground">What you get</h3>
-                    <ul className="space-y-2 text-sm text-muted-foreground">
+                  <div className="border-t border-ink/25 pt-4">
+                    <h3 className="mb-3 font-bold">What you get</h3>
+                    <ul className="space-y-2 text-[0.9375rem] text-ink/85">
                       <li className="flex items-start gap-2">
-                        <span className="mt-0.5 text-primary">•</span>
+                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />
                         <span>Full photographer credit on every image</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <span className="mt-0.5 text-primary">•</span>
+                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />
                         <span>Exposure to thousands of daily users</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <span className="mt-0.5 text-primary">•</span>
+                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />
                         <span>Listed in our public API and documentation</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <span className="mt-0.5 text-primary">•</span>
+                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />
                         <span>Join a community of creative contributors</span>
                       </li>
                     </ul>
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-border bg-muted/50 p-5">
-                  <p className="text-sm text-muted-foreground">
-                    <span className="font-semibold text-foreground">Ready to contribute?</span> Get
+                <div className="border-t border-ink/30 pt-5">
+                  <p className="text-[0.9375rem] text-ink/85">
+                    <span className="font-semibold">Ready to contribute?</span> Get
                     in touch with us on{' '}
                     <a
                       href="https://discord.gg/zv8C9F8"
                       target="_blank"
                       rel="noreferrer"
-                      className="text-primary underline-offset-4 hover:underline"
+                      className="font-semibold underline underline-offset-4"
                     >
                       Discord
                     </a>{' '}
@@ -175,7 +148,7 @@ function PhotographyPage() {
                       href="https://github.com/mue/mue"
                       target="_blank"
                       rel="noreferrer"
-                      className="text-primary underline-offset-4 hover:underline"
+                      className="font-semibold underline underline-offset-4"
                     >
                       GitHub
                     </a>
@@ -183,13 +156,13 @@ function PhotographyPage() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-center gap-4">
-                  <Button asChild size="lg">
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button asChild size="lg" className="bg-ink text-white hover:bg-ink hover:brightness-125">
                     <a href="https://discord.gg/zv8C9F8" target="_blank" rel="noreferrer">
                       Join Discord Community
                     </a>
                   </Button>
-                  <Button asChild size="lg" variant="outline">
+                  <Button asChild size="lg" variant="outline" className="border-ink/40 hover:border-ink hover:bg-ink/5">
                     <a href="https://github.com/mue/mue" target="_blank" rel="noreferrer">
                       View on GitHub
                     </a>
@@ -200,12 +173,14 @@ function PhotographyPage() {
           </div>
         </div>
 
-        <div className="mt-16 text-center">
-          <h2 className="text-2xl font-semibold text-foreground">Experience these photos in Mue</h2>
+        <div className="mt-20 flex flex-wrap items-end justify-between gap-6 border-t border-border pt-8">
+          <div>
+          <h2 className="font-display text-3xl sm:text-4xl">Experience these photos in Mue</h2>
           <p className="mt-2 text-muted-foreground">
             Download Mue and see beautiful photography with every new tab.
           </p>
-          <Button asChild size="lg" className="mt-6">
+          </div>
+          <Button asChild size="lg">
             <Link to="/download">Download Mue</Link>
           </Button>
         </div>

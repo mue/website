@@ -38,7 +38,7 @@ export default function ItemsList({ items, collectionNameMap }: ItemsListProps) 
               `/marketplace/${getItemCategory(item.type)}/${encodeURIComponent(item.id)}`,
             ) as any
           }
-          className="group relative flex cursor-pointer flex-row items-center gap-4 overflow-hidden rounded-xl border border-border bg-card/70 p-4 shadow-sm transition hover:border-primary/40 hover:shadow-md"
+          className="group relative flex cursor-pointer flex-row items-center gap-4 overflow-hidden rounded-md border border-border bg-card/70 p-4 shadow-sm transition hover:border-primary/40 hover:shadow-md"
         >
           <button
             type="button"
@@ -47,7 +47,7 @@ export default function ItemsList({ items, collectionNameMap }: ItemsListProps) 
               event.stopPropagation();
               toggleFavorite(item.type, item.name);
             }}
-            className="absolute top-3 right-3 z-10 cursor-pointer rounded-full bg-background/80 backdrop-blur-sm p-2 transition hover:bg-background hover:scale-110"
+            className="absolute top-3 right-3 z-10 cursor-pointer rounded-full bg-background/80 p-2 transition hover:bg-background hover:scale-110"
             aria-label="Toggle favorite"
           >
             <Heart
@@ -96,7 +96,7 @@ export default function ItemsList({ items, collectionNameMap }: ItemsListProps) 
                       });
                     }
                   }}
-                  className="hover:text-primary hover:underline transition"
+                  className="hover:text-brand-ink hover:underline transition"
                 >
                   {item.author}
                 </button>
@@ -114,7 +114,7 @@ export default function ItemsList({ items, collectionNameMap }: ItemsListProps) 
               }}
               className={cn(
                 'flex flex-row gap-2 rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground transition',
-                'hover:bg-primary/10 hover:text-primary cursor-pointer',
+                'hover:bg-primary/10 hover:text-brand-ink cursor-pointer',
               )}
             >
               {getMarketplaceTypeLabel(item.type)}
@@ -137,7 +137,7 @@ export default function ItemsList({ items, collectionNameMap }: ItemsListProps) 
                     }}
                     className={cn(
                       'flex cursor-pointer flex-row gap-2 rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground transition',
-                      'hover:bg-primary/10 hover:text-primary',
+                      'hover:bg-primary/10 hover:text-brand-ink',
                     )}
                   >
                     <LibraryIcon className="h-4 w-4" />

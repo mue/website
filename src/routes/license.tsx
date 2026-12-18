@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 
-import { Scale } from 'lucide-react';
 
 import { CopyButton } from '@/components/ui/copy-button';
 import { LicenseSection } from '@/components/license/license-section';
@@ -22,19 +21,13 @@ export const Route = createFileRoute('/license')({
 function LicensePage() {
   return (
     <div className="relative min-h-[calc(100vh-80px)] overflow-hidden">
-      <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[100vh] bg-[radial-gradient(ellipse_at_top,_rgba(255,92,37,0.12)_0%,_transparent_60%)] blur-3xl" />
 
       <div className="mx-auto max-w-4xl px-6 py-12 sm:py-24">
-        <header className="mb-10 text-center sm:mb-16">
-          <div className="mb-4 flex justify-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-gradient-to-br from-[#FF5C25]/20 to-[#FF456E]/20">
-              <Scale className="h-6 w-6 text-[#FF5C25]" />
-            </div>
-          </div>
-          <h1 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+        <header className="mb-14 border-b border-border pb-10">
+          <h1 className="font-display text-balance text-[2.25rem] text-foreground sm:text-5xl lg:text-6xl">
             License
           </h1>
-          <p className="mx-auto mt-4 text-base text-muted-foreground">
+          <p className="mt-4 text-base text-muted-foreground">
             Open source and free to use.
           </p>
         </header>
@@ -125,20 +118,20 @@ function LicensePage() {
 
           <div className="h-px bg-border" />
 
-          <section className="rounded-2xl border border-[#FF5C25]/20 bg-gradient-to-br from-[#FF5C25]/10 to-[#FF456E]/10 p-8">
+          <section className="rounded-md border border-brand/20 bg-gradient-to-br from-brand/10 to-[#FF456E]/10 p-8">
             <h3 className="text-xl font-semibold text-foreground">Why Open Source?</h3>
             <p className="mt-3 text-muted-foreground">
               Mue is built by the community, for the community. All of our code is publicly
               available on GitHub, and we welcome contributions from everyone.
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-border bg-background/40 p-4">
+              <div className="rounded-md border border-border bg-background/40 p-4">
                 <h4 className="font-semibold text-foreground">Transparent</h4>
                 <p className="mt-1.5 text-sm text-muted-foreground">
                   Every line of code is open for inspection.
                 </p>
               </div>
-              <div className="rounded-xl border border-border bg-background/40 p-4">
+              <div className="rounded-md border border-border bg-background/40 p-4">
                 <h4 className="font-semibold text-foreground">Community-Driven</h4>
                 <p className="mt-1.5 text-sm text-muted-foreground">
                   Built with contributions from developers worldwide.
@@ -147,7 +140,7 @@ function LicensePage() {
             </div>
           </section>
 
-          <div className="rounded-2xl border border-border bg-muted/30 p-5">
+          <div className="rounded-md border border-border bg-muted/30 p-5">
             <p className="text-sm text-muted-foreground">
               Questions about licensing?{' '}
               <a

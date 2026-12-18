@@ -149,7 +149,7 @@ function MarketplaceExplorerContent({
                 {!isEmbed && (
                   <Link
                     to={'/marketplace/collections' as any}
-                    className="text-sm text-primary hover:underline underline-offset-4 transition"
+                    className="text-sm text-brand-ink hover:underline underline-offset-4 transition"
                   >
                     View all
                   </Link>
@@ -164,7 +164,7 @@ function MarketplaceExplorerContent({
                 <h2 className="text-xl font-semibold text-foreground">Browse by Author</h2>
                 <Link
                   to={'/marketplace/authors' as any}
-                  className="text-sm text-primary hover:underline underline-offset-4 transition"
+                  className="text-sm text-brand-ink hover:underline underline-offset-4 transition"
                 >
                   View all
                 </Link>
@@ -210,7 +210,7 @@ function MarketplaceExplorerContent({
           </Suspense>
 
           {filteredItems.length === 0 && (
-            <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-border bg-gradient-to-br from-muted/30 to-muted/10 p-12 text-center">
+            <div className="flex flex-col items-center justify-center rounded-md border-2 border-dashed border-border bg-gradient-to-br from-muted/30 to-muted/10 p-12 text-center">
               <div className="mb-4 rounded-full bg-muted/50 p-4">
                 <Search className="h-8 w-8 text-muted-foreground" />
               </div>

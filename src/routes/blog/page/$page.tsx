@@ -3,6 +3,7 @@ import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { ArrowRight, ChevronLeft } from 'lucide-react';
 
 import { BlogCard } from '@/components/blog/blog-card';
+import { BlogListHeader } from '@/components/blog/blog-list-header';
 import { buttonVariants } from '@/components/ui/button';
 
 import { getAllBlogPosts } from '@/lib/blog';
@@ -54,35 +55,23 @@ function BlogPagePaginated() {
   const { pageNum, pagePosts, totalPages } = Route.useLoaderData();
 
   return (
-    <div className="relative min-h-screen overflow-hidden">
-      <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[80vh] bg-[radial-gradient(ellipse_at_top,_rgba(255,92,37,0.28)_0%,_transparent_60%)] blur-3xl" />
+    <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+      <BlogListHeader
+        title="Stories from the Mue community"
+        description="Product updates, technical deep-dives, and thoughts on building mindful browser experiences."
+      >
+        <p className="plate-caption tabular">
+          Page {pageNum} of {totalPages}
+        </p>
+      </BlogListHeader>
 
-      <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
-        <header className="mb-16 text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.32em] text-primary">
-            <span>Blog</span>
-            <span className="h-1 w-1 rounded-full bg-primary" />
-            <span>Page {pageNum}</span>
-          </div>
-
-          <h1 className="text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            Stories from the Mue community
-          </h1>
-
-          <p className="mx-auto mt-6 max-w-2xl text-pretty text-base text-muted-foreground sm:text-lg">
-            Product updates, technical deep-dives, and thoughts on building mindful browser
-            experiences.
-          </p>
-        </header>
-
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {pagePosts.map((post) => (
-            <BlogCard key={post.slug} post={post} />
-          ))}
-        </div>
-
-        <PaginationNav current={pageNum} total={totalPages} />
+      <div className="mt-14 grid gap-x-8 gap-y-14 sm:mt-20 sm:grid-cols-2 lg:grid-cols-3">
+        {pagePosts.map((post) => (
+          <BlogCard key={post.slug} post={post} />
+        ))}
       </div>
+
+      <PaginationNav current={pageNum} total={totalPages} />
     </div>
   );
 }
@@ -94,29 +83,33 @@ function PaginationNav({ current, total }: { current: number; total: number }) {
   const next = current < total ? current + 1 : null;
 
   return (
-    <nav className="mt-16 flex items-center justify-center gap-4" aria-label="Pagination">
-      {prev && (
+    <nav className="mt-24 flex items-center justify-between gap-4" aria-label="Pagination">
+      {prev ? (
         <Link
           to={prev === 1 ? '/blog' : `/blog/page/${prev}`}
-          className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'gap-2')}
+          className={cn(buttonVariants({ variant: 'ghost' }), 'gap-2 rounded-full bg-muted')}
           rel="prev"
         >
-          <ChevronLeft className="h-4 w-4" /> Previous
+          <ChevronLeft className="h-4 w-4" /> Newer posts
         </Link>
+      ) : (
+        <span />
       )}
 
-      <span className="text-sm text-muted-foreground">
+      <span className="text-sm text-muted-foreground tabular">
         Page {current} of {total}
       </span>
 
-      {next && (
+      {next ? (
         <Link
           to={`/blog/page/${next}`}
-          className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'gap-2')}
+          className={cn(buttonVariants({ variant: 'ghost' }), 'gap-2 rounded-full bg-muted')}
           rel="next"
         >
-          Next <ArrowRight className="h-4 w-4" />
+          Older posts <ArrowRight className="h-4 w-4" />
         </Link>
+      ) : (
+        <span />
       )}
     </nav>
   );

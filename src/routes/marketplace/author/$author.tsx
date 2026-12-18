@@ -74,10 +74,10 @@ function AuthorPage() {
 
         <div className="flex items-center gap-4">
           <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
-            <User className="h-8 w-8 text-primary" />
+            <User className="h-8 w-8 text-brand-ink" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">{authorName}</h1>
+            <h1 className="text-3xl font-bold">{authorName}</h1>
             <p className="text-muted-foreground">
               {items.length} {items.length === 1 ? 'item' : 'items'}
             </p>

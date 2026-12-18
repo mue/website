@@ -124,7 +124,7 @@ export function StepOutput({
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900">
           <CheckCircle2 className="h-8 w-8 text-green-600 dark:text-green-400" />
         </div>
-        <h2 className="text-3xl font-bold tracking-tight">Your Addon is Ready!</h2>
+        <h2 className="text-3xl font-bold">Your Addon is Ready!</h2>
         <p className="text-muted-foreground">
           Review your addon details and download or submit to the marketplace
         </p>

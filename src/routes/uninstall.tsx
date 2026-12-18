@@ -17,10 +17,9 @@ export const Route = createFileRoute('/uninstall')({
 function UninstallPage() {
   return (
     <div className="relative min-h-screen overflow-hidden">
-      <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[100vh] bg-[radial-gradient(ellipse_at_top,_rgba(255,92,37,0.12)_0%,_transparent_60%)] blur-3xl" />
 
-      <div className="mx-auto flex w-full max-w-4xl flex-col items-center px-6 py-24 text-center">
-        <h1 className="text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+      <div className="mx-auto w-full max-w-4xl px-6 py-24 sm:py-32">
+        <h1 className="font-display text-balance text-[2.5rem] text-foreground sm:text-[3.5rem]">
           Successfully Uninstalled
         </h1>
 
@@ -30,7 +29,7 @@ function UninstallPage() {
         </p>
 
         <div className="mt-12 w-full">
-          <div className="mx-auto max-w-3xl lg:p-12 px-3 py-1 bg-[#B13854] rounded-xl">
+          <div className="mx-auto max-w-3xl lg:p-12 px-3 py-1 bg-[#B13854] rounded-md">
             <iframe
               data-tally-src="https://tally.so/embed/nPpGd1?hideTitle=1&amp;dynamicHeight=1"
               loading="lazy"
@@ -43,9 +42,9 @@ function UninstallPage() {
           </div>
         </div>
 
-        <div className="mt-16 w-full max-w-2xl rounded-2xl border border-border bg-muted/30 p-8 text-center">
+        <div className="mt-16 w-full max-w-2xl rounded-md border border-border bg-muted/30 p-8 text-center">
           <div className="mb-1 flex justify-center">
-            <RefreshCcw className="h-8 w-8 text-[#FF5C25]" />
+            <RefreshCcw className="h-8 w-8 text-brand-ink" />
           </div>
           <h2 className="mt-4 text-xl font-semibold text-foreground">Changed your mind?</h2>
           <p className="mt-2 text-sm text-muted-foreground">

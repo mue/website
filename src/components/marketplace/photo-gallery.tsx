@@ -185,7 +185,7 @@ export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
                   <div className="space-y-4">
                     <button
                       onClick={() => openLightbox(index)}
-                      className="relative h-64 w-full max-w-4xl overflow-hidden rounded-xl border border-border/60 shadow-md md:h-96 mx-auto cursor-zoom-in hover:opacity-90 transition"
+                      className="relative h-64 w-full max-w-4xl overflow-hidden rounded-md border border-border/60 shadow-md md:h-96 mx-auto cursor-zoom-in hover:opacity-90 transition"
                     >
                       <img
                         src={photoUrl}
@@ -216,8 +216,8 @@ export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
 
           {photos.length > 1 && (
             <>
-              <CarouselPrevious className="left-2 bg-background/80 backdrop-blur-sm border-border/60 hover:bg-background" />
-              <CarouselNext className="right-2 bg-background/80 backdrop-blur-sm border-border/60 hover:bg-background" />
+              <CarouselPrevious className="left-2 bg-background/80 border-border/60 hover:bg-background" />
+              <CarouselNext className="right-2 bg-background/80 border-border/60 hover:bg-background" />
             </>
           )}
         </Carousel>
@@ -231,7 +231,7 @@ export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
               <button
                 key={`${photoUrl}-${index}`}
                 onClick={() => openLightbox(index)}
-                className="group relative aspect-square overflow-hidden rounded-xl border border-border/60 shadow-sm transition hover:shadow-md cursor-zoom-in"
+                className="group relative aspect-square overflow-hidden rounded-md border border-border/60 shadow-sm transition hover:shadow-md cursor-zoom-in"
               >
                 <img
                   src={photoUrl}

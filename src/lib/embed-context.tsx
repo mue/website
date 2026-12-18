@@ -114,8 +114,8 @@ export function EmbedLayoutWrapper({ children }: { children: ReactNode }) {
     <>
       <ScrollToTop />
       <div className="flex min-h-screen flex-col">
-        <header className="sticky top-0 z-50">
-          <div className="mx-auto w-full max-w-7xl px-6 py-4 lg:px-12">
+        <header className="sticky top-0 z-50 border-b border-border bg-background/95 supports-[backdrop-filter]:bg-background/85 supports-[backdrop-filter]:backdrop-blur-lg">
+          <div className="mx-auto w-full max-w-7xl px-6 lg:px-12">
             <Navbar />
           </div>
         </header>

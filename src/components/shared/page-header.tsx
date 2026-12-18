@@ -9,8 +9,8 @@ type PageHeaderProps = {
 export function PageHeader({ icon: Icon, title, subtitle }: PageHeaderProps) {
   return (
     <div className="mb-12 flex items-center gap-4">
-      <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-border bg-gradient-to-br from-[#FF5C25]/20 to-[#FF456E]/20">
-        <Icon className="h-8 w-8 text-[#FF5C25]" />
+      <div className="flex h-16 w-16 items-center justify-center rounded-md border border-border bg-gradient-to-br from-brand/20 to-[#FF456E]/20">
+        <Icon className="h-8 w-8 text-brand-ink" />
       </div>
 
       <div>

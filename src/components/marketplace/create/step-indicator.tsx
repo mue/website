@@ -59,7 +59,7 @@ export function StepIndicator({ currentStep, onStepClick, canNavigateToStep }: S
               className={cn(
                 'flex h-8 w-8 items-center justify-center rounded-full border transition-all',
                 step.number < currentStep && 'border-primary bg-primary text-primary-foreground',
-                step.number === currentStep && 'border-primary bg-primary/10 text-primary',
+                step.number === currentStep && 'border-primary bg-primary/10 text-brand-ink',
                 step.number > currentStep && 'border-border bg-background text-muted-foreground',
               )}
             >

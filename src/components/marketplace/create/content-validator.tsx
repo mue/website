@@ -185,7 +185,7 @@ export function ContentValidator({
       case 'warning':
         return <AlertTriangle className="h-4 w-4 text-yellow-500" />;
       case 'info':
-        return <Info className="h-4 w-4 text-primary" />;
+        return <Info className="h-4 w-4 text-brand-ink" />;
     }
   };
 
@@ -197,7 +197,7 @@ export function ContentValidator({
 
   if (issues.length === 0) {
     return (
-      <div className="flex items-start gap-3 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.07] px-4 py-3">
+      <div className="flex items-start gap-3 rounded-md border border-emerald-500/20 bg-emerald-500/[0.07] px-4 py-3">
         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
         <p className="text-sm text-foreground/80">
           No validation issues found. Your content looks great!
@@ -228,7 +228,7 @@ export function ContentValidator({
           <div
             key={index}
             className={cn(
-              'flex items-start gap-3 rounded-xl border px-4 py-3',
+              'flex items-start gap-3 rounded-md border px-4 py-3',
               rowStyles[issue.type],
             )}
           >

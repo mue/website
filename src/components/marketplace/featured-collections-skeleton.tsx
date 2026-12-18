@@ -5,7 +5,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 export function FeaturedCollectionsSkeleton() {
   return (
     <div className="w-full">
-      <div className="grid gap-6 lg:grid-cols-[2fr_3fr] overflow-hidden rounded-2xl border border-border bg-card/50 p-0">
+      <div className="grid gap-6 lg:grid-cols-[2fr_3fr] overflow-hidden rounded-md border border-border bg-card p-0">
         <div className="relative min-h-[220px]">
           <Skeleton className="h-full w-full rounded-none" />
         </div>

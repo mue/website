@@ -27,8 +27,8 @@ export function MarketplaceEmptyState({
   secondaryAction,
 }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-border bg-card/50 p-12 text-center backdrop-blur-sm lg:p-16">
-      <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-muted/50">
+    <div className="flex flex-col items-center justify-center rounded-md border border-dashed border-border bg-card p-12 text-center lg:p-16">
+      <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-md bg-muted/50">
         <Icon className="h-8 w-8 text-muted-foreground/70" />
       </div>
 

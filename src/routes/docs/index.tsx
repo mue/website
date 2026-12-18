@@ -64,7 +64,7 @@ function DocsIndexPage() {
       header={
         <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_260px]">
           <div className="space-y-4">
-            <h1 className="text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
+            <h1 className="font-display text-[2.5rem] md:text-5xl">
               Explore Mue&apos;s documentation
             </h1>
             <p className="text-muted-foreground text-base md:text-lg">
@@ -92,19 +92,21 @@ function DocsIndexPage() {
           </p>
         </header>
 
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-x-6 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
           {featureHighlights.map((feature) => (
             <Link
               key={feature.title}
               to={feature.href as any}
-              className="group relative flex flex-col gap-4 rounded-2xl border bg-card/70 p-6 shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
+              className="group flex flex-col gap-3 border-t border-border pt-4 transition-colors hover:border-brand"
             >
-              <feature.icon className="size-8 text-primary transition group-hover:scale-110" />
               <div className="space-y-2">
-                <h3 className="text-lg font-medium">{feature.title}</h3>
+                <h3 className="flex items-center gap-2.5 text-lg font-bold">
+                  <feature.icon className="size-5 text-brand-ink" />
+                  {feature.title}
+                </h3>
                 <p className="text-sm text-muted-foreground">{feature.description}</p>
               </div>
-              <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-primary">
+              <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-brand-ink">
                 Read more
                 <ArrowRight className="size-4 transition group-hover:translate-x-1" />
               </span>
@@ -127,7 +129,7 @@ function DocsIndexPage() {
             .map((section) => (
               <article
                 key={section.slug.join('/')}
-                className="flex flex-col rounded-lg border bg-card/70 p-4 shadow-sm transition hover:border-primary/30 lg:rounded-2xl lg:p-6 lg:row-span-2"
+                className="flex flex-col rounded-lg border bg-card p-4 transition hover:border-foreground/40 lg:rounded-md lg:p-6 lg:row-span-2"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div>
@@ -139,7 +141,7 @@ function DocsIndexPage() {
                   </div>
                   <Link
                     to={section.href as any}
-                    className="text-xs font-medium text-primary hover:underline lg:text-sm"
+                    className="text-xs font-medium text-brand-ink hover:underline lg:text-sm"
                   >
                     View all
                   </Link>
@@ -150,10 +152,10 @@ function DocsIndexPage() {
                     <li key={child.slug.join('/')}>
                       <Link
                         to={child.href as any}
-                        className="group flex items-center justify-between rounded-lg border border-dashed border-transparent px-2 py-1.5 text-sm transition hover:border-primary/30 hover:bg-primary/5 lg:px-3 lg:py-2"
+                        className="group flex items-center justify-between rounded-lg border border-dashed border-transparent px-2 py-1.5 text-sm transition hover:border-foreground/40 hover:bg-primary/5 lg:px-3 lg:py-2"
                       >
                         <span className="font-medium text-foreground">{child.title}</span>
-                        <ArrowRight className="size-3 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-primary lg:size-3.5" />
+                        <ArrowRight className="size-3 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-brand-ink lg:size-3.5" />
                       </Link>
                     </li>
                   ))}
@@ -167,13 +169,13 @@ function DocsIndexPage() {
               <Link
                 key={section.slug.join('/')}
                 to={section.href as any}
-                className="group flex items-center justify-between gap-3 rounded-lg border bg-card/70 p-2.5 shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg lg:rounded-xl lg:p-4"
+                className="group flex items-center justify-between gap-3 rounded-lg border bg-card p-2.5 transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg lg:rounded-md lg:p-4"
               >
                 <div>
                   <h3 className="text-sm font-semibold lg:text-base">{section.title}</h3>
                   <p className="mt-0.5 text-[10px] text-muted-foreground lg:text-xs">View page</p>
                 </div>
-                <ArrowRight className="size-3.5 shrink-0 text-primary transition group-hover:translate-x-1 lg:size-4" />
+                <ArrowRight className="size-3.5 shrink-0 text-brand-ink transition group-hover:translate-x-1 lg:size-4" />
               </Link>
             ))}
 
@@ -181,17 +183,17 @@ function DocsIndexPage() {
             href="https://github.com/mue/mue/tree/main/docs"
             target="_blank"
             rel="noreferrer"
-            className="group flex items-center justify-between gap-3 rounded-lg border border-dashed border-primary/30 bg-primary/5 p-2.5 shadow-sm transition hover:-translate-y-1 hover:border-primary/60 hover:bg-primary/10 hover:shadow-lg lg:rounded-xl lg:p-4"
+            className="group flex items-center justify-between gap-3 rounded-lg border border-dashed border-primary/30 bg-primary/5 p-2.5 transition hover:-translate-y-1 hover:border-primary/60 hover:bg-primary/10 hover:shadow-lg lg:rounded-md lg:p-4"
           >
             <div>
-              <h3 className="text-sm font-semibold text-primary lg:text-base">
+              <h3 className="text-sm font-semibold text-brand-ink lg:text-base">
                 Contribute to docs
               </h3>
               <p className="mt-0.5 text-[10px] text-muted-foreground lg:text-xs">
                 Help improve these pages by contributing on GitHub
               </p>
             </div>
-            <FileEdit className="size-3.5 shrink-0 text-primary transition group-hover:scale-110 lg:size-4" />
+            <FileEdit className="size-3.5 shrink-0 text-brand-ink transition group-hover:scale-110 lg:size-4" />
           </a>
         </div>
       </section>

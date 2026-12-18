@@ -253,7 +253,7 @@ function MarketplaceItemPage() {
             <Separator className="my-2" />
             <p className="text-center text-sm text-muted-foreground">
               Want to contribute?{' '}
-              <a href="https://github.com/mue" className="font-medium text-primary hover:underline">
+              <a href="https://github.com/mue" className="font-medium text-brand-ink hover:underline">
                 Visit Mue on GitHub
               </a>
             </p>
@@ -270,9 +270,9 @@ function MarketplaceItemLoading() {
       <Skeleton className="h-5 w-96" />
       <div className="grid gap-6 lg:grid-cols-[340px_1fr] lg:gap-8">
         <aside className="space-y-4 lg:space-y-6">
-          <div className="rounded-2xl border border-border bg-card/80 p-6">
+          <div className="rounded-md border border-border bg-card p-6">
             <div className="mb-6 flex flex-col items-center gap-4 text-center">
-              <Skeleton className="h-24 w-24 rounded-2xl" />
+              <Skeleton className="h-24 w-24 rounded-md" />
               <div className="w-full space-y-2">
                 <Skeleton className="mx-auto h-7 w-40" />
                 <Skeleton className="mx-auto h-5 w-24 rounded-full" />
@@ -298,7 +298,7 @@ function MarketplaceItemLoading() {
               <Skeleton className="h-10 w-full" />
             </div>
           </div>
-          <div className="rounded-2xl border border-border bg-card/80 p-6">
+          <div className="rounded-md border border-border bg-card p-6">
             <Skeleton className="mb-4 h-5 w-32" />
             <div className="flex flex-wrap gap-2">
               {[...Array(3)].map((_, i) => (
@@ -313,7 +313,7 @@ function MarketplaceItemLoading() {
             <Skeleton className="h-10 w-full" />
           </div>
           <div className="space-y-6">
-            <div className="rounded-2xl border border-border bg-card/70 p-6">
+            <div className="rounded-md border border-border bg-card/70 p-6">
               <Skeleton className="mb-4 h-8 w-40" />
               <div className="space-y-3">
                 <Skeleton className="h-4 w-full" />
@@ -322,7 +322,7 @@ function MarketplaceItemLoading() {
               </div>
               <div className="mt-6 grid gap-4 sm:grid-cols-3">
                 {[...Array(3)].map((_, i) => (
-                  <Skeleton key={i} className="h-24 w-full rounded-xl" />
+                  <Skeleton key={i} className="h-24 w-full rounded-md" />
                 ))}
               </div>
             </div>

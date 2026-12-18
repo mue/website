@@ -64,61 +64,41 @@ export default function Footer() {
 
   const status = statusConfig[systemStatus];
 
+  const iconLink =
+    'flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg bg-card text-muted-foreground shadow-[0_0_0_1px_var(--border)] transition-[background-color,color,transform] hover:bg-secondary hover:text-foreground active:scale-[0.97]';
+
   return (
-    <footer className="border-t border-border bg-background/80 backdrop-blur">
-      <div className="mx-auto w-full max-w-7xl px-6 py-12 lg:px-12">
-        <div className="grid gap-12 lg:grid-cols-[1fr_2fr]">
+    <footer className="border-t border-border bg-background">
+      <div className="px-6 py-14 lg:px-12">
+        <div className="mx-auto grid w-full max-w-7xl gap-12 lg:grid-cols-[1fr_2fr]">
           <div>
-            <Link to="/" className="inline-block">
-              <Logo className="h-12 w-12" />
+            <Link to="/" className="inline-flex items-center gap-3" aria-label="Mue home">
+              <Logo className="h-10 w-10" />
+              <span className="font-display text-2xl" aria-hidden="true">
+                Mue
+              </span>
             </Link>
 
-            <p className="mt-4 max-w-xs text-sm text-muted-foreground">
-              <span className="font-bold">M</span>odifiable. <span className="font-bold">U</span>
-              ser-centric. <span className="font-bold">E</span>xperience.
-              <br />
-              That&apos;s Mue.
+            <p className="mt-4 max-w-xs text-[0.9375rem] leading-relaxed text-muted-foreground">
+              A customisable new tab page. Free and open-source.
             </p>
+
             <a
               href="https://status.muetab.com"
               target="_blank"
               rel="noreferrer noopener"
-              className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-muted/50 px-3 py-2 text-xs text-muted-foreground transition hover:border-[#FF5C25]/40 hover:text-foreground"
+              className="mt-5 inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg bg-card px-3 text-xs font-medium text-muted-foreground shadow-[0_0_0_1px_var(--border)] transition-colors hover:text-foreground"
             >
               <span className={`inline-flex h-2 w-2 rounded-full ${status.dotColor}`} />
               <span>{status.text}</span>
             </a>
-
-            <div className="mt-6 flex items-center gap-4">
-              <a
-                href="https://github.com/mue/mue"
-                target="_blank"
-                rel="noreferrer"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-border bg-muted/50 text-muted-foreground transition hover:border-[#FF5C25]/40 hover:text-foreground"
-              >
-                <FaGithub className="h-4 w-4" />
-                <span className="sr-only">GitHub</span>
-              </a>
-              <a
-                href="https://x.com/getmue"
-                target="_blank"
-                rel="noreferrer"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-border bg-muted/50 text-muted-foreground transition hover:border-[#FF5C25]/40 hover:text-foreground"
-              >
-                <FaXTwitter className="h-4 w-4" />
-                <span className="sr-only">X (formerly Twitter)</span>
-              </a>
-              <ThemeToggle />
-            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             {Object.entries(footerLinks).map(([category, links]) => (
               <div key={category}>
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
-                  {category}
-                </h3>
-                <ul className="mt-4 space-y-3">
+                <h3 className="text-sm font-semibold text-foreground">{category}</h3>
+                <ul className="mt-4 space-y-2.5">
                   {links.map((link) => (
                     <li key={link.name}>
                       {link.href.startsWith('http') ? (
@@ -126,14 +106,14 @@ export default function Footer() {
                           href={link.href}
                           target="_blank"
                           rel="noreferrer"
-                          className="cursor-pointer text-sm text-muted-foreground transition hover:text-foreground"
+                          className="cursor-pointer text-[0.9375rem] text-muted-foreground transition-colors hover:text-foreground"
                         >
                           {link.name}
                         </a>
                       ) : (
                         <Link
                           to={link.href as any}
-                          className="cursor-pointer text-sm text-muted-foreground transition hover:text-foreground"
+                          className="cursor-pointer text-[0.9375rem] text-muted-foreground transition-colors hover:text-foreground"
                         >
                           {link.name}
                         </Link>
@@ -146,17 +126,37 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-border pt-8 text-center text-sm text-muted-foreground">
-          <p>
-            © 2019-{new Date().getFullYear()} The Mue Authors. Licensed under{' '}
-            <Link
-              to="/license"
-              className="cursor-pointer underline underline-offset-4 decoration-muted-foreground/50 hover:text-foreground hover:decoration-foreground transition-colors"
+        <div className="mx-auto mt-12 flex w-full max-w-7xl flex-col gap-6 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <p>© 2019-{new Date().getFullYear()} The Mue Authors. © 2018-2019 David Ralph.</p>
+            <p>
+              Licensed under{' '}
+              <Link
+                to="/license"
+                className="cursor-pointer underline decoration-muted-foreground/50 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
+              >
+                BSD-3-Clause
+              </Link>
+              . All rights reserved.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <a
+              href="https://github.com/mue/mue"
+              target="_blank"
+              rel="noreferrer"
+              className={iconLink}
             >
-              BSD-3-Clause
-            </Link>
-            . All rights reserved.
-          </p>
+              <FaGithub className="h-4 w-4" />
+              <span className="sr-only">GitHub</span>
+            </a>
+            <a href="https://x.com/getmue" target="_blank" rel="noreferrer" className={iconLink}>
+              <FaXTwitter className="h-4 w-4" />
+              <span className="sr-only">X (formerly Twitter)</span>
+            </a>
+            <ThemeToggle />
+          </div>
         </div>
       </div>
     </footer>

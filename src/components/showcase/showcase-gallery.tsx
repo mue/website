@@ -1,70 +1,122 @@
 import { useState } from 'react';
 
-import { User } from 'lucide-react';
-
-import { type ShowcaseItem } from '@/lib/showcase';
+import { type ShowcaseItem, formatShowcaseDate } from '@/lib/showcase';
 import { ShowcaseLightbox } from './showcase-lightbox';
 
-import { Badge } from '@/components/ui/badge';
-
 type ShowcaseGalleryProps = {
+  /** Newest first: the first setup is shown full-bleed as the featured plate. */
   items: ShowcaseItem[];
 };
 
+/** Row rhythm on wide screens: wide-narrow, one across, narrow-wide, one across. */
+const SPANS = [
+  'lg:col-span-7',
+  'lg:col-span-5',
+  'lg:col-span-12',
+  'lg:col-span-5',
+  'lg:col-span-7',
+  'lg:col-span-12',
+];
+
+function spanFor(position: number, count: number) {
+  const slot = position % SPANS.length;
+  // a row opener with no partner after it takes the whole row
+  const opensRow = slot === 0 || slot === 3;
+  return opensRow && position === count - 1 ? 'lg:col-span-12' : SPANS[slot];
+}
+
+const plateNumber = (index: number) => String(index + 1).padStart(2, '0');
+
 export function ShowcaseGallery({ items }: ShowcaseGalleryProps) {
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const selectedItem = selectedIndex !== null ? items[selectedIndex] : null;
+  const [selected, setSelected] = useState<number | null>(null);
+  const [featured, ...rest] = items;
+
+  if (!featured) return null;
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((item, index) => (
-          <div
-            key={item.id}
-            onClick={() => setSelectedIndex(index)}
-            className={`group relative cursor-pointer overflow-hidden rounded-2xl border border-border bg-card/70 shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-md ${index === items.length - 1 && items.length % 3 === 1 ? 'lg:col-start-2' : ''}`}
-          >
-            <div className="relative aspect-video w-full overflow-hidden">
-              <img
-                src={item.thumbnailUrl || item.imageUrl}
-                alt={`Mue setup by ${item.author}`}
-                className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-            </div>
+      {/* the latest setup, edge to edge */}
+      <figure>
+        <button
+          type="button"
+          onClick={() => setSelected(0)}
+          aria-label={`Open ${featured.author}'s setup`}
+          className="group relative block h-[min(56.25vw,85svh)] w-full cursor-zoom-in overflow-hidden bg-ink"
+        >
+          <img
+            src={featured.imageUrl}
+            alt={`${featured.author}'s Mue setup: ${featured.description}`}
+            fetchPriority="high"
+            className="animate-cover-settle absolute inset-0 h-full w-full object-cover"
+          />
+        </button>
+        <figcaption className="mx-auto flex w-full max-w-7xl flex-wrap items-baseline gap-x-4 gap-y-1 px-6 pt-4 lg:px-12">
+          <span className="tabular font-semibold text-brand-ink">No. {plateNumber(0)}</span>
+          <span className="font-semibold">{featured.author}</span>
+          {featured.description && (
+            <span className="text-muted-foreground">{featured.description}</span>
+          )}
+          <time dateTime={featured.createdAt} className="plate-caption ml-auto">
+            Latest · {formatShowcaseDate(featured.createdAt)}
+          </time>
+        </figcaption>
+      </figure>
 
-            <div className="p-4">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <User className="h-4 w-4" />
-                  <span className="font-medium text-foreground">{item.author}</span>
-                </div>
+      {rest.length > 0 && (
+        <div className="mx-auto w-full max-w-7xl px-6 pt-24 sm:pt-32 lg:px-12">
+          <h2 className="border-t-2 border-foreground pt-4 font-display text-[2rem] sm:text-4xl">
+            From the community
+          </h2>
 
-                {item.tags && item.tags.length > 0 && (
-                  <Badge variant="secondary" className="text-xs">
-                    {item.tags[0]}
-                  </Badge>
-                )}
-              </div>
+          <ul className="mt-10 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-12">
+            {rest.map((item, i) => {
+              const index = i + 1;
+              const span = spanFor(i, rest.length);
+              return (
+                <li
+                  key={item.id}
+                  className={span === 'lg:col-span-12' ? `${span} sm:col-span-2` : span}
+                >
+                  <figure>
+                    <button
+                      type="button"
+                      onClick={() => setSelected(index)}
+                      aria-label={`Open ${item.author}'s setup`}
+                      className="group relative block aspect-video w-full cursor-zoom-in overflow-hidden rounded-md bg-muted"
+                    >
+                      <img
+                        src={item.thumbnailUrl || item.imageUrl}
+                        alt={`${item.author}'s Mue setup${item.description ? `: ${item.description}` : ''}`}
+                        loading="lazy"
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
+                      />
+                    </button>
+                    <figcaption className="mt-3 grid grid-cols-[auto_1fr] gap-x-4">
+                      <span className="tabular font-semibold text-brand-ink">
+                        {plateNumber(index)}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="font-semibold">{item.author}</span>
+                        {item.description && (
+                          <span className="text-muted-foreground"> · {item.description}</span>
+                        )}
+                        <span className="plate-caption mt-1 block">
+                          {item.tags && item.tags.length > 0 && <>{item.tags.join(', ')} · </>}
+                          <time dateTime={item.createdAt}>
+                            {formatShowcaseDate(item.createdAt)}
+                          </time>
+                        </span>
+                      </span>
+                    </figcaption>
+                  </figure>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
 
-              {item.description && (
-                <p className="mt-2 line-clamp-2 text-xs text-muted-foreground">
-                  {item.description}
-                </p>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <ShowcaseLightbox
-        item={selectedItem}
-        onClose={() => setSelectedIndex(null)}
-        onPrevious={() => setSelectedIndex((i) => (i !== null && i > 0 ? i - 1 : i))}
-        onNext={() => setSelectedIndex((i) => (i !== null && i < items.length - 1 ? i + 1 : i))}
-        hasPrevious={selectedIndex !== null && selectedIndex > 0}
-        hasNext={selectedIndex !== null && selectedIndex < items.length - 1}
-      />
+      <ShowcaseLightbox items={items} index={selected} onIndexChange={setSelected} />
     </>
   );
 }

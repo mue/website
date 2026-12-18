@@ -83,7 +83,7 @@ export function SettingsEditor({ settingsJson, onChange, onFileUpload }: Setting
                 <TableBody>
                   {parsedSettings.map(([key, value]) => (
                     <TableRow key={key}>
-                      <TableCell className="align-top font-mono font-semibold text-primary">
+                      <TableCell className="align-top font-mono font-semibold text-brand-ink">
                         {key}
                       </TableCell>
                       <TableCell className="align-top break-words font-mono text-sm">

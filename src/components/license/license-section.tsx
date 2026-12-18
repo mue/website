@@ -21,7 +21,7 @@ export function LicenseSection({
 }: LicenseSectionProps) {
   return (
     <section
-      className={`rounded-2xl border p-5 backdrop-blur sm:p-8 ${
+      className={`rounded-md border p-5 sm:p-8 ${
         gradient ? 'border-border bg-background/60' : 'border-border bg-background/60'
       }`}
     >

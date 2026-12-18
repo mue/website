@@ -41,6 +41,7 @@ export default defineConfig(({ mode }) => {
           crawlLinks: true,
           concurrency: 8,
           filter: ({ path }) =>
+            path !== '/' && // home picks a random photo and reads the visitor's location
             !path.startsWith('/marketplace') &&
             path !== '/download' &&
             path !== '/sitemap.xml',

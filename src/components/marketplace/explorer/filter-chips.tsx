@@ -40,7 +40,7 @@ export function FilterChips({
           variant={showFavoritesOnly ? 'default' : 'outline'}
           className={cn(
             'cursor-pointer transition flex items-center gap-1',
-            showFavoritesOnly ? 'hover:bg-primary/80' : 'hover:bg-primary/10 hover:text-primary',
+            showFavoritesOnly ? 'hover:bg-primary/80' : 'hover:bg-primary/10 hover:text-brand-ink',
           )}
           onClick={onToggleFavorites}
         >
@@ -57,7 +57,7 @@ export function FilterChips({
                 'cursor-pointer transition',
                 typeFilter === type
                   ? 'hover:bg-primary/80'
-                  : 'hover:bg-primary/10 hover:text-primary',
+                  : 'hover:bg-primary/10 hover:text-brand-ink',
               )}
               onClick={() => onTypeFilter(type)}
             >
@@ -73,7 +73,7 @@ export function FilterChips({
 
           <button
             type="button"
-            className="cursor-pointer text-primary underline-offset-2 hover:underline"
+            className="cursor-pointer text-brand-ink underline-offset-2 hover:underline"
             onClick={onClearCollection}
           >
             Clear

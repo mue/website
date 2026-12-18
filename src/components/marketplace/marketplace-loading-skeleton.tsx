@@ -48,10 +48,10 @@ export function MarketplaceLoadingSkeleton() {
         {Array.from({ length: 6 }).map((_, i) => (
           <div
             key={i}
-            className="flex flex-col gap-3 rounded-2xl border border-border bg-card/70 p-4 lg:gap-4 lg:p-6"
+            className="flex flex-col gap-3 rounded-md border border-border bg-card/70 p-4 lg:gap-4 lg:p-6"
           >
             <div className="flex items-center justify-center lg:justify-start">
-              <Skeleton className="h-16 w-16 rounded-xl lg:h-20 lg:w-20" />
+              <Skeleton className="h-16 w-16 rounded-md lg:h-20 lg:w-20" />
             </div>
 
             <div className="space-y-2 text-center lg:text-left">

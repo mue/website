@@ -66,9 +66,9 @@ export function StepPreview({
     <div className="space-y-8">
       <div className="space-y-2 text-center">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
-          <Eye className="h-8 w-8 text-primary" />
+          <Eye className="h-8 w-8 text-brand-ink" />
         </div>
-        <h2 className="text-3xl font-bold tracking-tight">Marketplace Preview</h2>
+        <h2 className="text-3xl font-bold">Marketplace Preview</h2>
         <p className="text-muted-foreground">
           See how your addon will appear in the Mue Marketplace
         </p>
@@ -79,9 +79,9 @@ export function StepPreview({
           This is how users will see your addon in the marketplace:
         </div>
 
-        <div className="group relative flex h-full cursor-pointer flex-col gap-3 overflow-hidden rounded-2xl border border-border bg-card/70 p-4 lg:gap-4 lg:p-6 shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-md">
+        <div className="group relative flex h-full cursor-pointer flex-col gap-3 overflow-hidden rounded-md border border-border bg-card/70 p-4 lg:gap-4 lg:p-6 shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-md">
           <div className="flex items-center justify-center lg:justify-start">
-            <div className="relative h-16 w-16 lg:h-14 lg:w-14 flex-shrink-0 overflow-hidden rounded-xl border border-border/60 bg-muted">
+            <div className="relative h-16 w-16 lg:h-14 lg:w-14 flex-shrink-0 overflow-hidden rounded-md border border-border/60 bg-muted">
               {metadata.icon_url ? (
                 <img
                   src={metadata.icon_url}
@@ -111,7 +111,7 @@ export function StepPreview({
             <Badge
               className={cn(
                 'flex flex-row gap-2 rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground transition',
-                'hover:bg-primary/10 hover:text-primary',
+                'hover:bg-primary/10 hover:text-brand-ink',
               )}
             >
               {getMarketplaceTypeLabel(addonType)}
@@ -211,8 +211,8 @@ export function StepPreview({
         )}
       </div>
 
-      <div className="flex items-start gap-3 rounded-xl border border-border bg-muted/30 px-4 py-3">
-        <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+      <div className="flex items-start gap-3 rounded-md border border-border bg-muted/30 px-4 py-3">
+        <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-brand-ink" />
         <p className="text-sm text-muted-foreground">
           Make sure your icon and screenshot URLs are working correctly. If the preview doesn&apos;t
           look right, go back and update your metadata.

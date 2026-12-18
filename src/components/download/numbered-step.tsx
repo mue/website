@@ -2,23 +2,19 @@ type NumberedStepProps = {
   number: number;
   title: string;
   description: string;
-  isLast?: boolean;
 };
 
-export function NumberedStep({ number, title, description, isLast }: NumberedStepProps) {
+export function NumberedStep({ number, title, description }: NumberedStepProps) {
   return (
-    <div className="flex gap-4">
-      <div className="flex flex-col items-center">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FF5C25] to-[#FF456E] text-sm font-bold text-white">
-          {number}
-        </span>
-        {!isLast && <div className="mt-1 w-px flex-1 bg-border" />}
-      </div>
-
-      <div className={!isLast ? 'pb-8' : ''}>
-        <h3 className="font-semibold text-foreground">{title}</h3>
-        <p className="mt-1 text-sm text-muted-foreground">{description}</p>
-      </div>
-    </div>
+    <li className="rounded-xl bg-card p-6 shadow-[0_0_0_1px_var(--border)]">
+      <span
+        className="tabular grid h-10 w-10 place-items-center rounded-full bg-brand/15 font-bold text-brand-ink"
+        aria-hidden="true"
+      >
+        {number}
+      </span>
+      <h3 className="mt-5 text-lg font-bold">{title}</h3>
+      <p className="mt-1.5 text-muted-foreground">{description}</p>
+    </li>
   );
 }

@@ -141,7 +141,7 @@ function DocsArticleContent({ doc, tree, docsMeta }: DocsArticleContentProps) {
       header={
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="space-y-2">
-            <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
+            <h1 className="font-display text-[2.25rem] md:text-[2.75rem]">
               {doc.frontmatter.title}
             </h1>
             {doc.frontmatter.description && (
@@ -166,12 +166,12 @@ function DocsArticleContent({ doc, tree, docsMeta }: DocsArticleContentProps) {
         {previous && (
           <Link
             to={previous.href as any}
-            className="group flex flex-1 flex-col gap-1 rounded-xl border bg-card/70 p-4 transition hover:border-primary/40"
+            className="group flex flex-1 flex-col gap-1 rounded-md border bg-card/70 p-4 transition hover:border-primary/40"
           >
             <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
               <ChevronLeft className="size-4" /> Previous
             </span>
-            <span className="font-medium text-foreground group-hover:text-primary">
+            <span className="font-medium text-foreground group-hover:text-brand-ink">
               {previous.title}
             </span>
           </Link>
@@ -180,19 +180,19 @@ function DocsArticleContent({ doc, tree, docsMeta }: DocsArticleContentProps) {
         {next && (
           <Link
             to={next.href as any}
-            className="group flex flex-1 flex-col items-end gap-1 rounded-xl border bg-card/70 p-4 transition hover:border-primary/40"
+            className="group flex flex-1 flex-col items-end gap-1 rounded-md border bg-card/70 p-4 transition hover:border-primary/40"
           >
             <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
               Next <ChevronRight className="size-4" />
             </span>
-            <span className="font-medium text-foreground group-hover:text-primary">
+            <span className="font-medium text-foreground group-hover:text-brand-ink">
               {next.title}
             </span>
           </Link>
         )}
       </nav>
 
-      <div className="rounded-2xl border bg-card/70 p-6 text-center shadow-sm">
+      <div className="rounded-md border bg-card/70 p-6 text-center shadow-sm">
         <h2 className="text-lg font-semibold">Missing something?</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           If you can see an area that needs more detail, feel free to improve it!
@@ -242,7 +242,7 @@ function DocsSectionContent({ section, tree, docsMeta }: DocsSectionContentProps
       header={
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="space-y-2">
-            <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">{section.title}</h1>
+            <h1 className="font-display text-[2.25rem] md:text-[2.75rem]">{section.title}</h1>
             <p className="max-w-2xl text-sm text-muted-foreground md:text-base">
               {children.length > 0
                 ? `Explore ${children.length} ${
@@ -266,7 +266,7 @@ function DocsSectionContent({ section, tree, docsMeta }: DocsSectionContentProps
         </header>
 
         {children.length === 0 ? (
-          <div className="rounded-2xl border bg-card/70 p-6 text-sm text-muted-foreground">
+          <div className="rounded-md border bg-card/70 p-6 text-sm text-muted-foreground">
             We&apos;re still working on documentation for this area. Check back soon!
           </div>
         ) : (
@@ -278,12 +278,12 @@ function DocsSectionContent({ section, tree, docsMeta }: DocsSectionContentProps
                 <Link
                   key={child.slug.join('/')}
                   to={child.href as any}
-                  className="group flex h-full cursor-pointer flex-col justify-between rounded-2xl border bg-card/70 p-6 shadow-sm transition hover:border-primary/30 hover:shadow-md"
+                  className="group flex h-full cursor-pointer flex-col justify-between rounded-md border bg-card/70 p-6 shadow-sm transition hover:border-primary/30 hover:shadow-md"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <h3 className="text-lg font-semibold group-hover:text-primary transition-colors">
+                        <h3 className="text-lg font-semibold group-hover:text-brand-ink transition-colors">
                           {child.title}
                         </h3>
                         {(description || !child.hasPage) && (
@@ -307,7 +307,7 @@ function DocsSectionContent({ section, tree, docsMeta }: DocsSectionContentProps
                     )}
                   </div>
 
-                  <div className="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-primary group-hover:underline">
+                  <div className="mt-6 inline-flex w-fit items-center gap-2 text-sm font-semibold text-brand-ink group-hover:underline">
                     {child.hasPage ? 'Read guide' : 'Browse section'}
                     <ArrowRight className="size-4" />
                   </div>

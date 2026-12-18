@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 
-import { Shield } from 'lucide-react';
 
 import { ContentSection } from '@/components/shared/content-section';
 import { BulletList } from '@/components/shared/bullet-list';
@@ -21,19 +20,13 @@ export const Route = createFileRoute('/privacy')({
 function PrivacyPage() {
   return (
     <div className="relative min-h-[calc(100vh-80px)] overflow-hidden">
-      <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[100vh] bg-[radial-gradient(ellipse_at_top,_rgba(255,92,37,0.12)_0%,_transparent_60%)] blur-3xl" />
 
       <div className="mx-auto max-w-3xl px-6 py-24 sm:py-32">
-        <header className="mb-16 text-center">
-          <div className="mb-4 flex justify-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-gradient-to-br from-[#FF5C25]/20 to-[#FF456E]/20">
-              <Shield className="h-6 w-6 text-[#FF5C25]" />
-            </div>
-          </div>
-          <h1 className="text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+        <header className="mb-14 border-b border-border pb-10">
+          <h1 className="font-display text-balance text-[2.5rem] text-foreground sm:text-[3.5rem]">
             Privacy Policy
           </h1>
-          <p className="mx-auto mt-4 text-sm text-muted-foreground">
+          <p className="mt-4 text-sm text-muted-foreground">
             Last updated: September 8, 2024
           </p>
         </header>
@@ -106,7 +99,7 @@ function PrivacyPage() {
 
           <div className="h-px bg-border" />
 
-          <div className="flex items-start gap-3 rounded-2xl border border-border bg-muted/30 p-5">
+          <div className="flex items-start gap-3 rounded-md border border-border bg-muted/30 p-5">
             <p className="text-sm text-muted-foreground">
               We may update this privacy policy without notice at any time. Questions?{' '}
               <Link

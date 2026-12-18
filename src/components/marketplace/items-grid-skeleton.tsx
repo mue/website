@@ -8,10 +8,10 @@ export function ItemsGridSkeleton({ count = 9 }: { count?: number }) {
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="flex h-full flex-col gap-4 overflow-hidden rounded-2xl border border-border bg-card/50 p-6"
+          className="flex h-full flex-col gap-4 overflow-hidden rounded-md border border-border bg-card p-6"
         >
           <div className="flex items-center justify-between gap-4">
-            <Skeleton className="h-14 w-14 rounded-xl" />
+            <Skeleton className="h-14 w-14 rounded-md" />
           </div>
 
           <div className="space-y-3">

@@ -4,7 +4,7 @@ import Logo from './logo';
 
 import { Link, useLocation } from '@tanstack/react-router';
 
-import { Download, Menu, BookOpen, Package, Code2, ArrowRight } from 'lucide-react';
+import { Download, Menu, BookOpen, Package, Code2, LayoutGrid } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa6';
 
 import {
@@ -38,19 +38,19 @@ const docsQuickLinks: {
   {
     title: 'Introduction',
     href: '/docs/introduction',
-    description: "Get oriented with Mue's core concepts and setup.",
+    description: 'Core concepts and setup',
     icon: BookOpen,
   },
   {
     title: 'Marketplace',
     href: '/docs/marketplace/introduction',
-    description: 'Extend Mue with community-curated packs and presets.',
+    description: 'Packs, presets and publishing',
     icon: Package,
   },
   {
     title: 'API',
     href: '/docs/api/introduction',
-    description: 'Integrate Mue into your apps with the REST API guide.',
+    description: 'REST API reference',
     icon: Code2,
   },
 ];
@@ -83,16 +83,20 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="bg-background/60 backdrop-blur-md flex w-full items-center gap-3 rounded-xl border border-foreground/20 px-4 py-3 shadow-lg sm:px-6 lg:px-12">
+    <nav className="flex h-16 w-full items-center gap-6">
       <div className="flex flex-1 items-center">
-        <Link to="/" search={{}} className="cursor-pointer shrink-0" aria-label="Mue home">
-          <Logo width={100} height={100} className="h-10 w-10" />
-        </Link>
-      </div>
-
-      <div className="flex lg:hidden">
-        <Link to="/" search={{}} className="cursor-pointer" aria-label="Mue home">
-          <span className="text-xl font-bold" style={{ fontFamily: 'var(--font-lexend-deca)' }}>
+        <Link
+          to="/"
+          search={{}}
+          className="group flex shrink-0 cursor-pointer items-center gap-2.5"
+          aria-label="Mue home"
+        >
+          <Logo
+            width={100}
+            height={100}
+            className="h-9 w-9 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-12"
+          />
+          <span className="font-display text-[1.375rem] leading-none" aria-hidden="true">
             Mue
           </span>
         </Link>
@@ -105,80 +109,50 @@ export default function Navbar() {
               <NavigationMenuTrigger data-active={isDocsActive ? 'true' : undefined}>
                 Docs
               </NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <div className="grid md:w-[440px] lg:w-[520px] lg:grid-cols-[1fr_1.4fr]">
-                  <NavigationMenuLink asChild>
-                    <Link
-                      to="/docs"
-                      search={{}}
-                      className="flex flex-col justify-between rounded-l-md bg-linear-to-b from-[#FF5C25]/20 to-[#b02048]/20 px-4 py-6 no-underline outline-hidden select-none transition-colors hover:from-[#FF5C25]/30 hover:to-[#b02048]/30 focus:shadow-md"
-                    >
-                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF5C25]/80">
-                        <BookOpen className="h-4 w-4 text-white" />
-                      </div>
-                      <div>
-                        <div className="mb-1 text-sm font-semibold text-foreground">
-                          Documentation
-                        </div>
-                        <p className="text-xs leading-relaxed text-muted-foreground">
-                          Guides, references, and workflows for the entire Mue ecosystem.
-                        </p>
-                      </div>
-                      <span className="flex items-center gap-1 text-xs font-medium text-[#FF5C25]">
-                        Browse all docs <ArrowRight className="h-3 w-3" />
-                      </span>
-                    </Link>
-                  </NavigationMenuLink>
-
-                  <ul className="flex flex-col gap-1 p-3">
-                    {docsQuickLinks.map((item) => {
-                      const isActive = pathname.startsWith(item.href);
-                      const Icon = item.icon;
-                      return (
-                        <li key={item.title}>
-                          <NavigationMenuLink asChild active={isActive}>
-                            <Link
-                              to={item.href}
-                              search={{}}
+              <NavigationMenuContent className="group-data-[viewport=false]/navigation-menu:rounded-xl group-data-[viewport=false]/navigation-menu:border-0 group-data-[viewport=false]/navigation-menu:shadow-[0_0_0_1px_var(--border),0_12px_32px_-12px_rgba(0,0,0,0.35)]">
+                <ul className="flex w-64 flex-col gap-0.5 p-1">
+                  {[
+                    {
+                      title: 'All docs',
+                      href: '/docs',
+                      description: 'Browse everything',
+                      icon: LayoutGrid,
+                    },
+                    ...docsQuickLinks,
+                  ].map((item) => {
+                    const isActive =
+                      item.href === '/docs' ? pathname === '/docs' : pathname.startsWith(item.href);
+                    const Icon = item.icon;
+                    return (
+                      <li key={item.title}>
+                        <NavigationMenuLink asChild active={isActive}>
+                          <Link
+                            to={item.href}
+                            search={{}}
+                            className={cn(
+                              'flex flex-row items-center gap-3 rounded-lg px-2.5 py-2 transition-colors hover:bg-foreground/[0.05] data-[active=true]:bg-foreground/[0.06] dark:hover:bg-foreground/[0.08]',
+                            )}
+                          >
+                            <Icon
                               className={cn(
-                                'flex items-start gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-muted/60',
-                                isActive && 'bg-muted/60',
+                                'h-4 w-4 shrink-0 text-muted-foreground',
+                                isActive && 'text-brand-ink',
                               )}
-                            >
-                              <div
-                                className={cn(
-                                  'flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border bg-background',
-                                  isActive && 'border-[#FF5C25]/40 bg-[#FF5C25]/5',
-                                )}
-                              >
-                                <Icon
-                                  className={cn(
-                                    'h-3.5 w-3.5 text-muted-foreground',
-                                    isActive && 'text-[#FF5C25]',
-                                  )}
-                                />
-                              </div>
-
-                              <div>
-                                <div
-                                  className={cn(
-                                    'text-sm font-medium leading-none mb-1',
-                                    isActive && 'text-[#FF5C25]',
-                                  )}
-                                >
-                                  {item.title}
-                                </div>
-                                <p className="text-xs leading-relaxed text-muted-foreground line-clamp-2">
-                                  {item.description}
-                                </p>
-                              </div>
-                            </Link>
-                          </NavigationMenuLink>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
+                            />
+                            <span className="min-w-0">
+                              <span className="block text-sm font-medium leading-tight">
+                                {item.title}
+                              </span>
+                              <span className="block truncate text-xs text-muted-foreground">
+                                {item.description}
+                              </span>
+                            </span>
+                          </Link>
+                        </NavigationMenuLink>
+                      </li>
+                    );
+                  })}
+                </ul>
               </NavigationMenuContent>
             </NavigationMenuItem>
 
@@ -189,7 +163,9 @@ export default function Navbar() {
                   className={navigationMenuTriggerStyle()}
                   active={isActive}
                 >
-                  <Link to={href} search={{}}>{label}</Link>
+                  <Link to={href} search={{}}>
+                    {label}
+                  </Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
             ))}
@@ -198,7 +174,7 @@ export default function Navbar() {
       </div>
 
       <div className="flex flex-1 items-center justify-end gap-2">
-        <Button variant="default" className="hidden lg:inline-flex" asChild>
+        <Button variant="brand" className="hidden lg:inline-flex" asChild>
           <Link to="/download" search={{}}>
             <Download className="mr-2 h-4 w-4" /> Download
           </Link>
@@ -206,7 +182,7 @@ export default function Navbar() {
 
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="outline" size="icon" className="border-foreground/20 lg:hidden">
+            <Button variant="outline" size="icon" className="lg:hidden">
               <Menu className="h-4 w-4" />
               <span className="sr-only">Open navigation menu</span>
             </Button>
@@ -223,10 +199,7 @@ export default function Navbar() {
                 </Link>
               </SheetClose>
 
-              <SheetTitle
-                className="absolute left-1/2 -translate-x-1/2 text-base font-bold"
-                style={{ fontFamily: 'var(--font-lexend-deca)' }}
-              >
+              <SheetTitle className="font-display absolute left-1/2 -translate-x-1/2 text-lg">
                 Mue
               </SheetTitle>
             </SheetHeader>
@@ -238,8 +211,10 @@ export default function Navbar() {
                   search={{}}
                   aria-current={isDocsActive ? 'page' : undefined}
                   className={cn(
-                    'flex items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-muted',
-                    isDocsActive ? 'text-[#FF5C25]' : 'text-foreground/70 hover:text-foreground',
+                    'flex items-center rounded-sm px-3 py-2.5 text-base font-medium transition-colors hover:bg-muted',
+                    isDocsActive
+                      ? 'bg-muted font-semibold text-foreground'
+                      : 'text-foreground/70 hover:text-foreground',
                   )}
                 >
                   Docs
@@ -253,8 +228,10 @@ export default function Navbar() {
                     search={{}}
                     aria-current={isActive ? 'page' : undefined}
                     className={cn(
-                      'flex items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-muted',
-                      isActive ? 'text-[#FF5C25]' : 'text-foreground/70 hover:text-foreground',
+                      'flex items-center rounded-sm px-3 py-2.5 text-base font-medium transition-colors hover:bg-muted',
+                      isActive
+                        ? 'bg-muted font-semibold text-foreground'
+                        : 'text-foreground/70 hover:text-foreground',
                     )}
                   >
                     {label}
@@ -265,7 +242,7 @@ export default function Navbar() {
 
             <div className="flex flex-col gap-2 border-t border-border px-3 py-3">
               <SheetClose asChild>
-                <Button className="w-full" size="sm" asChild>
+                <Button variant="brand" className="w-full" size="sm" asChild>
                   <Link to="/download" search={{}}>
                     <Download className="h-4 w-4" /> Download
                   </Link>

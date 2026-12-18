@@ -34,7 +34,7 @@ function parseDescription(description: string) {
               href={part}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary hover:underline"
+              className="text-brand-ink hover:underline"
             >
               {part}
             </a>
@@ -76,7 +76,7 @@ export function ItemContentTabs({
         </TabsList>
 
         <TabsContent value="overview" className="space-y-4 sm:space-y-6">
-          <div className="rounded-2xl border border-border bg-card/70 p-4 sm:p-6 lg:p-8 shadow-sm">
+          <div className="rounded-md border border-border bg-card/70 p-4 sm:p-6 lg:p-8 shadow-sm">
             <h2 className="mb-3 text-xl font-semibold sm:mb-4 sm:text-2xl">About</h2>
             <div className="prose prose-sm max-w-none dark:prose-invert">
               {data.description ? (
@@ -87,7 +87,7 @@ export function ItemContentTabs({
             </div>
 
             {isPhotoPack && data.photos && data.photos.length > 0 && (
-              <div className="mt-4 sm:mt-6 rounded-xl border border-border bg-card/50 divide-y sm:divide-y-0 sm:divide-x divide-border overflow-hidden flex flex-col sm:flex-row">
+              <div className="mt-4 sm:mt-6 rounded-md border border-border bg-card divide-y sm:divide-y-0 sm:divide-x divide-border overflow-hidden flex flex-col sm:flex-row">
                 <div className="flex flex-1 items-center gap-3 px-5 py-4">
                   <Images className="h-4 w-4 shrink-0 text-muted-foreground" />
                   <div>
@@ -131,7 +131,7 @@ export function ItemContentTabs({
             {!isQuotePack && !isPhotoPack && data.screenshot_url && (
               <div className="mt-6">
                 <h3 className="mb-3 text-lg font-semibold">Preview</h3>
-                <div className="relative h-64 w-full overflow-hidden rounded-xl border border-border/60 shadow-md">
+                <div className="relative h-64 w-full overflow-hidden rounded-md border border-border/60 shadow-md">
                   <img
                     src={data.screenshot_url}
                     alt={`${data.display_name} preview`}
@@ -142,7 +142,7 @@ export function ItemContentTabs({
             )}
 
             {isQuotePack && data.quotes && data.quotes.length > 0 && (
-              <div className="mt-4 sm:mt-6 rounded-xl border border-border bg-card/50 divide-y sm:divide-y-0 sm:divide-x divide-border overflow-hidden flex flex-col sm:flex-row">
+              <div className="mt-4 sm:mt-6 rounded-md border border-border bg-card divide-y sm:divide-y-0 sm:divide-x divide-border overflow-hidden flex flex-col sm:flex-row">
                 <div className="flex flex-1 items-center gap-3 px-5 py-4">
                   <MessageSquareQuote className="h-4 w-4 shrink-0 text-muted-foreground" />
                   <div>
@@ -186,7 +186,7 @@ export function ItemContentTabs({
 
         <TabsContent value="content" className="space-y-4 sm:space-y-6">
           {isPhotoPack && data.photos && data.photos.length > 0 && (
-            <div className="rounded-2xl border border-border bg-card/70 p-4 sm:p-6 lg:p-8 shadow-sm">
+            <div className="rounded-md border border-border bg-card/70 p-4 sm:p-6 lg:p-8 shadow-sm">
               <div className="mb-4 flex items-center justify-between sm:mb-6">
                 <h2 className="text-xl font-semibold sm:text-2xl">Photo Gallery</h2>
                 <Badge variant="secondary">
@@ -198,7 +198,7 @@ export function ItemContentTabs({
           )}
 
           {isQuotePack && data.quotes && data.quotes.length > 0 && (
-            <div className="rounded-2xl border border-border bg-card/70 p-4 sm:p-6 lg:p-8 shadow-sm">
+            <div className="rounded-md border border-border bg-card/70 p-4 sm:p-6 lg:p-8 shadow-sm">
               <div className="mb-4 flex items-center justify-between sm:mb-6">
                 <h2 className="text-xl font-semibold sm:text-2xl">Quotes</h2>
                 <Badge variant="secondary">
@@ -210,7 +210,7 @@ export function ItemContentTabs({
           )}
 
           {isPresetSettings && presetSettings.length > 0 && (
-            <div className="rounded-2xl border border-border bg-card/70 p-4 sm:p-6 lg:p-8 shadow-sm">
+            <div className="rounded-md border border-border bg-card/70 p-4 sm:p-6 lg:p-8 shadow-sm">
               <div className="mb-4 flex items-center justify-between sm:mb-6">
                 <h2 className="text-xl font-semibold sm:text-2xl">Preset Settings</h2>
                 <Badge variant="secondary">

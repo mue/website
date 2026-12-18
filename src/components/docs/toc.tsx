@@ -78,7 +78,7 @@ export function DocsToc({ toc }: DocsTocProps) {
               className={cn(
                 'block rounded-md px-2 py-1 transition-colors',
                 activeId === item.id
-                  ? 'text-primary'
+                  ? 'text-brand-ink'
                   : 'text-muted-foreground hover:text-foreground',
               )}
             >
