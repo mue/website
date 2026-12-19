@@ -11,7 +11,7 @@ import { PackGrid } from '@/app/(marketplace)/marketplace/_components/PackGrid';
 
 import { getMarketplaceCollection } from '@/app/lib/marketplace';
 import { FavoritesProvider } from '@/app/lib/favorites-context';
-import { SITE_URL } from '@/app/lib/constants/site';
+import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 
 // marketplace data comes live from api.muetab.com on every request
 export const dynamic = 'force-dynamic';
@@ -41,9 +41,9 @@ export async function generateMetadata({ params }: Pick<PageProps, 'params'>): P
     description,
     alternates: { canonical: url },
     openGraph: {
+      ...OG_DEFAULTS,
       title: `${data.display_name} – Marketplace collection`,
       description,
-      type: 'website',
       url,
     },
   };

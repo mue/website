@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/uninstall' },
   title: 'Uninstall Survey | Mue',
   description: 'Help us improve Mue by sharing your feedback',
+  robots: { index: false, follow: false },
 };
 
 const feedbackChannels = [

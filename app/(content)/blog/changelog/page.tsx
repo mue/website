@@ -11,7 +11,6 @@ export const metadata: Metadata = {
   alternates: { canonical: '/blog/changelog' },
   title: 'Latest Changelog | Mue',
   description: DESCRIPTION,
-  openGraph: { title: 'Latest Changelog | Mue', description: DESCRIPTION },
 };
 
 export default async function ChangelogPage() {

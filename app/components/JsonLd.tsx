@@ -9,7 +9,8 @@ export const JsonLd: FC<JsonLdProps> = ({ data }) => {
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(data),
+        // Escape `<` so user-supplied marketplace text cannot close the script tag.
+        __html: JSON.stringify(data).replace(/</g, '\\u003c'),
       }}
     />
   );
@@ -21,7 +22,7 @@ export const OrganizationJsonLd: FC = () => {
     '@type': 'Organization',
     name: 'Mue',
     url: 'https://muetab.com',
-    logo: 'https://muetab.com/og-image.png',
+    logo: 'https://muetab.com/icon-512.png',
     description:
       'A fast, open and free-to-use browser extension that gives a new, fresh and customisable tab page to modern browsers.',
     sameAs: [
@@ -76,13 +77,6 @@ export const SoftwareApplicationJsonLd: FC<SoftwareApplicationJsonLdProps> = ({
     url: 'https://muetab.com',
     downloadUrl: 'https://muetab.com/download',
     screenshot: 'https://muetab.com/muetab_screenshot_2.webp',
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.5',
-      ratingCount: '5000',
-      bestRating: '5',
-      worstRating: '1',
-    },
     offers: {
       '@type': 'Offer',
       price: '0',
@@ -148,7 +142,7 @@ export const ArticleJsonLd: FC<ArticleJsonLdProps> = ({
       name: 'Mue',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://muetab.com/og-image.png',
+        url: 'https://muetab.com/icon-512.png',
       },
     },
     ...(wordCount && { wordCount }),
@@ -221,6 +215,43 @@ export const ProductJsonLd: FC<ProductJsonLdProps> = ({
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
     },
+  };
+
+  return <JsonLd data={data} />;
+};
+
+type TechArticleJsonLdProps = {
+  headline: string;
+  description?: string;
+  url: string;
+  wordCount?: number;
+};
+
+export const TechArticleJsonLd: FC<TechArticleJsonLdProps> = ({
+  headline,
+  description,
+  url,
+  wordCount,
+}) => {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline,
+    ...(description && { description }),
+    url,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': url,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Mue',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://muetab.com/icon-512.png',
+      },
+    },
+    ...(wordCount && { wordCount }),
   };
 
   return <JsonLd data={data} />;

@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
     'Product updates, technical deep-dives, and thoughts on building mindful browser experiences.';
   const canonical = pageNum === 1 ? `${SITE_URL}/blog` : `${SITE_URL}/blog/page/${pageNum}`;
 
-  return { title, description, openGraph: { title, description }, alternates: { canonical } };
+  return { title, description, alternates: { canonical } };
 }
 
 function adjacentPageUrls(pageNum: number, totalPages: number) {

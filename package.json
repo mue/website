@@ -48,7 +48,7 @@
     "simple-icons": "^16.41.0",
     "tailwind-merge": "^3.5.0",
     "tailwindcss": "^4.3.0",
-    "wrangler": "^4.90.0"
+    "wrangler": "^4.176.0"
   },
   "devDependencies": {
     "@next/bundle-analyzer": "^16.5.3",

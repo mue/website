@@ -12,7 +12,7 @@ import {
   getMarketplaceTypeLabel,
   slugifyAuthor,
 } from '@/app/lib/marketplace';
-import { SITE_URL } from '@/app/lib/constants/site';
+import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 
 // marketplace data comes live from api.muetab.com on every request
 export const dynamic = 'force-dynamic';
@@ -55,9 +55,9 @@ export const metadata: Metadata = {
   title: 'Authors – Marketplace | Mue',
   description: 'Browse all authors in the Mue marketplace.',
   openGraph: {
+    ...OG_DEFAULTS,
     title: 'Authors – Marketplace',
     description: 'Browse all authors in the Mue marketplace.',
-    type: 'website',
     url: `${SITE_URL}/marketplace/authors`,
   },
 };

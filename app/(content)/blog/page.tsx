@@ -11,7 +11,6 @@ export const metadata: Metadata = {
   alternates: { canonical: '/blog' },
   title: 'Blog | Mue',
   description: DESCRIPTION,
-  openGraph: { title: 'Blog | Mue', description: DESCRIPTION },
 };
 
 export default async function BlogPage({

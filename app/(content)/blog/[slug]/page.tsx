@@ -5,7 +5,7 @@ import { BlogPostView } from '@/app/(content)/blog/_components/BlogPostView';
 import { ArticleJsonLd, BreadcrumbJsonLd } from '@/app/components/JsonLd';
 
 import { getAllBlogPosts, getBlogPostBySlug } from '@/app/lib/blog';
-import { SITE_URL } from '@/app/lib/constants/site';
+import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 
 type BlogPostPageProps = { params: Promise<{ slug: string }> };
 
@@ -30,13 +30,13 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     ...(tags.length ? { keywords: tags } : {}),
     alternates: { canonical: url },
     openGraph: {
+      ...OG_DEFAULTS,
       type: 'article',
       url,
       title,
       description,
       ...(post.frontmatter.author ? { authors: [post.frontmatter.author] } : {}),
     },
-    twitter: { card: 'summary_large_image', title, description },
   };
 }
 

@@ -59,7 +59,6 @@ export const metadata: Metadata = {
   alternates: { canonical: '/marketplace' },
   title: 'Marketplace | Mue',
   description: DESCRIPTION,
-  openGraph: { title: 'Marketplace | Mue', description: DESCRIPTION },
 };
 export default async function MarketplacePage({ searchParams }: PageProps) {
   const loaderData = await load();

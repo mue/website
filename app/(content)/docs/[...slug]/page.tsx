@@ -8,12 +8,13 @@ import { GitHubIcon } from '@/app/components/BrandIcons';
 import { DocsShell } from '@/app/(content)/docs/_components/DocsShell';
 import { CodeBlockCopy } from '@/app/(content)/docs/_components/CodeBlockCopy';
 import { BlogProse } from '@/app/(content)/_components/BlogProse';
+import { BreadcrumbJsonLd, TechArticleJsonLd } from '@/app/components/JsonLd';
 import { buttonVariants } from '@/app/components/ui/Button';
 
 import type { DocTreeNode } from '@/app/lib/docs';
 import { getAllDocsMeta, getDocBySlug, getDocsTree } from '@/app/lib/docs';
 import { cn } from '@/app/lib/utils';
-import { SITE_URL } from '@/app/lib/constants/site';
+import { OG_DEFAULTS, SITE_URL, TWITTER_DEFAULTS } from '@/app/lib/constants/site';
 
 type DocsPageProps = { params: Promise<{ slug: string[] }> };
 
@@ -28,10 +29,11 @@ export async function generateStaticParams() {
 
 /** The page's share card, from app/og/docs/[...slug]/route.tsx. */
 function shareCard(slug: string[], title: string, description: string): Metadata {
+  const url = `${SITE_URL}/docs/${slug.join('/')}`;
   const image = { url: `/og/docs/${slug.join('/')}`, width: 1200, height: 630, alt: title };
   return {
-    openGraph: { title, description, images: [image] },
-    twitter: { card: 'summary_large_image', title, description, images: [image] },
+    openGraph: { ...OG_DEFAULTS, url, title, description, images: [image] },
+    twitter: { ...TWITTER_DEFAULTS, title, description, images: [image] },
   };
 }
 
@@ -94,6 +96,17 @@ function computeReadingTime(words: number) {
   return `${minutes} min read`;
 }
 
+function toBreadcrumbItems(breadcrumb: { label: string; href?: string }[], currentUrl: string) {
+  return [
+    { position: 1, name: 'Home', item: SITE_URL },
+    ...breadcrumb.map((entry, index) => ({
+      position: index + 2,
+      name: entry.label,
+      item: entry.href ? `${SITE_URL}${entry.href}` : currentUrl,
+    })),
+  ];
+}
+
 export default async function DocsArticlePage({ params }: DocsPageProps) {
   const normalizedSlug = (await params).slug.filter(Boolean);
   const [doc, tree, docsMeta] = await Promise.all([
@@ -142,6 +155,8 @@ function DocsArticleContent({ doc, tree }: DocsArticleContentProps) {
     { label: doc.frontmatter.title },
   ];
 
+  const url = `${SITE_URL}/docs/${doc.slug.join('/')}`;
+
   return (
     <DocsShell
       toc={doc.toc}
@@ -160,6 +175,13 @@ function DocsArticleContent({ doc, tree }: DocsArticleContentProps) {
         </div>
       }
     >
+      <TechArticleJsonLd
+        headline={doc.frontmatter.title}
+        description={doc.frontmatter.description}
+        url={url}
+        wordCount={doc.wordCount}
+      />
+      <BreadcrumbJsonLd items={toBreadcrumbItems(breadcrumb, url)} />
       <CodeBlockCopy />
       <BlogProse html={doc.content} className="docs-prose" />
 
@@ -248,6 +270,7 @@ function DocsSectionContent({ section, tree, docsMeta }: DocsSectionContentProps
   const children = section.children ?? [];
   const getMetaDescription = (slug: string[]) =>
     docsMeta.find((item) => item.slug.join('/') === slug.join('/'))?.description;
+  const url = `${SITE_URL}/docs/${section.slug.join('/')}`;
 
   return (
     <DocsShell
@@ -263,6 +286,7 @@ function DocsSectionContent({ section, tree, docsMeta }: DocsSectionContentProps
         </div>
       }
     >
+      <BreadcrumbJsonLd items={toBreadcrumbItems(breadcrumb, url)} />
       {children.length === 0 ? (
         <p className="rounded-xl bg-muted/60 p-6 text-[0.9375rem] text-muted-foreground">
           We&apos;re still working on documentation for this area. Check back soon!

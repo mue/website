@@ -22,7 +22,6 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
   return {
     title: `${title} | Mue Blog`,
     description,
-    openGraph: { title: `${title} | Mue Blog`, description },
     alternates: { canonical: `${SITE_URL}/blog/tag/${tag}` },
   };
 }

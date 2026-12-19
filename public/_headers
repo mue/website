@@ -2,3 +2,28 @@
 # https://opennext.js.org/cloudflare/caching#static-assets-caching
 /_next/static/*
   Cache-Control: public,max-age=31536000,immutable
+
+# Unhashed public assets: cache for 1 day, revalidate in background for 7 days
+/blog/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/home/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/showcase/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/branding/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/icon-192.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/icon-512.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mue-logo.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

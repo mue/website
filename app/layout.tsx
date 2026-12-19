@@ -5,7 +5,7 @@ import { Lexend_Deca } from 'next/font/google';
 import { ThemeProvider } from '@/app/components/ThemeProvider';
 import { EmbedProvider, EmbedLayoutWrapper } from '@/app/lib/embed-context';
 import { OrganizationJsonLd, WebSiteJsonLd } from '@/app/components/JsonLd';
-import { SITE_URL } from '@/app/lib/constants/site';
+import { OG_DEFAULTS, SITE_URL, TWITTER_DEFAULTS } from '@/app/lib/constants/site';
 
 import './globals.css';
 
@@ -36,19 +36,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESCRIPTION,
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: SITE_URL,
-    title: TITLE,
-    description: DESCRIPTION,
-    siteName: 'Mue',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: TITLE,
-    description: DESCRIPTION,
-    site: '@getmue',
+  openGraph: OG_DEFAULTS,
+  twitter: TWITTER_DEFAULTS,
+  alternates: {
+    types: {
+      'application/rss+xml': [{ url: '/blog/feed.xml', title: 'Mue Blog' }],
+    },
   },
 };
 

@@ -15,6 +15,7 @@ import {
   deslugifyAuthor,
 } from '@/app/lib/marketplace';
 import { FavoritesProvider } from '@/app/lib/favorites-context';
+import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 
 // marketplace data comes live from api.muetab.com on every request
 export const dynamic = 'force-dynamic';
@@ -46,7 +47,12 @@ export async function generateMetadata({ params }: Pick<PageProps, 'params'>): P
     alternates: {
       canonical: `/marketplace/author/${encodeURIComponent(resolved.author.toLowerCase())}`,
     },
-    openGraph: { title: `${authorName} – Marketplace`, description },
+    openGraph: {
+      ...OG_DEFAULTS,
+      title: `${authorName} – Marketplace`,
+      description,
+      url: `${SITE_URL}/marketplace/author/${encodeURIComponent(resolved.author.toLowerCase())}`,
+    },
   };
 }
 export default async function AuthorPage({ params, searchParams }: PageProps) {

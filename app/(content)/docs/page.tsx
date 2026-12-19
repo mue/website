@@ -15,7 +15,6 @@ export const metadata: Metadata = {
   alternates: { canonical: '/docs' },
   title: 'Documentation | Mue',
   description: DESCRIPTION,
-  openGraph: { title: 'Documentation | Mue', description: DESCRIPTION },
 };
 
 const startHere = [
