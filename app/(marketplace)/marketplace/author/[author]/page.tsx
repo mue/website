@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { Info } from 'lucide-react';
-import Loading from './loading';
 
 import { MarketplaceBreadcrumb } from '@/app/(marketplace)/marketplace/_components/MarketplaceBreadcrumb';
 import { BreadcrumbTracker } from '@/app/(marketplace)/marketplace/_components/BreadcrumbTracker';
@@ -10,14 +8,17 @@ import { MarketplaceHeader } from '@/app/(marketplace)/marketplace/_components/M
 import { PackGrid } from '@/app/(marketplace)/marketplace/_components/PackGrid';
 
 import {
+  getMarketplaceItems,
   getMarketplaceTypeLabel,
   getInitials,
   slugifyAuthor,
   deslugifyAuthor,
 } from '@/app/lib/marketplace';
-import { getMarketplaceItems } from '@/app/server/api/marketplace';
 import { FavoritesProvider } from '@/app/lib/favorites-context';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
+
+// marketplace data comes live from api.muetab.com on every request
+export const dynamic = 'force-dynamic';
 
 type PageProps = {
   params: Promise<{ author: string }>;
@@ -54,7 +55,7 @@ export async function generateMetadata({ params }: Pick<PageProps, 'params'>): P
     },
   };
 }
-async function AuthorContent({ params, searchParams }: PageProps) {
+export default async function AuthorPage({ params, searchParams }: PageProps) {
   const loaderData = await load(await params);
   const { items, authorName } = loaderData;
   const { embed, preview } = await searchParams;
@@ -118,13 +119,5 @@ async function AuthorContent({ params, searchParams }: PageProps) {
         <PackGrid items={items} hideAuthor />
       </div>
     </FavoritesProvider>
-  );
-}
-
-export default function AuthorPage({ params, searchParams }: PageProps) {
-  return (
-    <Suspense fallback={<Loading />}>
-      <AuthorContent params={params} searchParams={searchParams} />
-    </Suspense>
   );
 }

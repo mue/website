@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { cacheLife } from 'next/cache';
 
 import { ArrowUpRight } from 'lucide-react';
 
@@ -12,11 +11,7 @@ import {
 } from '@/app/(site)/_components/legal/LegalPage';
 import { CopyButton } from '@/app/components/ui/CopyButton';
 
-async function getCurrentYear() {
-  'use cache';
-  cacheLife('days');
-  return new Date().getFullYear();
-}
+const currentYear = new Date().getFullYear();
 
 export const metadata: Metadata = {
   alternates: { canonical: '/license' },
@@ -32,38 +27,37 @@ type License = {
   links: { label: string; href: string }[];
 };
 
-export default async function LicensePage() {
-  const currentYear = await getCurrentYear();
-  const licenses: License[] = [
-    {
-      title: 'Extension & website',
-      license: 'BSD-3-Clause',
-      description:
-        "The Mue Tab extension and this website are licensed under the BSD-3-Clause License. This means you're free to use, modify, and distribute the code, as long as you give appropriate credit.",
-      copyrights: [
-        { years: `2019-${currentYear}`, holder: 'The Mue Authors' },
-        { years: '2018-2019', holder: 'David Ralph' },
-      ],
-      links: [
-        { label: 'Extension license', href: 'https://github.com/mue/mue/blob/main/LICENSE' },
-        { label: 'Website license', href: 'https://github.com/mue/website' },
-      ],
-    },
-    {
-      title: 'API & Marketplace',
-      license: 'MIT',
-      description: 'The Mue API and Marketplace are licensed under the MIT License.',
-      copyrights: [
-        { label: 'API', years: `2019-${currentYear}`, holder: 'The Mue Authors' },
-        { label: 'Marketplace', years: `2020-${currentYear}`, holder: 'The Mue Authors' },
-      ],
-      links: [
-        { label: 'API license', href: 'https://github.com/mue/api' },
-        { label: 'Marketplace license', href: 'https://github.com/mue/marketplace' },
-      ],
-    },
-  ];
+const licenses: License[] = [
+  {
+    title: 'Extension & website',
+    license: 'BSD-3-Clause',
+    description:
+      "The Mue Tab extension and this website are licensed under the BSD-3-Clause License. This means you're free to use, modify, and distribute the code, as long as you give appropriate credit.",
+    copyrights: [
+      { years: `2019-${currentYear}`, holder: 'The Mue Authors' },
+      { years: '2018-2019', holder: 'David Ralph' },
+    ],
+    links: [
+      { label: 'Extension license', href: 'https://github.com/mue/mue/blob/main/LICENSE' },
+      { label: 'Website license', href: 'https://github.com/mue/website' },
+    ],
+  },
+  {
+    title: 'API & Marketplace',
+    license: 'MIT',
+    description: 'The Mue API and Marketplace are licensed under the MIT License.',
+    copyrights: [
+      { label: 'API', years: `2019-${currentYear}`, holder: 'The Mue Authors' },
+      { label: 'Marketplace', years: `2020-${currentYear}`, holder: 'The Mue Authors' },
+    ],
+    links: [
+      { label: 'API license', href: 'https://github.com/mue/api' },
+      { label: 'Marketplace license', href: 'https://github.com/mue/marketplace' },
+    ],
+  },
+];
 
+export default function LicensePage() {
   return (
     <LegalPage
       current="/license"

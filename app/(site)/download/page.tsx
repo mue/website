@@ -4,6 +4,9 @@ import { getBrowserVersions } from '@/app/server/api/browser-versions';
 
 import { DownloadPage } from './DownloadPage';
 
+// store versions are read per request
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   alternates: { canonical: '/download' },
   title: 'Download | Mue',

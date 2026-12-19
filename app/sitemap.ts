@@ -1,8 +1,12 @@
 import type { MetadataRoute } from 'next';
 
 import { getAllBlogPosts } from '@/app/lib/blog';
-import { getItemCategory, slugifyAuthor } from '@/app/lib/marketplace';
-import { getMarketplaceCollections, getMarketplaceItems } from '@/app/server/api/marketplace';
+import {
+  getItemCategory,
+  getMarketplaceCollections,
+  getMarketplaceItems,
+  slugifyAuthor,
+} from '@/app/lib/marketplace';
 import { getAllDocsMeta } from '@/app/lib/docs';
 import { SITE_URL } from '@/app/lib/constants/site';
 
@@ -23,6 +27,9 @@ const staticRoutes = [
   '/privacy',
   '/license',
 ];
+
+// marketplace items come live from the API
+export const dynamic = 'force-dynamic';
 
 const absolute = (path: string) => (path.startsWith('http') ? path : `${SITE_URL}${path}`);
 

@@ -1,6 +1,8 @@
 import { getAllBlogPosts } from '@/app/lib/blog';
 import { SITE_URL } from '@/app/lib/constants/site';
 
+export const dynamic = 'force-static';
+
 function escapeXml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -13,9 +15,7 @@ function escapeXml(value: string): string {
 export async function GET() {
   const posts = await getAllBlogPosts();
   const latestDate = posts[0]?.frontmatter.dateModified ?? posts[0]?.frontmatter.date;
-  const lastBuildDate = latestDate
-    ? new Date(latestDate).toUTCString()
-    : 'Thu, 01 Jan 1970 00:00:00 GMT';
+  const lastBuildDate = latestDate ? new Date(latestDate).toUTCString() : new Date().toUTCString();
 
   const items = posts
     .map((post) => {

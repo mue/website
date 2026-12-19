@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Suspense } from 'react';
 import { ArrowRight } from 'lucide-react';
-import Loading from './loading';
 
 import { MarketplaceBreadcrumb } from '@/app/(marketplace)/marketplace/_components/MarketplaceBreadcrumb';
 import { BreadcrumbTracker } from '@/app/(marketplace)/marketplace/_components/BreadcrumbTracker';
@@ -10,11 +8,14 @@ import { MarketplaceHeader } from '@/app/(marketplace)/marketplace/_components/M
 
 import {
   getInitials,
+  getMarketplaceItems,
   getMarketplaceTypeLabel,
   slugifyAuthor,
 } from '@/app/lib/marketplace';
-import { getMarketplaceItems } from '@/app/server/api/marketplace';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
+
+// marketplace data comes live from api.muetab.com on every request
+export const dynamic = 'force-dynamic';
 
 type PageProps = {
   searchParams: Promise<{ embed?: string; preview?: string }>;
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/marketplace/authors`,
   },
 };
-async function AuthorsContent({ searchParams }: PageProps) {
+export default async function AuthorsPage({ searchParams }: PageProps) {
   const loaderData = await load();
   const { sortedAuthors } = loaderData;
   const { embed, preview } = await searchParams;
@@ -140,13 +141,5 @@ async function AuthorsContent({ searchParams }: PageProps) {
         ))}
       </ul>
     </div>
-  );
-}
-
-export default function AuthorsPage({ searchParams }: PageProps) {
-  return (
-    <Suspense fallback={<Loading />}>
-      <AuthorsContent searchParams={searchParams} />
-    </Suspense>
   );
 }

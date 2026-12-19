@@ -32,26 +32,21 @@ type EmbedConfig = {
 const EmbedContext = createContext<EmbedContextType | undefined>(undefined);
 
 /**
- * Reports pathname and search params from inside its own Suspense boundary so reading them
- * never blocks prerendering of static shells under Cache Components. Until it reports (just
- * after hydration) the provider assumes a normal page; the inline script in the root layout
- * has already hidden the site chrome for `?embed=true` before first paint.
+ * Reports the URL's search params from inside its own Suspense boundary, so reading them
+ * doesn't push every statically built page into client-only rendering. Until it reports
+ * (just after hydration) the provider assumes a normal page; the inline script in the root
+ * layout has already hidden the site chrome for `?embed=true` before first paint.
  */
-function RouteSync({
-  onChange,
-}: {
-  onChange: (state: { pathname: string; search: string }) => void;
-}) {
-  const pathname = usePathname();
+function SearchParamsSync({ onChange }: { onChange: (search: string) => void }) {
   const searchParams = useSearchParams();
-  const search = searchParams.toString();
-  useEffect(() => onChange({ pathname, search }), [pathname, search, onChange]);
+  useEffect(() => onChange(searchParams.toString()), [searchParams, onChange]);
   return null;
 }
 
 export function EmbedProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const [{ pathname, search }, setRoute] = useState({ pathname: '', search: '' });
+  const pathname = usePathname();
+  const [search, setSearch] = useState('');
   const searchParams = new URLSearchParams(search);
 
   const isEmbed = searchParams.get('embed') === 'true';
@@ -110,7 +105,7 @@ export function EmbedProvider({ children }: { children: ReactNode }) {
   }, [isEmbed, router, isPreview, themeParam]);
 
   useEffect(() => {
-    if (isEmbed && pathname && pathname !== previousPathRef.current) {
+    if (isEmbed && pathname !== previousPathRef.current) {
       const searchStr = search;
       sendMessage('marketplace:navigation', {
         path: pathname,
@@ -124,7 +119,7 @@ export function EmbedProvider({ children }: { children: ReactNode }) {
   return (
     <EmbedContext.Provider value={{ isEmbed, isPreview, sendMessage, config, buildEmbedUrl }}>
       <Suspense fallback={null}>
-        <RouteSync onChange={setRoute} />
+        <SearchParamsSync onChange={setSearch} />
       </Suspense>
       {children}
     </EmbedContext.Provider>
@@ -142,21 +137,11 @@ export function useEmbed() {
  * embedded, so `children` never remount when `isEmbed` settles after hydration.
  * `data-site-chrome` is hidden by CSS under `html.embed` until then.
  */
-export function EmbedLayoutWrapper({
-  children,
-  currentYear,
-}: {
-  children: ReactNode;
-  currentYear?: number;
-}) {
+export function EmbedLayoutWrapper({ children }: { children: ReactNode }) {
   const { isEmbed } = useEmbed();
   return (
     <>
-      {!isEmbed && (
-        <Suspense fallback={null}>
-          <ScrollToTop />
-        </Suspense>
-      )}
+      {!isEmbed && <ScrollToTop />}
       <div className="flex min-h-screen flex-col">
         {!isEmbed && (
           <header
@@ -165,16 +150,14 @@ export function EmbedLayoutWrapper({
             className="sticky top-0 z-50 border-b border-border bg-background/95 supports-[backdrop-filter]:bg-background/85 supports-[backdrop-filter]:backdrop-blur-lg"
           >
             <div className="mx-auto w-full max-w-7xl px-6 lg:px-12">
-              <Suspense fallback={<div className="h-16" />}>
-                <Navbar />
-              </Suspense>
+              <Navbar />
             </div>
           </header>
         )}
         <main className="flex-1">{children}</main>
         {!isEmbed && (
           <div data-site-chrome className="contents">
-            <Footer currentYear={currentYear} />
+            <Footer />
           </div>
         )}
       </div>
