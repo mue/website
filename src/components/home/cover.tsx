@@ -21,34 +21,7 @@ import { cn } from '@/lib/utils';
 import { fetchCoverPhoto, type CoverPhoto } from '@/lib/mue-api';
 import { blurHashToDataURL } from '@/lib/blurhash';
 import { MuePhotoInfo } from '@/components/home/mue-widgets';
-import type { HomeQuote, Visitor } from '@/server/api/home-cover';
-
-type Weather = { temp: number; description: string; icon: string; city: string };
-
-/** Weather for the visitor's location, as Cloudflare places them. */
-function useVisitorWeather(visitor: Visitor | null) {
-  const [weather, setWeather] = useState<Weather | null>(null);
-  useEffect(() => {
-    if (!visitor) return;
-    let cancelled = false;
-    fetch(`https://api.muetab.com/v2/weather?lat=${visitor.lat}&lon=${visitor.lon}`)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (cancelled || !data?.main || !data.weather?.[0]) return;
-        setWeather({
-          temp: Math.round(data.main.temp - 273.15),
-          description: data.weather[0].description,
-          icon: data.weather[0].icon,
-          city: visitor.city || data.name || '',
-        });
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [visitor]);
-  return weather;
-}
+import type { HomeQuote, HomeWeather } from '@/server/api/home-cover';
 
 function WeatherIcon({ code, className }: { code: string; className?: string }) {
   const night = code.endsWith('n');
@@ -68,11 +41,11 @@ function WeatherIcon({ code, className }: { code: string; className?: string }) 
 export function Cover({
   initialPhoto,
   quote,
-  visitor,
+  weather,
 }: {
   initialPhoto: CoverPhoto;
   quote: HomeQuote;
-  visitor: Visitor | null;
+  weather: HomeWeather | null;
 }) {
   const [photo, setPhoto] = useState(initialPhoto);
   const [previous, setPrevious] = useState<CoverPhoto | null>(null);
@@ -84,8 +57,6 @@ export function Cover({
     () => (photo.blurHash ? blurHashToDataURL(photo.blurHash) : undefined),
     [photo.blurHash],
   );
-  const weather = useVisitorWeather(visitor);
-
   useEffect(() => {
     const image = imageRef.current;
     if (image?.complete && image.naturalWidth > 0) setLoadedSrc(photo.src);

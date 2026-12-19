@@ -5,6 +5,7 @@ import { fetchCoverPhoto } from '@/lib/mue-api';
 
 export type Visitor = { city: string; lat: string; lon: string };
 export type HomeQuote = { quote: string; author: string; authorOccupation?: string };
+export type HomeWeather = { temp: number; description: string; icon: string; city: string };
 
 const FALLBACK_QUOTE: HomeQuote = {
   quote: 'It takes courage to grow up and become who you really are.',
@@ -19,7 +20,40 @@ export async function getHomeCover() {
     cf?.latitude && cf.longitude
       ? { city: cf.city ?? '', lat: String(cf.latitude), lon: String(cf.longitude) }
       : null;
-  return { photo: await fetchCoverPhoto(), visitor };
+  const [photo, weather] = await Promise.all([
+    fetchCoverPhoto(),
+    visitor ? fetchVisitorWeather(visitor) : Promise.resolve(null),
+  ]);
+  return { photo, visitor, weather };
+}
+
+async function fetchVisitorWeather(visitor: Visitor): Promise<HomeWeather | null> {
+  try {
+    const res = await fetch(
+      `https://api.muetab.com/v2/weather?lat=${visitor.lat}&lon=${visitor.lon}`,
+      { signal: AbortSignal.timeout(2000) },
+    );
+    if (!res.ok) return null;
+
+    const data = await res.json();
+    const current = data?.weather?.[0];
+    if (
+      !Number.isFinite(data?.main?.temp) ||
+      typeof current?.description !== 'string' ||
+      typeof current?.icon !== 'string'
+    ) {
+      return null;
+    }
+
+    return {
+      temp: Math.round(data.main.temp - 273.15),
+      description: current.description,
+      icon: current.icon,
+      city: visitor.city || (typeof data.name === 'string' ? data.name : ''),
+    };
+  } catch {
+    return null;
+  }
 }
 
 export async function getHomeQuote(): Promise<HomeQuote> {

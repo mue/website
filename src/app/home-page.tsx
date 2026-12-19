@@ -27,7 +27,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Cover } from '@/components/home/cover';
 import { COVER_PHOTOS } from '@/lib/cover-photos';
-import type { HomeQuote, Visitor } from '@/server/api/home-cover';
+import type { HomeQuote, HomeWeather } from '@/server/api/home-cover';
 import type { CoverPhoto } from '@/lib/mue-api';
 import { MueAuthorCard, MuePhotoInfo, MueSwitch } from '@/components/home/mue-widgets';
 import Logo from '@/components/logo';
@@ -51,19 +51,19 @@ const browsers = [
 export function HomePage({
   coverPhoto,
   quote,
-  visitor,
+  weather,
   setups,
 }: {
   coverPhoto: CoverPhoto;
   quote: HomeQuote;
-  visitor: Visitor | null;
+  weather: HomeWeather | null;
   setups: ShowcaseItem[];
 }) {
   return (
     <div className="relative">
       <SoftwareApplicationJsonLd />
 
-      <Cover initialPhoto={coverPhoto} quote={quote} visitor={visitor} />
+      <Cover initialPhoto={coverPhoto} quote={quote} weather={weather} />
 
       {/* proof and platforms */}
       <section className="border-b border-border">

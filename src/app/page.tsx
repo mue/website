@@ -24,12 +24,12 @@ function shuffled<T>(items: readonly T[]): T[] {
 }
 
 export default async function Page() {
-  const [{ photo, visitor }, quote] = await Promise.all([getHomeCover(), getHomeQuote()]);
+  const [{ photo, weather }, quote] = await Promise.all([getHomeCover(), getHomeQuote()]);
   return (
     <HomePage
       coverPhoto={photo ?? COVER_PHOTOS[Math.floor(Math.random() * COVER_PHOTOS.length)]}
       quote={quote}
-      visitor={visitor}
+      weather={weather}
       // shuffled on the server so the hydrated client shows the same order
       setups={shuffled(showcaseItems)}
     />
