@@ -105,7 +105,7 @@ export default function Navbar() {
           <Logo
             width={100}
             height={100}
-            className="h-9 w-9 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-12"
+            className="h-9 w-9"
           />
           <span className="font-display text-[1.375rem] leading-none" aria-hidden="true">
             Mue
