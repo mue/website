@@ -16,11 +16,18 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 
-import { ChromeIcon, DiscordIcon, EdgeIcon, FirefoxIcon, GitHubIcon, NaverIcon } from '@/components/brand-icons';
+import {
+  ChromeIcon,
+  DiscordIcon,
+  EdgeIcon,
+  FirefoxIcon,
+  GitHubIcon,
+  NaverIcon,
+} from '@/components/brand-icons';
 import { Button } from '@/components/ui/button';
-import { Cover, useMueQuote } from '@/components/home/cover';
+import { Cover } from '@/components/home/cover';
 import { COVER_PHOTOS } from '@/lib/cover-photos';
-import type { Visitor } from '@/server/api/home-cover';
+import type { HomeQuote, Visitor } from '@/server/api/home-cover';
 import type { CoverPhoto } from '@/lib/mue-api';
 import { MueAuthorCard, MuePhotoInfo, MueSwitch } from '@/components/home/mue-widgets';
 import Logo from '@/components/logo';
@@ -43,10 +50,12 @@ const browsers = [
 
 export function HomePage({
   coverPhoto,
+  quote,
   visitor,
   setups,
 }: {
   coverPhoto: CoverPhoto;
+  quote: HomeQuote;
   visitor: Visitor | null;
   setups: ShowcaseItem[];
 }) {
@@ -54,7 +63,7 @@ export function HomePage({
     <div className="relative">
       <SoftwareApplicationJsonLd />
 
-      <Cover initialPhoto={coverPhoto} visitor={visitor} />
+      <Cover initialPhoto={coverPhoto} quote={quote} visitor={visitor} />
 
       {/* proof and platforms */}
       <section className="border-b border-border">
@@ -102,7 +111,7 @@ export function HomePage({
 
           <div className="mt-20 flex flex-col gap-24 lg:mt-24 lg:gap-32">
             <BackgroundsPlate />
-            <QuotesPlate />
+            <QuotesPlate quote={quote} />
             <PrivacyPlate />
           </div>
         </div>
@@ -242,8 +251,7 @@ function BackgroundsPlate() {
   );
 }
 
-function QuotesPlate() {
-  const quote = useMueQuote();
+function QuotesPlate({ quote }: { quote: HomeQuote }) {
   const photo = COVER_PHOTOS[3];
   return (
     <Feature

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   Cloud,
@@ -19,42 +19,9 @@ import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipProvider } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import { fetchCoverPhoto, type CoverPhoto } from '@/lib/mue-api';
+import { blurHashToDataURL } from '@/lib/blurhash';
 import { MuePhotoInfo } from '@/components/home/mue-widgets';
-import type { Visitor } from '@/server/api/home-cover';
-
-type MueQuote = { quote: string; author: string; authorOccupation?: string };
-
-const FALLBACK_QUOTE: MueQuote = {
-  quote: 'It takes courage to grow up and become who you really are.',
-  author: 'E.E. Cummings',
-  authorOccupation: 'Poet',
-};
-
-export function useMueQuote() {
-  const [quote, setQuote] = useState<MueQuote>(FALLBACK_QUOTE);
-  useEffect(() => {
-    let cancelled = false;
-    fetch('https://api.muetab.com/quotes/random?language=English')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!cancelled && data?.quote && data.quote.length < 140) {
-          setQuote({
-            quote: data.quote,
-            author: data.author && data.author !== 'Unknown' ? data.author : '',
-            authorOccupation:
-              data.authorOccupation?.trim() && data.authorOccupation.trim() !== 'Unknown'
-                ? data.authorOccupation.trim()
-                : undefined,
-          });
-        }
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-  return quote;
-}
+import type { HomeQuote, Visitor } from '@/server/api/home-cover';
 
 type Weather = { temp: number; description: string; icon: string; city: string };
 
@@ -100,16 +67,29 @@ function WeatherIcon({ code, className }: { code: string; className?: string }) 
 
 export function Cover({
   initialPhoto,
+  quote,
   visitor,
 }: {
   initialPhoto: CoverPhoto;
+  quote: HomeQuote;
   visitor: Visitor | null;
 }) {
   const [photo, setPhoto] = useState(initialPhoto);
   const [previous, setPrevious] = useState<CoverPhoto | null>(null);
   const [loading, setLoading] = useState(false);
-  const quote = useMueQuote();
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const imageRef = useRef<HTMLImageElement>(null);
+  const loaded = loadedSrc === photo.src;
+  const blurDataURL = useMemo(
+    () => (photo.blurHash ? blurHashToDataURL(photo.blurHash) : undefined),
+    [photo.blurHash],
+  );
   const weather = useVisitorWeather(visitor);
+
+  useEffect(() => {
+    const image = imageRef.current;
+    if (image?.complete && image.naturalWidth > 0) setLoadedSrc(photo.src);
+  }, [photo.src]);
 
   const shuffle = async () => {
     setLoading(true);
@@ -130,6 +110,17 @@ export function Cover({
       aria-labelledby="cover-title"
       className="relative isolate flex min-h-[min(88svh,48rem)] flex-col overflow-hidden bg-ink text-white"
     >
+      <div
+        aria-hidden="true"
+        className={cn(
+          'absolute inset-0 -z-10 scale-105 bg-cover bg-center blur-[3px] motion-safe:transition-opacity motion-safe:duration-700',
+          loaded && 'opacity-0',
+        )}
+        style={{
+          backgroundColor: photo.colour,
+          backgroundImage: blurDataURL ? `url("${blurDataURL}")` : undefined,
+        }}
+      />
       {previous && (
         <img
           src={previous.src}
@@ -140,13 +131,16 @@ export function Cover({
       )}
       <img
         key={photo.src}
+        ref={imageRef}
         src={photo.src}
         alt={photo.location ? `${photo.location}, photographed by ${photo.photographer}` : ''}
         fetchPriority="high"
         className={cn(
-          'absolute inset-0 -z-10 h-full w-full scale-105 object-cover blur-[3px]',
-          previous && 'animate-cover-turn',
+          'absolute inset-0 -z-10 h-full w-full scale-105 object-cover blur-[3px] motion-safe:transition-opacity motion-safe:duration-700',
+          loaded ? 'opacity-100' : 'opacity-0',
+          loaded && (previous ? 'animate-cover-turn' : 'animate-cover-settle'),
         )}
+        onLoad={() => setLoadedSrc(photo.src)}
       />
       {/* soft wash from the text side only; the rest of the photo stays clear */}
       <div

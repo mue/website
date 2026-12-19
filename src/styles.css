@@ -338,6 +338,12 @@
   .animate-cover-turn {
     animation: cover-turn 0.9s var(--ease-out-expo) both;
   }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-cover-settle,
+    .animate-cover-turn {
+      animation: none;
+    }
+  }
 
   /* Photo caption: photographer credit set like a magazine plate line. */
   .plate-caption {

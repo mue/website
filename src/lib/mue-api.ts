@@ -1,4 +1,10 @@
-export type CoverPhoto = { src: string; location: string; photographer: string };
+export type CoverPhoto = {
+  src: string;
+  location: string;
+  photographer: string;
+  blurHash?: string;
+  colour?: string;
+};
 
 /** A random photo from Mue's library (2560px "high" quality), the endpoint the extension uses. */
 export async function fetchCoverPhoto(): Promise<CoverPhoto | null> {
@@ -13,6 +19,8 @@ export async function fetchCoverPhoto(): Promise<CoverPhoto | null> {
       src: data.file,
       location: data.location?.name ?? '',
       photographer: data.photographer ?? '',
+      blurHash: typeof data.blur_hash === 'string' ? data.blur_hash : undefined,
+      colour: typeof data.colour === 'string' ? data.colour : undefined,
     };
   } catch {
     return null;
