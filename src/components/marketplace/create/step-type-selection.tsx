@@ -1,3 +1,5 @@
+'use client';
+
 import { Image, MessageSquareQuote, Settings, ArrowRight } from 'lucide-react';
 
 import { Card } from '@/components/ui/card';

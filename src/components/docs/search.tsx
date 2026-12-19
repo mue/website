@@ -1,6 +1,8 @@
+'use client';
+
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import { useNavigate, useLocation } from '@tanstack/react-router';
+import { usePathname, useRouter } from 'next/navigation';
 
 import {
   Command,
@@ -22,8 +24,8 @@ type DocsSearchProps = {
 };
 
 export function DocsSearch({ docs }: DocsSearchProps) {
-  const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const router = useRouter();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const items = useMemo(() => [...docs].sort((a, b) => a.title.localeCompare(b.title)), [docs]);
 
@@ -32,9 +34,9 @@ export function DocsSearch({ docs }: DocsSearchProps) {
   const handleSelect = useCallback(
     (href: string) => {
       setOpen(false);
-      navigate({ to: href as any });
+      router.push(href);
     },
-    [navigate],
+    [router],
   );
 
   useEffect(() => {

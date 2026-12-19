@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 
 import { ArrowRight, Upload, Sparkles, CheckCircle2 } from 'lucide-react';

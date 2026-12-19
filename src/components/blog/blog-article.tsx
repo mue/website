@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { Link } from '@tanstack/react-router';
+import Link from 'next/link';
 
 import { ArrowLeft } from 'lucide-react';
 
@@ -40,7 +40,7 @@ export function BlogArticle({
       <header className={`mx-auto max-w-3xl px-6 ${isEmbed ? 'pt-10' : 'pt-16 sm:pt-24'}`}>
         {!isEmbed && (
           <Link
-            to="/blog"
+            href="/blog"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" /> All posts
@@ -53,8 +53,7 @@ export function BlogArticle({
               <li key={tag}>
                 {linkTags ? (
                   <Link
-                    to="/blog"
-                    search={{ filter: tag.toLowerCase() }}
+                    href={`/blog?filter=${encodeURIComponent(tag.toLowerCase())}`}
                     className="inline-flex rounded-full bg-muted px-3 py-1 text-xs font-medium capitalize text-muted-foreground transition-colors hover:bg-foreground hover:text-background"
                   >
                     {tag}

@@ -1,13 +1,14 @@
-import { useMemo, useRef, useState, useEffect } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 
-import { useNavigate, useLocation, useSearch } from '@tanstack/react-router';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { getMarketplaceTypeLabel } from '@/lib/marketplace';
 import type { MarketplaceCollection, MarketplaceItemSummary } from '@/lib/marketplace';
 
 import { useFavoritesContext } from '@/lib/favorites-context';
 import { useEmbed } from '@/lib/embed-context';
 
-export const DEFAULT_PER_PAGE = 12;
+/** Cards per page. */
+export const PAGE_SIZE = 24;
 
 const SORT_MIGRATION: Record<string, string> = {
   newest: 'trending',
@@ -16,6 +17,14 @@ const SORT_MIGRATION: Record<string, string> = {
   'name-desc': 'recommended',
   'least-viewed': 'hidden-gems',
 };
+
+export const SORT_OPTIONS = [
+  { value: 'recommended', label: 'Recommended' },
+  { value: 'trending', label: 'Trending' },
+  { value: 'most-downloaded', label: 'Most downloaded' },
+  { value: 'most-viewed', label: 'Most viewed' },
+  { value: 'hidden-gems', label: 'Hidden gems' },
+] as const;
 
 function migrateSort(sort: string | null): string | null {
   if (!sort) return null;
@@ -36,9 +45,12 @@ export function useMarketplaceExplorer(
   items: MarketplaceItemSummary[],
   collections: MarketplaceCollection[],
 ) {
-  const navigate = useNavigate();
-  const search = useSearch({ strict: false }) as Record<string, string | undefined>;
-  const { pathname } = useLocation();
+  const searchParams = useSearchParams();
+  const search = useMemo(
+    () => Object.fromEntries(searchParams.entries()) as Record<string, string | undefined>,
+    [searchParams],
+  );
+  const pathname = usePathname();
 
   const { favorites, isFavorite, loaded: favoritesLoaded } = useFavoritesContext();
   const { isEmbed, isPreview, sendMessage, config } = useEmbed();
@@ -66,19 +78,9 @@ export function useMarketplaceExplorer(
     return baseSeed;
   }, []);
 
-  const initialParams = useMemo(() => {
-    const s = search.q ?? search.search ?? '';
-    const t = search.type ?? 'all';
-    const c = search.collection ?? null;
-    const so = migrateSort(search.sort ?? null);
-    const p = parseInt(search.page ?? '1', 10) || 1;
-    const ppParam = parseInt(search.pp ?? '0', 10) || 0;
-    return { s, t, c, so, p, ppParam };
-  }, [search]);
-
-  const [query, setQuery] = useState(initialParams.s);
+  const [query, setQuery] = useState(search.q ?? search.search ?? '');
   const [typeFilter, setTypeFilter] = useState<string>(() => {
-    if (initialParams.t !== 'all') return initialParams.t;
+    if (search.type) return search.type;
 
     if (typeof window !== 'undefined') {
       const stored = window.localStorage.getItem('mkt_type');
@@ -88,9 +90,12 @@ export function useMarketplaceExplorer(
     return 'all';
   });
 
-  const [collectionFilter, setCollectionFilter] = useState<string | null>(initialParams.c);
+  const [collectionFilter, setCollectionFilter] = useState<string | null>(
+    search.collection ?? null,
+  );
   const [sortBy, setSortBy] = useState<string>(() => {
-    if (initialParams.so) return initialParams.so;
+    const fromUrl = migrateSort(search.sort ?? null);
+    if (fromUrl) return fromUrl;
 
     if (typeof window !== 'undefined') {
       const stored = migrateSort(window.localStorage.getItem('mkt_sort'));
@@ -103,55 +108,23 @@ export function useMarketplaceExplorer(
     return 'recommended';
   });
 
-  const [currentPage, setCurrentPage] = useState(initialParams.p > 0 ? initialParams.p : 1);
-  const [itemsPerPage, setItemsPerPage] = useState(() => {
-    if (initialParams.ppParam > 0) return initialParams.ppParam;
-    if (typeof window !== 'undefined') {
-      const stored = parseInt(window.localStorage.getItem('mkt_pp') || '', 10);
-      if (stored && stored > 0) return stored;
-    }
-    return DEFAULT_PER_PAGE;
-  });
-
-  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
-  const [showSuggestions, setShowSuggestions] = useState(false);
-  const [selectedSuggestionIndex, setSelectedSuggestionIndex] = useState(-1);
-  const [showBackToTop, setShowBackToTop] = useState(false);
+  // the page belongs to one view of the list; any filter change goes back to page 1
+  const [paging, setPaging] = useState(() => ({
+    key: null as string | null,
+    page: Math.max(1, parseInt(search.page ?? '1', 10) || 1),
+  }));
   const [debouncedQuery, setDebouncedQuery] = useState(query);
 
-  const searchInputRef = useRef<HTMLInputElement>(null);
-  const containerRef = useRef<HTMLElement | null>(null);
-
-  const prefersReducedMotion =
-    typeof window !== 'undefined'
-      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      : false;
-
   useEffect(() => {
-    const urlType = search.type ?? 'all';
-    const urlCollection = search.collection ?? null;
-    const urlQuery = search.q ?? search.search ?? '';
-    const urlSort = search.sort;
-    const urlPage = parseInt(search.page ?? '1', 10) || 1;
-
-    setTypeFilter(urlType);
-    setCollectionFilter(urlCollection);
-    setQuery(urlQuery);
-
+    setTypeFilter(search.type ?? 'all');
+    setCollectionFilter(search.collection ?? null);
+    setQuery(search.q ?? search.search ?? '');
+    const urlSort = migrateSort(search.sort ?? null);
     if (urlSort) setSortBy(urlSort);
-    setCurrentPage(urlPage);
   }, [search]);
 
   useEffect(() => {
-    if (typeof window !== 'undefined' && !isEmbed) {
-      const stored = window.localStorage.getItem('mkt_view') as 'grid' | 'list' | null;
-      if (stored === 'grid' || stored === 'list') setViewMode(stored);
-    }
-  }, [isEmbed]);
-
-  useEffect(() => {
-    if (config.viewMode) setViewMode(config.viewMode);
     if (config.filters?.type) setTypeFilter(config.filters.type);
     if (config.filters?.collection) setCollectionFilter(config.filters.collection);
   }, [config]);
@@ -167,26 +140,15 @@ export function useMarketplaceExplorer(
     return collectionNameMap.get(collectionFilter) ?? collectionFilter.replace(/_/g, ' ');
   }, [collectionFilter, collectionNameMap]);
 
-  const availableTypes = useMemo(() => {
-    const unique = new Set(items.map((item) => item.type));
+  /** Each type with how many packs it holds, for the tab counts. */
+  const typeCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    items.forEach((item) => counts.set(item.type, (counts.get(item.type) ?? 0) + 1));
 
-    return Array.from(unique).sort((a, b) =>
-      getMarketplaceTypeLabel(a).localeCompare(getMarketplaceTypeLabel(b)),
-    );
+    return Array.from(counts.entries())
+      .map(([type, count]) => ({ type, count }))
+      .sort((a, b) => getMarketplaceTypeLabel(a.type).localeCompare(getMarketplaceTypeLabel(b.type)));
   }, [items]);
-
-  const suggestions = useMemo(() => {
-    const trimmedQuery = query.trim().toLowerCase();
-    if (!trimmedQuery || trimmedQuery.length < 2) return [];
-
-    return items
-      .filter(
-        (item) =>
-          item.display_name.toLowerCase().includes(trimmedQuery) ||
-          item.author?.toLowerCase().includes(trimmedQuery),
-      )
-      .slice(0, 5);
-  }, [query, items]);
 
   const filteredItems = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -194,7 +156,8 @@ export function useMarketplaceExplorer(
     const filtered = items.filter((item) => {
       const matchesType = typeFilter === 'all' || item.type === typeFilter;
       const matchesCollection = !collectionFilter || item.in_collections.includes(collectionFilter);
-      const matchesFavorites = !showFavoritesOnly || isFavorite(item.type, item.id);
+      // favourites are stored by pack name (see PackRow), so match on it here too
+      const matchesFavorites = !showFavoritesOnly || isFavorite(item.type, item.name);
 
       if (!matchesType || !matchesCollection || !matchesFavorites) return false;
       if (!normalizedQuery) return true;
@@ -249,55 +212,18 @@ export function useMarketplaceExplorer(
     }
   }, [query, filteredItems.length, isEmbed, sendMessage]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredItems.length / itemsPerPage));
+  const viewKey = [query, typeFilter, collectionFilter, sortBy, showFavoritesOnly].join('|');
+  // the first view keeps the page from the URL; later filter changes reset it
+  const [firstKey] = useState(viewKey);
+  const totalPages = Math.max(1, Math.ceil(filteredItems.length / PAGE_SIZE));
+  const rawPage =
+    paging.key === viewKey || (paging.key === null && viewKey === firstKey) ? paging.page : 1;
+  const page = Math.min(rawPage, totalPages);
 
-  useEffect(() => {
-    setCurrentPage((prev) => {
-      if (prev < 1) return 1;
-      if (prev > totalPages) return totalPages;
-
-      return prev;
-    });
-  }, [totalPages]);
-
-  const smoothScrollTo = (el: HTMLElement) => {
-    if (prefersReducedMotion) {
-      el.scrollIntoView();
-      return;
-    }
-
-    const startY = window.scrollY;
-    const targetY = el.getBoundingClientRect().top + window.scrollY - 8;
-    const distance = targetY - startY;
-    const duration = 400;
-    let startTime: number | null = null;
-
-    function step(ts: number) {
-      if (startTime === null) startTime = ts;
-
-      const progress = Math.min(1, (ts - startTime) / duration);
-      const eased = progress < 0.5 ? 2 * progress * progress : -1 + (4 - 2 * progress) * progress;
-      window.scrollTo(0, startY + distance * eased);
-
-      if (progress < 1) requestAnimationFrame(step);
-    }
-
-    requestAnimationFrame(step);
-  };
-
-  const changePage = (page: number, opts?: { scroll?: boolean }) => {
-    setCurrentPage(page);
-
-    if (opts?.scroll === false) return;
-
-    if (containerRef.current) {
-      try {
-        smoothScrollTo(containerRef.current);
-      } catch {
-        /* ignore */
-      }
-    }
-  };
+  const visibleItems = useMemo(
+    () => filteredItems.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE),
+    [filteredItems, page],
+  );
 
   const resetFilters = () => {
     setQuery('');
@@ -305,28 +231,7 @@ export function useMarketplaceExplorer(
     setCollectionFilter(null);
     setSortBy('recommended');
     setShowFavoritesOnly(false);
-    changePage(1, { scroll: false });
   };
-
-  const isSearching = query.trim().length > 0;
-
-  const paginatedItems = useMemo(() => {
-    if (isSearching) return filteredItems;
-    const startIndex = (currentPage - 1) * itemsPerPage;
-    return filteredItems.slice(startIndex, startIndex + itemsPerPage);
-  }, [filteredItems, currentPage, itemsPerPage, isSearching]);
-
-  useEffect(() => {
-    try {
-      if (itemsPerPage !== DEFAULT_PER_PAGE) {
-        window.localStorage.setItem('mkt_pp', String(itemsPerPage));
-      } else {
-        window.localStorage.removeItem('mkt_pp');
-      }
-    } catch {
-      /* ignore */
-    }
-  }, [itemsPerPage]);
 
   useEffect(() => {
     try {
@@ -343,12 +248,6 @@ export function useMarketplaceExplorer(
   }, [sortBy]);
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem('mkt_view', viewMode);
-    } catch {}
-  }, [viewMode]);
-
-  useEffect(() => {
     const handle = setTimeout(() => setDebouncedQuery(query), 300);
     return () => clearTimeout(handle);
   }, [query]);
@@ -359,65 +258,24 @@ export function useMarketplaceExplorer(
     if (debouncedQuery) params.set('q', debouncedQuery);
     if (typeFilter && typeFilter !== 'all') params.set('type', typeFilter);
     if (collectionFilter) params.set('collection', collectionFilter);
-    if (sortBy && sortBy !== 'name-asc') params.set('sort', sortBy);
-    if (currentPage && currentPage > 1) params.set('page', String(currentPage));
-    if (itemsPerPage !== DEFAULT_PER_PAGE) params.set('pp', String(itemsPerPage));
+    if (sortBy && sortBy !== 'recommended') params.set('sort', sortBy);
+    if (page > 1) params.set('page', String(page));
     if (isEmbed) params.set('embed', 'true');
     if (isPreview) params.set('preview', 'true');
 
     const qs = params.toString();
     const url = qs ? `${pathname}?${qs}` : pathname;
-    try {
-      navigate({ to: url as any, replace: true });
-    } catch {
-      /* ignore */
-    }
-  }, [
-    debouncedQuery,
-    typeFilter,
-    collectionFilter,
-    sortBy,
-    currentPage,
-    itemsPerPage,
-    pathname,
-    navigate,
-    isEmbed,
-    isPreview,
-  ]);
+    // the history API updates useSearchParams without a server round trip or a scroll jump
+    window.history.replaceState(null, '', url);
+  }, [debouncedQuery, typeFilter, collectionFilter, sortBy, page, pathname, isEmbed, isPreview]);
 
-  // reset to page 1 when filter results change
-  const prevFilteredLength = useMemo(() => filteredItems.length, [filteredItems.length]);
-  if (prevFilteredLength !== filteredItems.length && currentPage > 1) {
-    setCurrentPage(1);
-  }
-
-  useEffect(() => {
-    const onScroll = () => setShowBackToTop(window.scrollY > 500);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
+  const isSearching = query.trim().length > 0;
   const hasActiveFilters = !!(
     query ||
     typeFilter !== 'all' ||
     collectionFilter ||
-    sortBy !== 'recommended' ||
     showFavoritesOnly
   );
-
-  const displayStart = isSearching
-    ? filteredItems.length > 0
-      ? 1
-      : 0
-    : filteredItems.length > 0
-      ? (currentPage - 1) * itemsPerPage + 1
-      : 0;
-
-  const displayEnd = isSearching
-    ? filteredItems.length
-    : Math.min(currentPage * itemsPerPage, filteredItems.length);
 
   return {
     query,
@@ -426,39 +284,22 @@ export function useMarketplaceExplorer(
     setTypeFilter,
     collectionFilter,
     setCollectionFilter,
+    collectionFilterLabel,
     sortBy,
     setSortBy,
-    currentPage,
-    itemsPerPage,
-    setItemsPerPage,
-    viewMode,
-    setViewMode,
     showFavoritesOnly,
     setShowFavoritesOnly,
-    showSuggestions,
-    setShowSuggestions,
-    selectedSuggestionIndex,
-    setSelectedSuggestionIndex,
-    showBackToTop,
-    searchInputRef,
-    containerRef,
-    suggestions,
     filteredItems,
-    paginatedItems,
-    availableTypes,
-    collectionNameMap,
-    collectionFilterLabel,
+    visibleItems,
+    page,
     totalPages,
+    setPage: (p: number) => setPaging({ key: viewKey, page: p }),
+    typeCounts,
     isSearching,
     hasActiveFilters,
-    displayStart,
-    displayEnd,
-    prefersReducedMotion,
     favoritesCount: favorites.length,
     favoritesLoaded,
     isEmbed,
     resetFilters,
-    changePage,
-    smoothScrollTo,
   };
 }

@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router';
+import Link from 'next/link';
 
 import { ArrowRight } from 'lucide-react';
 
@@ -53,7 +53,7 @@ export function BlogCard({ post, sizes, className }: BlogCardProps) {
         itemProp="headline"
       >
         <Link
-          to={`/blog/${post.slug}`}
+          href={`/blog/${post.slug}`}
           className="outline-none after:absolute after:inset-0 after:rounded-md focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring"
         >
           {frontmatter.title}
@@ -102,7 +102,7 @@ export function BlogLeadCard({ post }: { post: BlogCardPostLike }) {
           itemProp="headline"
         >
           <Link
-            to={`/blog/${post.slug}`}
+            href={`/blog/${post.slug}`}
             className="outline-none after:absolute after:inset-0 after:rounded-md focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring"
           >
             {frontmatter.title}

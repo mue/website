@@ -1,6 +1,7 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 
-import { Eye, Download } from 'lucide-react';
 
 import { useEmbed } from '@/lib/embed-context';
 import { trackMarketplaceView } from '@/server/api/marketplace-view';
@@ -54,41 +55,40 @@ export function ViewTracker({
     }
   }, [itemId, hasTracked, isEmbed, sendMessage, itemType, itemDisplayName]);
 
+  // rendered straight into the item page's number tiles, one tile per figure
+  const tile = 'flex flex-col-reverse rounded-xl bg-muted px-4 py-3';
+
   if (isLoading) {
     return (
-      <div className="flex flex-col gap-3 text-sm text-muted-foreground">
-        <div className="flex items-center gap-3">
-          <Eye className="h-4 w-4" />
-          <div className="h-4 w-16 animate-pulse rounded bg-muted" />
-        </div>
-        <div className="flex items-center gap-3">
-          <Download className="h-4 w-4" />
-          <div className="h-4 w-16 animate-pulse rounded bg-muted" />
-        </div>
-      </div>
+      <>
+        {['Views', 'Downloads'].map((label) => (
+          <div key={label} className={tile} aria-busy="true">
+            <dt className="plate-caption">{label}</dt>
+            <dd className="my-1 h-5 w-10 animate-pulse rounded bg-background/60" />
+          </div>
+        ))}
+      </>
     );
   }
 
   if (views === null && downloads === null) return null;
 
   return (
-    <div className="flex flex-col gap-3 text-sm text-muted-foreground">
+    <>
       {views !== null && (
-        <div className="flex items-center gap-3">
-          <Eye className="h-4 w-4" />
-          <span>
-            {views.toLocaleString()} {views === 1 ? 'view' : 'views'}
-          </span>
+        <div className={tile}>
+          <dt className="plate-caption">Views</dt>
+          <dd className="text-xl font-bold text-foreground tabular">{views.toLocaleString()}</dd>
         </div>
       )}
       {downloads !== null && (
-        <div className="flex items-center gap-3">
-          <Download className="h-4 w-4" />
-          <span>
-            {downloads.toLocaleString()} {downloads === 1 ? 'download' : 'downloads'}
-          </span>
+        <div className={tile}>
+          <dt className="plate-caption">Downloads</dt>
+          <dd className="text-xl font-bold text-foreground tabular">
+            {downloads.toLocaleString()}
+          </dd>
         </div>
       )}
-    </div>
+    </>
   );
 }

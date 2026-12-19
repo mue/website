@@ -1,5 +1,7 @@
+'use client';
+
 import { useEffect, useState } from 'react';
-import { Link } from '@tanstack/react-router';
+import Link from 'next/link';
 import {
   Cloud,
   CloudFog,
@@ -14,24 +16,11 @@ import {
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipProvider } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import { fetchCoverPhoto, type CoverPhoto } from '@/lib/mue-api';
 import { MuePhotoInfo } from '@/components/home/mue-widgets';
 import type { Visitor } from '@/server/api/home-cover';
-
-/** Real photos from Mue's own library (api.muetab.com), shipped locally as a fallback and for the feature plates. */
-export const COVER_PHOTOS = [
-  { src: '/home/cover/cover-1.webp', location: 'Palma, Spain', photographer: 'Alex Sparkes' },
-  { src: '/home/cover/cover-2.webp', location: 'Cheshire, UK', photographer: 'David Ralph' },
-  {
-    src: '/home/cover/cover-3.webp',
-    location: 'Longleat Safari Park, UK',
-    photographer: 'Isaac Saunders',
-  },
-  { src: '/home/cover/cover-4.webp', location: 'Palma, Spain', photographer: 'Alex Sparkes' },
-  { src: '/home/cover/cover-5.webp', location: 'Dublin, Ireland', photographer: 'David Ralph' },
-  { src: '/home/cover/cover-6.webp', location: 'Dovedale, UK', photographer: 'Isaac Saunders' },
-] as const;
 
 type MueQuote = { quote: string; author: string; authorOccupation?: string };
 
@@ -179,10 +168,10 @@ export function Cover({
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 [text-shadow:none]">
             <Button variant="brand" asChild size="lg">
-              <Link to="/download">Get Started</Link>
+              <Link href="/download">Get Started</Link>
             </Button>
             <Link
-              to="/demo"
+              href="/demo"
               className="py-2 text-sm font-medium underline-offset-4 [text-shadow:0_1px_12px_rgb(0_0_0/0.25)] hover:underline"
             >
               Try the live demo
@@ -227,15 +216,19 @@ export function Cover({
             <MuePhotoInfo location={photo.location} photographer={photo.photographer} />
           </div>
         )}
-        <button
-          type="button"
-          onClick={shuffle}
-          disabled={loading}
-          className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-xl bg-black/70 text-white shadow-[0_0_0_1px_#484848] backdrop-blur-[15px] transition-colors hover:bg-black/80 disabled:cursor-wait disabled:opacity-60"
-          aria-label="Show another photo"
-        >
-          <Shuffle className="h-5 w-5" />
-        </button>
+        <TooltipProvider delayDuration={300}>
+          <Tooltip content="Show another photo">
+            <button
+              type="button"
+              onClick={shuffle}
+              disabled={loading}
+              className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-xl bg-black/70 text-white shadow-[0_0_0_1px_#484848] backdrop-blur-[15px] transition-colors hover:bg-black/80 disabled:cursor-wait disabled:opacity-60"
+              aria-label="Show another photo"
+            >
+              <Shuffle className="h-5 w-5" />
+            </button>
+          </Tooltip>
+        </TooltipProvider>
       </div>
     </section>
   );

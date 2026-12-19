@@ -1,21 +1,8 @@
-import { remark } from 'remark';
-import remarkGfm from 'remark-gfm';
-import remarkRehype from 'remark-rehype';
-import rehypeSlug from 'rehype-slug';
-import rehypeAutolinkHeadings from 'rehype-autolink-headings';
-import rehypeRaw from 'rehype-raw';
-import rehypeStringify from 'rehype-stringify';
-import { visit } from 'unist-util-visit';
-import { toString } from 'hast-util-to-string';
-import type { Element, Root } from 'hast';
+import { type ContentEntry, contentFiles } from '@/lib/content.generated';
 
-import { parseFrontmatter } from '@/lib/frontmatter';
-
-const docsFiles = import.meta.glob('/content/docs/**/*.md', {
-  eager: true,
-  query: '?raw',
-  import: 'default',
-}) as Record<string, string>;
+const docsFiles = Object.fromEntries(
+  Object.entries(contentFiles).filter(([path]) => path.startsWith('/content/docs/')),
+);
 
 export type TocItem = { id: string; title: string; depth: number };
 export type DocFrontmatter = {
@@ -30,7 +17,7 @@ export type LoadedDoc = {
   slug: string[];
   content: string;
   toc: TocItem[];
-  raw: string;
+  wordCount: number;
 };
 export type DocMeta = {
   title: string;
@@ -48,7 +35,7 @@ export type DocTreeNode = {
   children?: DocTreeNode[];
 };
 
-type DocEntry = { frontmatter: DocFrontmatter; slug: string[]; filePath: string; raw: string };
+type DocEntry = { frontmatter: DocFrontmatter; slug: string[]; filePath: string; entry: ContentEntry };
 
 function formatTitleFromSlug(slug: string) {
   const specialCases: Record<string, string> = { api: 'API' };
@@ -62,42 +49,16 @@ function formatTitleFromSlug(slug: string) {
 }
 
 function buildDocEntries(): DocEntry[] {
-  return Object.entries(docsFiles).map(([filePath, raw]) => {
-    const { data } = parseFrontmatter<DocFrontmatter>(raw);
-    const frontmatter = data;
+  return Object.entries(docsFiles).map(([filePath, entry]) => {
+    const frontmatter = entry.data as DocFrontmatter;
     // /content/docs/foo/bar.md -> ['foo', 'bar']
     const relative = filePath.replace(/^\/content\/docs\//, '').replace(/\.(md|mdx)$/i, '');
     const segments = relative.split('/');
     const explicitSlug = frontmatter.slug
       ? frontmatter.slug.replace(/^\/+|\/+$/g, '').split('/')
       : undefined;
-    return { frontmatter, slug: explicitSlug ?? segments, filePath, raw };
+    return { frontmatter, slug: explicitSlug ?? segments, filePath, entry };
   });
-}
-
-function createProcessor(toc: TocItem[]) {
-  return remark()
-    .use(remarkGfm)
-    .use(remarkRehype, { allowDangerousHtml: true })
-    .use(rehypeSlug)
-    .use(rehypeAutolinkHeadings, {
-      behavior: 'wrap',
-      properties: {
-        className: ['no-underline', 'font-medium', 'text-inherit', 'hover:text-foreground'],
-      },
-    })
-    .use(rehypeRaw)
-    .use(() => (tree: Root) => {
-      visit(tree, 'element', (node: Element) => {
-        if (!node.tagName || !/^h[2-4]$/.test(node.tagName) || !node.properties?.id) return;
-        toc.push({
-          id: String(node.properties.id),
-          title: toString(node),
-          depth: Number(node.tagName[1]),
-        });
-      });
-    })
-    .use(rehypeStringify, { allowDangerousHtml: true });
 }
 
 export async function getDocsTree(): Promise<DocTreeNode[]> {
@@ -158,18 +119,15 @@ export async function getDocBySlug(slugSegments: string[]): Promise<LoadedDoc | 
   const entry = buildDocEntries().find((e) => e.slug.join('/') === normalized.join('/'));
   if (!entry) return null;
 
-  const { content, data } = parseFrontmatter<DocFrontmatter>(entry.raw);
-  const frontmatter = data;
-  const toc: TocItem[] = [];
-  const html = await createProcessor(toc).process(content);
+  const { frontmatter } = entry;
   const title = frontmatter.title ?? formatTitleFromSlug(normalized.at(-1) ?? 'Document');
 
   return {
     frontmatter: { ...frontmatter, title },
     slug: normalized,
-    content: html.toString(),
-    toc,
-    raw: content,
+    content: entry.entry.html,
+    toc: entry.entry.toc,
+    wordCount: entry.entry.wordCount,
   };
 }
 

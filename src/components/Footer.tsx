@@ -1,11 +1,13 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 
-import { Link } from '@tanstack/react-router';
+import Link from 'next/link';
 
-import { FaXTwitter, FaGithub } from 'react-icons/fa6';
 import Logo from './logo';
 
 import { ThemeToggle } from './theme-toggle';
+import { GitHubIcon, XIcon } from '@/components/brand-icons';
 
 const footerLinks = {
   Product: [
@@ -72,7 +74,7 @@ export default function Footer() {
       <div className="px-6 py-14 lg:px-12">
         <div className="mx-auto grid w-full max-w-7xl gap-12 lg:grid-cols-[1fr_2fr]">
           <div>
-            <Link to="/" className="inline-flex items-center gap-3" aria-label="Mue home">
+            <Link href="/" className="inline-flex items-center gap-3" aria-label="Mue home">
               <Logo className="h-10 w-10" />
               <span className="font-display text-2xl" aria-hidden="true">
                 Mue
@@ -112,7 +114,7 @@ export default function Footer() {
                         </a>
                       ) : (
                         <Link
-                          to={link.href as any}
+                          href={link.href as any}
                           className="cursor-pointer text-[0.9375rem] text-muted-foreground transition-colors hover:text-foreground"
                         >
                           {link.name}
@@ -132,7 +134,7 @@ export default function Footer() {
             <p>
               Licensed under{' '}
               <Link
-                to="/license"
+                href="/license"
                 className="cursor-pointer underline decoration-muted-foreground/50 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
               >
                 BSD-3-Clause
@@ -148,11 +150,11 @@ export default function Footer() {
               rel="noreferrer"
               className={iconLink}
             >
-              <FaGithub className="h-4 w-4" />
+              <GitHubIcon className="h-4 w-4" />
               <span className="sr-only">GitHub</span>
             </a>
             <a href="https://x.com/getmue" target="_blank" rel="noreferrer" className={iconLink}>
-              <FaXTwitter className="h-4 w-4" />
+              <XIcon className="h-4 w-4" />
               <span className="sr-only">X (formerly Twitter)</span>
             </a>
             <ThemeToggle />

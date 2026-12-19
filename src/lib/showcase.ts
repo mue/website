@@ -83,11 +83,11 @@ export function getShowcaseItems(): ShowcaseItem[] {
   );
 }
 
-export function getShowcaseItemById(id: string): ShowcaseItem | undefined {
-  return showcaseItems.find((item) => item.id === id);
-}
-
 /** "February 2026": a fixed locale, so the server and the browser render the same text. */
 export function formatShowcaseDate(date: string): string {
-  return new Date(date).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  return new Date(date).toLocaleDateString('en-GB', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
 }

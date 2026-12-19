@@ -2,7 +2,7 @@
 dist/
 .DS_Store/
 .wrangler/
-.tanstack/
+.impeccable/
 node_modules/
 
 # Files
@@ -10,3 +10,10 @@ node_modules/
 *.local
 yarn.lock
 package-lock.json
+.next/
+.open-next/
+next-env.d.ts
+cloudflare-env.d.ts
+src/lib/content.generated.ts
+tsconfig.tsbuildinfo
+.impeccable/hook.cache.json

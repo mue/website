@@ -5,14 +5,6 @@ import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
 
 type Quote = {
   quote: string;
@@ -32,46 +24,40 @@ export function QuotesTable({ quotes }: QuotesTableProps) {
   const hasMore = quotes.length > INITIAL_DISPLAY_COUNT;
 
   return (
-    <div className="space-y-4">
-      <div className="w-full overflow-hidden rounded-lg border">
-        <Table>
-          <TableHeader>
-            <TableRow className="bg-muted/50">
-              <TableHead className="w-16 font-bold text-foreground">#</TableHead>
-              <TableHead className="font-bold text-foreground">Quote</TableHead>
-              <TableHead className="font-bold text-foreground w-48">Author</TableHead>
-            </TableRow>
-          </TableHeader>
-
-          <TableBody>
-            {displayedQuotes.map((quote, index) => (
-              <TableRow key={index}>
-                <TableCell className="align-top font-medium text-muted-foreground">
-                  {index + 1}
-                </TableCell>
-                <TableCell className="align-top max-w-xl break-words font-medium">
-                  {quote.quote}
-                </TableCell>
-                <TableCell className="align-top break-words text-muted-foreground">
-                  {quote.author || '-'}
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+    <div className="space-y-6">
+      <ol className="max-w-3xl space-y-7">
+        {displayedQuotes.map((quote, index) => (
+          <li key={index} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4">
+            <span className="pt-1 text-sm text-muted-foreground tabular">{index + 1}</span>
+            <figure>
+              <blockquote className="text-base leading-relaxed text-foreground break-words">
+                “{quote.quote}”
+              </blockquote>
+              {quote.author && (
+                <figcaption className="mt-1.5 text-sm text-muted-foreground break-words">
+                  — {quote.author}
+                </figcaption>
+              )}
+            </figure>
+          </li>
+        ))}
+      </ol>
 
       {hasMore && (
         <div className="flex justify-center">
-          <Button variant="outline" onClick={() => setShowAll(!showAll)}>
+          <Button
+            variant="outline"
+            onClick={() => setShowAll(!showAll)}
+            className="h-11 rounded-lg px-6"
+          >
             {showAll ? (
               <>
-                <ChevronUp className="h-4 w-4 mr-2" />
+                <ChevronUp className="mr-2 h-4 w-4" />
                 Show Less
               </>
             ) : (
               <>
-                <ChevronDown className="h-4 w-4 mr-2" />
+                <ChevronDown className="mr-2 h-4 w-4" />
                 Show All ({quotes.length - INITIAL_DISPLAY_COUNT} more)
               </>
             )}

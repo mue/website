@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 
 import { Sparkles, FileText, Image, MessageSquareQuote, Settings, RefreshCw } from 'lucide-react';

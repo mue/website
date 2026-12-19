@@ -4,8 +4,6 @@ import { useState } from 'react';
 
 import { Check, Copy, Share2 } from 'lucide-react';
 
-import { FaFacebook, FaReddit, FaXTwitter } from 'react-icons/fa6';
-
 import {
   Dialog,
   DialogContent,
@@ -14,17 +12,28 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import { FacebookIcon, RedditIcon, XIcon } from '@/components/brand-icons';
 import { Button } from '@/components/ui/button';
+import { Tooltip } from '@/components/ui/tooltip';
 
 interface ShareModalProps {
   url: string;
   title: string;
   description?: string;
   trigger?: React.ReactNode;
+  /** Hover label for the trigger; needs a TooltipProvider above. */
+  tooltip?: string;
   isEmbed?: boolean;
 }
 
-export function ShareModal({ url, title, description, trigger, isEmbed = false }: ShareModalProps) {
+export function ShareModal({
+  url,
+  title,
+  description,
+  trigger,
+  tooltip,
+  isEmbed = false,
+}: ShareModalProps) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -98,16 +107,20 @@ export function ShareModal({ url, title, description, trigger, isEmbed = false }
 
   const hasNativeShare = typeof navigator !== 'undefined' && 'share' in navigator;
 
+  const dialogTrigger = (
+    <DialogTrigger asChild>
+      {trigger || (
+        <Button variant="outline" size="sm" className="gap-2">
+          <Share2 className="h-4 w-4" />
+          Share
+        </Button>
+      )}
+    </DialogTrigger>
+  );
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        {trigger || (
-          <Button variant="outline" size="sm" className="gap-2">
-            <Share2 className="h-4 w-4" />
-            Share
-          </Button>
-        )}
-      </DialogTrigger>
+      {tooltip ? <Tooltip content={tooltip}>{dialogTrigger}</Tooltip> : dialogTrigger}
 
       <DialogContent className={isEmbed ? 'top-[10%] translate-y-0' : ''}>
         <DialogHeader className="text-left">
@@ -159,7 +172,7 @@ export function ShareModal({ url, title, description, trigger, isEmbed = false }
                 className="gap-1.5 text-xs h-9"
                 size="sm"
               >
-                <FaXTwitter className="h-3.5 w-3.5" />X
+                <XIcon className="h-3.5 w-3.5" />X
               </Button>
               <Button
                 onClick={() => shareToSocial('facebook')}
@@ -167,7 +180,7 @@ export function ShareModal({ url, title, description, trigger, isEmbed = false }
                 className="gap-1.5 text-xs h-9"
                 size="sm"
               >
-                <FaFacebook className="h-3.5 w-3.5" />
+                <FacebookIcon className="h-3.5 w-3.5" />
                 Facebook
               </Button>
               <Button
@@ -176,7 +189,7 @@ export function ShareModal({ url, title, description, trigger, isEmbed = false }
                 className="gap-1.5 text-xs h-9"
                 size="sm"
               >
-                <FaReddit className="h-3.5 w-3.5" />
+                <RedditIcon className="h-3.5 w-3.5" />
                 Reddit
               </Button>
             </div>

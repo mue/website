@@ -17,6 +17,6 @@ Install dependencies with `bun install`, and then you can run any of the followi
 
 - `bun dev` - start development server
 - `bun build` - build production copy of the site
-- `bun lint` - run linter
-- `bun format` - format code with prettier
+- `bun lint` - run linter (oxlint)
+- `bun format` - format code with oxfmt
 - `bun format:check` - check code formatting

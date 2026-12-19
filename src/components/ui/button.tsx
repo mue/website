@@ -9,18 +9,19 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'bg-primary font-semibold text-primary-foreground hover:brightness-[1.07]',
+        // brightening #ff5c25 barely registers, so hover deepens it instead
+        default:
+          'bg-primary font-semibold text-primary-foreground hover:bg-[color-mix(in_srgb,var(--primary)_85%,var(--ink))]',
         destructive:
           'bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60',
-        outline:
-          'bg-card text-foreground shadow-[0_0_0_1px_var(--border)] hover:bg-secondary',
+        outline: 'bg-card text-foreground shadow-[0_0_0_1px_var(--border)] hover:bg-secondary',
         secondary:
           'bg-secondary text-secondary-foreground shadow-[0_0_0_1px_var(--border)] hover:bg-card',
         ghost: 'hover:bg-foreground/[0.05] dark:hover:bg-foreground/[0.08]',
         link: 'text-brand-ink underline-offset-4 hover:underline',
-        // the Mue logo gradient, as used on the extension's welcome screen
+        // a softened take on the Mue logo gradient; hover only deepens the colour
         brand:
-          'bg-[linear-gradient(238.7deg,#ff5c25_13.8%,#d21a11_49.49%,#ff456e_87.48%)] font-semibold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_6px_20px_-6px_rgb(210_26_17/0.6)] hover:brightness-110 hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_8px_24px_-6px_rgb(210_26_17/0.75)]',
+          'bg-[linear-gradient(135deg,#ff5c25,#e2391b)] font-semibold text-white hover:brightness-90',
       },
       size: {
         default: 'h-10 px-5 py-2 has-[>svg]:px-4',

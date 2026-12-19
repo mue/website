@@ -1,78 +1,73 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-type ExplorerPaginationProps = {
+import { cn } from '@/lib/utils';
+
+type PaginationProps = {
+  page: number;
   totalPages: number;
-  currentPage: number;
-  onChangePage: (page: number) => void;
-  isSearching: boolean;
-  filteredCount: number;
+  onChange: (page: number) => void;
 };
 
-export function ExplorerPagination({
-  totalPages,
-  currentPage,
-  onChangePage,
-  isSearching,
-  filteredCount,
-}: ExplorerPaginationProps) {
-  if (filteredCount === 0 || totalPages <= 1 || isSearching) return null;
+/** Page numbers with the current one filled; long runs collapse to an ellipsis. */
+export function Pagination({ page, totalPages, onChange }: PaginationProps) {
+  if (totalPages <= 1) return null;
+
+  const pages: Array<number | 'gap'> = [];
+  for (let p = 1; p <= totalPages; p++) {
+    if (p === 1 || p === totalPages || Math.abs(p - page) <= 1) pages.push(p);
+    else if (pages[pages.length - 1] !== 'gap') pages.push('gap');
+  }
+
+  const step =
+    'grid h-10 min-w-10 place-items-center rounded-lg px-3 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-40';
 
   return (
-    <div className="flex items-center justify-center gap-2 pt-4">
-      <Button
-        variant="outline"
-        size="sm"
-        onClick={() => onChangePage(Math.max(1, currentPage - 1))}
-        disabled={currentPage === 1}
+    <nav aria-label="Pages" className="flex items-center justify-center gap-1">
+      <button
+        type="button"
+        onClick={() => onChange(page - 1)}
+        disabled={page === 1}
+        className={cn(step, 'text-foreground hover:bg-muted')}
+        aria-label="Previous page"
       >
-        Previous
-      </Button>
+        <ChevronLeft className="h-4 w-4" />
+      </button>
 
-      <div className="flex items-center gap-1">
-        {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
-          const showPage =
-            page === 1 ||
-            page === totalPages ||
-            (page >= currentPage - 1 && page <= currentPage + 1);
+      {pages.map((p, i) =>
+        p === 'gap' ? (
+          <span key={`gap-${i}`} aria-hidden className="px-1 text-muted-foreground">
+            …
+          </span>
+        ) : (
+          <button
+            key={p}
+            type="button"
+            onClick={() => onChange(p)}
+            aria-current={p === page ? 'page' : undefined}
+            className={cn(
+              step,
+              'tabular',
+              p === page
+                ? 'bg-foreground text-background'
+                : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+            )}
+          >
+            {p}
+          </button>
+        ),
+      )}
 
-          const showEllipsis =
-            (page === 2 && currentPage > 3) ||
-            (page === totalPages - 1 && currentPage < totalPages - 2);
-
-          if (showEllipsis) {
-            return (
-              <span key={page} className="px-2 text-muted-foreground">
-                ...
-              </span>
-            );
-          }
-
-          if (!showPage) return null;
-
-          return (
-            <Button
-              key={page}
-              variant={currentPage === page ? 'default' : 'outline'}
-              size="sm"
-              onClick={() => onChangePage(page)}
-              className="min-w-[2.5rem]"
-            >
-              {page}
-            </Button>
-          );
-        })}
-      </div>
-
-      <Button
-        variant="outline"
-        size="sm"
-        onClick={() => onChangePage(Math.min(totalPages, currentPage + 1))}
-        disabled={currentPage === totalPages}
+      <button
+        type="button"
+        onClick={() => onChange(page + 1)}
+        disabled={page === totalPages}
+        className={cn(step, 'text-foreground hover:bg-muted')}
+        aria-label="Next page"
       >
-        Next
-      </Button>
-    </div>
+        <ChevronRight className="h-4 w-4" />
+      </button>
+    </nav>
   );
 }

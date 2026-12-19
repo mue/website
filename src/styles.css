@@ -156,6 +156,12 @@
 }
 
 @layer base {
+  /* Tailwind v4 dropped the pointer cursor on buttons */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
@@ -164,6 +170,12 @@
     font-family: var(--font-lexend-deca);
     scrollbar-color: color-mix(in srgb, var(--foreground) 28%, transparent) transparent;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
@@ -191,6 +203,15 @@
   ::selection {
     background: var(--brand);
     color: var(--ink);
+  }
+
+  /* an orange highlight disappears on orange fields, so invert it there */
+  .bg-brand::selection,
+  .bg-brand ::selection,
+  .bg-primary::selection,
+  .bg-primary ::selection {
+    background: var(--ink);
+    color: var(--brand);
   }
 
   :focus-visible {
@@ -534,4 +555,10 @@
     > li {
     @apply py-1.5 text-foreground/85;
   }
+}
+
+/* Embedded in the extension (?embed=true): the root layout's inline script sets html.embed
+   before first paint, so the site chrome never flashes while React settles. */
+html.embed [data-site-chrome] {
+  display: none;
 }

@@ -1,4 +1,4 @@
-import { MdContentCopy, MdIosShare, MdPerson, MdStarBorder } from 'react-icons/md';
+import { Copy, Share, UserRound, Star } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 
@@ -23,7 +23,7 @@ export function MueAuthorCard({
   return (
     <div className={cn(glass, 'flex h-[70px] items-center text-left font-light', className)}>
       <span className="grid h-full w-[70px] shrink-0 place-items-center rounded-l-xl bg-black/40 shadow-[0_0_0_1px_#484848]">
-        <MdPerson className="h-7 w-7 text-white/80" aria-hidden="true" />
+        <UserRound className="h-7 w-7 text-white/80" aria-hidden="true" />
       </span>
       <span className="flex min-w-0 flex-col justify-center px-5">
         <span className="truncate text-[18px] leading-tight">{author}</span>
@@ -32,7 +32,7 @@ export function MueAuthorCard({
         )}
       </span>
       <span aria-hidden="true" className="hidden items-center gap-2.5 pr-5 sm:flex">
-        {[MdContentCopy, MdIosShare, MdStarBorder].map((Icon, i) => (
+        {[Copy, Share, Star].map((Icon, i) => (
           <span key={i} className="rounded-xl bg-[#222] p-[11px] shadow-[0_0_0_1px_#484848]">
             <Icon className="h-[1.1rem] w-[1.1rem]" />
           </span>

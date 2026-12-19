@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useMemo, type ReactNode } from 'react';
 
 import { Search, X } from 'lucide-react';

@@ -1,7 +1,8 @@
+'use client';
+
 import { useState } from 'react';
 
-import { FaGithub } from 'react-icons/fa6';
-
+import { GitHubIcon } from '@/components/brand-icons';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -80,7 +81,7 @@ export function SubmitDialog({ open, onOpenChange, submitUrl }: SubmitDialogProp
             }}
             className="gap-2"
           >
-            <FaGithub className="h-4 w-4" />
+            <GitHubIcon className="h-4 w-4" />
             Open GitHub
           </Button>
         </DialogFooter>

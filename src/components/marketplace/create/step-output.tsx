@@ -1,10 +1,12 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 
 import { Download, CheckCircle2, FileJson, Package, Copy, Check } from 'lucide-react';
-import { FaGithub } from 'react-icons/fa6';
 
 import confetti from 'canvas-confetti';
 
+import { GitHubIcon } from '@/components/brand-icons';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -249,7 +251,7 @@ export function StepOutput({
             Download JSON
           </Button>
           <Button onClick={onSubmit} className="gap-2">
-            <FaGithub className="h-4 w-4" />
+            <GitHubIcon className="h-4 w-4" />
             Submit to Marketplace
           </Button>
         </div>

@@ -319,7 +319,3 @@ export const templates: ContentTemplate[] = [
 export function getTemplatesByType(type: 'photos' | 'quotes' | 'settings'): ContentTemplate[] {
   return templates.filter((t) => t.type === type);
 }
-
-export function getTemplateById(id: string): ContentTemplate | undefined {
-  return templates.find((t) => t.id === id);
-}

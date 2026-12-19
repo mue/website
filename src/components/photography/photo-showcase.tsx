@@ -1,7 +1,8 @@
+'use client';
+
 import { useState, useEffect, useCallback } from 'react';
 
 import { Camera, MapPin, X, ChevronLeft, ChevronRight, Loader2, AlertCircle } from 'lucide-react';
-
 
 type PhotoData = {
   category: string;
@@ -132,7 +133,11 @@ export function PhotoShowcase() {
     <div className="space-y-10">
       {/* category filter + counts */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by category">
+        <div
+          className="flex flex-wrap items-center gap-1.5"
+          role="group"
+          aria-label="Filter by category"
+        >
           {['all', ...categories.slice(0, 8)].map((category) => (
             <button
               key={category}
