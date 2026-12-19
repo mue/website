@@ -18,13 +18,15 @@ const tabs = [
 ];
 
 export default async function Image() {
-  const screens = await Promise.all(
+  const loaded = await Promise.all(
     tabs.map(async (tab) => {
       const setup = showcaseItems.find((item) => item.id === tab.id);
       if (!setup) throw new Error(`Missing homepage showcase setup ${tab.id}`);
-      return { ...tab, ...(await localImage(setup.imageUrl)) };
+      const image = await localImage(setup.imageUrl);
+      return image && { ...tab, ...image };
     }),
   );
+  const screens = loaded.filter((screen) => screen !== undefined);
   return new ImageResponse(
     <div
       style={{

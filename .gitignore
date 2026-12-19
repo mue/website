@@ -14,7 +14,7 @@ package-lock.json
 .open-next/
 next-env.d.ts
 cloudflare-env.d.ts
-src/lib/content.generated.ts
+app/lib/content.generated.ts
 tsconfig.tsbuildinfo
 .impeccable/hook.cache.json
 .og-cache/
