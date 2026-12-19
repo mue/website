@@ -1,7 +1,3 @@
-import { edgeCachedFetch, MINUTE } from '@/app/lib/edge-cache';
-
-const MARKETPLACE_BASE_URL = 'https://api.muetab.com/v2/marketplace';
-
 const MARKETPLACE_TYPE_LABELS: Record<string, string> = {
   preset_settings: 'Preset Settings',
   photo_packs: 'Photo Packs',
@@ -10,10 +6,6 @@ const MARKETPLACE_TYPE_LABELS: Record<string, string> = {
   photos: 'Photo Packs',
   quotes: 'Quote Packs',
   settings: 'Preset Settings',
-};
-
-type MarketplaceResponse<T> = {
-  data: T;
 };
 
 export type MarketplaceCollection = {
@@ -101,18 +93,6 @@ export type MarketplaceItemDetail = {
   [key: string]: unknown;
 };
 
-// Every marketplace page is dynamic and item pages load the whole catalogue, so keep API
-// responses at the edge briefly instead of hitting the API on every view.
-async function fetchMarketplace<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await edgeCachedFetch(`${MARKETPLACE_BASE_URL}/${path}`, 5 * MINUTE, init);
-
-  if (!response.ok) {
-    throw new Error(`Marketplace request failed: ${response.status} ${response.statusText}`);
-  }
-
-  return response.json() as Promise<T>;
-}
-
 export function getMarketplaceTypeLabel(type: string): string {
   return MARKETPLACE_TYPE_LABELS[type] ?? type.replace(/_/g, ' ');
 }
@@ -192,41 +172,4 @@ export function deslugifyAuthor(slug: string): string {
     .split('-')
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
-}
-
-export async function getMarketplaceCollections(): Promise<MarketplaceCollection[]> {
-  const payload =
-    await fetchMarketplace<MarketplaceResponse<MarketplaceCollection[]>>('collections');
-  return payload.data;
-}
-
-export async function getMarketplaceItems(
-  includeAnalytics: boolean = false,
-): Promise<MarketplaceItemSummary[]> {
-  const params = includeAnalytics ? '?include_analytics=true' : '';
-  const payload = await fetchMarketplace<MarketplaceResponse<MarketplaceItemSummary[]>>(
-    `items/all${params}`,
-  );
-  return payload.data;
-}
-
-export async function getMarketplaceItem(
-  _category: 'packs' | 'presets',
-  id: string,
-): Promise<MarketplaceItemDetail> {
-  const payload = await fetchMarketplace<
-    MarketplaceResponse<MarketplaceItemDetail & { canonical_path?: string }>
-  >(`item/${id}`);
-  const item = payload.data;
-  // the API leaves `type` out on some items; canonical_path ("quote_packs/name") still carries it
-  item.type ??= item.canonical_path?.split('/')[0];
-  return item;
-}
-
-export async function getMarketplaceCollection(name: string): Promise<MarketplaceCollectionDetail> {
-  const payload = await fetchMarketplace<MarketplaceResponse<MarketplaceCollectionDetail>>(
-    `collection/${name}`,
-  );
-
-  return payload.data;
 }

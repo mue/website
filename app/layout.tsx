@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { cacheLife } from 'next/cache';
 import type { ReactNode } from 'react';
 import { Lexend_Deca } from 'next/font/google';
 
@@ -51,7 +52,14 @@ export const viewport: Viewport = {
   themeColor: '#ff5c25',
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+async function getCurrentYear() {
+  'use cache';
+  cacheLife('days');
+  return new Date().getFullYear();
+}
+
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const currentYear = await getCurrentYear();
   return (
     <html
       lang="en"
@@ -83,7 +91,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <div hidden dangerouslySetInnerHTML={{ __html: DIRECTION_CONTRACT }} />
         <ThemeProvider>
           <EmbedProvider>
-            <EmbedLayoutWrapper>{children}</EmbedLayoutWrapper>
+            <EmbedLayoutWrapper currentYear={currentYear}>{children}</EmbedLayoutWrapper>
           </EmbedProvider>
         </ThemeProvider>
         <script

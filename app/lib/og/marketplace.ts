@@ -1,10 +1,10 @@
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 import {
   getItemCategory,
-  getMarketplaceItem,
   type MarketplaceItemDetail,
   type MarketplaceItemSummary,
 } from '@/app/lib/marketplace';
+import { getMarketplaceItem } from '@/app/server/api/marketplace';
 import type { Artwork, OgCardProps } from '@/app/lib/og/card';
 
 const MAX_BYTES = 5_000_000;

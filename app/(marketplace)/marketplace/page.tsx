@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
+import { cacheLife } from 'next/cache';
 import { Suspense } from 'react';
 import { preload } from 'react-dom';
 
 import { MarketplaceExplorer } from '@/app/(marketplace)/marketplace/_components/Explorer';
 import { MarketplaceLoadingSkeleton } from '@/app/(marketplace)/marketplace/_components/MarketplaceLoadingSkeleton';
+import Loading from './loading';
 
-import { getMarketplaceCollections, getMarketplaceItems } from '@/app/lib/marketplace';
+import { getMarketplaceCollections, getMarketplaceItems } from '@/app/server/api/marketplace';
 
 function hashString(str: string) {
   let h = 2166136261 >>> 0;
@@ -26,14 +28,13 @@ function seededShuffle<T>(arr: T[], seed: number): T[] {
   return a;
 }
 
-// marketplace data comes live from api.muetab.com on every request
-export const dynamic = 'force-dynamic';
-
 type PageProps = {
   searchParams: Promise<{ embed?: string; preview?: string }>;
 };
 
 async function load() {
+  'use cache';
+  cacheLife('hours');
   const [collections, items] = await Promise.all([
     getMarketplaceCollections(),
     getMarketplaceItems(true),
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
   title: 'Marketplace | Mue',
   description: DESCRIPTION,
 };
-export default async function MarketplacePage({ searchParams }: PageProps) {
+async function MarketplaceContent({ searchParams }: PageProps) {
   const loaderData = await load();
   const { collections, items, randomCollections } = loaderData;
   // the featured collection images are above the fold
@@ -84,5 +85,13 @@ export default async function MarketplacePage({ searchParams }: PageProps) {
         />
       </Suspense>
     </div>
+  );
+}
+
+export default function MarketplacePage({ searchParams }: PageProps) {
+  return (
+    <Suspense fallback={<Loading />}>
+      <MarketplaceContent searchParams={searchParams} />
+    </Suspense>
   );
 }

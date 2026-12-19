@@ -1,11 +1,10 @@
 import { defineCloudflareConfig } from '@opennextjs/cloudflare';
-import staticAssetsIncrementalCache from '@opennextjs/cloudflare/overrides/incremental-cache/static-assets-incremental-cache';
+import r2IncrementalCache from '@opennextjs/cloudflare/overrides/incremental-cache/r2-incremental-cache';
+import { withRegionalCache } from '@opennextjs/cloudflare/overrides/incremental-cache/regional-cache';
 
-// Serve prerendered pages and share cards from Workers static assets. Without an incremental
-// cache every prerendered route (including opengraph-image) is re-rendered in the Worker, where
-// the build-time .og-cache files do not exist. Nothing uses revalidation, so a read-only cache fits.
+// R2 + regional Cache API supports durable ISR, prerendered share cards, and Next.js 16
+// composable cache (`use cache` / `cacheComponents`).
 export default defineCloudflareConfig({
-  incrementalCache: staticAssetsIncrementalCache,
-  // answer prerendered routes straight from the cache, before the Next.js server is loaded
+  incrementalCache: withRegionalCache(r2IncrementalCache, { mode: 'long-lived' }),
   enableCacheInterception: true,
 });

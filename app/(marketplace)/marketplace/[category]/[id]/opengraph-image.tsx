@@ -1,4 +1,5 @@
-import { getMarketplaceItem, getMarketplaceTypeNoun } from '@/app/lib/marketplace';
+import { getMarketplaceTypeNoun } from '@/app/lib/marketplace';
+import { getMarketplaceItem } from '@/app/server/api/marketplace';
 import { OG_CONTENT_TYPE, OG_SIZE, ogCard } from '@/app/lib/og/card';
 import { itemPreview } from '@/app/lib/og/marketplace';
 

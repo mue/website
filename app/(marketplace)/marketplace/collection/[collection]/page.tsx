@@ -1,20 +1,19 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { Info } from 'lucide-react';
 import { notFound } from 'next/navigation';
+import Loading from './loading';
 
 import { MarketplaceBreadcrumb } from '@/app/(marketplace)/marketplace/_components/MarketplaceBreadcrumb';
 import { BreadcrumbTracker } from '@/app/(marketplace)/marketplace/_components/BreadcrumbTracker';
 import { NoCollectionItemsEmptyState } from '@/app/(marketplace)/marketplace/_components/EmptyState';
 import { PackGrid } from '@/app/(marketplace)/marketplace/_components/PackGrid';
 
-import { getMarketplaceCollection } from '@/app/lib/marketplace';
+import { getMarketplaceCollection } from '@/app/server/api/marketplace';
 import { FavoritesProvider } from '@/app/lib/favorites-context';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
-
-// marketplace data comes live from api.muetab.com on every request
-export const dynamic = 'force-dynamic';
 
 type PageProps = {
   params: Promise<{ collection: string }>;
@@ -48,7 +47,7 @@ export async function generateMetadata({ params }: Pick<PageProps, 'params'>): P
     },
   };
 }
-export default async function CollectionPage({ params, searchParams }: PageProps) {
+async function CollectionContent({ params, searchParams }: PageProps) {
   const loaderData = await load(await params);
   const { data } = loaderData;
   const { embed, preview } = await searchParams;
@@ -174,5 +173,13 @@ export default async function CollectionPage({ params, searchParams }: PageProps
         )}
       </div>
     </FavoritesProvider>
+  );
+}
+
+export default function CollectionPage({ params, searchParams }: PageProps) {
+  return (
+    <Suspense fallback={<Loading />}>
+      <CollectionContent params={params} searchParams={searchParams} />
+    </Suspense>
   );
 }

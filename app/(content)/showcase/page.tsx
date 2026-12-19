@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { Camera, Monitor } from 'lucide-react';
 
 import { DiscordIcon } from '@/app/components/BrandIcons';
@@ -51,11 +52,7 @@ const photography = {
   ],
 };
 
-export default async function ShowcasePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ view?: string }>;
-}) {
+async function ShowcaseContent({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
   const showPhotos = (await searchParams).view === 'photography';
   const gallery = showPhotos ? photography : setups;
 
@@ -166,5 +163,21 @@ export default async function ShowcasePage({
         </div>
       </section>
     </div>
+  );
+}
+
+export default function ShowcasePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto min-h-screen w-full max-w-7xl px-6 pt-16 pb-24 sm:pt-24 sm:pb-32 lg:px-12" />
+      }
+    >
+      <ShowcaseContent searchParams={searchParams} />
+    </Suspense>
   );
 }

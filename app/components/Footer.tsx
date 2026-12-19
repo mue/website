@@ -40,7 +40,7 @@ const footerLinks = {
 
 type SystemStatus = 'operational' | 'degraded' | 'loading';
 
-export default function Footer() {
+export default function Footer({ currentYear = 2026 }: { currentYear?: number }) {
   const [systemStatus, setSystemStatus] = useState<SystemStatus>('loading');
 
   useEffect(() => {
@@ -131,7 +131,7 @@ export default function Footer() {
 
         <div className="mx-auto mt-12 flex w-full max-w-7xl flex-col gap-6 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <p>© 2019-{new Date().getFullYear()} The Mue Authors. © 2018-2019 David Ralph.</p>
+            <p>© 2019-{currentYear} The Mue Authors. © 2018-2019 David Ralph.</p>
             <p>
               Licensed under{' '}
               <Link

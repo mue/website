@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
+import Loading from './loading';
 
 import { MarketplaceBreadcrumb } from '@/app/(marketplace)/marketplace/_components/MarketplaceBreadcrumb';
 import { BreadcrumbTracker } from '@/app/(marketplace)/marketplace/_components/BreadcrumbTracker';
@@ -9,7 +11,7 @@ import { ItemLead } from '@/app/(marketplace)/marketplace/_components/ItemLead';
 import { ItemContents } from '@/app/(marketplace)/marketplace/_components/ItemContents';
 import { ProductJsonLd, BreadcrumbJsonLd } from '@/app/components/JsonLd';
 
-import { getMarketplaceItem, getMarketplaceItems } from '@/app/lib/marketplace';
+import { getMarketplaceItem, getMarketplaceItems } from '@/app/server/api/marketplace';
 import { FavoritesProvider } from '@/app/lib/favorites-context';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 import { getPresetSettingGroups } from '@/app/lib/preset-settings';
@@ -22,8 +24,14 @@ const PROVIDER_NAMES: Record<string, string> = {
   flickr: 'Flickr',
 };
 
-// marketplace data comes live from api.muetab.com on every request
-export const dynamic = 'force-dynamic';
+function hashString(str: string) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
 
 type PageProps = {
   params: Promise<{ category: string; id: string }>;
@@ -52,7 +60,7 @@ async function load(params: { category: string; id: string }) {
       }
       return false;
     })
-    .sort(() => Math.random() - 0.5)
+    .sort((a, b) => hashString(`${data.name}:${a.name}`) - hashString(`${data.name}:${b.name}`))
     .slice(0, 4);
 
   return { data, relatedItems, category, id };
@@ -75,7 +83,7 @@ export async function generateMetadata({ params }: Pick<PageProps, 'params'>): P
     },
   };
 }
-export default async function MarketplaceItemPage({ params, searchParams }: PageProps) {
+async function MarketplaceItemContent({ params, searchParams }: PageProps) {
   const loaderData = await load(await params);
   const { data, relatedItems, category, id } = loaderData;
   const { embed, preview } = await searchParams;
@@ -222,5 +230,13 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
         )}
       </div>
     </FavoritesProvider>
+  );
+}
+
+export default function MarketplaceItemPage({ params, searchParams }: PageProps) {
+  return (
+    <Suspense fallback={<Loading />}>
+      <MarketplaceItemContent params={params} searchParams={searchParams} />
+    </Suspense>
   );
 }

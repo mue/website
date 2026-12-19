@@ -1,4 +1,5 @@
 import 'server-only';
+import { connection } from 'next/server';
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 
 import { edgeCachedFetch, MINUTE } from '@/app/lib/edge-cache';
@@ -17,6 +18,7 @@ const FALLBACK_QUOTE: HomeQuote = {
 
 /** Cover photo plus the visitor's approximate location from Cloudflare's request.cf. */
 export async function getHomeCover() {
+  await connection();
   const { cf } = await getCloudflareContext({ async: true });
   const visitor: Visitor | null =
     cf?.latitude && cf.longitude
@@ -61,6 +63,7 @@ async function fetchVisitorWeather(visitor: Visitor): Promise<HomeWeather | null
 }
 
 export async function getHomeQuote(): Promise<HomeQuote> {
+  await connection();
   try {
     const res = await fetch('https://api.muetab.com/quotes/random?language=English', {
       signal: AbortSignal.timeout(2000),

@@ -1,9 +1,13 @@
-import type { ReactNode } from 'react';
+import { ViewTransition, type ReactNode } from 'react';
 
 /**
- * Fades a route's content in, used by the template.tsx files so it replays on navigation.
- * Each template remounts only when its own child segment changes, hence one per section.
+ * Crossfades a route's content via React 19.3 `<ViewTransition>` (native View Transitions API),
+ * used by the template.tsx files so each section animates when its child segment changes.
  */
 export function PageTransition({ children }: { children: ReactNode }) {
-  return <div className="animate-page-in">{children}</div>;
+  return (
+    <ViewTransition enter="page-fade" exit="page-fade" default="none">
+      {children}
+    </ViewTransition>
+  );
 }

@@ -2,8 +2,6 @@ import { getAllBlogPosts } from '@/app/lib/blog';
 import { SITE_URL } from '@/app/lib/constants/site';
 import { type DocMeta, type DocTreeNode, getAllDocsMeta, getDocsTree } from '@/app/lib/docs';
 
-export const dynamic = 'force-static';
-
 function formatDocLink(node: DocTreeNode, metaBySlug: Map<string, DocMeta>): string {
   const meta = metaBySlug.get(node.slug.join('/'));
   const desc = meta?.description ? `: ${meta.description}` : '';

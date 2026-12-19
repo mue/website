@@ -421,3 +421,45 @@
 html.embed [data-site-chrome] {
   display: none;
 }
+
+/* Native View Transitions (React 19.3 <ViewTransition> in PageTransition.tsx). */
+::view-transition {
+  pointer-events: none;
+}
+
+/* Keep the sticky header anchored while page content crossfades underneath it. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@keyframes page-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+::view-transition-old(.page-fade) {
+  animation: 150ms ease-out both page-out;
+}
+::view-transition-new(.page-fade) {
+  animation: 220ms ease-out 60ms both page-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

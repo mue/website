@@ -1,4 +1,5 @@
 import 'server-only';
+import { cacheLife } from 'next/cache';
 
 import { edgeCachedFetch, HOUR } from '@/app/lib/edge-cache';
 
@@ -60,6 +61,8 @@ async function fetchEdgeVersion(): Promise<string | null> {
 }
 
 export async function getBrowserVersions() {
+  'use cache';
+  cacheLife('hours');
   const [chrome, edge, firefox] = await Promise.all([
     fetchChromeVersion(),
     fetchEdgeVersion(),
