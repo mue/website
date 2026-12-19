@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState, useCallback, useRef } from 'react';
 
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -26,7 +28,7 @@ export function BlogContentLightbox({ contentHtml }: BlogContentLightboxProps) {
   }, []);
 
   useEffect(() => {
-    const images = document.querySelectorAll('.docs-prose img');
+    const images = document.querySelectorAll('.docs-prose img, .blog-prose img');
     const imageElements = Array.from(images) as HTMLImageElement[];
     setAllImages(imageElements);
 
@@ -94,7 +96,9 @@ export function BlogContentLightbox({ contentHtml }: BlogContentLightboxProps) {
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-2 sm:p-4 transition-opacity duration-250 ${lightboxVisible ? 'opacity-100' : 'opacity-0'}`}
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-2 sm:p-4 transition-opacity duration-250 ${
+        lightboxVisible ? 'opacity-100' : 'opacity-0'
+      }`}
       onClick={closeLightbox}
       role="dialog"
       aria-modal="true"
@@ -135,7 +139,9 @@ export function BlogContentLightbox({ contentHtml }: BlogContentLightboxProps) {
       )}
 
       <div
-        className={`relative flex max-h-[90vh] max-w-[90vw] items-center justify-center transition-all duration-250 ${lightboxVisible ? 'scale-100 opacity-100' : 'scale-[0.97] opacity-0'}`}
+        className={`relative flex max-h-[90vh] max-w-[90vw] items-center justify-center transition-all duration-250 ${
+          lightboxVisible ? 'scale-100 opacity-100' : 'scale-[0.97] opacity-0'
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
         <img

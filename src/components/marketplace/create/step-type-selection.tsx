@@ -1,3 +1,5 @@
+'use client';
+
 import { Image, MessageSquareQuote, Settings, ArrowRight } from 'lucide-react';
 
 import { Card } from '@/components/ui/card';
@@ -45,7 +47,7 @@ export function StepTypeSelection({ value, onChange, onNext, onBack }: StepTypeS
   return (
     <div className="space-y-8">
       <div className="space-y-2 text-center">
-        <h2 className="text-3xl font-bold tracking-tight">Choose Your Addon Type</h2>
+        <h2 className="text-3xl font-bold">Choose Your Addon Type</h2>
         <p className="text-muted-foreground">Select the type of addon you would like to create</p>
       </div>
 

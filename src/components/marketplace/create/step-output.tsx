@@ -1,10 +1,12 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 
 import { Download, CheckCircle2, FileJson, Package, Copy, Check } from 'lucide-react';
-import { FaGithub } from 'react-icons/fa6';
 
 import confetti from 'canvas-confetti';
 
+import { GitHubIcon } from '@/components/brand-icons';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -124,7 +126,7 @@ export function StepOutput({
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900">
           <CheckCircle2 className="h-8 w-8 text-green-600 dark:text-green-400" />
         </div>
-        <h2 className="text-3xl font-bold tracking-tight">Your Addon is Ready!</h2>
+        <h2 className="text-3xl font-bold">Your Addon is Ready!</h2>
         <p className="text-muted-foreground">
           Review your addon details and download or submit to the marketplace
         </p>
@@ -249,7 +251,7 @@ export function StepOutput({
             Download JSON
           </Button>
           <Button onClick={onSubmit} className="gap-2">
-            <FaGithub className="h-4 w-4" />
+            <GitHubIcon className="h-4 w-4" />
             Submit to Marketplace
           </Button>
         </div>

@@ -1,5 +1,15 @@
-import { createContext, useContext, useEffect, useState, useRef, type ReactNode } from 'react';
-import { useNavigate, useLocation, useSearch } from '@tanstack/react-router';
+'use client';
+
+import {
+  createContext,
+  Suspense,
+  useContext,
+  useEffect,
+  useState,
+  useRef,
+  type ReactNode,
+} from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { ScrollToTop } from '@/components/scroll-to-top';
 import Navbar from '@/components/navbar';
 import Footer from '@/components/Footer';
@@ -20,16 +30,27 @@ type EmbedConfig = {
 
 const EmbedContext = createContext<EmbedContextType | undefined>(undefined);
 
-export function EmbedProvider({ children }: { children: ReactNode }) {
-  const navigate = useNavigate();
-  const { pathname } = useLocation();
-  const search = useSearch({ strict: false }) as Record<string, string | boolean>;
+/**
+ * Reports the URL's search params from inside its own Suspense boundary, so reading them
+ * doesn't push every statically built page into client-only rendering. Until it reports
+ * (just after hydration) the provider assumes a normal page; the inline script in the root
+ * layout has already hidden the site chrome for `?embed=true` before first paint.
+ */
+function SearchParamsSync({ onChange }: { onChange: (search: string) => void }) {
+  const searchParams = useSearchParams();
+  useEffect(() => onChange(searchParams.toString()), [searchParams, onChange]);
+  return null;
+}
 
-  // TanStack Router JSON-parses search values, so `?embed=true` arrives as the
-  // boolean `true` rather than the string 'true'. Accept both forms.
-  const isEmbed = search?.embed === 'true' || search?.embed === true;
-  const isPreview = search?.preview === 'true' || search?.preview === true;
-  const themeParam = (search?.theme ?? null) as 'light' | 'dark' | 'system' | null;
+export function EmbedProvider({ children }: { children: ReactNode }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const [search, setSearch] = useState('');
+  const searchParams = new URLSearchParams(search);
+
+  const isEmbed = searchParams.get('embed') === 'true';
+  const isPreview = searchParams.get('preview') === 'true';
+  const themeParam = searchParams.get('theme') as 'light' | 'dark' | 'system' | null;
   const [config, setConfig] = useState<EmbedConfig>({});
   const previousPathRef = useRef(pathname);
 
@@ -75,16 +96,16 @@ export function EmbedProvider({ children }: { children: ReactNode }) {
         const params = new URLSearchParams({ embed: 'true' });
         if (isPreview) params.set('preview', 'true');
         if (themeParam) params.set('theme', themeParam);
-        navigate({ to: `${payload.path}?${params.toString()}` });
+        router.push(`${payload.path}?${params.toString()}`);
       }
     };
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [isEmbed, navigate, isPreview, themeParam]);
+  }, [isEmbed, router, isPreview, themeParam]);
 
   useEffect(() => {
     if (isEmbed && pathname !== previousPathRef.current) {
-      const searchStr = new URLSearchParams(search as Record<string, string>).toString();
+      const searchStr = search;
       sendMessage('marketplace:navigation', {
         path: pathname,
         fullPath: searchStr ? `${pathname}?${searchStr}` : pathname,
@@ -96,6 +117,9 @@ export function EmbedProvider({ children }: { children: ReactNode }) {
 
   return (
     <EmbedContext.Provider value={{ isEmbed, isPreview, sendMessage, config, buildEmbedUrl }}>
+      <Suspense fallback={null}>
+        <SearchParamsSync onChange={setSearch} />
+      </Suspense>
       {children}
     </EmbedContext.Provider>
   );
@@ -107,20 +131,33 @@ export function useEmbed() {
   return ctx;
 }
 
+/**
+ * Site chrome around every page. The tree keeps the same shape whether or not the page is
+ * embedded, so `children` never remount when `isEmbed` settles after hydration.
+ * `data-site-chrome` is hidden by CSS under `html.embed` until then.
+ */
 export function EmbedLayoutWrapper({ children }: { children: ReactNode }) {
   const { isEmbed } = useEmbed();
-  if (isEmbed) return <main className="flex-1">{children}</main>;
   return (
     <>
-      <ScrollToTop />
+      {!isEmbed && <ScrollToTop />}
       <div className="flex min-h-screen flex-col">
-        <header className="sticky top-0 z-50">
-          <div className="mx-auto w-full max-w-7xl px-6 py-4 lg:px-12">
-            <Navbar />
-          </div>
-        </header>
+        {!isEmbed && (
+          <header
+            data-site-chrome
+            className="sticky top-0 z-50 border-b border-border bg-background/95 supports-[backdrop-filter]:bg-background/85 supports-[backdrop-filter]:backdrop-blur-lg"
+          >
+            <div className="mx-auto w-full max-w-7xl px-6 lg:px-12">
+              <Navbar />
+            </div>
+          </header>
+        )}
         <main className="flex-1">{children}</main>
-        <Footer />
+        {!isEmbed && (
+          <div data-site-chrome className="contents">
+            <Footer />
+          </div>
+        )}
       </div>
     </>
   );

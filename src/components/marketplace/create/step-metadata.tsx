@@ -1,3 +1,5 @@
+'use client';
+
 import { ArrowRight, Info } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -27,7 +29,7 @@ export function StepMetadata({ metadata, onChange, onNext, onBack }: StepMetadat
   return (
     <div className="space-y-8">
       <div className="space-y-2 text-center">
-        <h2 className="text-3xl font-bold tracking-tight">Addon Information</h2>
+        <h2 className="text-3xl font-bold">Addon Information</h2>
         <p className="text-muted-foreground">
           Provide details about your addon that will be displayed in the marketplace
         </p>
@@ -125,8 +127,8 @@ export function StepMetadata({ metadata, onChange, onNext, onBack }: StepMetadat
           </p>
         </div>
 
-        <div className="flex items-start gap-3 rounded-xl border border-border bg-muted/30 px-4 py-3">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+        <div className="flex items-start gap-3 rounded-md border border-border bg-muted/30 px-4 py-3">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-ink" />
           <p className="text-sm text-muted-foreground">
             Make sure your images are hosted on a reliable service like GitHub, Imgur, or your own
             website. The URLs must be publicly accessible.

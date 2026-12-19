@@ -32,7 +32,7 @@ export function BrandAssetCard({ title, description, isDark }: BrandAssetCardPro
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-background/60 backdrop-blur">
+    <div className="overflow-hidden rounded-md border border-border bg-background/60">
       <div
         className={`flex h-48 items-center justify-center p-8 ${
           isDark

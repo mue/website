@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { List } from 'lucide-react';
-import { Link } from '@tanstack/react-router';
+import Link from 'next/link';
 
 import { DocsToc } from '@/components/docs/toc';
 import {
@@ -28,7 +28,7 @@ export function DocsShell({ toc = [], breadcrumb, children, header }: DocsShellP
   const hasToc = toc.length > 0;
   return (
     <div className="space-y-10">
-      <div className="border-b pb-6">
+      <div>
         <div className="flex items-center justify-between gap-4">
           <Breadcrumb>
             <BreadcrumbList>
@@ -37,7 +37,7 @@ export function DocsShell({ toc = [], breadcrumb, children, header }: DocsShellP
                   {item.href && index !== breadcrumb.length - 1 ? (
                     <>
                       <BreadcrumbLink asChild>
-                        <Link to={item.href as any}>{item.label}</Link>
+                        <Link href={item.href as any}>{item.label}</Link>
                       </BreadcrumbLink>
                       <BreadcrumbSeparator />
                     </>

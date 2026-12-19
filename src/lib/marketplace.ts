@@ -37,6 +37,8 @@ export type MarketplaceItemSummary = {
   created_at?: string;
   views?: number;
   downloads?: number;
+  item_count?: number;
+  api_enabled?: boolean;
 };
 
 export type MarketplaceCollectionDetail = MarketplaceCollection & {
@@ -119,6 +121,28 @@ export function formatCollectionName(name: string): string {
     .join(' ');
 }
 
+/** What a pack holds, counted: "24 photos", "12 quotes"; live API packs have no fixed count. */
+export function describePackContents(item: {
+  type: string;
+  item_count?: number;
+  api_enabled?: boolean;
+}): string {
+  if (item.api_enabled) return 'Live feed';
+  const n = item.item_count ?? 0;
+  if (item.type === 'photo_packs' || item.type === 'photos') return `${n} ${n === 1 ? 'photo' : 'photos'}`;
+  if (item.type === 'quote_packs' || item.type === 'quotes') return `${n} ${n === 1 ? 'quote' : 'quotes'}`;
+  // the API reports 0 for presets, so a count only shows when there is one
+  return n > 0 ? `${n} ${n === 1 ? 'setting' : 'settings'}` : '';
+}
+
+/** Singular type label for one row: "Photo pack", "Quote pack", "Preset". */
+export function getMarketplaceTypeNoun(type: string): string {
+  if (type === 'photo_packs' || type === 'photos') return 'Photo pack';
+  if (type === 'quote_packs' || type === 'quotes') return 'Quote pack';
+  if (type === 'preset_settings' || type === 'settings') return 'Preset';
+  return getMarketplaceTypeLabel(type);
+}
+
 // Map API types to URL categories
 export function getItemCategory(type: string): 'packs' | 'presets' {
   if (type === 'preset_settings') return 'presets';
@@ -127,24 +151,11 @@ export function getItemCategory(type: string): 'packs' | 'presets' {
 }
 
 // reverse map
-export function getCategoryTypes(category: string): string[] {
-  if (category === 'presets') return ['preset_settings'];
-  if (category === 'packs') return ['photo_packs', 'quote_packs'];
-
-  return [];
-}
 
 export function getInitials(name: string): string {
   const words = name.trim().split(/\s+/);
   if (words.length === 1) return words[0][0].toUpperCase();
   return (words[0][0] + words[1][0]).toUpperCase();
-}
-
-export function getCategoryLabel(category: string): string {
-  if (category === 'presets') return 'Presets';
-  if (category === 'packs') return 'Packs';
-
-  return category;
 }
 
 // singular -> plural
@@ -193,30 +204,17 @@ export async function getMarketplaceItems(
   return payload.data;
 }
 
-export async function getTrendingItems(
-  limit: number = 100,
-  category?: string,
-): Promise<MarketplaceItemSummary[]> {
-  const params = new URLSearchParams();
-  params.set('limit', limit.toString());
-
-  if (category) {
-    params.set('category', category);
-  }
-
-  const payload = await fetchMarketplace<MarketplaceResponse<MarketplaceItemSummary[]>>(
-    `trending?${params.toString()}`,
-  );
-
-  return payload.data;
-}
-
 export async function getMarketplaceItem(
   _category: 'packs' | 'presets',
   id: string,
 ): Promise<MarketplaceItemDetail> {
-  const payload = await fetchMarketplace<MarketplaceResponse<MarketplaceItemDetail>>(`item/${id}`);
-  return payload.data;
+  const payload = await fetchMarketplace<
+    MarketplaceResponse<MarketplaceItemDetail & { canonical_path?: string }>
+  >(`item/${id}`);
+  const item = payload.data;
+  // the API leaves `type` out on some items; canonical_path ("quote_packs/name") still carries it
+  item.type ??= item.canonical_path?.split('/')[0];
+  return item;
 }
 
 export async function getMarketplaceCollection(name: string): Promise<MarketplaceCollectionDetail> {

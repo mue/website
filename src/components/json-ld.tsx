@@ -98,42 +98,6 @@ export const SoftwareApplicationJsonLd: FC<SoftwareApplicationJsonLdProps> = ({
   return <JsonLd data={data} />;
 };
 
-type WebPageJsonLdProps = {
-  title: string;
-  description: string;
-  url: string;
-  datePublished?: string;
-  dateModified?: string;
-};
-
-export const WebPageJsonLd: FC<WebPageJsonLdProps> = ({
-  title,
-  description,
-  url,
-  datePublished,
-  dateModified,
-}) => {
-  const data = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: title,
-    description,
-    url,
-    ...(datePublished && { datePublished }),
-    ...(dateModified && { dateModified }),
-    publisher: {
-      '@type': 'Organization',
-      name: 'Mue',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://muetab.com/og-image.png',
-      },
-    },
-  };
-
-  return <JsonLd data={data} />;
-};
-
 type ArticleJsonLdProps = {
   headline: string;
   description?: string;
@@ -256,65 +220,6 @@ export const ProductJsonLd: FC<ProductJsonLdProps> = ({
       price: '0',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
-    },
-  };
-
-  return <JsonLd data={data} />;
-};
-
-type FAQItem = {
-  question: string;
-  answer: string;
-};
-
-type FAQPageJsonLdProps = {
-  faqs: FAQItem[];
-};
-
-export const FAQPageJsonLd: FC<FAQPageJsonLdProps> = ({ faqs }) => {
-  const data = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  };
-
-  return <JsonLd data={data} />;
-};
-
-type CollectionPageJsonLdProps = {
-  name: string;
-  description?: string;
-  url: string;
-  numberOfItems?: number;
-};
-
-export const CollectionPageJsonLd: FC<CollectionPageJsonLdProps> = ({
-  name,
-  description,
-  url,
-  numberOfItems,
-}) => {
-  const data = {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name,
-    ...(description && { description }),
-    url,
-    ...(numberOfItems && { numberOfItems }),
-    publisher: {
-      '@type': 'Organization',
-      name: 'Mue',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://muetab.com/og-image.png',
-      },
     },
   };
 

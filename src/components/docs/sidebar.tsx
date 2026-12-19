@@ -1,4 +1,7 @@
-import { Link, useLocation } from '@tanstack/react-router';
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 import type { DocTreeNode } from '@/lib/docs';
 import { cn } from '@/lib/utils';
@@ -9,7 +12,7 @@ type DocsSidebarProps = {
 };
 
 export function DocsSidebar({ tree }: DocsSidebarProps) {
-  const { pathname } = useLocation();
+  const pathname = usePathname();
 
   return (
     <nav className="space-y-4 text-sm">
@@ -47,11 +50,11 @@ function SidebarSection({
       )}
     >
       <Link
-        to={node.href as any}
+        href={node.href as any}
         data-active={isActive ? 'true' : 'false'}
         className={cn(
           'flex items-center justify-between rounded-md px-3 py-1.5 transition-all',
-          isActive && '!text-primary font-semibold',
+          isActive && '!text-brand-ink font-semibold',
           !isActive && isAncestor
             ? 'bg-muted/70 text-foreground font-medium'
             : 'text-muted-foreground hover:text-foreground hover:bg-muted/50',
@@ -69,7 +72,7 @@ function SidebarSection({
               isActive
                 ? 'bg-primary-foreground/20 text-primary-foreground'
                 : isAncestor
-                  ? 'bg-primary/15 text-primary font-semibold'
+                  ? 'bg-primary/15 text-brand-ink font-semibold'
                   : 'bg-secondary text-secondary-foreground',
             )}
           >

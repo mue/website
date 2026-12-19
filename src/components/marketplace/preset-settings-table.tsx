@@ -4,16 +4,7 @@ import { useState } from 'react';
 
 import { ChevronDown, ChevronUp } from 'lucide-react';
 
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
 
 type PresetSettingsTableProps = {
   settings: [string, unknown][];
@@ -37,48 +28,33 @@ export function PresetSettingsTable({ settings }: PresetSettingsTableProps) {
   };
 
   return (
-    <div className="space-y-4">
-      <div className="w-full overflow-hidden rounded-lg border">
-        <Table>
-          <TableHeader>
-            <TableRow className="bg-muted/50">
-              <TableHead className="font-bold text-foreground">Setting</TableHead>
-              <TableHead className="font-bold text-foreground">Value</TableHead>
-              <TableHead className="font-bold text-foreground w-24">Type</TableHead>
-            </TableRow>
-          </TableHeader>
-
-          <TableBody>
-            {displayedSettings.map(([key, value]) => (
-              <TableRow key={key}>
-                <TableCell className="align-top font-mono font-semibold text-primary max-w-[200px] break-words">
-                  {key}
-                </TableCell>
-                <TableCell className="align-top break-words font-mono text-sm max-w-[400px]">
-                  {renderValue(value)}
-                </TableCell>
-                <TableCell className="align-top text-muted-foreground">
-                  <Badge variant="outline" className="capitalize">
-                    {typeof value}
-                  </Badge>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+    <div className="space-y-6">
+      <dl className="border-t border-border">
+        {displayedSettings.map(([key, value]) => (
+          <div
+            key={key}
+            className="grid gap-x-6 gap-y-1 border-b border-border py-3 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)_5rem]"
+          >
+            <dt className="font-mono text-sm font-semibold break-words text-foreground">{key}</dt>
+            <dd className="font-mono text-sm break-words text-muted-foreground">
+              {renderValue(value)}
+            </dd>
+            <dd className="plate-caption capitalize sm:text-right">{typeof value}</dd>
+          </div>
+        ))}
+      </dl>
 
       {hasMore && (
         <div className="flex justify-center">
-          <Button variant="outline" onClick={() => setShowAll(!showAll)}>
+          <Button variant="outline" onClick={() => setShowAll(!showAll)} className="h-11 rounded-lg px-6">
             {showAll ? (
               <>
-                <ChevronUp className="h-4 w-4 mr-2" />
+                <ChevronUp className="mr-2 h-4 w-4" />
                 Show Less
               </>
             ) : (
               <>
-                <ChevronDown className="h-4 w-4 mr-2" />
+                <ChevronDown className="mr-2 h-4 w-4" />
                 Show All ({settings.length - INITIAL_DISPLAY_COUNT} more)
               </>
             )}

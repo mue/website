@@ -1,13 +1,5 @@
-import { Link } from '@tanstack/react-router';
-
-import {
-  Breadcrumb,
-  BreadcrumbList,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 
 import { getMarketplaceTypeLabel, normalizeTypeForFilter } from '@/lib/marketplace';
 
@@ -39,92 +31,87 @@ type BreadcrumbProps =
       type: 'create';
     };
 
+type Crumb = { label: string; href?: string };
+
+function crumbsFor(props: BreadcrumbProps): Crumb[] {
+  const root: Crumb = { label: 'Marketplace', href: '/marketplace' };
+
+  switch (props.type) {
+    case 'collections':
+      return [root, { label: 'Collections' }];
+    case 'collection':
+      return [
+        root,
+        { label: 'Collections', href: '/marketplace/collections' },
+        { label: props.collectionName },
+      ];
+    case 'item':
+      return [
+        root,
+        {
+          label: getMarketplaceTypeLabel(props.itemType),
+          href: `/marketplace?type=${normalizeTypeForFilter(props.itemType)}`,
+        },
+        { label: props.itemName },
+      ];
+    case 'authors':
+      return [root, { label: 'Authors' }];
+    case 'author':
+      return [root, { label: 'Authors', href: '/marketplace/authors' }, { label: props.authorName }];
+    case 'category':
+      return [root, { label: getMarketplaceTypeLabel(props.categoryType) }];
+    case 'create':
+      return [root, { label: 'Create Item' }];
+  }
+}
+
+/**
+ * A back button to the page above, then the trail. Phones keep only the back step,
+ * labelled with where it goes.
+ */
 export function MarketplaceBreadcrumb(props: BreadcrumbProps) {
+  const crumbs = crumbsFor(props);
+  const parent = [...crumbs].reverse().find((c, i) => i > 0 && c.href) ?? crumbs[0];
+
   return (
-    <Breadcrumb>
-      <BreadcrumbList>
-        <BreadcrumbItem>
-          <BreadcrumbLink asChild>
-            <Link to={'/marketplace' as any}>Marketplace</Link>
-          </BreadcrumbLink>
-        </BreadcrumbItem>
+    <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-3 text-sm">
+      <Link
+        href={parent.href as any}
+        aria-label={`Back to ${parent.label}`}
+        className="group flex shrink-0 items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
+      >
+        <span className="grid h-8 w-8 place-items-center rounded-full ring-1 ring-border transition-colors group-hover:bg-muted group-hover:ring-foreground/25">
+          <ArrowLeft className="h-4 w-4" />
+        </span>
+        <span className="font-medium sm:hidden">{parent.label}</span>
+      </Link>
 
-        <BreadcrumbSeparator />
-
-        {props.type === 'collections' && (
-          <BreadcrumbItem>
-            <BreadcrumbPage>Collections</BreadcrumbPage>
-          </BreadcrumbItem>
-        )}
-
-        {props.type === 'collection' && (
-          <>
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link to={'/marketplace/collections' as any}>Collections</Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-
-            <BreadcrumbSeparator />
-
-            <BreadcrumbItem>
-              <BreadcrumbPage>{props.collectionName}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </>
-        )}
-
-        {props.type === 'item' && (
-          <>
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link to={`/marketplace?type=${normalizeTypeForFilter(props.itemType)}` as any}>
-                  {getMarketplaceTypeLabel(props.itemType)}
+      <ol className="hidden min-w-0 items-center gap-2 sm:flex">
+        {crumbs.map((crumb, i) => {
+          const last = i === crumbs.length - 1;
+          return (
+            <li key={`${crumb.label}-${i}`} className="flex min-w-0 items-center gap-2">
+              {i > 0 && (
+                <span aria-hidden className="text-muted-foreground/40">
+                  /
+                </span>
+              )}
+              {crumb.href && !last ? (
+                <Link
+                  href={crumb.href as any}
+                  className="shrink-0 text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {crumb.label}
                 </Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-
-            <BreadcrumbSeparator />
-
-            <BreadcrumbItem>
-              <BreadcrumbPage>{props.itemName}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </>
-        )}
-
-        {props.type === 'authors' && (
-          <BreadcrumbItem>
-            <BreadcrumbPage>Authors</BreadcrumbPage>
-          </BreadcrumbItem>
-        )}
-
-        {props.type === 'author' && (
-          <>
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link to={'/marketplace/authors' as any}>Authors</Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-
-            <BreadcrumbSeparator />
-
-            <BreadcrumbItem>
-              <BreadcrumbPage>{props.authorName}</BreadcrumbPage>
-            </BreadcrumbItem>
-          </>
-        )}
-
-        {props.type === 'category' && (
-          <BreadcrumbItem>
-            <BreadcrumbPage>{getMarketplaceTypeLabel(props.categoryType)}</BreadcrumbPage>
-          </BreadcrumbItem>
-        )}
-
-        {props.type === 'create' && (
-          <BreadcrumbItem>
-            <BreadcrumbPage>Create Item</BreadcrumbPage>
-          </BreadcrumbItem>
-        )}
-      </BreadcrumbList>
-    </Breadcrumb>
+              ) : (
+                <span aria-current="page" className="truncate font-medium text-foreground">
+                  {crumb.label}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }

@@ -1,71 +1,48 @@
-import { ArrowRight } from 'lucide-react';
-import type { IconType } from 'react-icons';
-
-import { Button } from '@/components/ui/button';
+import { ArrowUpRight } from 'lucide-react';
+import type { BrandIcon } from '@/components/brand-icons';
 
 type BrowserCardProps = {
   name: string;
-  icon: IconType;
-  description: string;
+  icon: BrandIcon;
+  store: string;
   url: string;
   version: string;
-  gradient: string;
   isDetected?: boolean;
 };
 
+/** One store in the browser list; the whole row links to the store. */
 export function BrowserCard({
   name,
   icon: Icon,
-  description,
+  store,
   url,
   version,
-  gradient,
   isDetected = false,
 }: BrowserCardProps) {
   return (
-    <div
-      className={`group relative overflow-hidden rounded-3xl border p-8 text-left backdrop-blur transition-all duration-300 ${
-        isDetected
-          ? 'border-[#FF5C25]/60 bg-background shadow-[0_25px_90px_-35px_rgba(255,92,37,0.4)] ring-2 ring-[#FF5C25]/30'
-          : 'border-border bg-background shadow-sm hover:border-[#FF5C25]/40 hover:shadow-[0_20px_60px_-20px_rgba(255,92,37,0.2)] dark:border-white/10 dark:shadow-none dark:hover:shadow-[0_25px_90px_-35px_rgba(12,12,40,0.95)]'
-      }`}
-    >
-      <div
-        className={`absolute inset-x-0 -top-24 h-48 bg-gradient-to-b ${gradient} opacity-[0.06] blur-3xl transition-opacity duration-300 group-hover:opacity-[0.12] dark:opacity-[0.08] dark:group-hover:opacity-[0.14]`}
-      />
-
-      <div className="relative">
-        <div className="flex items-center justify-between">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-border bg-muted/50 dark:border-white/10 dark:bg-gradient-to-br dark:from-white/10 dark:to-white/5">
-            <Icon className="h-8 w-8 text-foreground" />
-          </div>
-          {isDetected && (
-            <span className="rounded-full border border-[#FF5C25]/40 bg-[#FF5C25]/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#FF5C25]">
-              Your Browser
-            </span>
-          )}
-        </div>
-
-        <h3 className="mt-6 text-2xl font-semibold tracking-tight text-foreground">{name}</h3>
-
-        <p className="mt-3 text-sm text-muted-foreground">{description}</p>
-
-        <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1 text-xs text-muted-foreground dark:border-white/10 dark:bg-white/5">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          {version}
-        </div>
-
-        <Button
-          size="lg"
-          className="mt-8 w-full shadow-[0_20px_50px_-25px_var(--tw-shadow-color)] shadow-primary/40"
-          asChild
-        >
-          <a href={url} target="_blank" rel="noreferrer">
-            Add to {name}
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </a>
-        </Button>
-      </div>
-    </div>
+    <li className="bg-card">
+      <a
+        href={url}
+        target="_blank"
+        rel="noreferrer"
+        className="group flex items-center gap-4 px-6 py-5 transition-colors hover:bg-secondary"
+      >
+        <Icon className="h-6 w-6 shrink-0" aria-hidden="true" />
+        <span className="min-w-0">
+          <span className="flex items-center gap-2 font-semibold">
+            {name}
+            {isDetected && (
+              <span className="rounded-full bg-brand/15 px-2 py-0.5 text-xs font-semibold text-brand-ink">
+                Your browser
+              </span>
+            )}
+          </span>
+          <span className="block text-sm text-muted-foreground">
+            {store} · <span className="tabular">{version}</span>
+          </span>
+        </span>
+        <ArrowUpRight className="ml-auto h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      </a>
+    </li>
   );
 }

@@ -1,8 +1,9 @@
+'use client';
+
 import { useState, useEffect, useCallback, useRef } from 'react';
 
 import { LayoutGrid, Layers, X, ChevronLeft, ChevronRight, Camera, MapPin } from 'lucide-react';
 
-import { Button } from '@/components/ui/button';
 import {
   Carousel,
   CarouselContent,
@@ -11,6 +12,7 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 
+import { Tooltip, TooltipProvider } from '@/components/ui/tooltip';
 import { useEmbed } from '@/lib/embed-context';
 
 type Photo = {
@@ -26,7 +28,7 @@ type PhotoGalleryProps = {
 
 export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
   const { isEmbed, sendMessage } = useEmbed();
-  const [viewMode, setViewMode] = useState<'carousel' | 'grid'>('carousel');
+  const [viewMode, setViewMode] = useState<'carousel' | 'grid'>('grid');
 
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxVisible, setLightboxVisible] = useState(false);
@@ -142,28 +144,40 @@ export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
   }, [lightboxOpen, lightboxIndex, photos.length, nextImage, prevImage]);
 
   return (
-    <div className="space-y-4">
-      <div className="flex justify-end">
-        <div className="inline-flex rounded-lg border border-border bg-background p-1">
-          <Button
-            variant={viewMode === 'carousel' ? 'secondary' : 'ghost'}
-            size="sm"
-            onClick={() => setViewMode('carousel')}
-            className="gap-2"
-          >
-            <Layers className="h-4 w-4" />
-            <span className="hidden sm:inline">Carousel</span>
-          </Button>
-
-          <Button
-            variant={viewMode === 'grid' ? 'secondary' : 'ghost'}
-            size="sm"
-            onClick={() => setViewMode('grid')}
-            className="gap-2"
-          >
-            <LayoutGrid className="h-4 w-4" />
-            <span className="hidden sm:inline">Grid</span>
-          </Button>
+    <div>
+      {/* heading, count and view switch share one line */}
+      <div className="mb-6 flex items-center justify-between gap-4 border-b border-border pb-4">
+        <h2 className="text-2xl font-bold text-foreground">Photos</h2>
+        <div className="flex items-center gap-3">
+          <span className="plate-caption tabular">
+            {photos.length} {photos.length === 1 ? 'photo' : 'photos'}
+          </span>
+          <TooltipProvider delayDuration={300}>
+            <div role="group" aria-label="Photo view" className="flex rounded-lg bg-muted p-0.5">
+              {(
+                [
+                  ['grid', LayoutGrid, 'Grid'],
+                  ['carousel', Layers, 'Carousel'],
+                ] as const
+              ).map(([mode, Icon, label]) => (
+                <Tooltip key={mode} content={`${label} view`}>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode(mode)}
+                    aria-pressed={viewMode === mode}
+                    aria-label={`${label} view`}
+                    className={`grid h-8 w-8 place-items-center rounded-md transition-colors ${
+                      viewMode === mode
+                        ? 'bg-background text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.2)]'
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </button>
+                </Tooltip>
+              ))}
+            </div>
+          </TooltipProvider>
         </div>
       </div>
 
@@ -185,7 +199,7 @@ export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
                   <div className="space-y-4">
                     <button
                       onClick={() => openLightbox(index)}
-                      className="relative h-64 w-full max-w-4xl overflow-hidden rounded-xl border border-border/60 shadow-md md:h-96 mx-auto cursor-zoom-in hover:opacity-90 transition"
+                      className="relative mx-auto h-64 w-full max-w-4xl cursor-zoom-in overflow-hidden rounded-xl bg-muted transition hover:opacity-90 md:h-96"
                     >
                       <img
                         src={photoUrl}
@@ -216,8 +230,8 @@ export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
 
           {photos.length > 1 && (
             <>
-              <CarouselPrevious className="left-2 bg-background/80 backdrop-blur-sm border-border/60 hover:bg-background" />
-              <CarouselNext className="right-2 bg-background/80 backdrop-blur-sm border-border/60 hover:bg-background" />
+              <CarouselPrevious className="left-2 bg-background/80 border-border/60 hover:bg-background" />
+              <CarouselNext className="right-2 bg-background/80 border-border/60 hover:bg-background" />
             </>
           )}
         </Carousel>
@@ -231,26 +245,28 @@ export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
               <button
                 key={`${photoUrl}-${index}`}
                 onClick={() => openLightbox(index)}
-                className="group relative aspect-square overflow-hidden rounded-xl border border-border/60 shadow-sm transition hover:shadow-md cursor-zoom-in"
+                className="group relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-xl bg-muted"
               >
                 <img
                   src={photoUrl}
                   alt={photo.location ?? photo.photographer ?? itemName}
-                  className="absolute inset-0 w-full h-full object-cover transition group-hover:scale-105"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                 />
 
                 {(photo.photographer || photo.location) && (
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0 opacity-0 transition group-hover:opacity-100">
-                    <div className="absolute bottom-0 left-0 right-0 p-3 text-white">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/0 opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <div className="absolute bottom-0 left-0 right-0 space-y-1 p-3 text-left text-white">
                       {photo.photographer && (
-                        <p className="text-xs font-medium truncate flex items-center gap-1.5">
-                          <Camera className="h-3 w-3 flex-shrink-0" /> {photo.photographer}
+                        <p className="flex gap-1.5 text-xs leading-snug font-medium">
+                          <Camera className="mt-px h-3 w-3 flex-shrink-0" />
+                          <span className="line-clamp-2 break-words">{photo.photographer}</span>
                         </p>
                       )}
 
                       {photo.location && (
-                        <p className="text-xs truncate flex items-center gap-1.5">
-                          <MapPin className="h-3 w-3 flex-shrink-0" /> {photo.location}
+                        <p className="flex gap-1.5 text-xs leading-snug">
+                          <MapPin className="mt-px h-3 w-3 flex-shrink-0" />
+                          <span className="line-clamp-3 break-words">{photo.location}</span>
                         </p>
                       )}
                     </div>
@@ -322,13 +338,13 @@ export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
           {(currentPhoto?.photographer || currentPhoto?.location) && (
             <div className="absolute bottom-14 sm:bottom-16 left-1/2 -translate-x-1/2 max-w-[90vw] rounded-lg bg-black/70 px-3 py-2 sm:px-4 text-white text-center">
               {currentPhoto.photographer && (
-                <p className="text-xs sm:text-sm font-medium truncate flex items-center justify-center gap-1.5">
+                <p className="text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5">
                   <Camera className="h-3.5 w-3.5 flex-shrink-0" /> {currentPhoto.photographer}
                 </p>
               )}
 
               {currentPhoto.location && (
-                <p className="text-xs sm:text-sm truncate flex items-center justify-center gap-1.5">
+                <p className="text-xs sm:text-sm flex items-center justify-center gap-1.5 text-balance">
                   <MapPin className="h-3.5 w-3.5 flex-shrink-0" /> {currentPhoto.location}
                 </p>
               )}

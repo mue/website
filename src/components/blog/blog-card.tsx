@@ -1,15 +1,15 @@
-import { Link } from '@tanstack/react-router';
+import Link from 'next/link';
 
-import { Calendar, User, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
-import { BlogImage } from '@/components/blog/blog-image';
-import { Badge } from '@/components/ui/badge';
+import { BlogCover } from '@/components/blog/blog-cover';
 
 import { cn, formatDate } from '@/lib/utils';
 
 export interface BlogCardPostLike {
   slug: string;
   excerpt?: string;
+  readingTime?: string;
   frontmatter: {
     title: string;
     date: string;
@@ -26,90 +26,135 @@ interface BlogCardProps {
   className?: string;
 }
 
+const coverMotion =
+  'transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] group-focus-within:scale-[1.03]';
+
+/** Grid entry: the cover leads, the headline and a two-line excerpt follow, meta closes. */
 export function BlogCard({ post, sizes, className }: BlogCardProps) {
   const { frontmatter } = post;
+
   return (
     <article
       itemScope
       itemType="https://schema.org/Article"
-      className={cn(
-        'group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-card/70 shadow-[0_18px_60px_-45px_rgba(12,14,40,0.65)] backdrop-blur transition-all focus-within:-translate-y-1 hover:-translate-y-1 hover:border-[#FF5C25]/50 focus-within:border-[#FF5C25]/50 hover:shadow-[0_35px_90px_-45px_rgba(12,12,40,0.9)] focus-within:shadow-[0_35px_90px_-45px_rgba(12,12,40,0.9)]',
-        className,
-      )}
+      className={cn('group relative flex flex-col', className)}
     >
-      <Link
-        to={`/blog/${post.slug}`}
-        aria-label={`Read post: ${frontmatter.title}`}
-        className="absolute inset-0 z-10"
-        tabIndex={0}
+      <BlogCover
+        title={frontmatter.title}
+        image={frontmatter.image}
+        placeholder={frontmatter.imagePlaceholder}
+        sizes={sizes || '(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw'}
+        className="aspect-[16/10]"
+        imageClassName={coverMotion}
       />
-      {frontmatter.image && (
-        <div className="relative aspect-[16/9] overflow-hidden">
-          <BlogImage
-            src={frontmatter.image}
-            alt={frontmatter.title}
-            fill
-            className="object-cover transition duration-300 group-hover:scale-105 group-focus-within:scale-105"
-            sizes={sizes || '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw'}
-            blurDataURL={frontmatter.imagePlaceholder}
-            placeholder={frontmatter.imagePlaceholder ? 'blur' : 'empty'}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/40" />
-        </div>
-      )}
 
-      <div className="pointer-events-none flex flex-1 flex-col p-6">
-        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-          <span className="flex items-center gap-1.5">
-            <Calendar className="h-3.5 w-3.5" />
-            <time itemProp="datePublished" dateTime={frontmatter.date}>
-              {formatDate(frontmatter.date)}
-            </time>
-          </span>
-          {frontmatter.author && (
-            <>
-              <span className="text-muted-foreground/50">&bull;</span>
-              <span className="flex items-center gap-1.5">
-                <User className="h-3.5 w-3.5" />
-                <span itemProp="author" itemScope itemType="https://schema.org/Person">
-                  <span itemProp="name">{frontmatter.author}</span>
-                </span>
-              </span>
-            </>
-          )}
-        </div>
-
-        <h2
-          className="mb-3 text-xl font-semibold tracking-tight text-foreground transition group-hover:text-primary group-focus-within:text-primary"
-          itemProp="headline"
+      <h2
+        className="mt-5 text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-brand-ink"
+        itemProp="headline"
+      >
+        <Link
+          href={`/blog/${post.slug}`}
+          className="outline-none after:absolute after:inset-0 after:rounded-md focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring"
         >
           {frontmatter.title}
+        </Link>
+      </h2>
+
+      {post.excerpt && (
+        <p
+          className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground"
+          itemProp="description"
+        >
+          {post.excerpt}
+        </p>
+      )}
+
+      <PostMeta post={post} className="mt-4" />
+    </article>
+  );
+}
+
+/** The newest post, set large: cover on one side, the story on the other. */
+export function BlogLeadCard({ post }: { post: BlogCardPostLike }) {
+  const { frontmatter } = post;
+
+  return (
+    <article
+      itemScope
+      itemType="https://schema.org/Article"
+      className="group relative grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
+    >
+      <BlogCover
+        title={frontmatter.title}
+        image={frontmatter.image}
+        placeholder={frontmatter.imagePlaceholder}
+        priority
+        sizes="(min-width: 1024px) 680px, 100vw"
+        className="aspect-[16/10] lg:col-span-7"
+        imageClassName={cn('animate-cover-settle', coverMotion)}
+      />
+
+      <div className="lg:col-span-5">
+        <PostMeta post={post} />
+
+        <h2
+          className="font-display mt-4 text-[2.25rem] text-foreground transition-colors group-hover:text-brand-ink sm:text-5xl"
+          itemProp="headline"
+        >
+          <Link
+            href={`/blog/${post.slug}`}
+            className="outline-none after:absolute after:inset-0 after:rounded-md focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-ring"
+          >
+            {frontmatter.title}
+          </Link>
         </h2>
 
         {post.excerpt && (
-          <p className="mb-4 line-clamp-3 text-sm text-muted-foreground" itemProp="description">
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground" itemProp="description">
             {post.excerpt}
           </p>
         )}
 
-        <div className="mt-auto flex items-center justify-between pt-2">
-          {frontmatter.tags && frontmatter.tags.length > 0 ? (
-            <div className="flex flex-wrap gap-2" itemProp="keywords">
-              {frontmatter.tags.slice(0, 3).map((tag) => (
-                <Badge key={tag} variant="secondary" className="rounded-full text-xs">
-                  {tag}
-                </Badge>
-              ))}
-            </div>
+        <div className="mt-8 flex items-center justify-between gap-4 text-sm">
+          {frontmatter.author ? (
+            <span
+              className="font-medium text-foreground"
+              itemProp="author"
+              itemScope
+              itemType="https://schema.org/Person"
+            >
+              By <span itemProp="name">{frontmatter.author}</span>
+            </span>
           ) : (
             <span />
           )}
-          <ArrowRight
-            className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary group-focus-within:text-primary"
-            aria-hidden
-          />
+          <span className="flex items-center gap-1.5 font-medium text-brand-ink">
+            Read the post
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+              aria-hidden
+            />
+          </span>
         </div>
       </div>
     </article>
+  );
+}
+
+function PostMeta({ post, className }: { post: BlogCardPostLike; className?: string }) {
+  return (
+    <p className={cn('plate-caption flex flex-wrap items-center gap-x-2 tabular', className)}>
+      <time itemProp="datePublished" dateTime={post.frontmatter.date}>
+        {formatDate(post.frontmatter.date)}
+      </time>
+      {post.readingTime && (
+        <>
+          <span aria-hidden className="text-muted-foreground/50">
+            &middot;
+          </span>
+          <span>{post.readingTime}</span>
+        </>
+      )}
+    </p>
   );
 }

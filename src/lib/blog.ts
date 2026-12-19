@@ -1,18 +1,8 @@
-import { remark } from 'remark';
-import remarkGfm from 'remark-gfm';
-import remarkRehype from 'remark-rehype';
-import rehypeSlug from 'rehype-slug';
-import rehypeAutolinkHeadings from 'rehype-autolink-headings';
-import rehypeRaw from 'rehype-raw';
-import rehypeStringify from 'rehype-stringify';
+import { type ContentEntry, contentFiles } from '@/lib/content.generated';
 
-import { parseFrontmatter } from '@/lib/frontmatter';
-
-const blogFiles = import.meta.glob('/content/blog/*.md', {
-  eager: true,
-  query: '?raw',
-  import: 'default',
-}) as Record<string, string>;
+const blogFiles = Object.fromEntries(
+  Object.entries(contentFiles).filter(([path]) => path.startsWith('/content/blog/')),
+);
 
 export type BlogFrontmatter = {
   title: string;
@@ -42,34 +32,22 @@ export type BlogPostPreview = {
   wordCount?: number;
 };
 
-function createProcessor() {
-  return remark()
-    .use(remarkGfm)
-    .use(remarkRehype, { allowDangerousHtml: true })
-    .use(rehypeSlug)
-    .use(rehypeAutolinkHeadings, {
-      behavior: 'wrap',
-      properties: { className: ['no-underline'] },
-    })
-    .use(rehypeRaw)
-    .use(rehypeStringify, { allowDangerousHtml: true });
+/** Card and article fields shared by the list and the post page. */
+function summarise(entry: ContentEntry) {
+  const frontmatter = entry.data as BlogFrontmatter;
+  const excerpt =
+    frontmatter.description || entry.firstParagraph.replace(/[#*`]/g, '').trim().slice(0, 200);
+  const readingTime = `${Math.max(1, Math.round(entry.wordCount / 180))} min read`;
+  return { frontmatter, excerpt, wordCount: entry.wordCount, readingTime };
 }
 
-export async function getAllBlogPosts(): Promise<BlogPostPreview[]> {
-  const posts: BlogPostPreview[] = [];
+const slugOf = (filePath: string) => filePath.split('/').pop()!.replace(/\.(mdx|md)$/i, '');
 
-  for (const [filePath, raw] of Object.entries(blogFiles)) {
-    const fileName = filePath.split('/').pop()!;
-    const { data, content } = parseFrontmatter<BlogFrontmatter>(raw);
-    const frontmatter = data;
-    const slug = fileName.replace(/\.(mdx|md)$/i, '');
-    const excerpt =
-      frontmatter.description ||
-      content.split('\n\n')[0]?.replace(/[#*`]/g, '').trim().slice(0, 200);
-    const wordCount = content.split(/\s+/).filter(Boolean).length;
-    const readingTime = `${Math.max(1, Math.round(wordCount / 180))} min read`;
-    posts.push({ slug, frontmatter, excerpt, wordCount, readingTime });
-  }
+export async function getAllBlogPosts(): Promise<BlogPostPreview[]> {
+  const posts: BlogPostPreview[] = Object.entries(blogFiles).map(([filePath, entry]) => ({
+    slug: slugOf(filePath),
+    ...summarise(entry),
+  }));
 
   return posts.sort(
     (a, b) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime(),
@@ -82,21 +60,6 @@ export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> 
   );
   if (!entry) return null;
 
-  const [, raw] = entry;
-  const { content, data } = parseFrontmatter<BlogFrontmatter>(raw);
-  const frontmatter = data;
-  const html = await createProcessor().process(content);
-  const excerpt =
-    frontmatter.description || content.split('\n\n')[0]?.replace(/[#*`]/g, '').trim().slice(0, 200);
-  const wordCount = content.split(/\s+/).filter(Boolean).length;
-  const readingTime = `${Math.max(1, Math.round(wordCount / 180))} min read`;
-
-  return {
-    slug,
-    frontmatter,
-    content: html.toString(),
-    excerpt,
-    wordCount,
-    readingTime,
-  };
+  const { frontmatter, ...rest } = summarise(entry[1]);
+  return { slug, frontmatter, content: entry[1].html, ...rest };
 }

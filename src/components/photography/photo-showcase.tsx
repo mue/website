@@ -1,8 +1,8 @@
+'use client';
+
 import { useState, useEffect, useCallback } from 'react';
 
 import { Camera, MapPin, X, ChevronLeft, ChevronRight, Loader2, AlertCircle } from 'lucide-react';
-
-import { Button } from '@/components/ui/button';
 
 type PhotoData = {
   category: string;
@@ -111,7 +111,7 @@ export function PhotoShowcase() {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
         <div className="text-center">
-          <Loader2 className="mx-auto h-12 w-12 animate-spin text-primary" />
+          <Loader2 className="mx-auto h-8 w-8 animate-spin text-brand" />
           <p className="mt-4 text-sm text-muted-foreground">Loading beautiful photography...</p>
         </div>
       </div>
@@ -130,85 +130,64 @@ export function PhotoShowcase() {
   }
 
   return (
-    <div className="space-y-8">
-      {/* category filter */}
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        <Button
-          variant={selectedCategory === 'all' ? 'default' : 'outline'}
-          size="sm"
-          onClick={() => setSelectedCategory('all')}
+    <div className="space-y-10">
+      {/* category filter + counts */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+        <div
+          className="flex flex-wrap items-center gap-1.5"
+          role="group"
+          aria-label="Filter by category"
         >
-          All Categories
-        </Button>
-
-        {categories.slice(0, 8).map((category) => (
-          <Button
-            key={category}
-            variant={selectedCategory === category ? 'default' : 'outline'}
-            size="sm"
-            onClick={() => setSelectedCategory(category)}
-          >
-            {category}
-          </Button>
-        ))}
-      </div>
-
-      {/* stats */}
-      <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
-        <div className="flex items-center gap-2">
-          <Camera className="h-4 w-4 text-primary" />
-          <span>
-            <strong className="text-foreground">{photographers.length}+</strong> photographers
-          </span>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <MapPin className="h-4 w-4 text-primary" />
-          <span>
-            <strong className="text-foreground">{categories.length}</strong> categories
-          </span>
-        </div>
-      </div>
-
-      {/* photo grid */}
-      {filteredPhotos.length > 0 ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filteredPhotos.map((photo, index) => (
+          {['all', ...categories.slice(0, 8)].map((category) => (
             <button
-              key={`${photo.file}-${index}`}
-              onClick={() => openLightbox(index)}
-              className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-border/60 shadow-sm transition hover:shadow-lg cursor-zoom-in"
+              key={category}
+              type="button"
+              aria-pressed={selectedCategory === category}
+              onClick={() => setSelectedCategory(category)}
+              className={`h-8 cursor-pointer rounded-full border px-3.5 text-sm font-medium capitalize transition-colors ${
+                selectedCategory === category
+                  ? 'border-foreground bg-foreground text-background'
+                  : 'border-border text-foreground/75 hover:border-foreground/50 hover:text-foreground'
+              }`}
             >
-              <img
-                src={photo.file}
-                alt={photo.location || `Photo by ${photo.photographer}`}
-                className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105"
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
-                  <div className="flex items-start gap-2">
-                    <Camera className="mt-0.5 h-4 w-4 flex-shrink-0" />
-
-                    <div className="min-w-0 flex-1 text-left">
-                      <p className="truncate text-sm font-medium">{photo.photographer}</p>
-                      {photo.location && (
-                        <p className="mt-0.5 flex items-center gap-1 text-xs opacity-90">
-                          <MapPin className="h-3 w-3 flex-shrink-0" />
-                          <span className="truncate">{photo.location}</span>
-                        </p>
-                      )}
-
-                      <p className="mt-1 text-xs opacity-75">{photo.category}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              {category === 'all' ? 'All Categories' : category}
             </button>
           ))}
         </div>
+        <p className="plate-caption tabular">
+          {photographers.length}+ photographers · {categories.length} categories
+        </p>
+      </div>
+
+      {/* photo grid, captioned like plates */}
+      {filteredPhotos.length > 0 ? (
+        <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {filteredPhotos.map((photo, index) => (
+            <figure key={`${photo.file}-${index}`}>
+              <button
+                type="button"
+                onClick={() => openLightbox(index)}
+                aria-label={`Open photo by ${photo.photographer}${photo.location ? `, ${photo.location}` : ''}`}
+                className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-sm bg-muted"
+              >
+                <img
+                  src={photo.file}
+                  alt={photo.location || `Photo by ${photo.photographer}`}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                />
+              </button>
+              <figcaption className="mt-2.5 flex items-baseline justify-between gap-3">
+                <span className="truncate text-sm font-semibold">{photo.photographer}</span>
+                <span className="plate-caption truncate capitalize">
+                  {photo.location ?? photo.category}
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       ) : (
-        <div className="rounded-3xl border border-dashed border-border bg-card/50 p-16 text-center">
+        <div className="border-y border-border py-16 text-center">
           <Camera className="mx-auto h-12 w-12 text-muted-foreground/50" />
           <p className="mt-4 text-sm text-muted-foreground">
             No photos found in this category. Try selecting a different one.
@@ -270,7 +249,7 @@ export function PhotoShowcase() {
           </div>
 
           {/* details */}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 max-w-[90vw] rounded-lg bg-black/80 px-4 py-3 text-white backdrop-blur">
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 max-w-[90vw] rounded-lg bg-black/80 px-4 py-3 text-white">
             <div className="flex items-start gap-3">
               <Camera className="mt-0.5 h-5 w-5 flex-shrink-0" />
               <div className="min-w-0 flex-1">

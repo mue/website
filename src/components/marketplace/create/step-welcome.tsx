@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 
 import { Sparkles, FileText, Image, MessageSquareQuote, Settings, RefreshCw } from 'lucide-react';
@@ -48,29 +50,23 @@ export function StepWelcome({ onNext }: StepWelcomeProps) {
       icon: Image,
       name: 'Photo Packs',
       description: 'Curate beautiful background collections',
-      color: 'from-blue-500/10 to-cyan-500/10',
-      borderColor: 'border-blue-500/20',
     },
     {
       icon: MessageSquareQuote,
       name: 'Quote Packs',
       description: 'Share inspiring quotes and wisdom',
-      color: 'from-purple-500/10 to-pink-500/10',
-      borderColor: 'border-purple-500/20',
     },
     {
       icon: Settings,
       name: 'Preset Settings',
       description: 'Create custom configurations',
-      color: 'from-orange-500/10 to-red-500/10',
-      borderColor: 'border-orange-500/20',
     },
   ];
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-10 py-8">
       <div className="text-center">
-        <h1 className="text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+        <h1 className="font-display text-balance text-[2.5rem] text-foreground sm:text-[3.5rem]">
           Build a Marketplace Addon
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-pretty text-base text-muted-foreground">
@@ -79,17 +75,14 @@ export function StepWelcome({ onNext }: StepWelcomeProps) {
         </p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-x-6 gap-y-8 sm:grid-cols-3">
         {addonTypes.map((type) => (
-          <div
-            key={type.name}
-            className={`rounded-xl border ${type.borderColor} bg-gradient-to-br ${type.color} p-5`}
-          >
-            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-background/50">
-              <type.icon className="h-5 w-5 text-primary" />
-            </div>
-            <h3 className="font-medium text-foreground">{type.name}</h3>
-            <p className="mt-0.5 text-sm text-muted-foreground">{type.description}</p>
+          <div key={type.name} className="border-t border-border pt-4 text-left">
+            <h3 className="flex items-center gap-2.5 font-bold text-foreground">
+              <type.icon className="h-5 w-5 text-brand-ink" />
+              {type.name}
+            </h3>
+            <p className="mt-1.5 text-sm text-muted-foreground">{type.description}</p>
           </div>
         ))}
       </div>

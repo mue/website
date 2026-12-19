@@ -20,7 +20,7 @@ export function BrandColorCard({ name, hex, description }: BrandColorCardProps) 
   };
 
   return (
-    <div className="group relative overflow-hidden rounded-2xl border border-border bg-background/60 backdrop-blur transition hover:border-primary/40 hover:shadow-md">
+    <div className="group relative overflow-hidden rounded-md border border-border bg-background/60 transition hover:border-primary/40 hover:shadow-md">
       <div
         className="h-32 w-full transition group-hover:scale-105"
         style={{ backgroundColor: hex }}

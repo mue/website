@@ -76,12 +76,18 @@ export const showcaseItems: ShowcaseItem[] = [
   },
 ];
 
+/** Newest first, so the showcase opens on the latest setup. */
 export function getShowcaseItems(): ShowcaseItem[] {
-  return showcaseItems.sort(
-    (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
+  return [...showcaseItems].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
   );
 }
 
-export function getShowcaseItemById(id: string): ShowcaseItem | undefined {
-  return showcaseItems.find((item) => item.id === id);
+/** "February 2026": a fixed locale, so the server and the browser render the same text. */
+export function formatShowcaseDate(date: string): string {
+  return new Date(date).toLocaleDateString('en-GB', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
 }

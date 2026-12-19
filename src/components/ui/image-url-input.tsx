@@ -1,3 +1,5 @@
+'use client';
+
 import { Input } from '@/components/ui/input';
 import { useImageValidation } from '@/lib/hooks/use-image-validation';
 import { CheckCircle2, XCircle, Loader2, AlertCircle } from 'lucide-react';
