@@ -6,6 +6,6 @@
     "prefer-const": "error",
     "no-var": "error",
     "no-unused-vars": "warn",
-    "nextjs/no-img-element": "off"
+    "nextjs/no-img-element": "error"
   }
 }

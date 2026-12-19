@@ -1,0 +1,48 @@
+@reference '../../globals.css';
+
+@layer components {
+  .docs-prose h2,
+  .docs-prose h4 {
+    @apply transition-colors duration-150;
+  }
+
+  .docs-prose h2 {
+    @apply mt-14 mb-1 scroll-m-24 text-[1.75rem] font-bold leading-tight text-foreground;
+  }
+
+  .docs-prose h3 {
+    @apply mt-16 scroll-m-24 border-t border-border pt-4 text-sm font-bold uppercase text-foreground;
+    letter-spacing: 0.04em;
+  }
+
+  .docs-prose h4 {
+    @apply mt-10 scroll-m-24 text-lg font-semibold text-foreground;
+  }
+
+  .docs-prose h2 a,
+  .docs-prose h3 a,
+  .docs-prose h4 a {
+    @apply transition-colors duration-150;
+  }
+
+  .docs-prose h2 a::after,
+  .docs-prose h4 a::after {
+    content: ' #';
+    @apply text-brand-ink opacity-0 transition-opacity duration-150;
+  }
+
+  .docs-prose h2:hover a::after,
+  .docs-prose h4:hover a::after {
+    @apply opacity-100;
+  }
+
+  .docs-prose h5 {
+    @apply mt-6 mb-2 text-xs font-bold uppercase text-muted-foreground;
+    letter-spacing: 0.06em;
+  }
+
+  .docs-prose h5 + table,
+  .docs-prose h5 + pre {
+    @apply mt-2;
+  }
+}

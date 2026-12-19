@@ -1,0 +1,13 @@
+{
+  "name": "Mue",
+  "short_name": "Mue",
+  "description": "A fast, open and free-to-use browser extension that gives a new, fresh and customisable tab page to modern browsers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#ff5c25",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,87 @@
+@reference '../../globals.css';
+
+@layer components {
+  .docs-prose,
+  .blog-prose {
+    @apply max-w-none text-[1.0625rem] leading-[1.7] text-foreground;
+  }
+
+  .docs-prose > *:first-child,
+  .blog-prose > *:first-child {
+    @apply mt-0;
+  }
+
+  .docs-prose strong,
+  .docs-prose b,
+  .blog-prose strong,
+  .blog-prose b {
+    @apply font-semibold text-foreground;
+  }
+
+  .docs-prose p,
+  .blog-prose p {
+    @apply mt-5 text-foreground/80;
+  }
+
+  .docs-prose a,
+  .blog-prose a {
+    @apply font-medium text-brand-ink underline decoration-brand/40 underline-offset-4 transition-colors hover:decoration-brand;
+  }
+
+  .docs-prose ul,
+  .blog-prose ul {
+    @apply mt-5 space-y-2 pl-6 marker:text-brand;
+    list-style-type: disc;
+  }
+
+  .docs-prose ol,
+  .blog-prose ol {
+    @apply mt-5 space-y-2 pl-6 marker:font-semibold marker:text-brand-ink;
+    list-style-type: decimal;
+  }
+
+  .docs-prose li,
+  .blog-prose li {
+    @apply text-foreground/80;
+  }
+
+  .docs-prose blockquote,
+  .blog-prose blockquote {
+    @apply my-10 rounded-xl bg-muted px-6 py-5 text-xl font-semibold leading-snug text-foreground;
+  }
+
+  .docs-prose blockquote p,
+  .blog-prose blockquote p {
+    @apply mt-0 text-foreground;
+  }
+
+  .docs-prose pre,
+  .blog-prose pre {
+    @apply mt-6 overflow-x-auto rounded-xl bg-ink p-5 text-sm text-[#f5f3f1] dark:bg-black/40 dark:ring-1 dark:ring-border;
+  }
+
+  .docs-prose code,
+  .blog-prose code {
+    @apply rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em] font-medium text-foreground;
+  }
+
+  .docs-prose pre code,
+  .blog-prose pre code {
+    @apply flex-1 overflow-x-auto bg-transparent p-0 font-normal text-inherit;
+  }
+
+  .docs-prose table,
+  .blog-prose table {
+    @apply mt-6 w-full border-t border-border text-sm;
+  }
+
+  .docs-prose th,
+  .blog-prose th {
+    @apply border-b border-border px-3 py-3 text-left font-bold;
+  }
+
+  .docs-prose td,
+  .blog-prose td {
+    @apply border-b border-border px-3 py-3 align-top text-foreground/80;
+  }
+}

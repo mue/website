@@ -37,7 +37,7 @@ Mue is free, open-source and does no tracking: all data stays on the device. It 
 
 - Name: Mue. Taglines "Modifiable. User-centric. Experience." and "Stop staring at blank tabs." are fixed.
 - Mue orange `#FF5C25` and the brand gradient `#ffb032 → #dd3b67` are fixed.
-- The Mue logo (`src/components/logo.tsx`, `public/mue-logo.png`) is fixed.
+- The Mue logo (`app/components/Logo.tsx`, `public/mue-logo.png`) is fixed.
 - Typefaces are not binding: Alfa Slab One, Lexend Deca and Inter may be replaced.
 
 ## Evidence on Hand

@@ -1,0 +1,85 @@
+@reference '../../globals.css';
+
+@layer components {
+  .blog-prose h2 {
+    @apply mt-14 text-[1.75rem] font-bold leading-tight text-foreground;
+  }
+
+  .blog-prose h3 {
+    @apply mt-10 text-xl font-bold text-foreground;
+  }
+
+  .blog-prose h4 {
+    @apply mt-8 text-lg font-semibold text-foreground;
+  }
+
+  .blog-prose h2 a,
+  .blog-prose h3 a,
+  .blog-prose h4 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .blog-prose img {
+    @apply my-8 w-full rounded-sm;
+  }
+
+  /*
+   * Blog reading scale. Each step is clearly apart from the next:
+   * body 18px, h3 22px, h2 32px, title up to 72px.
+   */
+  .blog-prose {
+    font-size: 1.125rem;
+    line-height: 1.75;
+  }
+
+  .blog-prose h2 {
+    @apply mt-20 mb-0 text-[2rem] leading-[1.15] font-bold;
+    letter-spacing: -0.025em;
+  }
+
+  .blog-prose h3 {
+    @apply mt-12 mb-0 text-[1.375rem] leading-snug font-semibold;
+  }
+
+  .blog-prose h2 + h3 {
+    @apply mt-8;
+  }
+
+  .blog-prose img {
+    @apply mx-auto my-10 max-h-88 w-auto max-w-full rounded-xl;
+  }
+
+  /*
+   * Release notes: Added / Changed / Fixed / Removed become coloured labels,
+   * each heading a soft panel that holds its list, so sections read apart at a glance.
+   */
+  .blog-prose :is(h3[id^='added'], h3[id^='changed'], h3[id^='fixed'], h3[id^='removed']) {
+    @apply mt-12 inline-flex items-center rounded-full px-3.5 py-1 text-sm font-semibold;
+    letter-spacing: 0.01em;
+  }
+
+  .blog-prose h3[id^='added'] {
+    @apply bg-emerald-500/15 text-emerald-700 dark:text-emerald-300;
+  }
+  .blog-prose h3[id^='changed'] {
+    @apply bg-sky-500/15 text-sky-700 dark:text-sky-300;
+  }
+  .blog-prose h3[id^='fixed'] {
+    @apply bg-amber-500/15 text-amber-800 dark:text-amber-300;
+  }
+  .blog-prose h3[id^='removed'] {
+    @apply bg-rose-500/15 text-rose-700 dark:text-rose-300;
+  }
+
+  .blog-prose :is(h3[id^='added'], h3[id^='changed'], h3[id^='fixed'], h3[id^='removed']) + ul {
+    @apply mt-4 space-y-0 rounded-2xl bg-muted py-3 pr-5 pl-10 text-base leading-relaxed;
+  }
+
+  .blog-prose
+    :is(h3[id^='added'], h3[id^='changed'], h3[id^='fixed'], h3[id^='removed'])
+    + ul
+    > li {
+    @apply py-1.5 text-foreground/85;
+  }
+}

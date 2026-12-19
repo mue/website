@@ -8,6 +8,10 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS",
   },
+  "images": {
+    // next/image optimisation, see https://opennext.js.org/cloudflare/howtos/image
+    "binding": "IMAGES",
+  },
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
