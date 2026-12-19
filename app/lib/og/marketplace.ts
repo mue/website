@@ -32,7 +32,8 @@ async function remoteImage(src: string, signal: AbortSignal): Promise<string | u
     }
     let response = await fetch(url, {
       headers: { accept: 'image/jpeg,image/png,image/gif' },
-      redirect: 'error',
+      // Cloudflare Workers rejects redirect: 'error'; 'manual' + response.ok rejects 3xx too.
+      redirect: 'manual',
       signal,
     });
     // Some hosts serve a regional block notice as a successful image response.

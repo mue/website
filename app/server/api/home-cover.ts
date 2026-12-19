@@ -1,6 +1,7 @@
 import 'server-only';
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 
+import { edgeCachedFetch, MINUTE } from '@/app/lib/edge-cache';
 import { fetchCoverPhoto, type CoverPhoto } from '@/app/lib/mue-api';
 
 export type Visitor = { city: string; lat: string; lon: string };
@@ -30,8 +31,10 @@ export async function getHomeCover() {
 
 async function fetchVisitorWeather(visitor: Visitor): Promise<HomeWeather | null> {
   try {
-    const res = await fetch(
+    // request.cf coordinates are city-level, so nearby visitors share a cached reading
+    const res = await edgeCachedFetch(
       `https://api.muetab.com/v2/weather?lat=${visitor.lat}&lon=${visitor.lon}`,
+      10 * MINUTE,
       { signal: AbortSignal.timeout(2000) },
     );
     if (!res.ok) return null;

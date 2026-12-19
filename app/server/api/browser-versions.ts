@@ -1,10 +1,14 @@
 import 'server-only';
 
+import { edgeCachedFetch, HOUR } from '@/app/lib/edge-cache';
+
 // plain fetch only: Workers can't run the raw-socket HTTP clients store-scraping libraries use
+// Versions change about weekly, so the store lookups are cached at the edge.
+const TTL = 6 * HOUR;
 
 async function fetchFirefoxVersion(): Promise<string | null> {
   try {
-    const res = await fetch('https://addons.mozilla.org/api/v5/addons/addon/mue/');
+    const res = await edgeCachedFetch('https://addons.mozilla.org/api/v5/addons/addon/mue/', TTL);
     if (!res.ok) return null;
     const data = await res.json();
     return data.current_version?.version ?? null;
@@ -15,8 +19,9 @@ async function fetchFirefoxVersion(): Promise<string | null> {
 
 async function fetchChromeVersion(): Promise<string | null> {
   try {
-    const res = await fetch(
+    const res = await edgeCachedFetch(
       'https://chromewebstore.google.com/detail/bngmbednanpcfochchhgbkookpiaiaid?hl=en',
+      TTL,
       {
         headers: {
           'User-Agent':
@@ -36,8 +41,9 @@ async function fetchChromeVersion(): Promise<string | null> {
 
 async function fetchEdgeVersion(): Promise<string | null> {
   try {
-    const res = await fetch(
+    const res = await edgeCachedFetch(
       'https://microsoftedge.microsoft.com/addons/getproductdetailsbycrxid/aepnglgjfokepefimhbnibfjekidhmja',
+      TTL,
       {
         headers: {
           'User-Agent':

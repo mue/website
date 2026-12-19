@@ -1,3 +1,5 @@
+import { edgeCachedFetch, MINUTE } from '@/app/lib/edge-cache';
+
 const MARKETPLACE_BASE_URL = 'https://api.muetab.com/v2/marketplace';
 
 const MARKETPLACE_TYPE_LABELS: Record<string, string> = {
@@ -99,8 +101,10 @@ export type MarketplaceItemDetail = {
   [key: string]: unknown;
 };
 
+// Every marketplace page is dynamic and item pages load the whole catalogue, so keep API
+// responses at the edge briefly instead of hitting the API on every view.
 async function fetchMarketplace<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${MARKETPLACE_BASE_URL}/${path}`, init);
+  const response = await edgeCachedFetch(`${MARKETPLACE_BASE_URL}/${path}`, 5 * MINUTE, init);
 
   if (!response.ok) {
     throw new Error(`Marketplace request failed: ${response.status} ${response.statusText}`);

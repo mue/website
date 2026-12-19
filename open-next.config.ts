@@ -6,4 +6,6 @@ import staticAssetsIncrementalCache from '@opennextjs/cloudflare/overrides/incre
 // the build-time .og-cache files do not exist. Nothing uses revalidation, so a read-only cache fits.
 export default defineCloudflareConfig({
   incrementalCache: staticAssetsIncrementalCache,
+  // answer prerendered routes straight from the cache, before the Next.js server is loaded
+  enableCacheInterception: true,
 });
