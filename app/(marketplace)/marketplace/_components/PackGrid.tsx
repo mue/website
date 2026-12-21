@@ -20,14 +20,11 @@ import { useFavoritesContext } from '@/app/lib/favorites-context';
 
 type PackGridProps = {
   items: MarketplaceItemSummary[];
-  /** Hide the author line, e.g. on an author's own page. */
   hideAuthor?: boolean;
-  /** Rendered in place of the grid when `items` is empty. */
   empty?: ReactNode;
   className?: string;
 };
 
-/** Packs as cards: the pack's colour owns the cover, its icon is the subject. */
 export function PackGrid({ items, hideAuthor = false, empty, className }: PackGridProps) {
   const { isEmbed } = useEmbed();
 
@@ -54,6 +51,7 @@ export function PackGrid({ items, hideAuthor = false, empty, className }: PackGr
 function PackCard({ item, hideAuthor }: { item: MarketplaceItemSummary; hideAuthor: boolean }) {
   const { buildEmbedUrl } = useEmbed();
   const { toggleFavorite, isFavorite } = useFavoritesContext();
+
   const favourite = isFavorite(item.type, item.name);
   const href = buildEmbedUrl(
     `/marketplace/${getItemCategory(item.type)}/${encodeURIComponent(item.id)}`,
@@ -127,7 +125,6 @@ function PackCard({ item, hideAuthor }: { item: MarketplaceItemSummary; hideAuth
   );
 }
 
-/** The pack's icon set straight on its colour; packs without one get their initials. */
 function PackIcon({ name, iconUrl }: { name: string; iconUrl?: string }) {
   const [failed, setFailed] = useState(false);
   const tile =
@@ -140,7 +137,6 @@ function PackIcon({ name, iconUrl }: { name: string; iconUrl?: string }) {
         alt=""
         loading="lazy"
         onError={() => setFailed(true)}
-        // an image that failed before hydration never fires onError, so check on mount
         ref={(img) => {
           if (img?.complete && img.naturalWidth === 0) setFailed(true);
         }}

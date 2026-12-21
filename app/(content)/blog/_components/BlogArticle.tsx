@@ -15,15 +15,10 @@ interface BlogArticleProps {
   post: BlogPost;
   isEmbed: boolean;
   proseClassName: 'blog-prose' | 'docs-prose';
-  /** Link tags to the blog's filtered index. */
   linkTags?: boolean;
   children?: ReactNode;
 }
 
-/**
- * A post set for reading: a narrow headline column, a cover that runs wider than the text,
- * then the body at a 68ch measure. In the extension's embed the tags and site links drop away.
- */
 export function BlogArticle({
   post,
   isEmbed,
@@ -32,6 +27,7 @@ export function BlogArticle({
   children,
 }: BlogArticleProps) {
   const { frontmatter } = post;
+
   const hasUpdate = frontmatter.dateModified && frontmatter.dateModified !== frontmatter.date;
   const tags = frontmatter.tags ?? [];
 
@@ -92,6 +88,7 @@ export function BlogArticle({
               <span>{post.readingTime}</span>
             </>
           )}
+
           {hasUpdate && (
             <>
               <Dot />

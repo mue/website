@@ -41,10 +41,10 @@ const hasTag = (post: BlogPostPreview, tag: string) =>
 export function BlogFilter({ initialPosts, initialFilter, title, description }: BlogFilterProps) {
   const validFilter = FILTER_TAGS.some((t) => t.value === initialFilter) ? initialFilter! : 'all';
   const [filter, setFilter] = useState<string>(validFilter);
+
   const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // Only offer tags that have posts behind them.
   const tags = useMemo(
     () =>
       FILTER_TAGS.map((tag) => ({
@@ -81,7 +81,6 @@ export function BlogFilter({ initialPosts, initialFilter, title, description }: 
     });
   }, [filter, initialPosts, sortOrder, searchQuery]);
 
-  // The newest post leads only on the unfiltered, newest-first view.
   const isBrowsing = filter === 'all' && !searchQuery.trim() && sortOrder === 'newest';
   const [lead, ...rest] = filtered;
   const gridPosts = isBrowsing ? rest : filtered;
@@ -116,6 +115,7 @@ export function BlogFilter({ initialPosts, initialFilter, title, description }: 
               </button>
             )}
           </div>
+
           <Select value={sortOrder} onValueChange={(v) => setSortOrder(v as 'newest' | 'oldest')}>
             <SelectTrigger
               className="h-11! min-w-[9rem] shrink-0 rounded-full border-0 bg-muted px-4 shadow-none dark:bg-muted dark:hover:bg-muted"

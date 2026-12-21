@@ -3,7 +3,6 @@ import type { MarketplaceItemDetail } from '@/app/lib/marketplace';
 export type PresetSetting = { key: string; label: string; value: unknown };
 export type PresetSettingGroup = { title: string; settings: PresetSetting[] };
 
-// top-level item fields, used when an old preset keeps its settings at the root
 const ITEM_FIELDS = new Set([
   'display_name',
   'name',
@@ -27,7 +26,6 @@ const ITEM_FIELDS = new Set([
   'downloads',
 ]);
 
-// state the extension saved alongside the settings: not something a preset sets
 const INTERNAL_KEYS = new Set([
   'undefined',
   'statsData',
@@ -45,7 +43,6 @@ const INTERNAL_KEYS = new Set([
   'notes',
 ]);
 
-// first match wins, so the more specific prefixes come first
 const GROUPS: Array<[string, RegExp]> = [
   [
     'Layout',
@@ -69,7 +66,6 @@ const GROUPS: Array<[string, RegExp]> = [
   ],
 ];
 
-// keys the extension spells as one lowercase word
 const LABELS: Record<string, string> = {
   quicklinksnewtab: 'Open in new tab',
   quicklinksenabled: 'Quick links',
@@ -126,10 +122,10 @@ function humanise(key: string): string {
     .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
     .replace(/_/g, ' ')
     .toLowerCase();
+
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
-/** The settings a preset applies, minus saved state, grouped the way the extension's settings are. */
 export function getPresetSettingGroups(data: MarketplaceItemDetail): PresetSettingGroup[] {
   const entries =
     data.settings && typeof data.settings === 'object'
@@ -142,6 +138,7 @@ export function getPresetSettingGroups(data: MarketplaceItemDetail): PresetSetti
 
   for (const [key, value] of entries) {
     if (INTERNAL_KEYS.has(key)) continue;
+
     const title = GROUPS.find(([, pattern]) => pattern.test(key))?.[0] ?? 'Other';
     groups.get(title)!.push({ key, label: humanise(key), value });
   }
@@ -150,7 +147,6 @@ export function getPresetSettingGroups(data: MarketplaceItemDetail): PresetSetti
     .filter(([, settings]) => settings.length > 0)
     .map(([title, settings]) => ({
       title,
-      // widget order leads its group; the rest read alphabetically
       settings: settings.sort((a, b) =>
         a.key === 'order' ? -1 : b.key === 'order' ? 1 : a.label.localeCompare(b.label),
       ),

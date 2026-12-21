@@ -1,14 +1,3 @@
-/**
- * The pack file the creator writes, and the checks it has to pass.
- *
- * Two validators decide whether a pack works, and they disagree:
- * - mue/marketplace (scripts/utils.ts validateItem) needs name, description and author, an icon
- *   for photo packs, at least one photo or quote, and http(s) URLs.
- * - the extension's sideload (mue/mue features/marketplace/views/Added.jsx) also needs a type and
- *   a version, a photographer and location on photos and an author on quotes.
- * A pack has to pass both: authors test it by sideloading before they submit it.
- */
-
 import type { AddonType, Draft, Photo, Quote } from './types';
 
 export const TYPE_FOLDERS: Record<AddonType, string> = {
@@ -23,14 +12,12 @@ export const TYPE_NOUNS: Record<AddonType, string> = {
   settings: 'Preset',
 };
 
-/** Whether a field path is the given one or inside it: "photos.2.url" is under "photos.2". */
-export const isUnder = (path: string, prefix: string) =>
-  path === prefix || path.startsWith(`${prefix}.`);
+export const isUnder = (path: string, prefix: string) => {
+  return path === prefix || path.startsWith(`${prefix}.`);
+};
 
-/** Sent with a field path when something outside a section needs that field on screen. */
 export const REVEAL_EVENT = 'mue-creator-reveal';
 
-/** A local id for a photo or quote row. */
 export function uid() {
   return Math.random().toString(36).slice(2, 10);
 }
@@ -53,10 +40,6 @@ export function emptyDraft(type: AddonType = 'photos'): Draft {
   };
 }
 
-// ---------------------------------------------------------------------------------------------
-// Preset settings: an export from the extension is all of localStorage, not just preferences.
-
-/** Saved state the extension keeps beside the settings: never part of a preset. */
 const INTERNAL_KEYS = new Set([
   'undefined',
   'language',
@@ -100,7 +83,6 @@ const INTERNAL_KEYS = new Set([
 ]);
 const INTERNAL_PREFIXES = ['photopack_settings_'];
 
-/** Things about the person who exported: left out unless the author opts each one back in. */
 export const PERSONAL_KEYS: Record<string, string> = {
   greetingName: 'Your name in the greeting',
   birthday: 'Your birthday',
@@ -142,13 +124,9 @@ export function splitSettings(settings: Record<string, unknown> | null): Setting
   return split;
 }
 
-// ---------------------------------------------------------------------------------------------
-// The pack itself
-
 const isBlankPhoto = (p: Photo) => !p.photographer.trim() && !p.location.trim() && !p.url.trim();
 const isBlankQuote = (q: Quote) => !q.quote.trim() && !q.author.trim();
 
-/** The pack as the marketplace stores it, keys in the order its files use. */
 export function buildPack(draft: Draft): Record<string, unknown> {
   const pack: Record<string, unknown> = {
     name: draft.name.trim(),
@@ -195,9 +173,6 @@ export function packFileName(name: string): string {
   return `${slug || 'my_pack'}.json`;
 }
 
-// ---------------------------------------------------------------------------------------------
-// The file as text, line by line, each line knowing which field it came from.
-
 export type FileLine = { text: string; path: string };
 
 const INDENT = '  ';
@@ -212,7 +187,6 @@ function serialise(
 ) {
   const pad = INDENT.repeat(depth);
 
-  // short lists of plain values stay on one line, as the marketplace's own files keep keywords
   const inline =
     Array.isArray(value) && value.every((v) => typeof v !== 'object' || v === null);
 
@@ -255,12 +229,8 @@ export function packText(pack: Record<string, unknown>): string {
     .join('\n')}\n`;
 }
 
-// ---------------------------------------------------------------------------------------------
-// Checks
-
 export type Issue = {
   level: 'error' | 'warning';
-  /** The field it belongs to, as a path into the draft: "name", "photos.3.location". */
   path: string;
   message: string;
 };
@@ -282,6 +252,7 @@ export function checkPack(draft: Draft): Issue[] {
   if (!draft.description.trim()) error('description', 'Describe what the pack holds.');
   if (!draft.author.trim()) error('author', 'Add your name or handle as the author.');
   if (!draft.version.trim()) error('version', 'Mue won’t sideload a pack without a version.');
+
   else if (!/^\d+\.\d+\.\d+$/.test(draft.version.trim()))
     warn('version', 'Use three numbers, like 1.0.0.');
 
@@ -289,6 +260,7 @@ export function checkPack(draft: Draft): Issue[] {
     error('icon_url', 'Photo packs need an icon for their listing.');
   else if (draft.icon_url.trim() && !isHttpUrl(draft.icon_url.trim()))
     error('icon_url', 'The icon URL has to start with https://.');
+
   else if (!draft.icon_url.trim())
     warn('icon_url', 'Without an icon, the listing shows your initials.');
 
@@ -302,13 +274,17 @@ export function checkPack(draft: Draft): Issue[] {
     const photos = draft.photos.filter((p) => !isBlankPhoto(p));
     if (photos.length === 0) error('photos', 'Add at least one photo.');
     const seen = new Set<string>();
+
     draft.photos.forEach((p, i) => {
       if (isBlankPhoto(p)) return;
       const url = p.url.trim();
+
       if (!url) error(`photos.${i}.url`, `Photo ${i + 1} has no image URL.`);
       else if (!isHttpUrl(url)) error(`photos.${i}.url`, `Photo ${i + 1}’s URL has to start with https://.`);
       else if (seen.has(url)) warn(`photos.${i}.url`, `Photo ${i + 1} is already in the pack.`);
+
       seen.add(url);
+
       if (!p.photographer.trim())
         error(`photos.${i}.photographer`, `Credit the photographer of photo ${i + 1}.`);
       if (!p.location.trim())
@@ -319,14 +295,18 @@ export function checkPack(draft: Draft): Issue[] {
   if (draft.type === 'quotes') {
     if (draft.quotes.filter((q) => !isBlankQuote(q)).length === 0)
       error('quotes', 'Add at least one quote.');
+
     if (!draft.language.trim()) warn('language', 'Say which language the quotes are in.');
     const seen = new Set<string>();
+
     draft.quotes.forEach((q, i) => {
       if (isBlankQuote(q)) return;
       const text = q.quote.trim();
       if (!text) error(`quotes.${i}.quote`, `Quote ${i + 1} has no text.`);
+
       else if (seen.has(text.toLowerCase()))
         warn(`quotes.${i}.quote`, `Quote ${i + 1} is already in the pack.`);
+
       seen.add(text.toLowerCase());
       if (!q.author.trim()) error(`quotes.${i}.author`, `Say who said quote ${i + 1}.`);
     });
@@ -341,10 +321,6 @@ export function checkPack(draft: Draft): Issue[] {
   return issues;
 }
 
-// ---------------------------------------------------------------------------------------------
-// Getting a pack into GitHub
-
-// GitHub turns away very long URLs, so big packs are uploaded as a file instead of prefilled
 const MAX_PREFILL_URL = 7000;
 
 export function submitTarget(draft: Draft, text: string): { url: string; prefilled: boolean } {
@@ -359,12 +335,8 @@ export function submitTarget(draft: Draft, text: string): { url: string; prefill
     : { url: `${base}/upload/main/data/${folder}`, prefilled: false };
 }
 
-// ---------------------------------------------------------------------------------------------
-// Opening a file
-
 const str = (v: unknown) => (typeof v === 'string' ? v : '');
 
-/** A pack file to keep editing, or a settings export from Mue to turn into a preset. */
 export function readFile(json: unknown, current: Draft): Draft | null {
   if (!json || typeof json !== 'object' || Array.isArray(json)) return null;
   const file = json as Record<string, unknown>;
@@ -372,6 +344,7 @@ export function readFile(json: unknown, current: Draft): Draft | null {
 
   if (type === 'photos' || type === 'quotes' || type === 'settings') {
     const draft = emptyDraft(type);
+
     return {
       ...draft,
       name: str(file.name),
@@ -401,13 +374,11 @@ export function readFile(json: unknown, current: Draft): Draft | null {
         file.settings && typeof file.settings === 'object'
           ? (file.settings as Record<string, unknown>)
           : null,
-      // a published preset already chose what to share
       personalKeys:
         file.settings && typeof file.settings === 'object' ? Object.keys(file.settings) : [],
     };
   }
 
-  // no pack type: an export from Mue's settings, which is a flat map of its storage
   if (!('name' in file) && Object.keys(file).length > 0) {
     return { ...current, type: 'settings', settings: file, personalKeys: [] };
   }

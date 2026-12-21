@@ -10,6 +10,7 @@ export const contentType = OG_CONTENT_TYPE;
 
 export default async function Image({ params }: { params: Promise<{ page: string }> }) {
   const { pageNum, pagePosts } = await getPage((await params).page);
+
   return ogCard({
     image: await blogCover(pagePosts[0]),
     label: `Blog · Page ${pageNum}`,

@@ -8,10 +8,6 @@ declare global {
   }
 }
 
-/**
- * Tally form embed. Tally's widget script reads data-tally-src, loads the form and
- * resizes the iframe to fit each step, so the thank-you screen doesn't leave a gap.
- */
 export function TallyEmbed({ src, title }: { src: string; title: string }) {
   return (
     <>

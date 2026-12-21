@@ -27,10 +27,10 @@ export async function generateStaticParams() {
   return [...slugs].filter(Boolean).map((slug) => ({ slug: slug.split('/') }));
 }
 
-/** The page's share card, from app/og/docs/[...slug]/route.tsx. */
 function shareCard(slug: string[], title: string, description: string): Metadata {
   const url = `${SITE_URL}/docs/${slug.join('/')}`;
   const image = { url: `/og/docs/${slug.join('/')}`, width: 1200, height: 630, alt: title };
+
   return {
     openGraph: { ...OG_DEFAULTS, url, title, description, images: [image] },
     twitter: { ...TWITTER_DEFAULTS, title, description, images: [image] },
@@ -49,6 +49,7 @@ export async function generateMetadata({ params }: DocsPageProps): Promise<Metad
         topicCount > 0
           ? `Explore ${topicCount} ${topicCount === 1 ? 'topic' : 'topics'} in ${section.title}.`
           : `Learn about ${section.title} in the Mue documentation.`;
+
       return {
         title: `${section.title} | Mue Docs`,
         description,
@@ -61,6 +62,7 @@ export async function generateMetadata({ params }: DocsPageProps): Promise<Metad
   const title = `${doc.frontmatter.title} | Mue Docs`;
   const description =
     doc.frontmatter.description ?? `Learn about ${doc.frontmatter.title} in the Mue documentation.`;
+
   return {
     title,
     description,
@@ -77,6 +79,7 @@ function flattenTree(tree: DocTreeNode[]): DocTreeNode[] {
       if (item.children) walk(item.children);
     });
   };
+
   walk(tree);
   return nodes;
 }
@@ -136,7 +139,6 @@ type DocsArticleContentProps = {
 };
 
 function DocsArticleContent({ doc, tree }: DocsArticleContentProps) {
-  // previous / next follow the sidebar's reading order
   const pages = flattenTree(tree).filter((node) => node.hasPage);
   const currentIndex = pages.findIndex((node) => node.slug.join('/') === doc.slug.join('/'));
   const previous = currentIndex > 0 ? pages[currentIndex - 1] : null;
@@ -228,6 +230,7 @@ function DocsArticleContent({ doc, tree }: DocsArticleContentProps) {
 function PagerLink({ node, direction }: { node: DocTreeNode; direction: 'previous' | 'next' }) {
   const isNext = direction === 'next';
   const Icon = isNext ? ChevronRight : ChevronLeft;
+
   return (
     <Link
       href={node.href as any}
@@ -296,6 +299,7 @@ function DocsSectionContent({ section, tree, docsMeta }: DocsSectionContentProps
           {children.map((child) => {
             const description = getMetaDescription(child.slug);
             const subtopics = child.children ?? [];
+
             return (
               <li key={child.slug.join('/')}>
                 <Link

@@ -12,7 +12,6 @@ type PresetSettingsTableProps = {
   groups: PresetSettingGroup[];
 };
 
-// whole groups are shown until about this many rows are on the page
 const INITIAL_ROW_BUDGET = 30;
 
 const HEX = /^#(?:[0-9a-f]{3}){1,2}$/i;
@@ -20,6 +19,7 @@ const HEX = /^#(?:[0-9a-f]{3}){1,2}$/i;
 function parse(value: unknown): unknown {
   if (value === 'true') return true;
   if (value === 'false') return false;
+
   if (typeof value === 'string' && /^[[{]/.test(value.trim())) {
     try {
       return JSON.parse(value);
@@ -27,6 +27,7 @@ function parse(value: unknown): unknown {
       return value;
     }
   }
+
   return value;
 }
 
@@ -84,6 +85,7 @@ function SettingValue({ settingKey, value: raw }: { settingKey: string; value: u
         </ol>
       );
     }
+
     return (
       <span className="block break-all">
         {value.map((v) => (typeof v === 'string' ? v : JSON.stringify(v))).join(', ')}
@@ -94,15 +96,18 @@ function SettingValue({ settingKey, value: raw }: { settingKey: string; value: u
   if (typeof value === 'object') {
     const entries = Object.keys(value as object);
     if (entries.length === 0) return <Muted>None</Muted>;
+
     const gradient = (
       value as { gradient?: Array<{ colour: string; stop: number }>; angle?: string }
     ).gradient;
+
     if (gradient?.length) {
       const angle = (value as { angle?: string }).angle ?? '180';
       const css =
         gradient.length === 1
           ? gradient[0].colour
           : `linear-gradient(${angle}deg, ${gradient.map((g) => `${g.colour} ${g.stop}%`).join(', ')})`;
+
       return (
         <span className="inline-flex items-center gap-2">
           <Swatch background={css} />
@@ -110,6 +115,7 @@ function SettingValue({ settingKey, value: raw }: { settingKey: string; value: u
         </span>
       );
     }
+
     return (
       <pre className="overflow-hidden text-left font-mono text-xs whitespace-pre-wrap break-words">
         {JSON.stringify(value, null, 2)}
@@ -126,10 +132,10 @@ function SettingValue({ settingKey, value: raw }: { settingKey: string; value: u
       </span>
     );
   }
+
   return <span className="break-words">{text}</span>;
 }
 
-/** A preset's settings, grouped like the extension's own settings panel and read as values, not JSON. */
 export function PresetSettingsTable({ groups }: PresetSettingsTableProps) {
   const [showAll, setShowAll] = useState(false);
 
@@ -138,6 +144,7 @@ export function PresetSettingsTable({ groups }: PresetSettingsTableProps) {
     rows += group.settings.length;
     return i === 0 || rows <= INITIAL_ROW_BUDGET;
   });
+
   const displayedGroups = showAll ? groups : initialGroups;
   const hiddenCount = groups
     .slice(initialGroups.length)
@@ -145,7 +152,6 @@ export function PresetSettingsTable({ groups }: PresetSettingsTableProps) {
 
   return (
     <div className="space-y-6">
-      {/* each group is a card; cards flow two-up so short groups don't leave holes */}
       <div className="gap-4 sm:columns-2">
         {displayedGroups.map((group) => (
           <section key={group.title} className="mb-4 break-inside-avoid rounded-2xl bg-muted p-5">
@@ -153,6 +159,7 @@ export function PresetSettingsTable({ groups }: PresetSettingsTableProps) {
               <h3 className="font-bold text-foreground">{group.title}</h3>
               <span className="plate-caption tabular">{group.settings.length}</span>
             </div>
+
             <dl className="space-y-1">
               {group.settings.map(({ key, label, value }) =>
                 key === 'order' ? (

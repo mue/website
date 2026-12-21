@@ -90,15 +90,14 @@ function detectBrowser(): string | null {
 
 function isMobileDevice(): boolean {
   if (typeof window === 'undefined') return false;
-  // iPadOS asks for desktop sites, so it reports itself as a Mac with a touch screen
   const isIPad = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+
   return (
     isIPad ||
     /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
   );
 }
 
-/** A store's version label, streamed in once the stores answer. */
 function StoreVersion({
   versions,
   browser,
@@ -112,6 +111,7 @@ function StoreVersion({
 }) {
   const version = use(versions)[browser];
   if (!version) return fallback;
+
   return (
     <>
       {prefix}
@@ -120,7 +120,6 @@ function StoreVersion({
   );
 }
 
-// a span, as it sits inside text; Skeleton's <div> would be hoisted out of the <p>
 const versionSkeleton = (
   <span
     aria-hidden="true"
@@ -139,15 +138,11 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
     setDetected(true);
   }, []);
 
-  // a desktop browser none of the stores serve, such as Safari
   const isUnsupported = detected && !isMobile && detectedBrowser === null;
-
-  // Chrome until detection runs: its store also serves Brave, Opera, Vivaldi and other Chromium browsers
   const primary = browsers.find((b) => b.name === detectedBrowser) ?? browsers[0];
 
   return (
     <div>
-      {/* hero: one button for the visitor's browser, beside the tab they'll get */}
       <section className="border-b border-border">
         <div className="mx-auto w-full max-w-7xl px-6 pb-20 pt-16 sm:pt-24 lg:px-12">
           {isMobile && (
@@ -207,6 +202,7 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
                   Try the live demo first
                 </Link>
               </div>
+
               <p className="mt-4 text-sm text-muted-foreground">
                 {primary.store}
                 <Suspense fallback={<> · {versionSkeleton}</>}>
@@ -227,7 +223,6 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
         </div>
       </section>
 
-      {/* every store */}
       <section id="browsers" className="scroll-mt-20 py-20 sm:py-24">
         <div className="mx-auto w-full max-w-7xl px-6 lg:px-12">
           <h2 className="font-display text-3xl sm:text-4xl">Available for every major browser</h2>
@@ -274,7 +269,6 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
         </div>
       </section>
 
-      {/* after install */}
       <section className="border-t border-border bg-muted/50 py-20 sm:py-24">
         <div className="mx-auto w-full max-w-7xl px-6 lg:px-12">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -289,6 +283,7 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
               </Link>
             </Button>
           </div>
+
           <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
             {steps.map((step) => (
               <NumberedStep
@@ -305,20 +300,21 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
   );
 }
 
-/** Live greeting and clock, set only on the client so server and hydrated markup match. */
 function useNow() {
   const [now, setNow] = useState<Date | null>(null);
+
   useEffect(() => {
     setNow(new Date());
     const id = setInterval(() => setNow(new Date()), 15_000);
     return () => clearInterval(id);
   }, []);
+
   return now;
 }
 
-/** A browser window with Mue as the new tab, as the visitor will see it after installing. */
 function NewTabPreview() {
   const photo = COVER_PHOTOS[0];
+
   const now = useNow();
   const hour = now?.getHours() ?? 12;
   const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
@@ -336,6 +332,7 @@ function NewTabPreview() {
           New Tab
         </span>
       </div>
+
       <div className="relative isolate aspect-[16/10] text-white">
         <FadeImage
           src={photo.src}
@@ -358,6 +355,7 @@ function NewTabPreview() {
               : '\u00a0'}
           </p>
         </div>
+
         <MuePhotoInfo
           location={photo.location}
           photographer={photo.photographer}

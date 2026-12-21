@@ -101,8 +101,6 @@ export type MarketplaceItemDetail = {
   [key: string]: unknown;
 };
 
-// Every marketplace page is dynamic and item pages load the whole catalogue, so keep API
-// responses at the edge briefly instead of hitting the API on every view.
 async function fetchMarketplace<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await edgeCachedFetch(`${MARKETPLACE_BASE_URL}/${path}`, 5 * MINUTE, init);
 
@@ -125,7 +123,6 @@ export function formatCollectionName(name: string): string {
     .join(' ');
 }
 
-/** What a pack holds, counted: "24 photos", "12 quotes"; live API packs have no fixed count. */
 export function describePackContents(item: {
   type: string;
   item_count?: number;
@@ -133,38 +130,39 @@ export function describePackContents(item: {
 }): string {
   if (item.api_enabled) return 'Live feed';
   const n = item.item_count ?? 0;
-  if (item.type === 'photo_packs' || item.type === 'photos')
+
+  if (item.type === 'photo_packs' || item.type === 'photos') {
     return `${n} ${n === 1 ? 'photo' : 'photos'}`;
-  if (item.type === 'quote_packs' || item.type === 'quotes')
+  }
+
+  if (item.type === 'quote_packs' || item.type === 'quotes') {
     return `${n} ${n === 1 ? 'quote' : 'quotes'}`;
-  // the API reports 0 for presets, so a count only shows when there is one
+  }
+
   return n > 0 ? `${n} ${n === 1 ? 'setting' : 'settings'}` : '';
 }
 
-/** Singular type label for one row: "Photo pack", "Quote pack", "Preset". */
 export function getMarketplaceTypeNoun(type: string): string {
   if (type === 'photo_packs' || type === 'photos') return 'Photo pack';
   if (type === 'quote_packs' || type === 'quotes') return 'Quote pack';
   if (type === 'preset_settings' || type === 'settings') return 'Preset';
+
   return getMarketplaceTypeLabel(type);
 }
 
-// Map API types to URL categories
 export function getItemCategory(type: string): 'packs' | 'presets' {
   if (type === 'preset_settings') return 'presets';
 
-  return 'packs'; // photo_packs, quote_packs
+  return 'packs';
 }
-
-// reverse map
 
 export function getInitials(name: string): string {
   const words = name.trim().split(/\s+/);
   if (words.length === 1) return words[0][0].toUpperCase();
+
   return (words[0][0] + words[1][0]).toUpperCase();
 }
 
-// singular -> plural
 export function normalizeTypeForFilter(type: string): string {
   const mapping: Record<string, string> = {
     photos: 'photo_packs',
@@ -186,7 +184,6 @@ export function slugifyAuthor(author: string): string {
     .trim();
 }
 
-// De-slugify author name for display/lookup (hyphens to spaces, title case)
 export function deslugifyAuthor(slug: string): string {
   return slug
     .split('-')
@@ -217,8 +214,8 @@ export async function getMarketplaceItem(
   const payload = await fetchMarketplace<
     MarketplaceResponse<MarketplaceItemDetail & { canonical_path?: string }>
   >(`item/${id}`);
+
   const item = payload.data;
-  // the API leaves `type` out on some items; canonical_path ("quote_packs/name") still carries it
   item.type ??= item.canonical_path?.split('/')[0];
   return item;
 }

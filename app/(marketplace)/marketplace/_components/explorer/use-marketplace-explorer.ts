@@ -7,7 +7,6 @@ import type { MarketplaceCollection, MarketplaceItemSummary } from '@/app/lib/ma
 import { useFavoritesContext } from '@/app/lib/favorites-context';
 import { useEmbed } from '@/app/lib/embed-context';
 
-/** Cards per page. */
 export const PAGE_SIZE = 24;
 
 const SORT_MIGRATION: Record<string, string> = {
@@ -93,6 +92,7 @@ export function useMarketplaceExplorer(
   const [collectionFilter, setCollectionFilter] = useState<string | null>(
     search.collection ?? null,
   );
+
   const [sortBy, setSortBy] = useState<string>(() => {
     const fromUrl = migrateSort(search.sort ?? null);
     if (fromUrl) return fromUrl;
@@ -109,7 +109,6 @@ export function useMarketplaceExplorer(
   });
 
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
-  // the page belongs to one view of the list; any filter change goes back to page 1
   const [paging, setPaging] = useState(() => ({
     key: null as string | null,
     page: Math.max(1, parseInt(search.page ?? '1', 10) || 1),
@@ -120,6 +119,7 @@ export function useMarketplaceExplorer(
     setTypeFilter(search.type ?? 'all');
     setCollectionFilter(search.collection ?? null);
     setQuery(search.q ?? search.search ?? '');
+
     const urlSort = migrateSort(search.sort ?? null);
     if (urlSort) setSortBy(urlSort);
   }, [search]);
@@ -140,7 +140,6 @@ export function useMarketplaceExplorer(
     return collectionNameMap.get(collectionFilter) ?? collectionFilter.replace(/_/g, ' ');
   }, [collectionFilter, collectionNameMap]);
 
-  /** Each type with how many packs it holds, for the tab counts. */
   const typeCounts = useMemo(() => {
     const counts = new Map<string, number>();
     items.forEach((item) => counts.set(item.type, (counts.get(item.type) ?? 0) + 1));
@@ -158,7 +157,6 @@ export function useMarketplaceExplorer(
     const filtered = items.filter((item) => {
       const matchesType = typeFilter === 'all' || item.type === typeFilter;
       const matchesCollection = !collectionFilter || item.in_collections.includes(collectionFilter);
-      // favourites are stored by pack name (see PackRow), so match on it here too
       const matchesFavorites = !showFavoritesOnly || isFavorite(item.type, item.name);
 
       if (!matchesType || !matchesCollection || !matchesFavorites) return false;
@@ -215,8 +213,8 @@ export function useMarketplaceExplorer(
   }, [query, filteredItems.length, isEmbed, sendMessage]);
 
   const viewKey = [query, typeFilter, collectionFilter, sortBy, showFavoritesOnly].join('|');
-  // the first view keeps the page from the URL; later filter changes reset it
   const [firstKey] = useState(viewKey);
+
   const totalPages = Math.max(1, Math.ceil(filteredItems.length / PAGE_SIZE));
   const rawPage =
     paging.key === viewKey || (paging.key === null && viewKey === firstKey) ? paging.page : 1;
@@ -267,7 +265,7 @@ export function useMarketplaceExplorer(
 
     const qs = params.toString();
     const url = qs ? `${pathname}?${qs}` : pathname;
-    // the history API updates useSearchParams without a server round trip or a scroll jump
+
     window.history.replaceState(null, '', url);
   }, [debouncedQuery, typeFilter, collectionFilter, sortBy, page, pathname, isEmbed, isPreview]);
 

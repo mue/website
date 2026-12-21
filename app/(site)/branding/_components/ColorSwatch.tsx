@@ -4,7 +4,6 @@ import { useState } from 'react';
 
 import { Check, Copy } from 'lucide-react';
 
-/** A colour chip that copies its hex code when pressed. */
 export function ColorSwatch({ name, hex }: { name: string; hex: string }) {
   const [copied, setCopied] = useState(false);
 
@@ -22,6 +21,7 @@ export function ColorSwatch({ name, hex }: { name: string; hex: string }) {
       className="group block w-full rounded-xl bg-card p-2 text-left shadow-[0_0_0_1px_var(--border)] transition-[box-shadow,transform] hover:shadow-[0_0_0_1px_var(--input)] active:scale-[0.98]"
     >
       <span className="block h-20 rounded-lg" style={{ backgroundColor: hex }} />
+
       <span className="flex items-center justify-between gap-2 px-1.5 pt-3 pb-1">
         <span>
           <span className="block text-sm font-medium text-foreground">{name}</span>

@@ -26,7 +26,6 @@ function SectionHeading({ title, count, noun }: { title: string; count: number; 
   );
 }
 
-/** Everything the pack holds, shown in full under the lead: no tabs to click through. */
 export function ItemContents({
   data,
   isPhotoPack,
@@ -43,6 +42,7 @@ export function ItemContents({
         </section>
       );
     }
+
     if (data.api_enabled) {
       return (
         <section>
@@ -54,11 +54,13 @@ export function ItemContents({
         </section>
       );
     }
+
     return <NoContentEmptyState />;
   }
 
   if (isQuotePack) {
     if (!data.quotes || data.quotes.length === 0) return <NoContentEmptyState />;
+
     return (
       <section>
         <SectionHeading title="Quotes" count={data.quotes.length} noun="quote" />
@@ -70,6 +72,7 @@ export function ItemContents({
   if (isPresetSettings) {
     const count = presetSettings.reduce((n, group) => n + group.settings.length, 0);
     if (count === 0) return <NoContentEmptyState />;
+
     return (
       <section>
         <SectionHeading title="Settings" count={count} noun="setting" />

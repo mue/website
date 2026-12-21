@@ -1,11 +1,12 @@
 import { getDocsTree, getDocBySlug, type DocTreeNode } from '@/app/lib/docs';
+
 import { ogCard } from './card';
 import { Outline } from './illustrations';
 
-// Mirror a short section of the docs sidebar and keep the current page in view.
 function Navigation({ nodes, active }: { nodes: DocTreeNode[]; active: string }) {
   const index = nodes.findIndex((node) => node.slug.join('/') === active);
   const start = Math.max(0, Math.min(index - 2, nodes.length - 5));
+
   return (
     <div
       style={{
@@ -50,16 +51,20 @@ function Navigation({ nodes, active }: { nodes: DocTreeNode[]; active: string })
 export async function docsCard(slug: string[] = []) {
   const tree = await getDocsTree();
   const doc = slug.length ? await getDocBySlug(slug) : null;
+
   let nodes = tree;
   let section: DocTreeNode | undefined;
   let current: DocTreeNode | undefined;
+
   for (const part of slug) {
     current = nodes.find((node) => node.slug.at(-1) === part);
+
     if (current?.children) {
       section = current;
       nodes = current.children;
     }
   }
+
   return ogCard({
     dark: true,
     label: section && current !== section ? `Docs · ${section.title}` : 'Docs',

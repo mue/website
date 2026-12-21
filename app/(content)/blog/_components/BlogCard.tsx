@@ -29,7 +29,6 @@ interface BlogCardProps {
 const coverMotion =
   'transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] group-focus-within:scale-[1.03]';
 
-/** Grid entry: the cover leads, the headline and a two-line excerpt follow, meta closes. */
 export function BlogCard({ post, sizes, className }: BlogCardProps) {
   const { frontmatter } = post;
 
@@ -74,7 +73,6 @@ export function BlogCard({ post, sizes, className }: BlogCardProps) {
   );
 }
 
-/** The newest post, set large: cover on one side, the story on the other. */
 export function BlogLeadCard({ post }: { post: BlogCardPostLike }) {
   const { frontmatter } = post;
 
@@ -128,6 +126,7 @@ export function BlogLeadCard({ post }: { post: BlogCardPostLike }) {
           ) : (
             <span />
           )}
+
           <span className="flex items-center gap-1.5 font-medium text-brand-ink">
             Read the post
             <ArrowRight
@@ -147,6 +146,7 @@ function PostMeta({ post, className }: { post: BlogCardPostLike; className?: str
       <time itemProp="datePublished" dateTime={post.frontmatter.date}>
         {formatDate(post.frontmatter.date)}
       </time>
+
       {post.readingTime && (
         <>
           <span aria-hidden className="text-muted-foreground/50">

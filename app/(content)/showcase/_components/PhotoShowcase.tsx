@@ -61,6 +61,7 @@ export function PhotoShowcase() {
             unique.set(result.value.file, result.value);
           }
         }
+
         if (!unique.size) throw new Error('No photos available');
         setPhotos([...unique.values()]);
       } catch (err) {
@@ -100,7 +101,6 @@ export function PhotoShowcase() {
 
   const currentPhoto = filteredPhotos[lightboxIndex];
 
-  // keyboard navigation for lightbox
   useEffect(() => {
     if (!lightboxOpen) return;
 
@@ -129,6 +129,7 @@ export function PhotoShowcase() {
           </div>
           <Skeleton className="h-3.5 w-48" />
         </div>
+
         <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
             <div key={i}>
@@ -157,7 +158,6 @@ export function PhotoShowcase() {
 
   return (
     <div className="space-y-10">
-      {/* category filter + counts */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
         <div
           className="flex flex-wrap items-center gap-1.5"
@@ -180,12 +180,12 @@ export function PhotoShowcase() {
             </button>
           ))}
         </div>
+
         <p className="plate-caption tabular">
           {photographers.length}+ photographers · {categories.length} categories
         </p>
       </div>
 
-      {/* photo grid, captioned like plates */}
       {filteredPhotos.length > 0 ? (
         <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filteredPhotos.map((photo, index) => (
@@ -223,7 +223,6 @@ export function PhotoShowcase() {
         </div>
       )}
 
-      {/* lightbox */}
       {lightboxOpen && currentPhoto && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-2 sm:p-4"
@@ -278,7 +277,6 @@ export function PhotoShowcase() {
             </div>
           </div>
 
-          {/* details */}
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 max-w-[90vw] rounded-lg bg-black/80 px-4 py-3 text-white">
             <div className="flex items-start gap-3">
               <Camera className="mt-0.5 h-5 w-5 flex-shrink-0" />

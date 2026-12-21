@@ -15,7 +15,6 @@ import type { Draft } from './types';
 type SettingsSectionProps = {
   draft: Draft;
   onChange: (patch: Partial<Draft>) => void;
-  /** Reads a dropped or chosen file the same way the page's Open file does. */
   onOpenFile: (file: File) => void;
 };
 
@@ -27,6 +26,7 @@ function shortValue(value: unknown) {
 export function SettingsSection({ draft, onChange, onOpenFile }: SettingsSectionProps) {
   const [dragging, setDragging] = useState(false);
   const split = useMemo(() => splitSettings(draft.settings), [draft.settings]);
+
   const groups = useMemo(
     () =>
       getPresetSettingGroups({
@@ -102,6 +102,7 @@ export function SettingsSection({ draft, onChange, onOpenFile }: SettingsSection
               <span className="tabular font-semibold text-foreground">{split.kept.length}</span>{' '}
               settings go in the preset.
             </p>
+
             <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
               {groups.map((group) => (
                 <div key={group.title} className="flex min-w-0 flex-col gap-2">
@@ -136,6 +137,7 @@ export function SettingsSection({ draft, onChange, onOpenFile }: SettingsSection
                   </p>
                 </div>
               </div>
+
               <ul className="flex flex-col gap-1 pl-6.5">
                 {split.personal.map(([key, value]) => (
                   <li key={key}>

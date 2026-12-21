@@ -11,7 +11,6 @@ type BrowserCardProps = {
   isDetected?: boolean;
 };
 
-/** One store in the browser list; the whole row links to the store. */
 export function BrowserCard({
   name,
   icon: Icon,
@@ -29,6 +28,7 @@ export function BrowserCard({
         className="group flex items-center gap-4 px-6 py-5 transition-colors hover:bg-secondary"
       >
         <Icon className="h-6 w-6 shrink-0" aria-hidden="true" />
+
         <span className="min-w-0">
           <span className="flex items-center gap-2 font-semibold">
             {name}
@@ -42,6 +42,7 @@ export function BrowserCard({
             {store} · {version}
           </span>
         </span>
+
         <ArrowUpRight className="ml-auto h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </a>
     </li>

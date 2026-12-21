@@ -18,12 +18,10 @@ type LegalPageProps = {
   current: LegalHref;
   title: string;
   intro: ReactNode;
-  /** e.g. "Last updated: 8 September 2024" */
   meta?: string;
   children: ReactNode;
 };
 
-/** Shared frame for the legal pages: a small menu between them, a header, then sections. */
 export function LegalPage({ current, title, intro, meta, children }: LegalPageProps) {
   return (
     <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-24 sm:pt-24 sm:pb-32 lg:px-12">
@@ -72,7 +70,6 @@ export function LegalSection({ title, children }: { title: string; children: Rea
   );
 }
 
-/** A soft tinted card, matching the docs index. */
 export function LegalCard({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cn('rounded-xl bg-muted/60 p-5 sm:p-6', className)}>{children}</div>;
 }
@@ -95,7 +92,6 @@ export function LegalList({ items, ordered = false }: { items: ReactNode[]; orde
   );
 }
 
-/** Closing panel shared by the legal pages: the update notice and where to ask questions. */
 export function LegalContact({ children }: { children: ReactNode }) {
   return (
     <LegalCard className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
@@ -103,6 +99,7 @@ export function LegalContact({ children }: { children: ReactNode }) {
         <h2 className="text-lg font-semibold">Have a question?</h2>
         <p className="mt-1 text-[0.9375rem] text-muted-foreground">{children}</p>
       </div>
+
       <div className="flex shrink-0 flex-wrap gap-2">
         <Button asChild>
           <Link href="/contact">Get in touch</Link>

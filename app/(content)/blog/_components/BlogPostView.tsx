@@ -14,7 +14,6 @@ import { useEmbed } from '@/app/lib/embed-context';
 import type { BlogPost, BlogPostPreview } from '@/app/lib/blog';
 import { cn } from '@/app/lib/utils';
 
-/** The post body, laid out for the site or, inside the extension, for the embed. */
 export function BlogPostView({ post, allPosts }: { post: BlogPost; allPosts: BlogPostPreview[] }) {
   const { isEmbed } = useEmbed();
 
@@ -46,6 +45,7 @@ export function BlogPostView({ post, allPosts }: { post: BlogPost; allPosts: Blo
                 </p>
               </div>
             </div>
+
             <div className="flex shrink-0 flex-wrap gap-3">
               <a
                 href="https://chromewebstore.google.com/detail/mue/jfaidnnckeinloipodbgfjjmipgjnllo"
@@ -97,6 +97,7 @@ function AdjacentPost({
         sizes="96px"
         className="aspect-[4/3] w-20 shrink-0 sm:w-24 [&_img]:transition-transform [&_img]:duration-500 group-hover:[&_img]:scale-105"
       />
+
       <span className="min-w-0">
         <span
           className={cn(
@@ -124,7 +125,6 @@ function AdjacentPost({
   );
 }
 
-/** BlogArticle with the embed flag read from the page URL, for server pages that can't read it. */
 export function EmbedAwareBlogArticle(props: Omit<ComponentProps<typeof BlogArticle>, 'isEmbed'>) {
   const { isEmbed } = useEmbed();
   return <BlogArticle {...props} isEmbed={isEmbed} />;

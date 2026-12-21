@@ -12,6 +12,7 @@ export type DocFrontmatter = {
   order?: number;
   hidden?: boolean;
 };
+
 export type LoadedDoc = {
   frontmatter: DocFrontmatter & { title: string };
   slug: string[];
@@ -19,6 +20,7 @@ export type LoadedDoc = {
   toc: TocItem[];
   wordCount: number;
 };
+
 export type DocMeta = {
   title: string;
   slug: string[];
@@ -26,6 +28,7 @@ export type DocMeta = {
   order: number;
   description?: string;
 };
+
 export type DocTreeNode = {
   title: string;
   slug: string[];
@@ -56,12 +59,14 @@ function formatTitleFromSlug(slug: string) {
 function buildDocEntries(): DocEntry[] {
   return Object.entries(docsFiles).map(([filePath, entry]) => {
     const frontmatter = entry.data as DocFrontmatter;
-    // /content/docs/foo/bar.md -> ['foo', 'bar']
+
     const relative = filePath.replace(/^\/content\/docs\//, '').replace(/\.(md|mdx)$/i, '');
     const segments = relative.split('/');
+
     const explicitSlug = frontmatter.slug
       ? frontmatter.slug.replace(/^\/+|\/+$/g, '').split('/')
       : undefined;
+
     return { frontmatter, slug: explicitSlug ?? segments, filePath, entry };
   });
 }
@@ -72,10 +77,12 @@ export async function getDocsTree(): Promise<DocTreeNode[]> {
 
   const ensureBranch = (entry: DocEntry) => {
     let nodes = root;
+
     entry.slug.forEach((segment, index) => {
       const slugPath = entry.slug.slice(0, index + 1);
       const slugKey = slugPath.join('/');
       const isLeaf = index === entry.slug.length - 1;
+
       let node = nodes.find((n) => n.slug.join('/') === slugKey);
       if (!node) {
         node = {
@@ -95,6 +102,7 @@ export async function getDocsTree(): Promise<DocTreeNode[]> {
         node.order = entry.frontmatter.order ?? node.order;
         node.hasPage = true;
       }
+
       if (!isLeaf) {
         node.children = node.children ?? [];
         nodes = node.children;
@@ -108,6 +116,7 @@ export async function getDocsTree(): Promise<DocTreeNode[]> {
     nodes.sort((a, b) =>
       a.order !== b.order ? a.order - b.order : a.title.localeCompare(b.title),
     );
+
     nodes.forEach((n) => {
       if (n.children) {
         sortNodes(n.children);
@@ -115,6 +124,7 @@ export async function getDocsTree(): Promise<DocTreeNode[]> {
       }
     });
   };
+
   sortNodes(root);
   return root;
 }

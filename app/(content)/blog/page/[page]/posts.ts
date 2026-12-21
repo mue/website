@@ -16,5 +16,6 @@ export async function getPage(page: string) {
 export async function generateStaticParams() {
   const posts = await getAllBlogPosts();
   const totalPages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
+
   return Array.from({ length: totalPages }, (_, i) => ({ page: String(i + 1) }));
 }

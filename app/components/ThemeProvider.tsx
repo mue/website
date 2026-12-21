@@ -29,6 +29,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const stored = localStorage.getItem('theme') as Theme | null;
     const initial = stored ?? 'system';
     setThemeState(initial);
+
     const resolved = initial === 'system' ? getSystemTheme() : initial;
     setResolvedTheme(resolved);
     applyTheme(resolved);
@@ -43,6 +44,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         applyTheme(resolved);
       }
     };
+
     mediaQuery.addEventListener('change', handler);
     return () => mediaQuery.removeEventListener('change', handler);
   }, [theme]);
@@ -52,6 +54,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       const { theme: newTheme } = (e as CustomEvent<{ theme: Theme }>).detail;
       setTheme(newTheme);
     };
+
     window.addEventListener('embed-theme-change', handler);
     return () => window.removeEventListener('embed-theme-change', handler);
   }, []);
@@ -59,7 +62,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const setTheme = (newTheme: Theme) => {
     setThemeState(newTheme);
     localStorage.setItem('theme', newTheme);
+
     const resolved = newTheme === 'system' ? getSystemTheme() : newTheme;
+
     setResolvedTheme(resolved);
     applyTheme(resolved);
   };

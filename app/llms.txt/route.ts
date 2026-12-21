@@ -13,9 +13,11 @@ function formatDocLink(node: DocTreeNode, metaBySlug: Map<string, DocMeta>): str
 function collectPages(node: DocTreeNode): DocTreeNode[] {
   const pages: DocTreeNode[] = [];
   if (node.hasPage) pages.push(node);
+
   for (const child of node.children ?? []) {
     pages.push(...collectPages(child));
   }
+
   return pages;
 }
 
@@ -63,10 +65,12 @@ export async function GET() {
   for (const section of topLevelSections) {
     const pages = collectPages(section);
     if (pages.length === 0) continue;
+
     lines.push(`### ${section.title}`, '');
     for (const page of pages) {
       lines.push(formatDocLink(page, metaBySlug));
     }
+
     lines.push('');
   }
 
@@ -74,8 +78,10 @@ export async function GET() {
   for (const post of posts.slice(0, 10)) {
     const date = post.frontmatter.date ? ` (${post.frontmatter.date.slice(0, 10)})` : '';
     const desc = post.excerpt ? `: ${post.excerpt}` : '';
+
     lines.push(`- [${post.frontmatter.title}](${SITE_URL}/blog/${post.slug})${date}${desc}`);
   }
+
   lines.push('');
 
   return new Response(lines.join('\n'), {

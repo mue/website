@@ -15,23 +15,23 @@ const FALLBACK_QUOTE: HomeQuote = {
   authorOccupation: 'Poet',
 };
 
-/** Cover photo plus the visitor's approximate location from Cloudflare's request.cf. */
 export async function getHomeCover() {
   const { cf } = await getCloudflareContext({ async: true });
   const visitor: Visitor | null =
     cf?.latitude && cf.longitude
       ? { city: cf.city ?? '', lat: String(cf.latitude), lon: String(cf.longitude) }
       : null;
+
   const [photo, weather] = await Promise.all([
     fetchCoverPhoto(),
     visitor ? fetchVisitorWeather(visitor) : Promise.resolve(null),
   ]);
+
   return { photo, visitor, weather };
 }
 
 async function fetchVisitorWeather(visitor: Visitor): Promise<HomeWeather | null> {
   try {
-    // request.cf coordinates are city-level, so nearby visitors share a cached reading
     const res = await edgeCachedFetch(
       `https://api.muetab.com/v2/weather?lat=${visitor.lat}&lon=${visitor.lon}`,
       10 * MINUTE,

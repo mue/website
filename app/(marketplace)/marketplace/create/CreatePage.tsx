@@ -74,9 +74,12 @@ function saveFile(text: string, name: string) {
 export function CreateAddonPage() {
   const [draft, setDraft] = useState<Draft>(() => emptyDraft());
   const [loaded, setLoaded] = useState(false);
+
   const [activePath, setActivePath] = useState<string | null>(null);
+
   const [touched, setTouched] = useState<Set<string>>(() => new Set());
   const [showAll, setShowAll] = useState(false);
+
   const [submitted, setSubmitted] = useState<'prefilled' | 'upload' | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
 
@@ -116,21 +119,26 @@ export function CreateAddonPage() {
     [issues, showAll, touched],
   );
 
-  /** Bring a field on screen and into focus, opening the photo it belongs to first. */
   const jump = useCallback((path: string) => {
     window.dispatchEvent(new CustomEvent(REVEAL_EVENT, { detail: path }));
+  
     requestAnimationFrame(() => {
       const parts = path.split('.');
+
       while (parts.length) {
         const id = fieldId(parts.join('.'));
         const el = document.getElementById(id) ?? document.getElementById(`${id}-issue`);
+
         if (el) {
           el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-          if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)
+          if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
             el.focus({ preventScroll: true });
+          }
+
           setActivePath(parts.join('.'));
           return;
         }
+
         parts.pop();
       }
     });
@@ -138,12 +146,14 @@ export function CreateAddonPage() {
 
   const showNext = () => {
     setShowAll(true);
-    // errors first, then suggestions; step past the one being edited
+
     const ordered = [...issues].sort(
       (a, b) => Number(a.level === 'warning') - Number(b.level === 'warning'),
     );
+
     const current = ordered.findIndex((i) => i.path === activePath);
     const next = ordered[(current + 1) % ordered.length];
+
     if (next) jump(next.path);
   };
 
@@ -152,6 +162,7 @@ export function CreateAddonPage() {
     try {
       const next = readFile(JSON.parse(await file.text()), draft);
       if (!next) throw new Error();
+
       setDraft(next);
       setTouched(new Set());
       setShowAll(false);
@@ -185,6 +196,7 @@ export function CreateAddonPage() {
   const submit = () => {
     const target = submitTarget(draft, text);
     if (!target.prefilled) download();
+
     window.open(target.url, '_blank', 'noopener');
     setSubmitted(target.prefilled ? 'prefilled' : 'upload');
   };
@@ -198,6 +210,7 @@ export function CreateAddonPage() {
             <FileUp />
             Open file
           </Button>
+
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <Button variant="ghost" size="sm" disabled={!loaded}>
@@ -205,6 +218,7 @@ export function CreateAddonPage() {
                 Start over
               </Button>
             </AlertDialogTrigger>
+
             <AlertDialogContent>
               <AlertDialogHeader>
                 <AlertDialogTitle>Start a new pack?</AlertDialogTitle>
@@ -213,6 +227,7 @@ export function CreateAddonPage() {
                   to keep it.
                 </AlertDialogDescription>
               </AlertDialogHeader>
+
               <AlertDialogFooter>
                 <AlertDialogCancel>Keep editing</AlertDialogCancel>
                 <AlertDialogAction onClick={startOver}>Clear draft</AlertDialogAction>
@@ -246,6 +261,7 @@ export function CreateAddonPage() {
       >
         {TYPES.map(({ type, icon: Icon, hint }) => {
           const on = draft.type === type;
+
           return (
             <button
               key={type}

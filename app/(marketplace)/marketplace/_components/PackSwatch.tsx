@@ -13,7 +13,6 @@ type PackSwatchProps = {
   className?: string;
 };
 
-/** A pack's own mark: its colour owns the square, its icon sits on it. */
 export function PackSwatch({ name, iconUrl, colour, className }: PackSwatchProps) {
   const [failed, setFailed] = useState(false);
   const showIcon = Boolean(iconUrl) && !failed;
@@ -35,7 +34,6 @@ export function PackSwatch({ name, iconUrl, colour, className }: PackSwatchProps
           loading="lazy"
           className="h-[62%] w-[62%] rounded-[6px] object-cover shadow-[0_2px_6px_-2px_rgba(0,0,0,0.35)]"
           onError={() => setFailed(true)}
-          // an image that failed before hydration never fires onError, so check on mount
           ref={(img) => {
             if (img?.complete && img.naturalWidth === 0) setFailed(true);
           }}

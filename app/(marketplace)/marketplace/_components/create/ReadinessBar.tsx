@@ -13,7 +13,6 @@ type ReadinessBarProps = {
   onShowNext: () => void;
   onDownload: () => void;
   onSubmit: () => void;
-  /** After Submit: how the pack reached GitHub, so the note can say what to do there. */
   submitted: 'prefilled' | 'upload' | null;
   onDismissSubmitted: () => void;
 };

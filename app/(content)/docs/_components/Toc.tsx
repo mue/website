@@ -40,7 +40,6 @@ export function DocsToc({ toc }: DocsTocProps) {
     return () => window.removeEventListener('scroll', updateActive);
   }, [toc]);
 
-  // scroll the active TOC item into view within the list
   useEffect(() => {
     if (!activeId) return;
 

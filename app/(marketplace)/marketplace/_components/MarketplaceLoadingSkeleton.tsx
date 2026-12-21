@@ -14,6 +14,7 @@ export function MarketplaceLoadingSkeleton() {
           ))}
         </div>
       </div>
+
       <div className="grid gap-3 sm:grid-cols-3">
         {Array.from({ length: 3 }).map((_, i) => (
           <Skeleton key={i} className="aspect-[16/9] rounded-xl" />
@@ -24,7 +25,6 @@ export function MarketplaceLoadingSkeleton() {
   );
 }
 
-/** The page frame shared by the marketplace's detail and listing pages, embedded or not. */
 export function MarketplacePageSkeleton({
   label,
   children,
@@ -48,7 +48,6 @@ export function MarketplacePageSkeleton({
   );
 }
 
-/** Back link and trail; the embed draws its own breadcrumbs. */
 export function MarketplaceBreadcrumbSkeleton() {
   return (
     <div className="flex items-center gap-3 embed:hidden">
@@ -58,7 +57,6 @@ export function MarketplaceBreadcrumbSkeleton() {
   );
 }
 
-/** Mirrors MarketplaceHeader: optional leading mark, title and one line of description. */
 export function MarketplaceHeaderSkeleton({ mark = false }: { mark?: boolean }) {
   return (
     <div className="flex items-end gap-5">
@@ -73,7 +71,6 @@ export function MarketplaceHeaderSkeleton({ mark = false }: { mark?: boolean }) 
   );
 }
 
-/** Mirrors PackGrid's card: a 4:3 tile, then name, author and count. */
 export function PackGridSkeleton({ count = 8, className }: { count?: number; className?: string }) {
   return (
     <div

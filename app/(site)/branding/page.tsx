@@ -37,7 +37,6 @@ const donts = [
   'Recreate or modify the logo yourself',
 ];
 
-/** One row of the guide: a heading and note on the left, the specimen on the right. */
 function BrandSection({
   id,
   title,
@@ -78,7 +77,6 @@ export default function BrandingPage() {
         </p>
       </header>
 
-      {/* the logo is the same file on both grounds, so these plates keep fixed colours in either theme */}
       <div className="animate-fade-up mt-14 grid gap-3 sm:grid-cols-2">
         <div className="flex aspect-[4/3] items-center justify-center rounded-xl bg-[#f5f5f5] shadow-[0_0_0_1px_var(--border)]">
           <Logo className="h-auto w-[42%]" role="img" aria-label="Mue logo on a light background" />
@@ -87,6 +85,7 @@ export default function BrandingPage() {
           <Logo className="h-auto w-[42%]" role="img" aria-label="Mue logo on a dark background" />
         </div>
       </div>
+
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <Button variant="brand" asChild>
           <a href="/branding/mue-logo.svg" download>

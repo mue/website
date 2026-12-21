@@ -1,11 +1,5 @@
 'use client';
 
-/*
- * Marketplace browse surface: one toolbar (search, type tabs with counts, favourites, sort),
- * three collection tiles, then a paged grid of pack cards. Site world unchanged: Lexend Deca,
- * neutral grounds, 1px rings, 12px radii, Mue orange only for action.
- */
-
 import { useRef } from 'react';
 import Link from 'next/link';
 import { ArrowRight, FunnelX, Heart, Plus, Search, X } from 'lucide-react';
@@ -52,11 +46,13 @@ function MarketplaceExplorerContent({
 }: MarketplaceExplorerProps) {
   const x = useMarketplaceExplorer(items, collections);
   const { buildEmbedUrl } = useEmbed();
+
   const authorCount = new Set(items.map((i) => i.author).filter(Boolean)).size;
   const gridTop = useRef<HTMLDivElement>(null);
 
   const goToPage = (p: number) => {
     x.setPage(p);
+  
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     gridTop.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   };
@@ -71,6 +67,7 @@ function MarketplaceExplorerContent({
               {items.length} packs · {authorCount} authors
             </p>
           </div>
+
           <div className="flex shrink-0 flex-wrap items-center gap-2">
             <Button asChild variant="outline" className="h-11 rounded-lg px-4 font-medium">
               <Link href={'/marketplace/collections' as any}>Collections</Link>
@@ -102,7 +99,6 @@ function MarketplaceExplorerContent({
         </div>
       )}
 
-      {/* featured collections: short wide photo banners, read apart from the square pack cards */}
       {randomCollections.length > 0 && (
         <section aria-labelledby="featured-collections">
           <div className="mb-3 flex items-baseline justify-between gap-4">
@@ -116,6 +112,7 @@ function MarketplaceExplorerContent({
               All collections
             </Link>
           </div>
+
           <ul className="grid gap-2 sm:grid-cols-3 sm:gap-3" role="list">
             {randomCollections.map((c) => (
               <li key={c.name}>
@@ -133,6 +130,7 @@ function MarketplaceExplorerContent({
           {(x.hasActiveFilters || x.isSearching) && (
             <p className="mb-3 text-sm text-muted-foreground tabular" aria-live="polite">
               <strong className="font-semibold text-foreground">{x.filteredItems.length}</strong>{' '}
+
               {x.filteredItems.length === 1 ? 'pack' : 'packs'}
               {x.isSearching && <> matching “{x.query.trim()}”</>}
               {x.collectionFilterLabel && <> in {x.collectionFilterLabel}</>}
@@ -152,6 +150,7 @@ function MarketplaceExplorerContent({
                       ? `Nothing matches “${x.query.trim()}”. Try a pack name or an author.`
                       : 'No packs match these filters.'}
                 </p>
+
                 {x.hasActiveFilters && (
                   <Button variant="outline" onClick={x.resetFilters} className="mt-6 gap-2">
                     <FunnelX className="h-4 w-4" />
@@ -179,7 +178,6 @@ function MarketplaceExplorerContent({
 
 type Explorer = ReturnType<typeof useMarketplaceExplorer>;
 
-/** One bar for every control: search, the type tabs, favourites and sort. */
 function Toolbar({ x }: { x: Explorer }) {
   const total = x.typeCounts.reduce((n, t) => n + t.count, 0);
   const tabs = [{ type: 'all', label: 'All', count: total }].concat(
@@ -209,6 +207,7 @@ function Toolbar({ x }: { x: Explorer }) {
           aria-label="Search marketplace packs"
           className="h-14 w-full rounded-xl bg-muted pr-12 pl-12 text-base text-foreground outline-none ring-1 ring-transparent transition-[box-shadow,background-color] placeholder:text-muted-foreground hover:ring-border focus:bg-background focus:ring-2 focus:ring-ring [&::-webkit-search-cancel-button]:hidden"
         />
+
         {x.query && (
           <button
             type="button"
@@ -242,6 +241,7 @@ function Toolbar({ x }: { x: Explorer }) {
               </CountBadge>
             </TabButton>
           ))}
+
           <TabButton
             active={x.showFavoritesOnly}
             onClick={() => {
@@ -321,7 +321,6 @@ function TabButton({
   );
 }
 
-/** A tab's count in a pill, filled with the brand colour while its tab is active. */
 function CountBadge({ active, children }: { active: boolean; children: React.ReactNode }) {
   return (
     <span
@@ -360,6 +359,7 @@ function CollectionTile({
         aria-hidden
         className="absolute inset-0 bg-[linear-gradient(to_right,rgba(10,10,10,0.78),rgba(10,10,10,0.35)_60%,rgba(10,10,10,0.1))]"
       />
+
       <span className="relative flex w-full items-end justify-between gap-3 p-4 text-white">
         <span className="min-w-0">
           <span className="block truncate text-base font-bold">{collection.display_name}</span>
@@ -369,6 +369,7 @@ function CollectionTile({
             </span>
           )}
         </span>
+
         <ArrowRight
           aria-hidden
           className="h-4 w-4 shrink-0 text-white/80 transition-transform duration-300 group-hover:translate-x-0.5"

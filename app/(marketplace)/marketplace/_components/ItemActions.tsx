@@ -85,7 +85,6 @@ export function ItemActions({
   const iconButton = 'h-11 w-11 shrink-0 rounded-lg p-0';
 
   return (
-    // one row like a store listing: the main action, then icon buttons for the rest
     <TooltipProvider delayDuration={300}>
       <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
         {isEmbed ? (

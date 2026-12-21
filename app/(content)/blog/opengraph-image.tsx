@@ -8,6 +8,7 @@ export const contentType = OG_CONTENT_TYPE;
 
 export default async function Image() {
   const [latest] = await getAllBlogPosts();
+
   return ogCard({
     image: await blogCover(latest),
     label: 'Blog',

@@ -19,9 +19,11 @@ import {
 import { Button } from '@/app/components/ui/Button';
 import { Skeleton } from '@/app/components/ui/Skeleton';
 import { Tooltip, TooltipProvider } from '@/app/components/ui/Tooltip';
+
 import { cn } from '@/app/lib/utils';
 import { fetchCoverPhoto, type CoverPhoto } from '@/app/lib/mue-api';
 import { blurHashToDataURL } from '@/app/lib/blurhash';
+
 import { MuePhotoInfo } from '@/app/(site)/_components/home/MueWidgets';
 import type { HomeCover, HomeQuote } from '@/app/server/api/home-cover';
 
@@ -40,10 +42,6 @@ function WeatherIcon({ code, className }: { code: string; className?: string }) 
   return <Icon className={className} aria-hidden="true" />;
 }
 
-/**
- * The hero is sent at once on its ink ground; the photo and the widget card stream in when the
- * API answers, so the page never waits on it.
- */
 export function Cover({ cover, quote }: { cover: Promise<HomeCover>; quote: Promise<HomeQuote> }) {
   return (
     <section
@@ -53,7 +51,7 @@ export function Cover({ cover, quote }: { cover: Promise<HomeCover>; quote: Prom
       <Suspense fallback={null}>
         <CoverPhotoLayer cover={cover} />
       </Suspense>
-      {/* soft wash from the text side only; the rest of the photo stays clear */}
+
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(0_0_0/0.5),rgb(0_0_0/0.25)_45%,transparent_75%)]"
@@ -71,6 +69,7 @@ export function Cover({ cover, quote }: { cover: Promise<HomeCover>; quote: Prom
             Mue is a free, open-source extension that fills every new tab with a beautiful photo, a
             quote and the widgets you choose.
           </p>
+
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 [text-shadow:none]">
             <Button variant="brand" asChild size="lg">
               <Link href="/download">Get Started</Link>
@@ -84,7 +83,6 @@ export function Cover({ cover, quote }: { cover: Promise<HomeCover>; quote: Prom
           </div>
         </div>
 
-        {/* a small taste of the widgets */}
         <aside
           aria-label="Example Mue widgets"
           className="hidden rounded-2xl bg-white/60 text-black shadow-[0_0_0_1px_#e7e3e9] backdrop-blur-xl lg:block dark:bg-black/35 dark:text-white dark:shadow-[0_0_0_1px_rgb(255_255_255/0.12)]"
@@ -98,19 +96,22 @@ export function Cover({ cover, quote }: { cover: Promise<HomeCover>; quote: Prom
   );
 }
 
-/** The photo, its credit and the shuffle button: the first photo comes from the server. */
 function CoverPhotoLayer({ cover }: { cover: Promise<HomeCover> }) {
   const initialPhoto = use(cover).photo;
+
   const [photo, setPhoto] = useState(initialPhoto);
   const [previous, setPrevious] = useState<CoverPhoto | null>(null);
+
   const [loading, setLoading] = useState(false);
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+
   const imageRef = useRef<HTMLImageElement>(null);
   const loaded = loadedSrc === photo.src;
   const blurDataURL = useMemo(
     () => (photo.blurHash ? blurHashToDataURL(photo.blurHash) : undefined),
     [photo.blurHash],
   );
+
   useEffect(() => {
     const image = imageRef.current;
     if (image?.complete && image.naturalWidth > 0) setLoadedSrc(photo.src);
@@ -118,15 +119,18 @@ function CoverPhotoLayer({ cover }: { cover: Promise<HomeCover> }) {
 
   const shuffle = async () => {
     setLoading(true);
+
     const next = (await fetchCoverPhoto()) ?? null;
+
     if (next) {
-      // decode first so the turn never reveals a blank frame
       const img = new window.Image();
       img.src = next.src;
+
       await img.decode().catch(() => {});
       setPrevious(photo);
       setPhoto(next);
     }
+  
     setLoading(false);
   };
 
@@ -154,11 +158,10 @@ function CoverPhotoLayer({ cover }: { cover: Promise<HomeCover> }) {
           className="-z-10 scale-105 object-cover blur-[3px]"
         />
       )}
-      {/* unoptimized: shuffle() decodes the original URL first, so the turn never shows a blank frame */}
+
       <Image
         key={photo.src}
         ref={imageRef}
-        // shown by the <noscript> style in app/layout.tsx, as onLoad never runs without JS
         data-js-fade
         src={photo.src}
         alt={photo.location ? `${photo.location}, photographed by ${photo.photographer}` : ''}
@@ -179,6 +182,7 @@ function CoverPhotoLayer({ cover }: { cover: Promise<HomeCover> }) {
             <MuePhotoInfo location={photo.location} photographer={photo.photographer} />
           </div>
         )}
+
         <TooltipProvider delayDuration={300}>
           <Tooltip content="Show another photo">
             <button
@@ -207,6 +211,7 @@ function CoverWidgets({
 }) {
   const { weather } = use(cover);
   const quote = use(quotePromise);
+
   return (
     <>
       {weather && (
@@ -224,10 +229,12 @@ function CoverWidgets({
           </div>
         </div>
       )}
+
       <figure className="px-6 py-5">
         <blockquote className="leading-relaxed text-pretty wrap-anywhere">
           “{quote.quote}”
         </blockquote>
+
         {quote.author && (
           <figcaption className="mt-3 text-sm text-[#333] dark:text-white/70">
             {quote.author}
@@ -249,6 +256,7 @@ function CoverWidgetsSkeleton() {
           <Skeleton className="h-3.5 w-32 bg-black/10 dark:bg-white/10" />
         </div>
       </div>
+
       <div className="space-y-2.5 px-6 py-5">
         <Skeleton className="h-4 w-full bg-black/10 dark:bg-white/10" />
         <Skeleton className="h-4 w-4/5 bg-black/10 dark:bg-white/10" />

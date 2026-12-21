@@ -1,15 +1,7 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-/*
- * Styled after the Mue extension: Lexend Deca throughout, 12px radii,
- * neutral surfaces outlined by a 1px ring, orange kept for accents and CTAs.
- * Orange as *text* uses --brand-ink, which holds 4.5:1 on the ground.
- * --font-lexend-deca is set on <html> by next/font in app/layout.tsx.
- */
-
 @custom-variant dark (&:is(.dark *));
-/* inside the extension's marketplace embed; html.embed is set before first paint */
 @custom-variant embed (&:is(.embed *));
 
 @theme inline {
@@ -131,7 +123,6 @@
   --sidebar-ring: #ff7a4d;
 }
 
-/* Display headings: Lexend Deca, heavy and tight, as the extension sets titles. */
 @utility font-display {
   font-family: var(--font-lexend-deca);
   font-weight: 700;
@@ -139,7 +130,6 @@
   line-height: 1;
 }
 
-/* Caption voice for credits and small labels. */
 @utility font-caption {
   font-family: var(--font-lexend-deca);
   font-weight: 500;
@@ -150,10 +140,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/*
- * Unsupported-browser screen. Plain, unlayered CSS so it still applies in browsers that predate
- * cascade layers; hidden wherever color-mix() exists (Chrome 111, Safari 16.4, Firefox 113+).
- */
 .browser-unsupported {
   position: fixed;
   inset: 0;
@@ -187,7 +173,6 @@
 }
 
 @layer base {
-  /* Tailwind v4 dropped the pointer cursor on buttons */
   button:not(:disabled),
   [role='button']:not(:disabled) {
     cursor: pointer;
@@ -246,7 +231,6 @@
     color: var(--ink);
   }
 
-  /* an orange highlight disappears on orange fields, so invert it there */
   .bg-brand::selection,
   .bg-brand ::selection,
   .bg-primary::selection,
@@ -274,14 +258,17 @@
     width: 10px;
     height: 10px;
   }
+
   ::-webkit-scrollbar-track {
     background: transparent;
   }
+
   ::-webkit-scrollbar-thumb {
     background: color-mix(in srgb, var(--foreground) 22%, transparent);
     border: 3px solid var(--background);
     border-radius: 999px;
   }
+
   ::-webkit-scrollbar-thumb:hover {
     background: var(--brand);
   }
@@ -323,12 +310,6 @@
     animation: fade-zoom 0.95s var(--ease-out-expo) both;
   }
 
-  /*
-   * Every route's content, and its loading skeleton, settles in the same way.
-   * Opacity only: a transform held on the wrapper would trap position:fixed children (lightboxes).
-   * Fill backwards, not both: a forwards-filled opacity animation stays "in effect" and keeps the
-   * wrapper a stacking context, so z-50 overlays inside it would sit under the sticky header.
-   */
   @keyframes page-in {
     from {
       opacity: 0;
@@ -342,7 +323,6 @@
     animation: page-in 0.4s var(--ease-out-expo) backwards;
   }
 
-  /* FadeImage: an animation, not a transition, so it never fights an image's own hover transition. */
   .animate-image-in {
     animation: page-in 0.5s var(--ease-out-expo) backwards;
   }
@@ -378,7 +358,6 @@
 }
 
 @layer components {
-  /* Cover motion: the first plate settles, later plates turn in like a page. */
   @keyframes cover-settle {
     from {
       transform: scale(1.06);
@@ -387,6 +366,7 @@
       transform: scale(1);
     }
   }
+
   @keyframes cover-turn {
     from {
       clip-path: inset(0 0 0 100%);
@@ -397,12 +377,15 @@
       transform: scale(1);
     }
   }
+
   .animate-cover-settle {
     animation: cover-settle 1.8s var(--ease-out-expo) both;
   }
+
   .animate-cover-turn {
     animation: cover-turn 0.9s var(--ease-out-expo) both;
   }
+
   @media (prefers-reduced-motion: reduce) {
     .animate-cover-settle,
     .animate-cover-turn {
@@ -410,24 +393,19 @@
     }
   }
 
-  /* Photo caption: photographer credit set like a magazine plate line. */
   .plate-caption {
     @apply font-caption text-xs text-muted-foreground;
   }
 }
 
-/* Embedded in the extension (?embed=true): the root layout's inline script sets html.embed
-   before first paint, so the site chrome never flashes while React settles. */
 html.embed [data-site-chrome] {
   display: none;
 }
 
-/* Native View Transitions (React 19.3 <ViewTransition> in PageTransition.tsx). */
 ::view-transition {
   pointer-events: none;
 }
 
-/* Keep the sticky header anchored while page content crossfades underneath it. */
 ::view-transition-group(site-header) {
   animation: none;
   z-index: 100;

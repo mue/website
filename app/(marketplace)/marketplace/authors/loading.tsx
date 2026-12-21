@@ -12,6 +12,7 @@ export default function Loading() {
         <MarketplaceBreadcrumbSkeleton />
         <MarketplaceHeaderSkeleton />
       </div>
+
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
         {Array.from({ length: 9 }).map((_, i) => (
           <div key={i} className="rounded-xl p-5 ring-1 ring-border">
@@ -22,6 +23,7 @@ export default function Loading() {
                 <Skeleton className="h-3.5 w-16" />
               </div>
             </div>
+
             <div className="mt-5 flex gap-1.5">
               <Skeleton className="h-5 w-20 rounded-full" />
               <Skeleton className="h-5 w-16 rounded-full" />

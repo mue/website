@@ -14,7 +14,6 @@ import {
 } from '@/app/lib/marketplace';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 
-// marketplace data comes live from api.muetab.com on every request
 export const dynamic = 'force-dynamic';
 
 type PageProps = {
@@ -30,6 +29,7 @@ async function load() {
     if (!authorMap.has(item.author)) {
       authorMap.set(item.author, { items: [], types: new Set() });
     }
+
     const authorData = authorMap.get(item.author)!;
     authorData.items.push(item);
     authorData.types.add(item.type);
@@ -64,8 +64,10 @@ export const metadata: Metadata = {
 export default async function AuthorsPage({ searchParams }: PageProps) {
   const loaderData = await load();
   const { sortedAuthors } = loaderData;
+
   const { embed, preview } = await searchParams;
   const isEmbed = embed === 'true';
+
   const embedQuery = isEmbed
     ? preview === 'true'
       ? '?embed=true&preview=true'
@@ -110,6 +112,7 @@ export default async function AuthorsPage({ searchParams }: PageProps) {
                 >
                   {getInitials(author.name)}
                 </span>
+
                 <span className="min-w-0">
                   <span className="block truncate text-base font-bold text-foreground transition-colors group-hover:text-brand-ink">
                     {author.name}

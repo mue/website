@@ -7,11 +7,9 @@ import { Check, Copy } from 'lucide-react';
 
 export function CodeBlockCopy() {
   useEffect(() => {
-    // add copy buttons to code blocks
     const codeBlocks = document.querySelectorAll('.docs-prose pre');
 
     codeBlocks.forEach((block) => {
-      // skip if button already exists
       if (block.querySelector('.copy-code-button')) return;
 
       const wrapper = document.createElement('div');

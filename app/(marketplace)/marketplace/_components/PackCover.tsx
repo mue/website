@@ -7,7 +7,6 @@ import { PackSwatch } from './PackSwatch';
 import { cn } from '@/app/lib/utils';
 import type { MarketplaceItemDetail } from '@/app/lib/marketplace';
 
-/** A dark field tinted by the pack's own colour, so white type always reads on it. */
 function tintedField(colour?: string) {
   return {
     backgroundColor: colour ? `color-mix(in srgb, ${colour} 38%, #14110f)` : '#1c1a18',
@@ -19,14 +18,11 @@ type PackCoverProps = {
   iconUrl?: string;
   colour?: string;
   detail: MarketplaceItemDetail | null;
-  /** Sizing for the cover box, aspect ratio included. */
   className?: string;
   large?: boolean;
-  /** A screenshot to show instead, falling back to the generated cover if it fails to load. */
   screenshotUrl?: string;
 };
 
-/** A pack shown by what it holds: a contact sheet of its photos, one of its quotes, or its settings. */
 export function PackCover({
   name,
   iconUrl,
@@ -94,6 +90,7 @@ export function PackCover({
 
   const quote =
     detail?.quotes?.find((q) => q.quote && q.quote.length <= 140) ?? detail?.quotes?.[0];
+
   if (quote) {
     return (
       <figure
@@ -116,13 +113,14 @@ export function PackCover({
     );
   }
 
-  // at cover size a settings list is unreadable noise, so large covers fall through to the mark
   const settings =
     !large && detail?.settings && typeof detail.settings === 'object' ? detail.settings : null;
+
   if (settings) {
     const rows = Object.entries(settings as Record<string, unknown>)
       .filter(([, v]) => ['string', 'number', 'boolean'].includes(typeof v))
       .slice(0, 5);
+
     return (
       <div
         className={cn('flex items-center gap-6 px-7 text-white', className)}

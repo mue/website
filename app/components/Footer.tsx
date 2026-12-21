@@ -49,13 +49,16 @@ export default function Footer() {
         const response = await fetch(
           'https://raw.githubusercontent.com/mue/status/master/history/summary.json',
         );
+
         const data = await response.json();
+
         const allUp = data.every((service: { status: string }) => service.status === 'up');
         setSystemStatus(allUp ? 'operational' : 'degraded');
       } catch {
         setSystemStatus('degraded');
       }
     };
+
     fetchStatus();
   }, []);
 

@@ -42,7 +42,6 @@ export default async function BlogPagePaginated({ params }: BlogPageProps) {
 
   return (
     <div className="mx-auto max-w-6xl px-6 pt-16 pb-24 sm:pt-24 sm:pb-32">
-      {/* React hoists these into <head> */}
       {prev && <link rel="prev" href={prev} />}
       {next && <link rel="next" href={next} />}
       <BlogListHeader

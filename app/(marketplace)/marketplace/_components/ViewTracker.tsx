@@ -23,6 +23,7 @@ export function ViewTracker({
 }: ViewTrackerProps) {
   const [views, setViews] = useState<number | null>(initialViews || null);
   const [downloads, setDownloads] = useState<number | null>(initialDownloads || null);
+
   const [isLoading, setIsLoading] = useState(true);
   const [hasTracked, setHasTracked] = useState(false);
 
@@ -34,6 +35,7 @@ export function ViewTracker({
     const trackView = async () => {
       try {
         const data = await trackMarketplaceView({ data: { itemId } });
+
         if (data.views !== undefined) setViews(data.views);
         if (data.downloads !== undefined) setDownloads(data.downloads);
       } catch (error) {
@@ -55,7 +57,6 @@ export function ViewTracker({
     }
   }, [itemId, hasTracked, isEmbed, sendMessage, itemType, itemDisplayName]);
 
-  // rendered straight into the item page's number tiles, one tile per figure
   const tile = 'flex flex-col-reverse rounded-xl bg-muted px-4 py-3';
 
   if (isLoading) {
@@ -83,6 +84,7 @@ export function ViewTracker({
           <dd className="text-xl font-bold text-foreground tabular">{views.toLocaleString()}</dd>
         </div>
       )}
+
       {downloads !== null && (
         <div className={tile}>
           <dt className="plate-caption">Downloads</dt>

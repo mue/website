@@ -10,7 +10,6 @@ type PaginationProps = {
   onChange: (page: number) => void;
 };
 
-/** Page numbers with the current one filled; long runs collapse to an ellipsis. */
 export function Pagination({ page, totalPages, onChange }: PaginationProps) {
   if (totalPages <= 1) return null;
 

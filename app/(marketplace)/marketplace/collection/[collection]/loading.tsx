@@ -5,7 +5,6 @@ import {
 } from '@/app/(marketplace)/marketplace/_components/MarketplaceLoadingSkeleton';
 import { Skeleton } from '@/app/components/ui/Skeleton';
 
-/** The collection's photo header, its title at the foot, then its packs. */
 export default function Loading() {
   return (
     <MarketplacePageSkeleton label="Loading collection" className="gap-12 pt-4 sm:pt-8">
@@ -17,6 +16,7 @@ export default function Loading() {
           <Skeleton className="mt-5 h-4 w-20 bg-white/10" />
         </div>
       </div>
+
       <PackGridSkeleton />
     </MarketplacePageSkeleton>
   );

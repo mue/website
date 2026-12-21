@@ -18,15 +18,16 @@ function hashString(str: string) {
 
 function seededShuffle<T>(arr: T[], seed: number): T[] {
   const a = [...arr];
+
   for (let i = a.length - 1; i > 0; i--) {
     seed = (seed * 1664525 + 1013904223) % 4294967296;
     const j = seed % (i + 1);
     [a[i], a[j]] = [a[j], a[i]];
   }
+
   return a;
 }
 
-// marketplace data comes live from api.muetab.com on every request
 export const dynamic = 'force-dynamic';
 
 type PageProps = {
@@ -41,9 +42,12 @@ async function load() {
 
   const highlightCandidates = collections.filter((c) => c.img);
   const now = new Date();
+
   const seedKey = `${now.getUTCFullYear()}-${now.getUTCMonth()}-${now.getUTCDate()}-${now.getUTCHours()}`;
   const seed = hashString(seedKey);
+
   const shuffled = seededShuffle(highlightCandidates, seed);
+
   const randomCollections = shuffled.slice(0, 3).map((collection) => {
     const collectionItems = items.filter((item) => item.in_collections.includes(collection.name));
     const types = [...new Set(collectionItems.map((item) => item.type))];
@@ -62,9 +66,10 @@ export const metadata: Metadata = {
 };
 export default async function MarketplacePage({ searchParams }: PageProps) {
   const loaderData = await load();
+
   const { collections, items, randomCollections } = loaderData;
-  // the featured collection images are above the fold
   randomCollections.forEach((c) => c.img && preload(c.img, { as: 'image' }));
+
   const { embed } = await searchParams;
   const isEmbed = embed === 'true';
 

@@ -31,6 +31,7 @@ export function BlogContentLightbox({ contentHtml }: BlogContentLightboxProps) {
   useEffect(() => {
     const images = document.querySelectorAll('.docs-prose img, .blog-prose img');
     const imageElements = Array.from(images) as HTMLImageElement[];
+
     setAllImages(imageElements);
 
     imageElements.forEach((img, index) => {
@@ -145,7 +146,6 @@ export function BlogContentLightbox({ contentHtml }: BlogContentLightboxProps) {
         }`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* full-size original, read from the rendered article's <img> */}
         <Image
           src={lightboxSrc}
           alt={lightboxAlt}

@@ -9,7 +9,6 @@ export const JsonLd: FC<JsonLdProps> = ({ data }) => {
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        // Escape `<` so user-supplied marketplace text cannot close the script tag.
         __html: JSON.stringify(data).replace(/</g, '\\u003c'),
       }}
     />

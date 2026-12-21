@@ -47,7 +47,6 @@ export default function UninstallPage() {
         </p>
       </header>
 
-      {/* the form's Tally theme sets white text, so it always sits on Mue's dark surface */}
       <section
         aria-label="Uninstall survey"
         className="animate-fade-up mt-12 rounded-xl bg-[#151515] px-1.5 py-5 shadow-[0_0_0_1px_#2e2e2e,0_24px_48px_-28px_rgb(0_0_0/45%)] sm:px-9 sm:py-9"
@@ -67,6 +66,7 @@ export default function UninstallPage() {
             Mue is always improving. If you&apos;d like to give it another shot, you can reinstall
             it in seconds.
           </p>
+
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Button variant="brand" asChild>
               <Link href="/download">

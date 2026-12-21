@@ -76,14 +76,12 @@ export const showcaseItems: ShowcaseItem[] = [
   },
 ];
 
-/** Community setups, newest first. */
 export function getShowcaseItems(): ShowcaseItem[] {
   return [...showcaseItems].sort(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
   );
 }
 
-/** "February 2026": a fixed locale, so the server and the browser render the same text. */
 export function formatShowcaseDate(date: string): string {
   return new Date(date).toLocaleDateString('en-GB', {
     month: 'long',

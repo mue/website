@@ -4,7 +4,6 @@ import {
 } from '@/app/(marketplace)/marketplace/_components/MarketplaceLoadingSkeleton';
 import { Skeleton } from '@/app/components/ui/Skeleton';
 
-/** Mirrors ItemLead: swatch and title, the cover, then overview beside the details. */
 export default function Loading() {
   return (
     <MarketplacePageSkeleton label="Loading item">
@@ -33,6 +32,7 @@ export default function Loading() {
             <Skeleton className="h-4 w-full max-w-3xl" />
             <Skeleton className="h-4 w-2/3 max-w-3xl" />
           </div>
+
           <div>
             <Skeleton className="h-6 w-24" />
             <div className="mt-4 grid grid-cols-2 gap-2">

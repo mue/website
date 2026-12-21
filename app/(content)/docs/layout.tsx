@@ -28,6 +28,7 @@ export default async function DocsLayout({ children }: { children: ReactNode }) 
             </ScrollArea>
           </aside>
         </Suspense>
+
         <div className="min-w-0 flex-1 pb-16 lg:pb-0">{children}</div>
       </div>
     </div>
@@ -40,6 +41,7 @@ function SidebarSkeleton() {
       <div className="mb-6 lg:hidden">
         <Skeleton className="h-10 w-full" />
       </div>
+
       <aside className="hidden w-64 shrink-0 lg:block">
         <Skeleton className="h-10 w-full" />
         <div className="mt-6 space-y-2">

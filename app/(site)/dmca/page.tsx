@@ -56,6 +56,7 @@ export default function DMCAPage() {
                 </a>
               </dd>
             </div>
+
             <div>
               <dt className="plate-caption">Subject line</dt>
               <dd className="mt-1 font-semibold text-foreground">DMCA Takedown Request</dd>

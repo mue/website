@@ -6,7 +6,6 @@ interface BlogListHeaderProps {
   children?: ReactNode;
 }
 
-/** Heading block shared by the blog's listing pages; `children` sits opposite on wide screens. */
 export function BlogListHeader({ title, description, children }: BlogListHeaderProps) {
   return (
     <header className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">

@@ -30,6 +30,7 @@ const Logo = ({ width = 500, height = 500, className, ...props }: LogoProps) => 
         d="M150.586 220.071H132.125V351.344H305.992V332.867H150.586V220.071Z"
         fill="url(#paint4_linear_2128_17)"
       />
+
       <defs>
         <linearGradient
           id="paint0_linear_2128_17"

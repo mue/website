@@ -17,7 +17,6 @@ type QuoteListProps = {
   onChange: (quotes: Quote[]) => void;
 };
 
-/** "The quote — Author" a line; the last spaced dash splits quote from author, so "Jean-Paul" stays whole. */
 function parseQuotes(text: string): Quote[] {
   return text
     .split('\n')

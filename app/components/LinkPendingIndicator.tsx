@@ -9,10 +9,6 @@ type LinkPendingIndicatorProps = {
   className?: string;
 };
 
-/**
- * Subtle inline pending indicator for dynamic `<Link>` navigations.
- * Delays appearance by 150ms so instant prefetched navigations never flicker.
- */
 export function LinkPendingIndicator({ className }: LinkPendingIndicatorProps) {
   const { pending } = useLinkStatus();
 

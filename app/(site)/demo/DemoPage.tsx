@@ -31,6 +31,7 @@ export function DemoPage() {
             yours.
           </p>
         </div>
+
         {!isMobile && (
           <Button
             asChild
@@ -45,7 +46,6 @@ export function DemoPage() {
         )}
       </header>
 
-      {/* below lg the demo is too cramped to use, so CSS swaps it out before hydration */}
       <div
         className={`mt-10 flex flex-col items-center gap-4 rounded-xl bg-muted/60 px-6 py-16 text-center ${isMobile ? '' : 'lg:hidden'}`}
       >
@@ -57,6 +57,7 @@ export function DemoPage() {
           </p>
         </div>
       </div>
+
       {!isMobile && (
         <div className="relative mt-10 hidden aspect-video w-full overflow-hidden rounded-xl bg-muted shadow-2xl shadow-black/20 lg:block">
           <iframe
@@ -81,6 +82,7 @@ export function DemoPage() {
             Install Mue as your new tab page and get a fresh one every day.
           </p>
         </div>
+
         <div className="flex shrink-0 flex-wrap gap-2">
           <Button asChild>
             <Link href="/download">Download Mue</Link>

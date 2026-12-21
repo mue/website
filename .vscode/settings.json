@@ -1,0 +1,4 @@
+{
+  "tailwindCSS.suggestions": false,
+  "tailwindCSS.lint.suggestCanonicalClasses": "ignore"
+}

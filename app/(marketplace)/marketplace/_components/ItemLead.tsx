@@ -24,13 +24,10 @@ type ItemLeadProps = {
   formattedCreatedAt: string | null;
   formattedUpdatedAt: string | null;
   providerName?: string;
-  /** How many settings a preset applies, once saved state is left out. */
   presetSettingCount?: number;
-  /** The pack's contents, set in the main column under the overview. */
   children?: React.ReactNode;
 };
 
-/** The description as written: paragraphs kept, bare URLs made into links. */
 function Description({ text }: { text: string }) {
   const paragraphs = text.split(/\\n|\n/).filter((line) => line.trim());
 
@@ -63,10 +60,10 @@ function embedUrl(path: string, isEmbed: boolean, isPreview: boolean, hasExistin
   if (!isEmbed) return path;
   const sep = hasExistingParams ? '&' : '?';
   const qs = isPreview ? 'embed=true&preview=true' : 'embed=true';
+
   return `${path}${sep}${qs}`;
 }
 
-/** The pack set large: what it holds on one side, what it is and how to get it on the other. */
 export function ItemLead({
   data,
   id,
@@ -80,15 +77,18 @@ export function ItemLead({
   children,
 }: ItemLeadProps) {
   const type = normalizeTypeForFilter(data.type ?? '');
+
   const count =
     data.photos?.length ??
     data.quotes?.length ??
     presetSettingCount ??
     (data.item_count as number | undefined);
+
   const contents =
     count !== undefined
       ? describePackContents({ type, item_count: count, api_enabled: data.api_enabled })
       : '';
+
   const language = data.language
     ? (() => {
         try {
@@ -99,28 +99,32 @@ export function ItemLead({
       })()
     : null;
 
-  // counts become number tiles; the rest stays a short list
   const stats: Array<[string, string]> = [];
   const facts: Array<[string, string]> = [];
-  const distinct = (values: Array<string | undefined | null>) =>
-    new Set(values.filter(Boolean)).size;
+  const distinct = (values: Array<string | undefined | null>) => {
+    return new Set(values.filter(Boolean)).size;
+  };
 
   if (data.photos && data.photos.length > 0) {
     stats.push(['Photos', String(data.photos.length)]);
     const photographers = distinct(data.photos.map((p) => p.photographer));
     if (photographers) stats.push(['Photographers', String(photographers)]);
+
     const locations = distinct(data.photos.map((p) => p.location));
     if (locations) stats.push(['Locations', String(locations)]);
   }
+
   if (data.quotes && data.quotes.length > 0) {
     stats.push(['Quotes', String(data.quotes.length)]);
     const authors = distinct(data.quotes.map((q) => q.author));
     if (authors) stats.push(['Quote authors', String(authors)]);
+
     stats.push([
       'Avg. characters',
       String(Math.round(data.quotes.reduce((n, q) => n + q.quote.length, 0) / data.quotes.length)),
     ]);
   }
+
   if (presetSettingCount) stats.push(['Settings', String(presetSettingCount)]);
   if (data.version) facts.push(['Version', data.version]);
   if (language) facts.push(['Language', language]);
@@ -129,7 +133,6 @@ export function ItemLead({
 
   return (
     <div className="flex flex-col gap-10">
-      {/* listing header: icon, name and maker on the left, the actions on the right */}
       <header className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div className="flex min-w-0 items-center gap-5">
           <PackSwatch
@@ -205,7 +208,6 @@ export function ItemLead({
           iconUrl={data.icon_url}
           colour={data.colour}
           detail={data}
-          // a preset is judged by the new tab it gives you, so its screenshot is the cover
           screenshotUrl={presetSettingCount !== undefined ? data.screenshot_url : undefined}
           className="aspect-[16/9] sm:aspect-[21/9]"
           large
@@ -225,6 +227,7 @@ export function ItemLead({
                     API. An internet connection is required. Photos are cached for offline use.
                   </span>
                 </p>
+
                 {data.requires_api_key && (
                   <p className="flex gap-2.5">
                     <Key className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
@@ -233,6 +236,7 @@ export function ItemLead({
                 )}
               </div>
             )}
+
             <div className="mt-5 max-w-3xl">
               {data.description ? (
                 <Description text={data.description} />
@@ -254,6 +258,7 @@ export function ItemLead({
                 <dd className="text-xl font-bold text-foreground tabular">{value}</dd>
               </div>
             ))}
+
             <ViewTracker
               itemId={id}
               initialViews={data.views}

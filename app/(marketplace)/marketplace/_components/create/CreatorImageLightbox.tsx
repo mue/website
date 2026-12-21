@@ -125,7 +125,7 @@ export function CreatorImageLightbox({
         }`}
         onClick={(event) => event.stopPropagation()}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {/* oxlint-disable-next-line nextjs/no-img-element */}
         <img
           src={image.src}
           alt={image.alt}

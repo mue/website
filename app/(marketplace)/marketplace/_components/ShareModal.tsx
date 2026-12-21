@@ -21,7 +21,6 @@ interface ShareModalProps {
   title: string;
   description?: string;
   trigger?: React.ReactNode;
-  /** Hover label for the trigger; needs a TooltipProvider above. */
   tooltip?: string;
   isEmbed?: boolean;
 }
@@ -61,7 +60,6 @@ export function ShareModal({
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // embed fallback
       try {
         const textArea = document.createElement('textarea');
         textArea.value = url;
@@ -131,7 +129,6 @@ export function ShareModal({
         </DialogHeader>
 
         <div className="flex min-w-0 flex-col gap-4">
-          {/* cannot use native on embed */}
           {hasNativeShare && !isEmbed && (
             <Button onClick={handleNativeShare} className="w-full gap-2" variant="default">
               <Share2 className="h-4 w-4" />
@@ -143,6 +140,7 @@ export function ShareModal({
             <div className="min-w-0 flex-1 rounded-md border border-border bg-muted px-3 py-2 text-sm truncate">
               {url}
             </div>
+
             <Button
               onClick={handleCopyLink}
               size="sm"
@@ -165,6 +163,7 @@ export function ShareModal({
 
           <div className="space-y-2">
             <p className="text-xs font-medium text-muted-foreground">Share on social media</p>
+
             <div className="grid grid-cols-3 gap-2">
               <Button
                 onClick={() => shareToSocial('twitter')}

@@ -5,14 +5,11 @@ import { cn } from '@/app/lib/utils';
 type MarketplaceHeaderProps = {
   title: ReactNode;
   description?: ReactNode;
-  /** Sits opposite the title on wide screens. */
   children?: ReactNode;
-  /** Leading mark beside the title, e.g. an author monogram. */
   mark?: ReactNode;
   compact?: boolean;
 };
 
-/** Heading block for the marketplace's listing pages, set like the blog's. */
 export function MarketplaceHeader({
   title,
   description,
@@ -33,6 +30,7 @@ export function MarketplaceHeader({
           >
             {title}
           </h1>
+
           {description && (
             <p
               className={cn(

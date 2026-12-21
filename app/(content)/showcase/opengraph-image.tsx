@@ -8,6 +8,7 @@ export const contentType = OG_CONTENT_TYPE;
 
 export default async function Image() {
   const [latest] = [...showcaseItems].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+
   return ogCard({
     label: 'Showcase',
     title: 'Community showcase',

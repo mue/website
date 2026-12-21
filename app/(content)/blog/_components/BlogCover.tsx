@@ -13,7 +13,6 @@ interface BlogCoverProps {
   imageClassName?: string;
 }
 
-/** A post's cover plate: its own image, or a gradient keyed to the title when it has none. */
 export function BlogCover({
   title,
   image,

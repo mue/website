@@ -15,9 +15,11 @@ export function StatusPage({ code, title, description, actions, children }: Stat
         <span className="sr-only">Error </span>
         {code}
       </p>
+
       <h1 className="mt-6 font-display text-[2rem] text-balance sm:text-4xl">{title}</h1>
       <p className="mt-4 text-lg text-muted-foreground">{description}</p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">{actions}</div>
+
       {children}
     </section>
   );

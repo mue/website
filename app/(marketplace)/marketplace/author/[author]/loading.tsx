@@ -14,6 +14,7 @@ export default function Loading() {
         <MarketplaceHeaderSkeleton mark />
         <Skeleton className="h-11 w-full max-w-lg rounded-xl" />
       </div>
+
       <PackGridSkeleton />
     </MarketplacePageSkeleton>
   );

@@ -12,7 +12,6 @@ type CollectionImageProps = {
   eager?: boolean;
 };
 
-/** A collection's cover photo; a missing or dead image falls back to the name's initials. */
 export function CollectionImage({ src, name, className, eager }: CollectionImageProps) {
   const [failed, setFailed] = useState(false);
 
@@ -28,7 +27,6 @@ export function CollectionImage({ src, name, className, eager }: CollectionImage
   }
 
   return (
-    // collection art comes from any host the API lists, so it is served as-is
     <FadeImage
       src={src}
       alt=""
@@ -36,7 +34,6 @@ export function CollectionImage({ src, name, className, eager }: CollectionImage
       unoptimized
       loading={eager ? 'eager' : 'lazy'}
       onError={() => setFailed(true)}
-      // an image that failed before hydration never fires onError, so check on mount
       ref={(img) => {
         if (img?.complete && img.naturalWidth === 0) setFailed(true);
       }}

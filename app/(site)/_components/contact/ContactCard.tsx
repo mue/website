@@ -12,7 +12,6 @@ type ContactCardProps = {
   external?: boolean;
 };
 
-/** One secondary channel, set as a row in the margin list beside the Discord panel. */
 export function ContactCard({
   href,
   icon: Icon,
@@ -29,11 +28,13 @@ export function ContactCard({
         className="group grid grid-cols-[auto_1fr_auto] items-start gap-x-4 rounded-xl bg-muted/50 px-4 py-4 transition-colors hover:bg-muted"
       >
         <Icon className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground transition-colors group-hover:text-brand-ink" />
+
         <div className="min-w-0">
           <p className="font-semibold text-foreground">{title}</p>
           <p className="mt-1 text-sm text-muted-foreground">{description}</p>
           {handle && <p className="font-caption mt-2 truncate text-sm text-foreground">{handle}</p>}
         </div>
+
         <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-ink" />
       </a>
     </li>

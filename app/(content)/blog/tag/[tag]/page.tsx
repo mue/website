@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
   const readable = tag.replace(/-/g, ' ');
   const title = readable.charAt(0).toUpperCase() + readable.slice(1);
   const description = `Articles tagged with ${readable} on the Mue Blog.`;
+
   return {
     title: `${title} | Mue Blog`,
     description,
@@ -30,6 +31,7 @@ export default async function TagPage({ params }: TagPageProps) {
   const { tag } = await params;
   const filtered = await getTaggedPosts(tag);
   if (filtered.length === 0) notFound();
+
   const readable = tag.replace(/-/g, ' ');
 
   return (

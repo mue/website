@@ -10,6 +10,7 @@ export const contentType = OG_CONTENT_TYPE;
 export default async function Image() {
   const photo = COVER_PHOTOS[0];
   const artwork = await localImage(photo.src);
+
   return ogCard({
     label: 'Download',
     title: 'Get Mue for your browser',

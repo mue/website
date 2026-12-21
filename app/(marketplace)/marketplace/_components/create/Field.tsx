@@ -8,9 +8,7 @@ import { cn } from '@/app/lib/utils';
 import type { Issue } from './pack';
 
 type CreatorContextValue = {
-  /** The first issue on this exact field, once the author has left it or asked to see them all. */
   issueAt: (path: string) => Issue | undefined;
-  /** Every issue at or under a path, shown or not: for markers on rows and cells. */
   issuesUnder: (path: string) => Issue[];
   focusPath: (path: string) => void;
   blurPath: (path: string) => void;
@@ -24,15 +22,14 @@ export function useCreator() {
   return ctx;
 }
 
-/** The id a field's input carries, so an issue can send focus straight to it. */
 export function fieldId(path: string) {
   return `pack-${path.replace(/\./g, '-')}`;
 }
 
-/** Focus handlers that tell the pack file which field is being edited. */
 export function useFieldEvents(path: string) {
   const { focusPath, blurPath, issueAt } = useCreator();
   const issue = issueAt(path);
+
   return {
     id: fieldId(path),
     onFocus: () => focusPath(path),
@@ -45,7 +42,9 @@ export function useFieldEvents(path: string) {
 export function IssueText({ path, className }: { path: string; className?: string }) {
   const issue = useCreator().issueAt(path);
   if (!issue) return null;
+
   const Icon = issue.level === 'error' ? AlertCircle : TriangleAlert;
+
   return (
     <p
       id={`${fieldId(path)}-issue`}
@@ -81,7 +80,9 @@ export function Field({ path, label, optional, hint, className, children }: Fiel
         {label}
         {optional && <span className="text-xs font-normal text-muted-foreground">Optional</span>}
       </label>
+
       {children}
+
       <IssueText path={path} />
       {hint && !hasIssue && (
         <p className="text-xs leading-snug text-muted-foreground">{hint}</p>
@@ -90,7 +91,6 @@ export function Field({ path, label, optional, hint, className, children }: Fiel
   );
 }
 
-/** A form section: a heading that says what it is, and its fields. */
 export function Section({
   title,
   aside,

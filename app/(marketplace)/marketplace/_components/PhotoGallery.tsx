@@ -146,13 +146,13 @@ export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
 
   return (
     <div>
-      {/* heading, count and view switch share one line */}
       <div className="mb-6 flex items-center justify-between gap-4 border-b border-border pb-4">
         <h2 className="text-2xl font-bold text-foreground">Photos</h2>
         <div className="flex items-center gap-3">
           <span className="plate-caption tabular">
             {photos.length} {photos.length === 1 ? 'photo' : 'photos'}
           </span>
+
           <TooltipProvider delayDuration={300}>
             <div role="group" aria-label="Photo view" className="flex rounded-lg bg-muted p-0.5">
               {(
@@ -331,7 +331,6 @@ export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
           <div
             className={`relative max-h-[90vh] max-w-[90vw] w-full h-full flex items-center justify-center transition-all duration-250 ${lightboxVisible ? 'scale-100 opacity-100' : 'scale-[0.97] opacity-0'}`}
           >
-            {/* sized to the photo itself, so the letterbox around it is backdrop and closes on click */}
             <FadeImage
               src={currentPhotoUrl}
               alt={currentPhoto?.location ?? currentPhoto?.photographer ?? itemName}

@@ -203,7 +203,6 @@ export default function Navbar() {
             aria-describedby={undefined}
             className="flex h-dvh flex-col gap-0 border-0 p-0 shadow-none [--tw-enter-translate-y:0]! [--tw-exit-translate-y:0]! [&>[data-slot='sheet-close']]:hidden"
           >
-            {/* Mirrors the navbar row so the menu feels like it unfolds from it */}
             <SheetHeader className="flex h-16 shrink-0 flex-row items-center justify-between gap-0 border-b border-border px-6">
               <SheetClose asChild>
                 <Link href="/" className="flex items-center gap-2.5" aria-label="Mue home">

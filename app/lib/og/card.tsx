@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element -- Satori renders raw images. */
+/* oxlint-disable nextjs/no-img-element */
 import { ImageResponse } from 'next/og';
 import type { ReactNode } from 'react';
 
@@ -154,6 +154,7 @@ export function ogCard({
             {`muetab.com${path === '/' ? '' : path}`}
           </div>
         </div>
+
         <div
           style={{
             display: 'flex',
@@ -203,6 +204,7 @@ export function ogCard({
             )}
           </div>
           {illustration}
+
           {quote ? (
             <Quote {...quote} />
           ) : (
@@ -227,6 +229,7 @@ export function ogCard({
             )
           )}
         </div>
+
         {photographer && (
           <div
             style={{

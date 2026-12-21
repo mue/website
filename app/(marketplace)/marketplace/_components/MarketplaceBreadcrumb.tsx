@@ -69,10 +69,6 @@ function crumbsFor(props: BreadcrumbProps): Crumb[] {
   }
 }
 
-/**
- * A back button to the page above, then the trail. Phones keep only the back step,
- * labelled with where it goes.
- */
 export function MarketplaceBreadcrumb(props: BreadcrumbProps) {
   const crumbs = crumbsFor(props);
   const parent = [...crumbs].reverse().find((c, i) => i > 0 && c.href) ?? crumbs[0];
@@ -93,6 +89,7 @@ export function MarketplaceBreadcrumb(props: BreadcrumbProps) {
       <ol className="hidden min-w-0 items-center gap-2 sm:flex">
         {crumbs.map((crumb, i) => {
           const last = i === crumbs.length - 1;
+
           return (
             <li key={`${crumb.label}-${i}`} className="flex min-w-0 items-center gap-2">
               {i > 0 && (
@@ -100,6 +97,7 @@ export function MarketplaceBreadcrumb(props: BreadcrumbProps) {
                   /
                 </span>
               )}
+
               {crumb.href && !last ? (
                 <Link
                   href={crumb.href as any}

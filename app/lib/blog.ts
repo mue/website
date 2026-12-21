@@ -32,20 +32,21 @@ export type BlogPostPreview = {
   wordCount?: number;
 };
 
-/** Card and article fields shared by the list and the post page. */
 function summarise(entry: ContentEntry) {
   const frontmatter = entry.data as BlogFrontmatter;
   const excerpt =
     frontmatter.description || entry.firstParagraph.replace(/[#*`]/g, '').trim().slice(0, 200);
   const readingTime = `${Math.max(1, Math.round(entry.wordCount / 180))} min read`;
+
   return { frontmatter, excerpt, wordCount: entry.wordCount, readingTime };
 }
 
-const slugOf = (filePath: string) =>
-  filePath
+const slugOf = (filePath: string) => {
+  return filePath
     .split('/')
     .pop()!
     .replace(/\.(mdx|md)$/i, '');
+};
 
 export async function getAllBlogPosts(): Promise<BlogPostPreview[]> {
   const posts: BlogPostPreview[] = Object.entries(blogFiles).map(([filePath, entry]) => ({

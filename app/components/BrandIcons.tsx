@@ -12,7 +12,6 @@ import {
 
 export type BrandIcon = (props: SVGProps<SVGSVGElement>) => ReactElement;
 
-/** A monochrome brand mark: 1em square and currentColor by default, like an icon font. */
 function brandIcon(title: string, path: string, viewBox = '0 0 24 24'): BrandIcon {
   function Icon(props: SVGProps<SVGSVGElement>) {
     return (

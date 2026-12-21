@@ -13,7 +13,6 @@ import { getMarketplaceCollection } from '@/app/lib/marketplace';
 import { FavoritesProvider } from '@/app/lib/favorites-context';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 
-// marketplace data comes live from api.muetab.com on every request
 export const dynamic = 'force-dynamic';
 
 type PageProps = {
@@ -36,6 +35,7 @@ export async function generateMetadata({ params }: Pick<PageProps, 'params'>): P
     data.description ??
     `Browse all items inside the ${data.display_name} collection on the Mue marketplace.`;
   const url = `${SITE_URL}/marketplace/collection/${encodeURIComponent(data.name)}`;
+
   return {
     title: `${data.display_name} – Marketplace collection | Mue`,
     description,
@@ -52,11 +52,13 @@ export default async function CollectionPage({ params, searchParams }: PageProps
   const loaderData = await load(await params);
   const { data } = loaderData;
   const { embed, preview } = await searchParams;
+
   const isEmbed = embed === 'true';
   const isPreview = preview === 'true';
 
   const buildEmbedUrl = (path: string, hasExistingParams = false) => {
     if (!isEmbed) return path;
+
     const separator = hasExistingParams ? '&' : '?';
     const params = isPreview ? 'embed=true&preview=true' : 'embed=true';
     return `${path}${separator}${params}`;
@@ -89,7 +91,6 @@ export default async function CollectionPage({ params, searchParams }: PageProps
             ]}
           />
 
-          {/* the collection's photo carries the page, the title set over its foot */}
           <header
             className={`relative flex overflow-hidden rounded-2xl bg-ink ${
               isEmbed ? 'min-h-48' : 'min-h-72 sm:min-h-96'
@@ -129,6 +130,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
                   {data.description}
                 </p>
               )}
+
               <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/75">
                 <span className="tabular">
                   {hasItems

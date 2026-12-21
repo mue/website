@@ -31,36 +31,36 @@ type EmbedConfig = {
 
 const EmbedContext = createContext<EmbedContextType | undefined>(undefined);
 
-/**
- * Reports the URL's search params from inside its own Suspense boundary, so reading them
- * doesn't push every statically built page into client-only rendering. Until it reports
- * (just after hydration) the provider assumes a normal page; the inline script in the root
- * layout has already hidden the site chrome for `?embed=true` before first paint.
- */
 function SearchParamsSync({ onChange }: { onChange: (search: string) => void }) {
   const searchParams = useSearchParams();
   useEffect(() => onChange(searchParams.toString()), [searchParams, onChange]);
+
   return null;
 }
 
 export function EmbedProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
+
   const [search, setSearch] = useState('');
   const searchParams = new URLSearchParams(search);
 
   const isEmbed = searchParams.get('embed') === 'true';
   const isPreview = searchParams.get('preview') === 'true';
+
   const themeParam = searchParams.get('theme') as 'light' | 'dark' | 'system' | null;
   const [config, setConfig] = useState<EmbedConfig>({});
   const previousPathRef = useRef(pathname);
 
   const buildEmbedUrl = (path: string, hasExistingParams = false) => {
     if (!isEmbed) return path;
+
     const separator = hasExistingParams ? '&' : '?';
     const params: string[] = ['embed=true'];
+
     if (isPreview) params.push('preview=true');
     if (themeParam) params.push(`theme=${themeParam}`);
+
     return `${path}${separator}${params.join('&')}`;
   };
 
@@ -86,6 +86,7 @@ export function EmbedProvider({ children }: { children: ReactNode }) {
     if (!isEmbed) return;
     const handleMessage = (event: MessageEvent) => {
       const { type, payload } = event.data;
+
       if (type === 'marketplace:config') {
         setConfig(payload);
         if (payload.theme) {
@@ -95,11 +96,14 @@ export function EmbedProvider({ children }: { children: ReactNode }) {
         }
       } else if (type === 'marketplace:navigate' && payload?.path) {
         const params = new URLSearchParams({ embed: 'true' });
+
         if (isPreview) params.set('preview', 'true');
         if (themeParam) params.set('theme', themeParam);
+
         router.push(`${payload.path}?${params.toString()}` as Route);
       }
     };
+
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
   }, [isEmbed, router, isPreview, themeParam]);
@@ -132,11 +136,6 @@ export function useEmbed() {
   return ctx;
 }
 
-/**
- * Site chrome around every page. The tree keeps the same shape whether or not the page is
- * embedded, so `children` never remount when `isEmbed` settles after hydration.
- * `data-site-chrome` is hidden by CSS under `html.embed` until then.
- */
 export function EmbedLayoutWrapper({ children }: { children: ReactNode }) {
   const { isEmbed } = useEmbed();
   return (
@@ -154,7 +153,9 @@ export function EmbedLayoutWrapper({ children }: { children: ReactNode }) {
             </div>
           </header>
         )}
+
         <main className="flex-1">{children}</main>
+
         {!isEmbed && (
           <div data-site-chrome className="contents">
             <Footer />

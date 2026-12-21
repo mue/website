@@ -35,7 +35,6 @@ export function BlogImage({
   const [loaded, setLoaded] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
 
-  // A server-rendered image can finish loading before hydration, so onLoad never fires.
   useEffect(() => {
     const img = imgRef.current;
     if (img?.complete) {
@@ -67,12 +66,10 @@ export function BlogImage({
     fill ? 'absolute inset-0' : 'block',
   );
 
-  // kept under the image while it fades in: dropping it on load would flash the backdrop mid-fade
   const showBlur = placeholder === 'blur' && blurDataURL && !error;
 
   return (
     <div
-      // the keyed gradient stands in only for an image that failed; a loading one sits on neutral muted
       className={cn(baseWrapper, ratioClass, error ? gradClass : 'bg-muted', 'bg-cover bg-center')}
       style={showBlur ? { backgroundImage: `url("${blurDataURL}")` } : undefined}
       aria-label={error ? `Image placeholder for ${alt}` : undefined}

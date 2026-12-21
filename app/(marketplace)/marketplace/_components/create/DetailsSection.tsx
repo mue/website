@@ -33,7 +33,7 @@ function UrlThumb({ url, square, onOpen }: { url: string; square?: boolean; onOp
       )}
     >
       {url && !failed ? (
-        // eslint-disable-next-line @next/next/no-img-element
+        // oxlint-disable-next-line nextjs/no-img-element
         <img
           key={url}
           src={url}

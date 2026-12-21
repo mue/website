@@ -1,5 +1,5 @@
-/* eslint-disable @next/next/no-img-element -- Satori renders raw images. */
 import { ImageResponse } from 'next/og';
+
 import { BRAND_GRADIENT, OG_CONTENT_TYPE, OG_SIZE, Wordmark } from '@/app/lib/og/card';
 import { Browsers } from '@/app/lib/og/browsers';
 import { OG_FONTS } from '@/app/lib/og/fonts';
@@ -10,7 +10,6 @@ export const alt = 'Mue new tabs by Vincente, Alex and David from the community 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-// Back to front, with the clocks visible between the overlapping edges.
 const tabs = [
   { id: '4', left: 700, top: 388, angle: -10 },
   { id: '2', left: 612, top: 150, angle: -4 },
@@ -22,10 +21,12 @@ export default async function Image() {
     tabs.map(async (tab) => {
       const setup = showcaseItems.find((item) => item.id === tab.id);
       if (!setup) throw new Error(`Missing homepage showcase setup ${tab.id}`);
+
       const image = await localImage(setup.imageUrl);
       return image && { ...tab, ...image };
     }),
   );
+
   const screens = loaded.filter((screen) => screen !== undefined);
   return new ImageResponse(
     <div
@@ -51,7 +52,7 @@ export default async function Image() {
         <div style={{ fontSize: 25, marginTop: 20 }}>Modifiable. User-centric. Experience.</div>
         <Browsers />
       </div>
-      {/* Position via transforms so the renderer clips the tab only after rotation. */}
+
       {screens.map(({ id, left, top, angle, src }) => (
         <div
           key={id}
@@ -68,6 +69,7 @@ export default async function Image() {
             boxShadow: '0 16px 44px rgba(51, 7, 16, 0.46)',
           }}
         >
+          {/* oxlint-disable-next-line nextjs/no-img-element -- Satori renders raw images. */}
           <img src={src} width={628} height={330} style={{ objectFit: 'cover' }} />
         </div>
       ))}{' '}

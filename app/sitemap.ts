@@ -28,7 +28,6 @@ const staticRoutes = [
   '/license',
 ];
 
-// marketplace items come live from the API
 export const dynamic = 'force-dynamic';
 
 const absolute = (path: string) => (path.startsWith('http') ? path : `${SITE_URL}${path}`);

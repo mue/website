@@ -17,7 +17,6 @@ import {
 import { FavoritesProvider } from '@/app/lib/favorites-context';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 
-// marketplace data comes live from api.muetab.com on every request
 export const dynamic = 'force-dynamic';
 
 type PageProps = {
@@ -41,6 +40,7 @@ export async function generateMetadata({ params }: Pick<PageProps, 'params'>): P
   const resolved = await params;
   const { authorName } = await load(resolved);
   const description = `Browse all marketplace items created by ${authorName}.`;
+
   return {
     title: `${authorName} – Marketplace | Mue`,
     description,
@@ -59,6 +59,7 @@ export default async function AuthorPage({ params, searchParams }: PageProps) {
   const loaderData = await load(await params);
   const { items, authorName } = loaderData;
   const { embed, preview } = await searchParams;
+
   const isEmbed = embed === 'true';
   const isPreview = preview === 'true';
 

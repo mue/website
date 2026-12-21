@@ -18,17 +18,16 @@ type PackFileProps = {
   lines: FileLine[];
   text: string;
   issues: Issue[];
-  /** The field being edited, as a path; its lines light up. */
   activePath: string | null;
   onJump: (path: string) => void;
 };
 
-/** Quiet colouring: keys recede, values read. */
 function LineText({ text }: { text: string }) {
   const match = /^(\s*)("(?:[^"\\]|\\.)*")(:\s)?(.*)$/.exec(text);
   if (!match) return <span className="text-muted-foreground">{text}</span>;
   const [, pad, first, colon, rest] = match;
   if (!colon) return <span>{text}</span>;
+
   return (
     <>
       {pad}
@@ -41,25 +40,25 @@ function LineText({ text }: { text: string }) {
 
 function FileView({ draft, lines, text, issues, activePath, onJump }: Omit<PackFileProps, 'pack'>) {
   const scroller = useRef<HTMLDivElement>(null);
-  // long URLs wrap rather than scroll sideways
 
-  // each issue marks the first line written for its field
   const marks = useMemo(() => {
     const byLine = new Map<number, Issue>();
+
     for (const issue of issues) {
       const at = lines.findIndex((l) => isUnder(l.path, issue.path));
       if (at < 0) continue;
       const held = byLine.get(at);
       if (!held || (held.level === 'warning' && issue.level === 'error')) byLine.set(at, issue);
     }
+
     return byLine;
   }, [issues, lines]);
 
-  // keep the field being edited in view inside the file, without moving the page
   useEffect(() => {
     if (!activePath || !scroller.current) return;
     const el = scroller.current.querySelector<HTMLElement>('[data-active="true"]');
     if (!el) return;
+
     const box = scroller.current;
     const top = el.offsetTop - box.offsetTop;
     if (top < box.scrollTop + 24 || top > box.scrollTop + box.clientHeight - 48) {
@@ -127,12 +126,14 @@ function FileView({ draft, lines, text, issues, activePath, onJump }: Omit<PackF
 function ListingView({ draft, pack }: { draft: Draft; pack: Record<string, unknown> }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+
   const name = draft.name.trim() || 'Untitled pack';
   const detail = {
     photos: (pack.photos as Array<{ url: { default: string } }> | undefined) ?? [],
     quotes: pack.quotes,
     settings: pack.settings,
   } as unknown as MarketplaceItemDetail;
+
   const lightboxImages = [
     ...(draft.screenshot_url.trim()
       ? [{ src: draft.screenshot_url.trim(), alt: `${name} screenshot` }]
@@ -144,6 +145,7 @@ function ListingView({ draft, pack }: { draft: Draft; pack: Record<string, unkno
         alt: photo.location.trim() || photo.photographer.trim() || `${name} photo`,
       })),
   ];
+
   const openLightbox = () => {
     if (!lightboxImages.length) return;
     setLightboxIndex(0);
@@ -170,6 +172,7 @@ function ListingView({ draft, pack }: { draft: Draft; pack: Record<string, unkno
             large
           />
         </button>
+
         <div className="flex flex-col gap-4 p-5">
           <div className="flex items-center gap-3.5">
             <PackSwatch
@@ -186,6 +189,7 @@ function ListingView({ draft, pack }: { draft: Draft; pack: Record<string, unkno
               </p>
             </div>
           </div>
+
           {draft.description.trim() ? (
             <p className="text-sm leading-relaxed text-pretty whitespace-pre-line text-muted-foreground">
               {draft.description.trim()}
@@ -207,6 +211,7 @@ function ListingView({ draft, pack }: { draft: Draft; pack: Record<string, unkno
           )}
         </div>
       </div>
+
       <CreatorImageLightbox
         open={lightboxOpen}
         images={lightboxImages}
@@ -218,7 +223,6 @@ function ListingView({ draft, pack }: { draft: Draft; pack: Record<string, unkno
   );
 }
 
-/** The right half of the creator: the file being written, or the listing it makes. */
 export function PackFile(props: PackFileProps) {
   const [view, setView] = useState<'file' | 'listing'>('file');
 
@@ -253,6 +257,7 @@ export function PackFile(props: PackFileProps) {
           </button>
         ))}
       </div>
+
       <div id={`pack-view-${view}`} role="tabpanel" className="flex min-h-0 flex-1 flex-col">
         {view === 'file' ? (
           <FileView {...props} />

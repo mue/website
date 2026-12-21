@@ -14,7 +14,6 @@ import {
 } from '@/app/lib/marketplace';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 
-// marketplace data comes live from api.muetab.com on every request
 export const dynamic = 'force-dynamic';
 
 type PageProps = {
@@ -30,6 +29,7 @@ async function load() {
   const collectionsWithMetadata = collections.map((collection) => {
     const collectionItems = items.filter((item) => item.in_collections.includes(collection.name));
     const types = [...new Set(collectionItems.map((item) => item.type))];
+
     return { ...collection, contentTypes: types, itemCount: collectionItems.length };
   });
 
@@ -54,10 +54,12 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/marketplace/collections`,
   },
 };
+
 export default async function CollectionsPage({ searchParams }: PageProps) {
   const loaderData = await load();
   const { sortedCollections } = loaderData;
   const { embed, preview } = await searchParams;
+
   const isEmbed = embed === 'true';
   const isPreview = preview === 'true';
 
@@ -67,8 +69,10 @@ export default async function CollectionsPage({ searchParams }: PageProps) {
     return `${path}?${params}`;
   };
 
-  const href = (name: string) =>
-    buildEmbedUrl(`/marketplace/collection/${encodeURIComponent(name)}`) as any;
+  const href = (name: string) => {
+    return buildEmbedUrl(`/marketplace/collection/${encodeURIComponent(name)}`) as any;
+  };
+
   const meta = (c: (typeof sortedCollections)[number]) =>
     [
       `${c.itemCount} ${c.itemCount === 1 ? 'item' : 'items'}`,
@@ -112,6 +116,7 @@ export default async function CollectionsPage({ searchParams }: PageProps) {
                   aria-hidden
                   className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,10,10,0.88),rgba(10,10,10,0.35)_55%,transparent)]"
                 />
+
                 <span className="relative mt-auto block w-full p-5 text-white">
                   <span className="block text-lg leading-snug font-bold">
                     {collection.display_name}
