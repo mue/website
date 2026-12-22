@@ -21,6 +21,7 @@ const staticRoutes = [
   '/marketplace/create',
   '/showcase',
   '/download',
+  '/desktop',
   '/demo',
   '/branding',
   '/contact',

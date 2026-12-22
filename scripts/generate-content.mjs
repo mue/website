@@ -94,6 +94,7 @@ await mkdir(ogCoverDir, { recursive: true });
 const artwork = [
   '/muetab_screenshot_2.webp',
   COVER_PHOTOS[0].src,
+  COVER_PHOTOS[3].src,
   ...showcaseItems.map((setup) => setup.imageUrl),
 ];
 

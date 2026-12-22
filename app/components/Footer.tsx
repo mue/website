@@ -12,6 +12,7 @@ import { GitHubIcon, XIcon } from '@/app/components/BrandIcons';
 const footerLinks = {
   Product: [
     { name: 'Download', href: '/download' },
+    { name: 'Desktop', href: '/desktop' },
     { name: 'Demo', href: '/demo' },
     { name: 'Marketplace', href: '/marketplace' },
     { name: 'Blog', href: '/blog' },
