@@ -266,6 +266,24 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
               Get the source on GitHub
             </a>
           </p>
+
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-x-10 gap-y-5 rounded-xl bg-card p-6 shadow-[0_0_0_1px_var(--border)]">
+            <div className="max-w-2xl">
+              <h3 className="text-lg font-bold">Mue for older browsers</h3>
+              <p className="mt-1.5 text-muted-foreground">
+                Got a retro PC? Mue Legacy is a web page made for browsers from Internet Explorer 11
+                back to the Windows 98 era. There's nothing to install: set{' '}
+                <span className="font-medium text-foreground">http://legacy.muetab.com</span> as
+                your homepage.
+              </p>
+            </div>
+            <Button variant="outline" asChild>
+              <a href="https://legacy.muetab.com" target="_blank" rel="noreferrer">
+                Open Mue Legacy
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </Button>
+          </div>
         </div>
       </section>
 

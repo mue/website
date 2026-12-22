@@ -62,10 +62,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </noscript>
         <div className="browser-unsupported" role="alert">
           <div className="browser-unsupported__box">
-            <p className="browser-unsupported__title">Your browser is not supported</p>
+            <div className="browser-unsupported__logo" />
+            <p className="browser-unsupported__title">Mue for older browsers</p>
             <p>
-              This site needs a modern browser. Please update to the latest version of Chrome, Edge,
-              Firefox or Safari to continue.
+              This site needs a newer browser, but Mue Legacy is made for yours. It has a photo, a
+              clock, a quote and the weather, with nothing to install.
+            </p>
+            <a className="browser-unsupported__button" href="https://legacy.muetab.com">
+              Open Mue Legacy
+            </a>
+            <p>To keep it, set legacy.muetab.com as your homepage.</p>
+            <p className="browser-unsupported__note">
+              Want the full extension? Update to the latest Chrome, Edge or Firefox. Photo by Andy
+              Vu.
             </p>
           </div>
         </div>

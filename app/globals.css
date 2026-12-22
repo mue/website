@@ -140,30 +140,65 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Only shown to browsers too old for the site, so keep to CSS that IE11 understands. */
 .browser-unsupported {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   z-index: 9999;
   box-sizing: border-box;
   overflow: auto;
   padding: 48px 24px;
-  background: #0a0a0a;
+  background: #0a0a0a url('/legacy-background.jpg') no-repeat center center;
+  background-size: cover;
   color: #ffffff;
   font-family: sans-serif;
   text-align: center;
 }
 
 .browser-unsupported__box {
-  max-width: 32em;
-  margin: 15vh auto 0;
+  box-sizing: border-box;
+  max-width: 560px;
+  margin: 12vh auto 0;
+  padding: 40px 32px;
+  border-radius: 12px;
+  background: #0a0a0a;
+  font-size: 17px;
   line-height: 1.6;
 }
 
+.browser-unsupported__logo {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  background: url('/icon-192.png') no-repeat center center;
+  background-size: contain;
+}
+
 .browser-unsupported__title {
-  margin-bottom: 12px;
-  font-size: 22px;
+  margin: 0 0 12px;
+  font-size: 32px;
   font-weight: bold;
-  color: #ff5c25;
+  line-height: 1.2;
+}
+
+.browser-unsupported__button {
+  display: inline-block;
+  margin: 24px 0;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: #ff5c25;
+  color: #0a0a0a;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.browser-unsupported__note {
+  margin: 24px 0 0;
+  font-size: 14px;
+  color: #cccccc;
 }
 
 @supports (color: color-mix(in oklab, red, red)) {
