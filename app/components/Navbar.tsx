@@ -40,7 +40,6 @@ import {
 import { Button } from './ui/Button';
 
 import { GitHubIcon } from '@/app/components/BrandIcons';
-import { LinkPendingIndicator } from '@/app/components/LinkPendingIndicator';
 import { cn } from '@/app/lib/utils';
 
 const docsQuickLinks: {
@@ -168,13 +167,10 @@ export default function Navbar() {
               <NavigationMenuItem key={href}>
                 <NavigationMenuLink
                   asChild
-                  className={cn(navigationMenuTriggerStyle(), 'relative')}
+                  className={navigationMenuTriggerStyle()}
                   active={isActive}
                 >
-                  <Link href={href}>
-                    {label}
-                    <LinkPendingIndicator className="absolute top-1/2 right-1 -translate-y-1/2" />
-                  </Link>
+                  <Link href={href}>{label}</Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
             ))}
@@ -183,10 +179,9 @@ export default function Navbar() {
       </div>
 
       <div className="flex flex-1 items-center justify-end gap-2">
-        <Button variant="brand" className="relative hidden lg:inline-flex" asChild>
+        <Button variant="brand" className="hidden lg:inline-flex" asChild>
           <Link href="/download">
             <Download className="mr-2 h-4 w-4" /> Download
-            <LinkPendingIndicator className="absolute top-1/2 right-1.5 -translate-y-1/2" />
           </Link>
         </Button>
 
@@ -234,10 +229,7 @@ export default function Navbar() {
                           isActive ? 'text-brand-ink' : 'text-foreground hover:text-brand-ink',
                         )}
                       >
-                        <span className="inline-flex items-center gap-2.5">
-                          {label}
-                          <LinkPendingIndicator className="text-brand-ink" />
-                        </span>
+                        {label}
                         <ArrowUpRight
                           className={cn(
                             'h-5 w-5 transition-all duration-300',
@@ -276,10 +268,9 @@ export default function Navbar() {
 
             <div className="grid shrink-0 grid-cols-2 gap-2 px-6 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
               <SheetClose asChild>
-                <Button variant="brand" size="lg" className="relative" asChild>
+                <Button variant="brand" size="lg" asChild>
                   <Link href="/download">
                     <Download className="h-4 w-4" /> Download
-                    <LinkPendingIndicator className="absolute top-1/2 right-2.5 -translate-y-1/2" />
                   </Link>
                 </Button>
               </SheetClose>
