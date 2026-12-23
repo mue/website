@@ -23,7 +23,7 @@
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
-    "@mue/ui": "github:mue/ui#v0.2.10",
+    "@mue/ui": "github:mue/ui#v0.2.11",
     "@opennextjs/cloudflare": "^1.21.2",
     "@tailwindcss/postcss": "^4.3.5",
     "blurhash": "^2.0.5",
