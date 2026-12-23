@@ -52,7 +52,7 @@ export function useMarketplaceExplorer(
   const pathname = usePathname();
 
   const { favorites, isFavorite, loaded: favoritesLoaded } = useFavoritesContext();
-  const { isEmbed, isPreview, sendMessage, config } = useEmbed();
+  const { isEmbed, sendMessage, config } = useEmbed();
 
   const randomSeed = useMemo(() => {
     const currentHour = Math.floor(Date.now() / (1000 * 60 * 60));
@@ -260,14 +260,21 @@ export function useMarketplaceExplorer(
     if (collectionFilter) params.set('collection', collectionFilter);
     if (sortBy && sortBy !== 'recommended') params.set('sort', sortBy);
     if (page > 1) params.set('page', String(page));
-    if (isEmbed) params.set('embed', 'true');
-    if (isPreview) params.set('preview', 'true');
+
+    // Kept from the address: the embed context may not have read them yet when this first runs.
+    const current = new URLSearchParams(window.location.search);
+
+    for (const name of ['embed', 'preview', 'theme']) {
+      const value = current.get(name);
+
+      if (value) params.set(name, value);
+    }
 
     const qs = params.toString();
     const url = qs ? `${pathname}?${qs}` : pathname;
 
     window.history.replaceState(null, '', url);
-  }, [debouncedQuery, typeFilter, collectionFilter, sortBy, page, pathname, isEmbed, isPreview]);
+  }, [debouncedQuery, typeFilter, collectionFilter, sortBy, page, pathname]);
 
   const isSearching = query.trim().length > 0;
   const hasActiveFilters = !!(
