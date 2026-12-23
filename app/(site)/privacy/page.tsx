@@ -38,6 +38,10 @@ const widgets = [
     'When Quick Links is enabled, favicons are obtained from the DuckDuckGo favicon API. The only information sent is the URL you specified and this cannot be linked to you.',
   ],
   [
+    'Embeds',
+    'When you add an address to an embed or choose to check it again, it is sent to muetab.com, which asks the site whether it allows embedding. We do not store or log the address, and addresses on your own network are not sent.',
+  ],
+  [
     'Marketplace',
     'The Marketplace tab requests to our API (marketplace.muetab.com) to get a list of products. No information apart from this is sent.',
   ],
@@ -49,7 +53,7 @@ export default function PrivacyPage() {
       current="/privacy"
       title="Privacy policy"
       intro="Mue shares no personal information with any third parties and all of your settings, backgrounds and other data are stored locally via localStorage."
-      meta="Last updated: 8 September 2024"
+      meta="Last updated: 23 December 2026"
     >
       <ul className="grid gap-4 sm:grid-cols-3">
         {summary.map(([title, body]) => (
