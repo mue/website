@@ -104,7 +104,7 @@ export function LegalContact({ children }: { children: ReactNode }) {
         <Button asChild>
           <Link href="/contact">Get in touch</Link>
         </Button>
-        <Button asChild variant="ghost" className="bg-background hover:bg-background/70">
+        <Button asChild variant="outline">
           <a href="https://discord.gg/zv8C9F8" target="_blank" rel="noreferrer">
             <DiscordIcon className="size-4" />
             Discord

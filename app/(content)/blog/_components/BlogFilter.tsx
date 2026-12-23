@@ -102,7 +102,7 @@ export function BlogFilter({ initialPosts, initialFilter, title, description }: 
               placeholder="Search posts"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-11 w-full rounded-full bg-muted pl-10 pr-10 text-sm text-foreground transition-shadow placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring [&::-webkit-search-cancel-button]:hidden"
+              className="h-(--size-control) w-full rounded-(--radius-control) bg-muted pl-10 pr-10 text-sm text-foreground transition-shadow placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring [&::-webkit-search-cancel-button]:hidden"
             />
             {searchQuery && (
               <button
@@ -117,10 +117,7 @@ export function BlogFilter({ initialPosts, initialFilter, title, description }: 
           </div>
 
           <Select value={sortOrder} onValueChange={(v) => setSortOrder(v as 'newest' | 'oldest')}>
-            <SelectTrigger
-              className="h-11! min-w-[9rem] shrink-0 rounded-full border-0 bg-muted px-4 shadow-none dark:bg-muted dark:hover:bg-muted"
-              aria-label="Sort posts"
-            >
+            <SelectTrigger className="min-w-36 shrink-0" aria-label="Sort posts">
               <SelectValue placeholder="Sort by" />
             </SelectTrigger>
 

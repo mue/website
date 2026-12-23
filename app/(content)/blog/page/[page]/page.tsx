@@ -8,7 +8,6 @@ import { BlogListHeader } from '@/app/(content)/blog/_components/BlogListHeader'
 import { buttonVariants } from '@/app/components/ui/Button';
 
 import { SITE_URL } from '@/app/lib/constants/site';
-import { cn } from '@/app/lib/utils';
 import { getPage } from './posts';
 
 export { generateStaticParams } from './posts';
@@ -75,7 +74,7 @@ function PaginationNav({ current, total }: { current: number; total: number }) {
       {prev ? (
         <Link
           href={prev === 1 ? '/blog' : `/blog/page/${prev}`}
-          className={cn(buttonVariants({ variant: 'ghost' }), 'gap-2 rounded-full bg-muted')}
+          className={buttonVariants({ variant: 'outline' })}
           rel="prev"
         >
           <ChevronLeft className="h-4 w-4" /> Newer posts
@@ -91,7 +90,7 @@ function PaginationNav({ current, total }: { current: number; total: number }) {
       {next ? (
         <Link
           href={`/blog/page/${next}`}
-          className={cn(buttonVariants({ variant: 'ghost' }), 'gap-2 rounded-full bg-muted')}
+          className={buttonVariants({ variant: 'outline' })}
           rel="next"
         >
           Older posts <ArrowRight className="h-4 w-4" />

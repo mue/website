@@ -87,7 +87,7 @@ export default function BrandingPage() {
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <Button variant="brand" asChild>
+        <Button asChild>
           <a href="/branding/mue-logo.svg" download>
             <Download />
             Download SVG

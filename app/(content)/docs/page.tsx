@@ -90,7 +90,7 @@ export default async function DocsIndexPage() {
               Get started
               <ArrowRight className="size-4" />
             </Link>
-            <Link href="/demo" className={buttonVariants({ variant: 'ghost', size: 'lg' })}>
+            <Link href="/demo" className={buttonVariants({ variant: 'outline', size: 'lg' })}>
               View live demo
             </Link>
           </div>

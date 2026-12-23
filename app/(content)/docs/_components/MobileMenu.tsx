@@ -28,7 +28,7 @@ export function DocsMobileMenu({ tree, docsMeta, activeHref }: DocsMobileMenuPro
         <SheetTrigger asChild>
           <Button variant="outline" size="sm">
             <Menu className="h-4 w-4" />
-            <span className="ml-2">Menu</span>
+            <span>Menu</span>
           </Button>
         </SheetTrigger>
 

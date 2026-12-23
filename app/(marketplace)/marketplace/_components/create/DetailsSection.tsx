@@ -72,8 +72,8 @@ function KeywordsInput({
   return (
     <div
       className={cn(
-        'flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border border-input px-2 py-1.5 shadow-xs transition-[color,box-shadow] dark:bg-input/30',
-        'focus-within:border-ring focus-within:ring-[3px] focus-within:ring-ring/50',
+        'flex min-h-9 flex-wrap items-center gap-1.5 rounded-(--radius-control) bg-muted px-2 py-1.5 ring-1 ring-transparent transition-shadow duration-150 hover:ring-border',
+        'focus-within:ring-2 focus-within:ring-ring',
       )}
     >
       {keywords.map((k) => (

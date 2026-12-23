@@ -75,15 +75,12 @@ export function HomePage({
             <ul className="mt-3 flex flex-wrap gap-2">
               {browsers.map(({ name, Icon, url }) => (
                 <li key={name}>
-                  <a
-                    href={url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex h-10 items-center gap-2 rounded-lg bg-card px-4 text-sm font-semibold shadow-[0_0_0_1px_var(--border)] transition-colors hover:bg-secondary"
-                  >
-                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    {name}
-                  </a>
+                  <Button variant="outline" asChild>
+                    <a href={url} target="_blank" rel="noreferrer">
+                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      {name}
+                    </a>
+                  </Button>
                 </li>
               ))}
             </ul>
@@ -134,7 +131,7 @@ export function HomePage({
             <span className="whitespace-nowrap">Experience.</span>
           </h2>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button variant="brand" size="lg" asChild>
+            <Button size="lg" asChild>
               <Link href="/download">
                 Get Started <ArrowRight className="h-4 w-4" />
               </Link>
@@ -142,7 +139,7 @@ export function HomePage({
             <Button
               size="lg"
               variant="outline"
-              className="bg-white/10 text-white shadow-[0_0_0_1px_rgb(255_255_255/0.3)] backdrop-blur-md hover:bg-white/20"
+              className="bg-white/10 text-white ring-white/30 backdrop-blur-md hover:bg-white/20"
               asChild
             >
               <Link href="/demo">Try it now</Link>

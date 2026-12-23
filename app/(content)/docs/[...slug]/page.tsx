@@ -214,10 +214,7 @@ function DocsArticleContent({ doc, tree }: DocsArticleContentProps) {
           href="https://github.com/mue/docs"
           target="_blank"
           rel="noreferrer"
-          className={cn(
-            buttonVariants({ variant: 'ghost' }),
-            'shrink-0 bg-background hover:bg-background/70',
-          )}
+          className={buttonVariants({ variant: 'outline', className: 'shrink-0' })}
         >
           <GitHubIcon className="size-4" />
           Contribute on GitHub

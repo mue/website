@@ -190,7 +190,7 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <Button variant="brand" size="lg" asChild>
+                <Button size="lg" asChild>
                   <a href={primary.url} target="_blank" rel="noreferrer">
                     <primary.Icon className="h-5 w-5" aria-hidden="true" />
                     Add to {primary.name}
