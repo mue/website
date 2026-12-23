@@ -1,4 +1,5 @@
 import { publicUrl } from '@/app/lib/public-url';
+import { shortText } from '@/app/lib/request-text';
 
 import { refusesFraming } from './frame-policy';
 
@@ -16,7 +17,7 @@ const answer = (refused: boolean | null, status = 200) =>
  * `refused` is null when there is no clear answer, such as a bot check or an error page.
  */
 export async function POST(request: Request) {
-  const url = publicUrl((await request.text()).trim());
+  const url = publicUrl(await shortText(request));
 
   if (!url) {
     return answer(null, 400);

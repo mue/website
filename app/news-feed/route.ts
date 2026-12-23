@@ -1,5 +1,6 @@
 import { edgeCachedFetch, MINUTE } from '@/app/lib/edge-cache';
 import { publicUrl } from '@/app/lib/public-url';
+import { shortText } from '@/app/lib/request-text';
 
 import { feedLinkIn, parseFeed, type Feed } from './parse-feed';
 
@@ -70,14 +71,28 @@ async function load(address: string) {
   return { text: await read(response), base: response.url || address };
 }
 
-const isPage = (text: string) => /^\s*(?:<!--[\s\S]*?-->\s*)*<(?:!doctype html|html)/i.test(text);
+function isPage(text: string) {
+  let start = text.search(/\S/);
+
+  while (start >= 0 && text.startsWith('<!--', start)) {
+    const end = text.indexOf('-->', start);
+
+    start = end < 0 ? -1 : end + 3;
+
+    while (start >= 0 && /\s/.test(text[start] ?? '')) {
+      start += 1;
+    }
+  }
+
+  return start >= 0 && /^<(?:!doctype html|html)/i.test(text.slice(start, start + 20));
+}
 
 /**
  * Reads a news feed for the extension, because most feeds can't be read by a page in the browser.
  * The address comes in the body because request logs keep URLs. Never log or store it.
  */
 export async function POST(request: Request) {
-  const typed = publicUrl((await request.text()).trim());
+  const typed = publicUrl(await shortText(request));
 
   if (!typed) {
     return problem('address', 400);

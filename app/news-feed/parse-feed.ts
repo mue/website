@@ -8,6 +8,8 @@ type Node = Record<string, unknown>;
 
 const MAX_STORIES = 20;
 const MAX_TITLE = 300;
+const MAX_RAW_TITLE = 4000;
+const MAX_HEAD = 200_000;
 
 const parser = new XMLParser({
   ignoreAttributes: false,
@@ -29,8 +31,10 @@ const raw = (value: unknown): string => {
 };
 
 const plain = (value: unknown) => {
-  const unwrapped = raw(value).replaceAll(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
-  const decoded = decodeHTML(decodeHTML(unwrapped).replaceAll(/<[^>]*>/g, ''));
+  const unwrapped = raw(value)
+    .slice(0, MAX_RAW_TITLE)
+    .replaceAll(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1');
+  const decoded = decodeHTML(decodeHTML(unwrapped).replaceAll(/<[^<>]*>/g, ''));
 
   return decoded.replaceAll(/\s+/g, ' ').trim().slice(0, MAX_TITLE);
 };
@@ -53,7 +57,10 @@ function linkOf(entry: Node) {
     ['alternate', undefined].includes(node(link)['@rel'] as string),
   );
 
-  return String(node(page)['@href'] ?? '') || raw(page) || raw(entry.guid);
+  const guid = raw(entry.guid);
+  const lasting = node(entry.guid)['@isPermaLink'] !== 'false' && URL.canParse(guid);
+
+  return String(node(page)['@href'] ?? '') || raw(page) || (lasting ? guid : '');
 }
 
 function imageOf(entry: Node) {
@@ -112,7 +119,7 @@ export function parseFeed(xml: string, base: string): Feed | null {
 
 /** The feed a web page points to, so people can paste the address of a site. */
 export function feedLinkIn(html: string, base: string) {
-  const links = html.match(/<link\b[^>]*>/gi) ?? [];
+  const links = html.slice(0, MAX_HEAD).match(/<link\b[^<>]*>/gi) ?? [];
   const feed = links.find((link) => /application\/(rss|atom)\+xml/i.test(link));
   const href = feed?.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
 
