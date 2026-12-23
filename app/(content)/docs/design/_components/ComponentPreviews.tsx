@@ -8,6 +8,7 @@ import { Dialog } from '@mue/ui/dialog';
 import { Field } from '@mue/ui/field';
 import { Input } from '@mue/ui/input';
 import { Menu } from '@mue/ui/menu';
+import { PackTile } from '@mue/ui/pack-card';
 import { PanelRows } from '@mue/ui/panel';
 import { Segmented } from '@mue/ui/segmented';
 import { Select } from '@mue/ui/select';
@@ -138,6 +139,13 @@ const previews: Partial<Record<string, ReactNode>> = {
       <div>Clock</div>
       <div>Weather</div>
     </PanelRows>
+  ),
+  'pack-card': (
+    <div className="flex gap-2">
+      <PackTile name="Seven wonders" colour="#6c7a92" />
+      <PackTile name="Istanbul" colour="#c8553d" />
+      <PackTile name="Quotes" />
+    </div>
   ),
   dialog: <DialogPreview />,
   menu: (
