@@ -42,6 +42,10 @@ const widgets = [
     'When you add an address to an embed or choose to check it again, it is sent to muetab.com, which asks the site whether it allows embedding. We do not store or log the address, and addresses on your own network are not sent.',
   ],
   [
+    'News',
+    'The addresses of the feeds you pick are sent to muetab.com, which reads the feeds and sends back the headlines. We do not store or log which feeds you read. If you turn on pictures, they load straight from the news sites.',
+  ],
+  [
     'Marketplace',
     'The Marketplace tab requests to our API (marketplace.muetab.com) to get a list of products. No information apart from this is sent.',
   ],

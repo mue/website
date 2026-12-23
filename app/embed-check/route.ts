@@ -1,6 +1,7 @@
+import { publicUrl } from '@/app/lib/public-url';
+
 import { refusesFraming } from './frame-policy';
 
-const MAX_LENGTH = 2048;
 const TIMEOUT = 8000;
 
 const answer = (refused: boolean | null, status = 200) =>
@@ -8,17 +9,6 @@ const answer = (refused: boolean | null, status = 200) =>
     { refused },
     { status, headers: { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' } },
   );
-
-function publicUrl(text: string) {
-  if (text.length > MAX_LENGTH || !URL.canParse(text)) {
-    return null;
-  }
-
-  const url = new URL(text);
-  const named = /\.[a-z][a-z\d-]*$/.test(url.hostname);
-
-  return /^https?:$/.test(url.protocol) && !url.port && named ? url : null;
-}
 
 /**
  * Tells the extension whether a site lets itself be embedded, which browsers hide from pages.
