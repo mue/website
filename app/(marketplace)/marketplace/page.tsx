@@ -77,7 +77,7 @@ export default async function MarketplacePage({ searchParams }: PageProps) {
     <div
       className={`animate-page-in mx-auto flex w-full max-w-7xl flex-col ${
         isEmbed
-          ? 'h-screen gap-4 px-4 py-6'
+          ? 'min-h-screen gap-4 px-4 pt-6 pb-12'
           : 'min-h-screen gap-10 px-6 pt-16 pb-24 sm:pt-24 lg:px-8'
       }`}
     >
