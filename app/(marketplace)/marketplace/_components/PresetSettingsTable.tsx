@@ -189,19 +189,15 @@ export function PresetSettingsTable({ groups }: PresetSettingsTableProps) {
 
       {hiddenCount > 0 && (
         <div className="flex justify-center">
-          <Button
-            variant="outline"
-            onClick={() => setShowAll(!showAll)}
-            className="h-11 rounded-lg px-6"
-          >
+          <Button variant="outline" onClick={() => setShowAll(!showAll)}>
             {showAll ? (
               <>
-                <ChevronUp className="mr-2 h-4 w-4" />
+                <ChevronUp className="h-4 w-4" />
                 Show Less
               </>
             ) : (
               <>
-                <ChevronDown className="mr-2 h-4 w-4" />
+                <ChevronDown className="h-4 w-4" />
                 Show All ({hiddenCount} more)
               </>
             )}

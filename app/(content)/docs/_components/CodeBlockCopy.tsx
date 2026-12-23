@@ -19,7 +19,7 @@ export function CodeBlockCopy() {
 
       const button = document.createElement('button');
       button.className =
-        'copy-code-button group/btn absolute right-2 top-2 rounded-lg border border-border bg-background p-2 opacity-0 transition-all hover:bg-muted group-hover:opacity-100';
+        'copy-code-button group/btn absolute right-2 top-2 rounded-lg border border-border bg-background p-2 opacity-0 transition-all hover:bg-muted focus-visible:opacity-100 group-hover:opacity-100';
       button.innerHTML = `
         <span class="copy-icon">${renderToStaticMarkup(<Copy className="h-4 w-4" />)}</span>
         <span class="check-icon hidden">${renderToStaticMarkup(<Check className="h-4 w-4" />)}</span>
@@ -27,7 +27,7 @@ export function CodeBlockCopy() {
 
       const tooltip = document.createElement('span');
       tooltip.className =
-        'pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-popover px-2.5 py-1.5 text-xs text-popover-foreground shadow-sm opacity-0 transition-opacity duration-150 group-hover/btn:opacity-100';
+        'pointer-events-none absolute -top-8 right-0 whitespace-nowrap rounded-md bg-popover px-2.5 py-1.5 text-xs text-popover-foreground shadow-sm opacity-0 transition-opacity duration-150 group-hover/btn:opacity-100';
       tooltip.textContent = 'Copy to clipboard';
       button.appendChild(tooltip);
 

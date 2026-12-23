@@ -5,6 +5,7 @@ import { MarketplaceBreadcrumb } from '@/app/(marketplace)/marketplace/_componen
 import { BreadcrumbTracker } from '@/app/(marketplace)/marketplace/_components/BreadcrumbTracker';
 import { PackGrid } from '@/app/(marketplace)/marketplace/_components/PackGrid';
 import { GitHubIcon } from '@/app/components/BrandIcons';
+import { buttonVariants } from '@/app/components/ui/Button';
 import { ItemLead } from '@/app/(marketplace)/marketplace/_components/ItemLead';
 import { ItemContents } from '@/app/(marketplace)/marketplace/_components/ItemContents';
 import { ProductJsonLd, BreadcrumbJsonLd } from '@/app/components/JsonLd';
@@ -212,10 +213,7 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
               </span>
               <p className="text-lg font-bold text-foreground">Want to contribute?</p>
             </div>
-            <a
-              href="https://github.com/mue"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-foreground px-5 text-sm font-semibold text-background transition-opacity hover:opacity-90"
-            >
+            <a href="https://github.com/mue" className={buttonVariants({ variant: 'outline' })}>
               Visit Mue on GitHub
             </a>
           </aside>

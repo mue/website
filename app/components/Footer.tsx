@@ -20,6 +20,7 @@ const footerLinks = {
   Resources: [
     { name: 'Documentation', href: '/docs' },
     { name: 'API', href: '/docs/api/introduction' },
+    { name: 'Design system', href: '/design' },
     { name: 'FAQ', href: '/docs/faq' },
     { name: 'Status', href: 'https://status.muetab.com' },
     { name: 'Changelog', href: 'https://github.com/mue/mue/releases' },

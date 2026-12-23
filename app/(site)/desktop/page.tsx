@@ -51,7 +51,7 @@ export default function Page() {
               open source, for Windows, macOS and Linux.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Button variant="brand" size="lg" asChild>
+              <Button size="lg" asChild>
                 <a href={`${DESKTOP_REPO_URL}/releases/latest`} target="_blank" rel="noreferrer">
                   <Download className="h-5 w-5" aria-hidden="true" />
                   Download Mue Desktop

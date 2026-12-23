@@ -27,3 +27,8 @@
 
 /*.webp
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# The design system's markdown, copied from @mue/ui by scripts/generate-content.mjs
+/design/*
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

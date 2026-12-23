@@ -84,9 +84,7 @@ export function Field({ path, label, optional, hint, className, children }: Fiel
       {children}
 
       <IssueText path={path} />
-      {hint && !hasIssue && (
-        <p className="text-xs leading-snug text-muted-foreground">{hint}</p>
-      )}
+      {hint && !hasIssue && <p className="text-xs leading-snug text-muted-foreground">{hint}</p>}
     </div>
   );
 }

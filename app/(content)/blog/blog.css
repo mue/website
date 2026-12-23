@@ -46,7 +46,6 @@
     @apply mx-auto my-10 max-h-88 w-auto max-w-full rounded-xl;
   }
 
-
   .blog-prose :is(h3[id^='added'], h3[id^='changed'], h3[id^='fixed'], h3[id^='removed']) {
     @apply mt-12 inline-flex items-center rounded-full px-3.5 py-1 text-sm font-semibold;
     letter-spacing: 0.01em;

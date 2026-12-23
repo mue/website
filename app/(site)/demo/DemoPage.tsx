@@ -33,11 +33,7 @@ export function DemoPage() {
         </div>
 
         {!isMobile && (
-          <Button
-            asChild
-            variant="ghost"
-            className="hidden bg-muted/60 hover:bg-muted lg:inline-flex"
-          >
+          <Button asChild variant="outline" className="hidden lg:inline-flex">
             <a href={DEMO_URL} target="_blank" rel="noreferrer">
               Open in new tab
               <ArrowUpRight className="size-4" />
@@ -87,7 +83,7 @@ export function DemoPage() {
           <Button asChild>
             <Link href="/download">Download Mue</Link>
           </Button>
-          <Button asChild variant="ghost" className="bg-background hover:bg-background/70">
+          <Button asChild variant="outline">
             <Link href="/docs">Read the docs</Link>
           </Button>
         </div>

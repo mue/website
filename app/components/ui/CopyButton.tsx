@@ -45,12 +45,12 @@ export function CopyButton({
           {copied ? (
             <>
               <Check className="h-4 w-4" />
-              {showText && <span className="ml-2">Copied!</span>}
+              {showText && <span>Copied!</span>}
             </>
           ) : (
             <>
               <Copy className="h-4 w-4" />
-              {showText && <span className="ml-2">Copy</span>}
+              {showText && <span>Copy</span>}
             </>
           )}
         </Button>

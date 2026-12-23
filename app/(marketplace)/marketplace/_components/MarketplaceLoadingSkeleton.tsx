@@ -7,7 +7,7 @@ export function MarketplaceLoadingSkeleton() {
   return (
     <div className="flex flex-col gap-10" aria-busy="true" aria-label="Loading marketplace">
       <div className="space-y-3">
-        <Skeleton className="h-14 w-full rounded-xl" />
+        <Skeleton className="h-(--size-control-lg) w-full rounded-(--radius-control)" />
         <div className="flex gap-3">
           {Array.from({ length: 5 }).map((_, i) => (
             <Skeleton key={i} className="h-8 w-24 rounded-md" />

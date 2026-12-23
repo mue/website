@@ -60,7 +60,7 @@ export function DocsShell({ toc = [], breadcrumb, children, header }: DocsShellP
               <SheetTrigger asChild>
                 <Button variant="outline" size="sm" className="xl:hidden shrink-0">
                   <List className="h-4 w-4" />
-                  <span className="ml-2 hidden sm:inline">Contents</span>
+                  <span className="hidden sm:inline">Contents</span>
                 </Button>
               </SheetTrigger>
 

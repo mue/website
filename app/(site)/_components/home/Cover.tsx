@@ -71,7 +71,7 @@ export function Cover({ cover, quote }: { cover: Promise<HomeCover>; quote: Prom
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 [text-shadow:none]">
-            <Button variant="brand" asChild size="lg">
+            <Button asChild size="lg">
               <Link href="/download">Get Started</Link>
             </Button>
             <Link
@@ -130,7 +130,7 @@ function CoverPhotoLayer({ cover }: { cover: Promise<HomeCover> }) {
       setPrevious(photo);
       setPhoto(next);
     }
-  
+
     setLoading(false);
   };
 

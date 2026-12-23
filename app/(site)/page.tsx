@@ -29,11 +29,5 @@ export default function Page() {
     weather,
   }));
 
-  return (
-    <HomePage
-      cover={cover}
-      quote={getHomeQuote()}
-      setups={shuffled(showcaseItems)}
-    />
-  );
+  return <HomePage cover={cover} quote={getHomeQuote()} setups={shuffled(showcaseItems)} />;
 }

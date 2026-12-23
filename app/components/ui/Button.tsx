@@ -1,58 +1,57 @@
-import * as React from 'react';
-import { Slot } from '@radix-ui/react-slot';
-import { cva, type VariantProps } from 'class-variance-authority';
+import type * as React from 'react';
+
+import { Button as UIButton, buttonStyles, iconButtonStyles } from '@mue/ui/button';
 
 import { cn } from '@/app/lib/utils';
 
-const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-[background-color,box-shadow,color,filter,transform] duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer",
-  {
-    variants: {
-      variant: {
-        // brightening #ff5c25 barely registers, so hover deepens it instead
-        default:
-          'bg-primary font-semibold text-primary-foreground hover:bg-[color-mix(in_srgb,var(--primary)_85%,var(--ink))]',
-        destructive:
-          'bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60',
-        outline: 'bg-card text-foreground shadow-[0_0_0_1px_var(--border)] hover:bg-secondary',
-        secondary:
-          'bg-secondary text-secondary-foreground shadow-[0_0_0_1px_var(--border)] hover:bg-card',
-        ghost: 'hover:bg-foreground/[0.05] dark:hover:bg-foreground/[0.08]',
-        link: 'text-brand-ink underline-offset-4 hover:underline',
-        // a softened take on the Mue logo gradient; hover only deepens the colour
-        brand:
-          'bg-[linear-gradient(135deg,#ff5c25,#e2391b)] font-semibold text-white hover:brightness-90',
-      },
-      size: {
-        default: 'h-10 px-5 py-2 has-[>svg]:px-4',
-        sm: 'h-8 rounded-lg gap-1.5 px-3 has-[>svg]:px-2.5',
-        lg: 'h-11 px-6 text-base has-[>svg]:px-5',
-        icon: 'size-10 rounded-lg',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
-      size: 'default',
-    },
-  },
-);
+const variants = {
+  default: 'primary',
+  destructive: 'destructive',
+  outline: 'secondary',
+  secondary: 'secondary',
+  ghost: 'ghost',
+  link: 'ghost',
+} as const;
+
+const sizes = {
+  default: 'md',
+  sm: 'sm',
+  lg: 'lg',
+  icon: 'md',
+  'icon-lg': 'lg',
+} as const;
+
+type ButtonVariants = {
+  variant?: keyof typeof variants;
+  size?: keyof typeof sizes;
+  className?: string;
+};
+
+const linkStyles =
+  'text-brand-ink underline-offset-4 hover:bg-transparent hover:text-brand-ink hover:underline';
+
+function buttonVariants({ variant = 'default', size = 'default', className }: ButtonVariants = {}) {
+  const styles = size.startsWith('icon') ? iconButtonStyles : buttonStyles;
+
+  return cn(
+    styles({ variant: variants[variant], size: sizes[size] }),
+    variant === 'link' && linkStyles,
+    className,
+  );
+}
 
 function Button({
+  variant = 'default',
+  size = 'default',
   className,
-  variant,
-  size,
-  asChild = false,
   ...props
-}: React.ComponentProps<'button'> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean;
-  }) {
-  const Comp = asChild ? Slot : 'button';
-
+}: ButtonVariants & React.ComponentProps<'button'> & { asChild?: boolean }) {
   return (
-    <Comp
+    <UIButton
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      variant={variants[variant]}
+      size={sizes[size]}
+      className={buttonVariants({ variant, size, className })}
       {...props}
     />
   );

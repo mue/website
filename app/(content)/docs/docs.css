@@ -6,6 +6,15 @@
     @apply transition-colors duration-150;
   }
 
+  .docs-prose :not(pre) > code {
+    @apply wrap-break-word;
+  }
+
+  /* wide tables scroll instead of widening the page */
+  .docs-prose table {
+    @apply max-sm:block max-sm:overflow-x-auto;
+  }
+
   .docs-prose h2 {
     @apply mt-14 mb-1 scroll-m-24 text-[1.75rem] font-bold leading-tight text-foreground;
   }

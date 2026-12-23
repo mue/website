@@ -137,13 +137,12 @@ export function ShareModal({
           )}
 
           <div className="flex items-center gap-2">
-            <div className="min-w-0 flex-1 rounded-md border border-border bg-muted px-3 py-2 text-sm truncate">
+            <div className="min-w-0 flex-1 h-(--size-control) truncate rounded-(--radius-control) bg-muted px-3 text-(length:--text-body) leading-(--size-control)">
               {url}
             </div>
 
             <Button
               onClick={handleCopyLink}
-              size="sm"
               variant={copied ? 'default' : 'outline'}
               className="gap-2 shrink-0"
             >

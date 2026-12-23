@@ -187,8 +187,7 @@ function serialise(
 ) {
   const pad = INDENT.repeat(depth);
 
-  const inline =
-    Array.isArray(value) && value.every((v) => typeof v !== 'object' || v === null);
+  const inline = Array.isArray(value) && value.every((v) => typeof v !== 'object' || v === null);
 
   if (value && typeof value === 'object' && !inline) {
     const entries = Array.isArray(value)
@@ -252,7 +251,6 @@ export function checkPack(draft: Draft): Issue[] {
   if (!draft.description.trim()) error('description', 'Describe what the pack holds.');
   if (!draft.author.trim()) error('author', 'Add your name or handle as the author.');
   if (!draft.version.trim()) error('version', 'Mue won’t sideload a pack without a version.');
-
   else if (!/^\d+\.\d+\.\d+$/.test(draft.version.trim()))
     warn('version', 'Use three numbers, like 1.0.0.');
 
@@ -260,7 +258,6 @@ export function checkPack(draft: Draft): Issue[] {
     error('icon_url', 'Photo packs need an icon for their listing.');
   else if (draft.icon_url.trim() && !isHttpUrl(draft.icon_url.trim()))
     error('icon_url', 'The icon URL has to start with https://.');
-
   else if (!draft.icon_url.trim())
     warn('icon_url', 'Without an icon, the listing shows your initials.');
 
@@ -280,7 +277,8 @@ export function checkPack(draft: Draft): Issue[] {
       const url = p.url.trim();
 
       if (!url) error(`photos.${i}.url`, `Photo ${i + 1} has no image URL.`);
-      else if (!isHttpUrl(url)) error(`photos.${i}.url`, `Photo ${i + 1}’s URL has to start with https://.`);
+      else if (!isHttpUrl(url))
+        error(`photos.${i}.url`, `Photo ${i + 1}’s URL has to start with https://.`);
       else if (seen.has(url)) warn(`photos.${i}.url`, `Photo ${i + 1} is already in the pack.`);
 
       seen.add(url);
@@ -303,7 +301,6 @@ export function checkPack(draft: Draft): Issue[] {
       if (isBlankQuote(q)) return;
       const text = q.quote.trim();
       if (!text) error(`quotes.${i}.quote`, `Quote ${i + 1} has no text.`);
-
       else if (seen.has(text.toLowerCase()))
         warn(`quotes.${i}.quote`, `Quote ${i + 1} is already in the pack.`);
 
@@ -353,7 +350,9 @@ export function readFile(json: unknown, current: Draft): Draft | null {
       version: str(file.version) || draft.version,
       icon_url: str(file.icon_url),
       screenshot_url: str(file.screenshot_url),
-      keywords: Array.isArray(file.keywords) ? file.keywords.filter((k) => typeof k === 'string') : [],
+      keywords: Array.isArray(file.keywords)
+        ? file.keywords.filter((k) => typeof k === 'string')
+        : [],
       language: str(file.language) || draft.language,
       photos: Array.isArray(file.photos)
         ? file.photos.map((p: Record<string, unknown>) => ({

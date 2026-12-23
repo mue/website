@@ -52,7 +52,7 @@ function MarketplaceExplorerContent({
 
   const goToPage = (p: number) => {
     x.setPage(p);
-  
+
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     gridTop.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   };
@@ -69,13 +69,13 @@ function MarketplaceExplorerContent({
           </div>
 
           <div className="flex shrink-0 flex-wrap items-center gap-2">
-            <Button asChild variant="outline" className="h-11 rounded-lg px-4 font-medium">
+            <Button asChild variant="outline">
               <Link href={'/marketplace/collections' as any}>Collections</Link>
             </Button>
-            <Button asChild variant="outline" className="h-11 rounded-lg px-4 font-medium">
+            <Button asChild variant="outline">
               <Link href={'/marketplace/authors' as any}>Authors</Link>
             </Button>
-            <Button asChild className="h-11 gap-2 rounded-lg px-5 font-semibold">
+            <Button asChild>
               <Link href={'/marketplace/create' as any}>
                 <Plus className="h-4 w-4" />
                 Create an addon
@@ -130,7 +130,6 @@ function MarketplaceExplorerContent({
           {(x.hasActiveFilters || x.isSearching) && (
             <p className="mb-3 text-sm text-muted-foreground tabular" aria-live="polite">
               <strong className="font-semibold text-foreground">{x.filteredItems.length}</strong>{' '}
-
               {x.filteredItems.length === 1 ? 'pack' : 'packs'}
               {x.isSearching && <> matching “{x.query.trim()}”</>}
               {x.collectionFilterLabel && <> in {x.collectionFilterLabel}</>}
@@ -152,7 +151,7 @@ function MarketplaceExplorerContent({
                 </p>
 
                 {x.hasActiveFilters && (
-                  <Button variant="outline" onClick={x.resetFilters} className="mt-6 gap-2">
+                  <Button variant="outline" onClick={x.resetFilters} className="mt-6">
                     <FunnelX className="h-4 w-4" />
                     Clear filters
                   </Button>
@@ -195,7 +194,7 @@ function Toolbar({ x }: { x: Explorer }) {
     <div className="border-b border-border">
       <div className="relative">
         <Search
-          className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-muted-foreground"
+          className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-muted-foreground"
           aria-hidden
         />
         <input
@@ -205,7 +204,7 @@ function Toolbar({ x }: { x: Explorer }) {
           onKeyDown={(e) => e.key === 'Escape' && x.setQuery('')}
           placeholder="Search packs or authors"
           aria-label="Search marketplace packs"
-          className="h-14 w-full rounded-xl bg-muted pr-12 pl-12 text-base text-foreground outline-none ring-1 ring-transparent transition-[box-shadow,background-color] placeholder:text-muted-foreground hover:ring-border focus:bg-background focus:ring-2 focus:ring-ring [&::-webkit-search-cancel-button]:hidden"
+          className="h-(--size-control-lg) w-full rounded-(--radius-control) bg-muted pr-12 pl-11 text-base text-foreground outline-none ring-1 ring-transparent transition-[box-shadow,background-color] placeholder:text-muted-foreground hover:ring-border focus:bg-background focus:ring-2 focus:ring-ring [&::-webkit-search-cancel-button]:hidden"
         />
 
         {x.query && (
@@ -276,7 +275,7 @@ function Toolbar({ x }: { x: Explorer }) {
         <Select value={x.sortBy} onValueChange={x.setSortBy}>
           <SelectTrigger
             aria-label={`Sort: ${sortLabel}`}
-            className="order-first ml-auto h-9 shrink-0 gap-1.5 sm:order-none border-0 bg-transparent px-2 text-sm font-medium shadow-none hover:bg-muted dark:bg-transparent dark:hover:bg-muted"
+            className="order-first ml-auto shrink-0 gap-1.5 bg-transparent px-2 font-medium hover:bg-muted hover:ring-transparent sm:order-none"
           >
             <span className="hidden text-muted-foreground sm:inline">Sort</span>
             <span>{sortLabel}</span>

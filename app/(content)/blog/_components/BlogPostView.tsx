@@ -51,18 +51,12 @@ export function BlogPostView({ post, allPosts }: { post: BlogPost; allPosts: Blo
                 href="https://chromewebstore.google.com/detail/mue/jfaidnnckeinloipodbgfjjmipgjnllo"
                 target="_blank"
                 rel="noreferrer"
-                className={cn(buttonVariants(), 'gap-2')}
+                className={buttonVariants()}
               >
                 Add to Chrome
                 <ArrowRight className="h-4 w-4" />
               </a>
-              <Link
-                href="/docs/introduction"
-                className={cn(
-                  buttonVariants({ variant: 'ghost' }),
-                  'bg-background hover:bg-background/70',
-                )}
-              >
+              <Link href="/docs/introduction" className={buttonVariants({ variant: 'outline' })}>
                 View docs
               </Link>
             </div>

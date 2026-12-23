@@ -179,9 +179,9 @@ export default function Navbar() {
       </div>
 
       <div className="flex flex-1 items-center justify-end gap-2">
-        <Button variant="brand" className="hidden lg:inline-flex" asChild>
+        <Button className="hidden lg:inline-flex" asChild>
           <Link href="/download">
-            <Download className="mr-2 h-4 w-4" /> Download
+            <Download className="h-4 w-4" /> Download
           </Link>
         </Button>
 
@@ -268,7 +268,7 @@ export default function Navbar() {
 
             <div className="grid shrink-0 grid-cols-2 gap-2 px-6 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
               <SheetClose asChild>
-                <Button variant="brand" size="lg" asChild>
+                <Button size="lg" asChild>
                   <Link href="/download">
                     <Download className="h-4 w-4" /> Download
                   </Link>

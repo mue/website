@@ -20,7 +20,7 @@ export function Pagination({ page, totalPages, onChange }: PaginationProps) {
   }
 
   const step =
-    'grid h-10 min-w-10 place-items-center rounded-lg px-3 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40';
+    'grid h-(--size-control) min-w-(--size-control) place-items-center rounded-(--radius-control) px-3 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40';
 
   return (
     <nav aria-label="Pages" className="flex items-center justify-center gap-1">

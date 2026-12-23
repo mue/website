@@ -52,7 +52,6 @@ export default async function Image() {
         <div style={{ fontSize: 25, marginTop: 20 }}>Modifiable. User-centric. Experience.</div>
         <Browsers />
       </div>
-
       {screens.map(({ id, left, top, angle, src }) => (
         <div
           key={id}

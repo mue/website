@@ -121,7 +121,7 @@ export function CreateAddonPage() {
 
   const jump = useCallback((path: string) => {
     window.dispatchEvent(new CustomEvent(REVEAL_EVENT, { detail: path }));
-  
+
     requestAnimationFrame(() => {
       const parts = path.split('.');
 
