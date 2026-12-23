@@ -231,7 +231,7 @@ export function ItemLead({
                 {data.requires_api_key && (
                   <p className="flex gap-2.5">
                     <Key className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-                    <span>Requires API key configuration after installation.</span>
+                    <span>Needs an API key once you&apos;ve added it.</span>
                   </p>
                 )}
               </div>

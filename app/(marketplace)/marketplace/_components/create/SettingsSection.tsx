@@ -134,8 +134,8 @@ export function SettingsSection({ draft, onChange, onOpenFile }: SettingsSection
                 <div className="flex flex-col gap-1">
                   <p className="text-sm font-medium">Left out: these are yours</p>
                   <p className="text-sm text-muted-foreground">
-                    Everyone who installs the preset would get them. Tick one only if it’s part of
-                    the look.
+                    Everyone who adds the preset would get them. Tick one only if it’s part of the
+                    look.
                   </p>
                 </div>
               </div>

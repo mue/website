@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
-import { Flag, Heart, Settings, Share2, Download, Trash2 } from 'lucide-react';
+import { Flag, Heart, Settings, Share2, Trash2 } from 'lucide-react';
 
 import Logo from '@/app/components/Logo';
 import { Button } from '@/app/components/ui/Button';
@@ -91,17 +91,22 @@ export function ItemActions({
         {isEmbed ? (
           isPreview ? (
             <div className="flex h-11 items-center rounded-lg bg-muted px-4 text-sm text-muted-foreground">
-              Install unavailable in preview
+              You can add this once Mue is set up
             </div>
           ) : isInstalled ? (
             <Button variant="destructive" size="lg" onClick={handleUninstall} className={primary}>
               <Trash2 className="h-4 w-4" />
-              Uninstall
+              Remove
             </Button>
           ) : (
-            <Button size="lg" onClick={handleInstall} className={primary}>
-              <Download className="h-4 w-4" />
-              Install
+            <Button
+              size="lg"
+              onClick={handleInstall}
+              aria-label="Add to Mue"
+              className={cn(primary, 'gap-2')}
+            >
+              Add to
+              <Logo aria-hidden className="size-6 rounded-full ring-2 ring-white" />
             </Button>
           )
         ) : (
