@@ -1,6 +1,6 @@
 import { getAllBlogPosts } from '@/app/lib/blog';
 import { SITE_URL } from '@/app/lib/constants/site';
-import { type DocMeta, type DocTreeNode, getAllDocsMeta, getDocsTree } from '@/app/lib/docs';
+import { type DocMeta, type DocTreeNode, design, docs } from '@/app/lib/docs';
 
 export const dynamic = 'force-static';
 
@@ -23,8 +23,8 @@ function collectPages(node: DocTreeNode): DocTreeNode[] {
 
 export async function GET() {
   const [tree, docsMeta, posts] = await Promise.all([
-    getDocsTree(),
-    getAllDocsMeta(),
+    docs.getTree(),
+    docs.getAllMeta(),
     getAllBlogPosts(),
   ]);
 
@@ -74,6 +74,14 @@ export async function GET() {
 
     lines.push('');
   }
+
+  lines.push(
+    '## Design system',
+    '',
+    `- [${design.name}](${SITE_URL}/design): Tokens and React components shared by every Mue product.`,
+    `- [Index for agents](${SITE_URL}/design/llms.txt): Every design system page as Markdown.`,
+    '',
+  );
 
   lines.push('## Recent Blog Posts', '');
   for (const post of posts.slice(0, 10)) {

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import Link from 'next/link';
 
-import { Check, Download, X } from 'lucide-react';
+import { ArrowRight, Check, Download, X } from 'lucide-react';
 
 import { ColorSwatch } from '@/app/(site)/branding/_components/ColorSwatch';
 import { LegalContact } from '@/app/(site)/_components/legal/LegalPage';
@@ -51,7 +52,7 @@ function BrandSection({
   return (
     <section
       aria-labelledby={id}
-      className="grid gap-8 border-t border-border pt-10 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16"
+      className="grid grid-cols-[minmax(0,1fr)] gap-8 border-t border-border pt-10 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16"
     >
       <div>
         <h2 id={id} className="font-display text-3xl">
@@ -178,7 +179,7 @@ export default function BrandingPage() {
             <ul className="mt-8 divide-y divide-border border-t border-border">
               {weights.map((weight) => (
                 <li key={weight.value} className="flex items-baseline justify-between gap-6 py-4">
-                  <span className="truncate text-2xl" style={{ fontWeight: weight.value }}>
+                  <span className="min-w-0 truncate text-2xl" style={{ fontWeight: weight.value }}>
                     Stop staring at blank tabs.
                   </span>
                   <span className="plate-caption shrink-0 tabular">
@@ -219,6 +220,19 @@ export default function BrandingPage() {
               </ul>
             </div>
           </div>
+        </BrandSection>
+
+        <BrandSection
+          id="design-heading"
+          title="Design system"
+          intro="The components, sizes and colours used in the extension, on this site and in the photo library."
+        >
+          <Button variant="outline" asChild>
+            <Link href="/design">
+              Open the design system
+              <ArrowRight />
+            </Link>
+          </Button>
         </BrandSection>
 
         <LegalContact>

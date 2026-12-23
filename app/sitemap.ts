@@ -7,7 +7,7 @@ import {
   getMarketplaceItems,
   slugifyAuthor,
 } from '@/app/lib/marketplace';
-import { getAllDocsMeta } from '@/app/lib/docs';
+import { design, docs } from '@/app/lib/docs';
 import { SITE_URL } from '@/app/lib/constants/site';
 
 const staticRoutes = [
@@ -15,6 +15,7 @@ const staticRoutes = [
   '/blog',
   '/blog/changelog',
   '/docs',
+  '/design',
   '/marketplace',
   '/marketplace/collections',
   '/marketplace/authors',
@@ -34,11 +35,12 @@ export const dynamic = 'force-dynamic';
 const absolute = (path: string) => (path.startsWith('http') ? path : `${SITE_URL}${path}`);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, items, collections, docsMeta] = await Promise.all([
+  const [posts, items, collections, docsMeta, designMeta] = await Promise.all([
     getAllBlogPosts(),
     getMarketplaceItems(),
     getMarketplaceCollections().catch(() => []),
-    getAllDocsMeta(),
+    docs.getAllMeta(),
+    design.getAllMeta(),
   ]);
 
   const tags = [
@@ -83,7 +85,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}/marketplace/collection/${encodeURIComponent(collection.name)}`,
       changeFrequency: 'weekly' as const,
     })),
-    ...docsMeta.map((doc) => ({
+    ...[...docsMeta, ...designMeta].map((doc) => ({
       url: `${SITE_URL}${doc.href}`,
       changeFrequency: 'monthly' as const,
     })),
