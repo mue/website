@@ -22,9 +22,10 @@ import type { DocMeta } from '@/app/lib/docs';
 
 type DocsSearchProps = {
   docs: DocMeta[];
+  placeholder: string;
 };
 
-export function DocsSearch({ docs }: DocsSearchProps) {
+export function DocsSearch({ docs, placeholder }: DocsSearchProps) {
   const router = useRouter();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -61,7 +62,7 @@ export function DocsSearch({ docs }: DocsSearchProps) {
       <Button
         data-js-only
         variant="outline"
-        className="w-full justify-between bg-card text-left text-muted-foreground shadow-sm"
+        className="w-full justify-between text-left text-muted-foreground"
         onClick={handleOpen}
       >
         <span className="flex items-center gap-2 overflow-hidden min-w-0">
@@ -75,7 +76,7 @@ export function DocsSearch({ docs }: DocsSearchProps) {
 
       <CommandDialog open={open} onOpenChange={setOpen} className="sm:max-w-xl">
         <Command>
-          <CommandInput placeholder="Search documentation..." />
+          <CommandInput placeholder={placeholder} />
 
           <CommandList>
             <CommandEmpty>No results found.</CommandEmpty>

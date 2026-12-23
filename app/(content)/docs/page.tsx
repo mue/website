@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { ArrowRight, ArrowUpRight, Layers3, PlugZap } from 'lucide-react';
+import { ArrowRight, Layers3, PlugZap } from 'lucide-react';
 
 import { DocsShell } from '@/app/(content)/docs/_components/DocsShell';
+import { TopicLink } from '@/app/(content)/docs/_components/TopicLink';
 import { buttonVariants } from '@/app/components/ui/Button';
 
-import { type DocTreeNode, getDocsTree } from '@/app/lib/docs';
+import { docs, type DocTreeNode } from '@/app/lib/docs';
 
 const DESCRIPTION =
   'Read up on how to install, extend and contribute to Mue Tab. Covers everything from quickstart guides to API changelogs and more!';
@@ -71,7 +72,7 @@ const contribute = [
 const sectionTitle = 'font-display text-2xl sm:text-[1.75rem]';
 
 export default async function DocsIndexPage() {
-  const tree = await getDocsTree();
+  const tree = await docs.getTree();
   const pagesIn = (slug: string): DocTreeNode[] =>
     tree.find((node) => node.slug.join('/') === slug)?.children ?? [];
 
@@ -149,37 +150,5 @@ export default async function DocsIndexPage() {
         </ul>
       </section>
     </DocsShell>
-  );
-}
-
-type Topic = { title: string; description: string; href: string };
-
-function TopicLink({ title, description, href }: Topic) {
-  const external = href.startsWith('http');
-  const Icon = external ? ArrowUpRight : ArrowRight;
-  const body = (
-    <>
-      <span className="flex items-center gap-2 font-semibold transition-colors group-hover:text-brand-ink">
-        {title}
-        <Icon className="size-4 text-brand-ink transition-transform group-hover:translate-x-1" />
-      </span>
-      <span className="mt-1 block text-[0.9375rem] text-muted-foreground">{description}</span>
-    </>
-  );
-  const className =
-    'group block h-full rounded-xl bg-muted/60 p-5 transition-colors hover:bg-muted';
-
-  return (
-    <li>
-      {external ? (
-        <a href={href} target="_blank" rel="noreferrer" className={className}>
-          {body}
-        </a>
-      ) : (
-        <Link href={href as any} className={className}>
-          {body}
-        </Link>
-      )}
-    </li>
   );
 }

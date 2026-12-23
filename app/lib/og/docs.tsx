@@ -1,4 +1,4 @@
-import { getDocsTree, getDocBySlug, type DocTreeNode } from '@/app/lib/docs';
+import { docs, type DocsCollection, type DocTreeNode } from '@/app/lib/docs';
 
 import { ogCard } from './card';
 import { Outline } from './illustrations';
@@ -48,9 +48,18 @@ function Navigation({ nodes, active }: { nodes: DocTreeNode[]; active: string })
   );
 }
 
-export async function docsCard(slug: string[] = []) {
-  const tree = await getDocsTree();
-  const doc = slug.length ? await getDocBySlug(slug) : null;
+const indexCards = {
+  '/docs': { title: 'Mue documentation', description: 'Guides and API reference.' },
+  '/design': {
+    title: 'Mue design system',
+    description: 'Tokens and components shared by every Mue product.',
+  },
+};
+
+export async function docsCard(slug: string[] = [], collection: DocsCollection = docs) {
+  const { basePath, shortName } = collection;
+  const tree = await collection.getTree();
+  const doc = slug.length ? await collection.getBySlug(slug) : null;
 
   let nodes = tree;
   let section: DocTreeNode | undefined;
@@ -67,10 +76,10 @@ export async function docsCard(slug: string[] = []) {
 
   return ogCard({
     dark: true,
-    label: section && current !== section ? `Docs · ${section.title}` : 'Docs',
-    title: doc?.frontmatter.title ?? current?.title ?? 'Mue documentation',
-    description: slug.length ? doc?.frontmatter.description : 'Guides and API reference.',
-    path: '/docs',
+    label: section && current !== section ? `${shortName} · ${section.title}` : shortName,
+    title: doc?.frontmatter.title ?? current?.title ?? indexCards[basePath].title,
+    description: slug.length ? doc?.frontmatter.description : indexCards[basePath].description,
+    path: basePath,
     illustration: <Navigation nodes={nodes} active={slug.join('/')} />,
   });
 }
