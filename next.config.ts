@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactCompiler: true,
   typedRoutes: true,
+  transpilePackages: ['@mue/ui'],
   experimental: {
     optimizePackageImports: ['simple-icons'],
   },
