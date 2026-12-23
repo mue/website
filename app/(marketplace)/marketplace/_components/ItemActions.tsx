@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
-import { Flag, Heart, Share2, Download, Trash2 } from 'lucide-react';
+import { Flag, Heart, Settings, Share2, Download, Trash2 } from 'lucide-react';
 
 import Logo from '@/app/components/Logo';
 import { Button } from '@/app/components/ui/Button';
@@ -36,6 +36,7 @@ export function ItemActions({
   const { isEmbed, sendMessage } = useEmbed();
   const isItemFavorited = isFavorite(category, itemId);
   const [isInstalled, setIsInstalled] = useState(false);
+  const [hasSettings, setHasSettings] = useState(false);
 
   useEffect(() => {
     if (!isEmbed) return;
@@ -44,6 +45,7 @@ export function ItemActions({
       if (event.data.type === 'marketplace:item:installed') {
         if (event.data.payload.id === itemId) {
           setIsInstalled(event.data.payload.installed);
+          setHasSettings(event.data.payload.settings === true);
         }
       }
     };
@@ -113,6 +115,19 @@ export function ItemActions({
               Open in Mue
             </a>
           </Button>
+        )}
+
+        {isInstalled && hasSettings && !isPreview && (
+          <Tooltip content="Settings">
+            <Button
+              variant="outline"
+              size="icon-lg"
+              onClick={() => sendMessage('marketplace:item:settings', { id: itemId })}
+              aria-label="Settings"
+            >
+              <Settings className="h-4 w-4" />
+            </Button>
+          </Tooltip>
         )}
 
         <Tooltip content={isItemFavorited ? 'Favorited' : 'Add to Favorites'}>
