@@ -54,37 +54,28 @@ function SidebarSection({
   return (
     <div
       className={cn(
-        depth > 0 && 'pl-3',
-        isAncestor &&
+        depth > 0 && 'relative pl-2',
+        isActive &&
           depth > 0 &&
-          'relative before:absolute before:left-0 before:top-2 before:bottom-2 before:w-px before:bg-primary/40',
+          'before:absolute before:top-1.5 before:-left-[1.5px] before:h-5 before:w-0.5 before:rounded-full before:bg-brand',
       )}
     >
       <Link
         href={node.href as any}
         data-active={isActive ? 'true' : 'false'}
         className={cn(
-          'flex items-center justify-between rounded-md px-3 py-1.5 transition-all',
-          isActive && '!text-brand-ink font-semibold',
-          !isActive && isAncestor
-            ? 'bg-muted/70 text-foreground font-medium'
-            : 'text-muted-foreground hover:text-foreground hover:bg-muted/50',
-          !isActive && node.hasPage ? 'font-medium' : '',
-          !isActive && !node.hasPage ? 'font-semibold' : '',
+          'flex items-center justify-between rounded-md px-3 py-1.5 transition-colors',
+          node.hasPage ? 'font-medium' : 'font-semibold',
+          isActive || isAncestor
+            ? 'text-foreground'
+            : 'text-muted-foreground hover:text-foreground',
         )}
         aria-current={isActive ? 'page' : undefined}
       >
-        <span className={cn('truncate', isActive && 'font-semibold')}>{node.title}</span>
+        <span className="truncate">{node.title}</span>
 
         {hasChildren && (
-          <span
-            className={cn(
-              'inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-semibold',
-              isAncestor
-                ? 'bg-primary/15 text-brand-ink'
-                : 'bg-secondary text-secondary-foreground',
-            )}
-          >
+          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-semibold bg-secondary text-secondary-foreground">
             {node.children?.length ?? 0}
           </span>
         )}
@@ -93,7 +84,7 @@ function SidebarSection({
       {hasChildren && (
         <div
           className={cn(
-            'mt-2 space-y-1 border-l pl-3',
+            'mt-1.5 ml-3 space-y-1 border-l border-border',
             !isAncestor && !expanded && 'hidden lg:block',
           )}
         >
