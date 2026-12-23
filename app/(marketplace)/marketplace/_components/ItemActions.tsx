@@ -2,11 +2,12 @@
 
 import { useState, useEffect } from 'react';
 
-import { Flag, Heart, Settings, Share2, Trash2 } from 'lucide-react';
+import { Flag, Heart, Settings, Share2 } from 'lucide-react';
 
 import Logo from '@/app/components/Logo';
 import { Button } from '@/app/components/ui/Button';
 import { Tooltip, TooltipProvider } from '@/app/components/ui/Tooltip';
+import { AddButton } from '@/app/(marketplace)/marketplace/_components/AddButton';
 import { ShareModal } from '@/app/(marketplace)/marketplace/_components/ShareModal';
 
 import { useFavoritesContext } from '@/app/lib/favorites-context';
@@ -93,21 +94,13 @@ export function ItemActions({
             <div className="flex h-11 items-center rounded-lg bg-muted px-4 text-sm text-muted-foreground">
               You can add this once Mue is set up
             </div>
-          ) : isInstalled ? (
-            <Button variant="destructive" size="lg" onClick={handleUninstall} className={primary}>
-              <Trash2 className="h-4 w-4" />
-              Remove
-            </Button>
           ) : (
-            <Button
-              size="lg"
-              onClick={handleInstall}
-              aria-label="Add to Mue"
-              className={cn(primary, 'gap-2')}
-            >
-              Add to
-              <Logo aria-hidden className="size-6 rounded-full ring-2 ring-white" />
-            </Button>
+            <AddButton
+              added={isInstalled}
+              onAdd={handleInstall}
+              onRemove={handleUninstall}
+              className={primary}
+            />
           )
         ) : (
           <Button asChild size="lg" className={primary}>
