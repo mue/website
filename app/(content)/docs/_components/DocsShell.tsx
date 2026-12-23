@@ -90,7 +90,7 @@ export function DocsShell({ toc = [], breadcrumb, children, header }: DocsShellP
       >
         <div className="space-y-12">{children}</div>
         {hasToc && (
-          <div className="hidden xl:block xl:sticky xl:top-28 xl:self-start">
+          <div className="hidden xl:block xl:sticky xl:top-28 xl:max-h-[calc(100dvh-9rem)] xl:self-start xl:overflow-y-auto [scrollbar-width:thin]">
             <DocsToc toc={toc} />
           </div>
         )}

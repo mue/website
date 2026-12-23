@@ -2,8 +2,8 @@ import { Suspense, type ReactNode } from 'react';
 
 import { DocsSearch } from '@/app/(content)/docs/_components/Search';
 import { DocsSidebar } from '@/app/(content)/docs/_components/Sidebar';
+import { SidebarScroll } from '@/app/(content)/docs/_components/SidebarScroll';
 import { DocsMobileMenu } from '@/app/(content)/docs/_components/MobileMenu';
-import { ScrollArea } from '@/app/components/ui/ScrollArea';
 import { Skeleton } from '@/app/components/ui/Skeleton';
 
 import type { DocsCollection } from '@/app/lib/docs';
@@ -32,15 +32,13 @@ export async function DocsFrame({ collection, expanded, children }: DocsFramePro
             searchPlaceholder={collection.searchPlaceholder}
             expanded={expanded}
           />
-          <aside className="hidden w-64 shrink-0 lg:block lg:sticky lg:top-28 lg:self-start">
-            <ScrollArea className="pr-4 lg:max-h-[calc(100vh-9rem)]">
-              <div className="p-0.5">
-                <DocsSearch docs={docsMeta} placeholder={collection.searchPlaceholder} />
-              </div>
-              <div className="mt-6 space-y-4">
-                <DocsSidebar tree={tree} />
-              </div>
-            </ScrollArea>
+          <aside className="hidden w-64 shrink-0 lg:sticky lg:top-28 lg:flex lg:max-h-[calc(100dvh-9rem)] lg:flex-col lg:self-start">
+            <div className="shrink-0 p-0.5 pr-4">
+              <DocsSearch docs={docsMeta} placeholder={collection.searchPlaceholder} />
+            </div>
+            <SidebarScroll>
+              <DocsSidebar tree={tree} />
+            </SidebarScroll>
           </aside>
         </Suspense>
 
