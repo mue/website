@@ -99,7 +99,9 @@ export function SettingsSection({ draft, onChange, onOpenFile }: SettingsSection
         <>
           <div className="flex flex-col gap-5">
             <p className="text-sm text-muted-foreground">
-              <span className="tabular font-semibold text-foreground">{split.kept.length}</span>{' '}
+              <span className="tabular font-semibold text-foreground">
+                {split.kept.length}
+              </span>{' '}
               settings go in the preset.
             </p>
 
