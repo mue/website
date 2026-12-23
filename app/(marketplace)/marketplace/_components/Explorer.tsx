@@ -85,20 +85,6 @@ function MarketplaceExplorerContent({
         </header>
       )}
 
-      {x.isEmbed && (
-        <div className="flex justify-end">
-          <Link
-            href={'/marketplace/create' as any}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-sm font-medium text-brand-ink hover:underline"
-          >
-            <Plus className="h-4 w-4" />
-            Create an addon
-          </Link>
-        </div>
-      )}
-
       {randomCollections.length > 0 && (
         <section aria-labelledby="featured-collections">
           <div className="mb-3 flex items-baseline justify-between gap-4">
