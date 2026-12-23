@@ -18,18 +18,21 @@ import { Button } from '@/app/components/ui/Button';
 import { Badge } from '@/app/components/ui/Badge';
 
 import { cn } from '@/app/lib/utils';
-import type { DocMeta } from '@/app/lib/docs';
+import type { DocTreeNode } from '@/app/lib/docs';
 
-type DocsSearchProps = {
-  docs: DocMeta[];
-  placeholder: string;
-};
+type SearchItem = { node: DocTreeNode; section: string };
 
-export function DocsSearch({ docs, placeholder }: DocsSearchProps) {
+const toItems = (nodes: DocTreeNode[], parents: string[] = []): SearchItem[] =>
+  nodes.flatMap((node) => [
+    { node, section: parents.join(' / ') || 'Documentation' },
+    ...toItems(node.children ?? [], [...parents, node.title]),
+  ]);
+
+export function DocsSearch({ tree }: { tree: DocTreeNode[] }) {
   const router = useRouter();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const items = useMemo(() => [...docs].sort((a, b) => a.title.localeCompare(b.title)), [docs]);
+  const items = useMemo(() => toItems(tree), [tree]);
 
   const handleOpen = useCallback(() => setOpen(true), []);
 
@@ -76,26 +79,30 @@ export function DocsSearch({ docs, placeholder }: DocsSearchProps) {
 
       <CommandDialog open={open} onOpenChange={setOpen} className="sm:max-w-xl">
         <Command>
-          <CommandInput placeholder={placeholder} />
+          <CommandInput placeholder="Search documentation..." />
 
           <CommandList>
             <CommandEmpty>No results found.</CommandEmpty>
             <CommandGroup heading="Pages">
-              {items.map((item) => (
+              {items.map(({ node, section }) => (
                 <CommandItem
-                  key={item.href}
-                  value={`${item.title} ${item.description ?? ''}`}
-                  onSelect={() => handleSelect(item.href)}
-                  className={cn(pathname === item.href && 'bg-primary/10')}
+                  key={node.href}
+                  value={`${node.title} ${section}`}
+                  keywords={node.description ? [node.description] : undefined}
+                  onSelect={() => handleSelect(node.href)}
+                  className={cn(
+                    'max-sm:flex-col max-sm:items-start',
+                    pathname === node.href && 'bg-primary/10',
+                  )}
                 >
                   <div className="flex flex-col gap-1">
-                    <span className="font-medium">{item.title}</span>
-                    {item.description && (
-                      <span className="text-xs text-muted-foreground">{item.description}</span>
+                    <span className="font-medium">{node.title}</span>
+                    {node.description && (
+                      <span className="text-xs text-muted-foreground">{node.description}</span>
                     )}
                   </div>
-                  <Badge variant="secondary" className="ml-auto">
-                    {item.slug.join(' / ')}
+                  <Badge variant="secondary" className="sm:ml-auto">
+                    {section}
                   </Badge>
                 </CommandItem>
               ))}

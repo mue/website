@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { ArrowRight, Layers3, PlugZap } from 'lucide-react';
+import { ArrowRight, Layers3, Palette, PlugZap } from 'lucide-react';
 
 import { DocsShell } from '@/app/(content)/docs/_components/DocsShell';
 import { TopicLink } from '@/app/(content)/docs/_components/TopicLink';
 import { buttonVariants } from '@/app/components/ui/Button';
 
-import { docs, type DocTreeNode } from '@/app/lib/docs';
+import { findDocsNode } from '@/app/lib/docs';
 
 const DESCRIPTION =
   'Read up on how to install, extend and contribute to Mue Tab. Covers everything from quickstart guides to API changelogs and more!';
@@ -36,20 +36,14 @@ const startHere = [
   },
 ];
 
-const guides = [
-  {
-    slug: 'marketplace',
-    title: 'Marketplace',
-    description: 'Make and submit photo, quote and preset packs.',
-    icon: Layers3,
-  },
-  {
-    slug: 'api',
-    title: 'API',
-    description: 'The open REST API behind Mue’s images and quotes.',
-    icon: PlugZap,
-  },
-];
+const sections = [
+  { slug: 'marketplace', icon: Layers3 },
+  { slug: 'api', icon: PlugZap },
+  { slug: 'design', icon: Palette },
+].flatMap(({ slug, icon }) => {
+  const node = findDocsNode([slug]);
+  return node ? [{ ...node, icon }] : [];
+});
 
 const contribute = [
   {
@@ -71,11 +65,7 @@ const contribute = [
 
 const sectionTitle = 'font-display text-2xl sm:text-[1.75rem]';
 
-export default async function DocsIndexPage() {
-  const tree = await docs.getTree();
-  const pagesIn = (slug: string): DocTreeNode[] =>
-    tree.find((node) => node.slug.join('/') === slug)?.children ?? [];
-
+export default function DocsIndexPage() {
   return (
     <DocsShell
       breadcrumb={[{ label: 'Documentation' }]}
@@ -84,7 +74,7 @@ export default async function DocsIndexPage() {
           <h1 className="font-display text-[2.5rem] text-balance md:text-5xl">Documentation</h1>
           <p className="mt-4 text-base text-pretty text-muted-foreground md:text-lg">
             How to install, extend and contribute to Mue: from your first new tab to building on the
-            API.
+            API or with the design system.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link href="/docs/introduction" className={buttonVariants({ size: 'lg' })}>
@@ -109,20 +99,28 @@ export default async function DocsIndexPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="guides-title">
-        <h2 id="guides-title" className={sectionTitle}>
-          Guides
+      <section aria-labelledby="sections-title">
+        <h2 id="sections-title" className={sectionTitle}>
+          Guides and reference
         </h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {guides.map((guide) => (
-            <div key={guide.slug} className="rounded-xl bg-muted/60 p-6">
-              <h3 className="flex items-center gap-2.5 text-lg font-bold">
-                <guide.icon className="size-5 text-brand-ink" />
-                {guide.title}
+        <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {sections.map((section) => (
+            <div
+              key={section.href}
+              className="rounded-xl bg-muted/60 p-6 md:max-xl:last:col-span-2"
+            >
+              <h3 className="text-lg font-bold">
+                <Link
+                  href={section.href as any}
+                  className="flex items-center gap-2.5 transition-colors hover:text-brand-ink"
+                >
+                  <section.icon className="size-5 text-brand-ink" />
+                  {section.title}
+                </Link>
               </h3>
-              <p className="mt-1 text-[0.9375rem] text-muted-foreground">{guide.description}</p>
+              <p className="mt-1 text-[0.9375rem] text-muted-foreground">{section.description}</p>
               <ul className="mt-5 space-y-1">
-                {pagesIn(guide.slug).map((page) => (
+                {section.children?.map((page) => (
                   <li key={page.href}>
                     <Link
                       href={page.href as any}

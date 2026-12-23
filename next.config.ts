@@ -17,6 +17,12 @@ const nextConfig: NextConfig = {
     // Object form, not new URL(): a URL pattern sets search to '' and rejects ?v= cache busters.
     remotePatterns: [{ protocol: 'https', hostname: 'cdn.muetab.com' }],
   },
+  async redirects() {
+    return [
+      { source: '/design/:path*', destination: '/docs/design/:path*', permanent: true },
+      { source: '/og/design/:path*', destination: '/og/docs/design/:path*', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

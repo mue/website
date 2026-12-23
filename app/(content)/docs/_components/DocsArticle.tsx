@@ -13,20 +13,18 @@ import { BreadcrumbJsonLd, TechArticleJsonLd } from '@/app/components/JsonLd';
 import { buttonVariants } from '@/app/components/ui/Button';
 
 import {
-  flattenTree,
-  type DocsCollection,
-  type DocMeta,
+  docsAncestors,
+  docsPages,
+  docsSource,
+  findDocsNode,
+  getDocBySlug,
   type DocTreeNode,
   type LoadedDoc,
 } from '@/app/lib/docs';
 import { cn } from '@/app/lib/utils';
 import { OG_DEFAULTS, SITE_URL, TWITTER_DEFAULTS } from '@/app/lib/constants/site';
 
-export async function docsStaticParams(collection: DocsCollection) {
-  return flattenTree(await collection.getTree()).map(({ slug }) => ({ slug }));
-}
-
-function pageMetadata(path: string, title: string, description: string): Metadata {
+export function pageMetadata(path: string, title: string, description: string): Metadata {
   const url = `${SITE_URL}${path}`;
   const image = { url: `/og${path}`, width: 1200, height: 630, alt: title };
 
@@ -39,35 +37,23 @@ function pageMetadata(path: string, title: string, description: string): Metadat
   };
 }
 
-export async function docsMetadata(collection: DocsCollection, slug: string[]): Promise<Metadata> {
-  const { basePath, name, shortName } = collection;
-  const [doc, tree] = await Promise.all([collection.getBySlug(slug), collection.getTree()]);
-  const page = doc?.frontmatter ?? findNode(tree, slug);
+export function docsMetadata(slug: string[]): Metadata {
+  const node = findDocsNode(slug);
+  const page = getDocBySlug(slug)?.frontmatter ?? node;
+  if (!page) return { title: 'Documentation | Mue' };
 
-  if (!page) return { title: `${name} | Mue` };
-
-  const topicCount = doc ? 0 : (findNode(tree, slug)?.children?.length ?? 0);
+  const topicCount = node?.children?.length ?? 0;
   const description =
-    doc?.frontmatter.description ??
+    page.description ??
     (topicCount > 0
       ? `Explore ${topicCount} ${topicCount === 1 ? 'topic' : 'topics'} in ${page.title}.`
-      : `Learn about ${page.title} in the Mue ${name.toLowerCase()}.`);
+      : `Learn about ${page.title} in the Mue documentation.`);
 
   return pageMetadata(
-    `${basePath}/${slug.join('/')}`,
-    `${page.title} | Mue ${shortName}`,
+    `/docs/${slug.join('/')}`,
+    `${page.title} | Mue ${docsSource(slug).shortName}`,
     description,
   );
-}
-
-function findNode(tree: DocTreeNode[], slug: string[]) {
-  if (slug.length === 0) return null;
-  const flattened = flattenTree(tree);
-  return flattened.find((node) => node.slug.join('/') === slug.join('/')) ?? null;
-}
-
-function findTitle(tree: DocTreeNode[], slug: string[]) {
-  return findNode(tree, slug)?.title;
 }
 
 function computeReadingTime(words: number) {
@@ -86,8 +72,15 @@ function toBreadcrumbItems(breadcrumb: { label: string; href?: string }[], curre
   ];
 }
 
+export function docsBreadcrumb(slug: string[], title: string) {
+  return [
+    { label: 'Documentation', href: '/docs' },
+    ...docsAncestors(slug).map((node) => ({ label: node.title, href: node.href })),
+    { label: title },
+  ];
+}
+
 type DocsArticleProps = {
-  collection: DocsCollection;
   slug: string[];
   /** Shown between the page's heading and its text. */
   feature?: ReactNode;
@@ -97,62 +90,27 @@ type DocsArticleProps = {
   caption?: ReactNode;
 };
 
-export async function DocsArticle({ slug, ...props }: DocsArticleProps) {
-  const { collection } = props;
-  const [doc, tree] = await Promise.all([collection.getBySlug(slug), collection.getTree()]);
+export function DocsArticle({ slug, feature, sectionContent, caption }: DocsArticleProps) {
+  const doc = getDocBySlug(slug);
+  if (doc) return <DocsArticleContent doc={doc} feature={feature} caption={caption} />;
 
-  if (doc) {
-    return (
-      <DocsArticleContent {...props} doc={doc} tree={tree} pages={await collection.getPages()} />
-    );
-  }
-
-  const section = findNode(tree, slug);
+  const section = findDocsNode(slug);
   if (!section) notFound();
 
-  return (
-    <DocsSectionContent
-      {...props}
-      section={section}
-      tree={tree}
-      docsMeta={await collection.getAllMeta()}
-    />
-  );
+  return <DocsSectionContent section={section} sectionContent={sectionContent} />;
 }
 
-type DocsArticleContentProps = Omit<DocsArticleProps, 'slug' | 'sectionContent'> & {
-  doc: LoadedDoc;
-  tree: DocTreeNode[];
-  pages: DocTreeNode[];
-};
+type DocsArticleContentProps = Pick<DocsArticleProps, 'feature' | 'caption'> & { doc: LoadedDoc };
 
-function DocsArticleContent({
-  collection,
-  doc,
-  tree,
-  pages,
-  feature,
-  caption,
-}: DocsArticleContentProps) {
-  const { basePath, name, repository } = collection;
-  const currentIndex = pages.findIndex((node) => node.slug.join('/') === doc.slug.join('/'));
-  const previous = currentIndex > 0 ? pages[currentIndex - 1] : null;
-  const next =
-    currentIndex !== -1 && currentIndex < pages.length - 1 ? pages[currentIndex + 1] : null;
+function DocsArticleContent({ doc, feature, caption }: DocsArticleContentProps) {
+  const { slug, frontmatter } = doc;
+  const path = `/docs/${slug.join('/')}`;
+  const url = `${SITE_URL}${path}`;
+  const breadcrumb = docsBreadcrumb(slug, frontmatter.title);
 
-  const breadcrumb = [
-    { label: name, href: basePath },
-    ...doc.slug.slice(0, -1).map((_, index) => {
-      const segments = doc.slug.slice(0, index + 1);
-      return {
-        label: findTitle(tree, segments) ?? segments[index],
-        href: `${basePath}/${segments.join('/')}`,
-      };
-    }),
-    { label: doc.frontmatter.title },
-  ];
-
-  const url = `${SITE_URL}${basePath}/${doc.slug.join('/')}`;
+  const index = docsPages.findIndex((page) => page.href === path);
+  const previous = index > 0 ? docsPages[index - 1] : undefined;
+  const next = index === -1 ? undefined : docsPages[index + 1];
 
   return (
     <DocsShell
@@ -161,11 +119,11 @@ function DocsArticleContent({
       header={
         <div className="max-w-2xl">
           <h1 className="font-display text-[2.5rem] text-balance md:text-5xl">
-            {doc.frontmatter.title}
+            {frontmatter.title}
           </h1>
-          {doc.frontmatter.description && (
+          {frontmatter.description && (
             <p className="mt-4 text-base text-pretty text-muted-foreground md:text-lg">
-              {doc.frontmatter.description}
+              {frontmatter.description}
             </p>
           )}
           <div className="plate-caption mt-4">{caption ?? computeReadingTime(doc.wordCount)}</div>
@@ -173,8 +131,8 @@ function DocsArticleContent({
       }
     >
       <TechArticleJsonLd
-        headline={doc.frontmatter.title}
-        description={doc.frontmatter.description}
+        headline={frontmatter.title}
+        description={frontmatter.description}
         url={url}
         wordCount={doc.wordCount}
       />
@@ -186,11 +144,11 @@ function DocsArticleContent({
       {(previous || next) && (
         <nav aria-label="More docs" className="grid gap-4 sm:grid-cols-2">
           {previous ? (
-            <PagerLink node={previous} direction="previous" />
+            <PagerLink from={slug} node={previous} direction="previous" />
           ) : (
             <span className="hidden sm:block" />
           )}
-          {next && <PagerLink node={next} direction="next" />}
+          {next && <PagerLink from={slug} node={next} direction="next" />}
         </nav>
       )}
 
@@ -207,7 +165,7 @@ function DocsArticleContent({
           </p>
         </div>
         <a
-          href={repository}
+          href={docsSource(slug).repository}
           target="_blank"
           rel="noreferrer"
           className={buttonVariants({ variant: 'outline', className: 'shrink-0' })}
@@ -220,9 +178,13 @@ function DocsArticleContent({
   );
 }
 
-function PagerLink({ node, direction }: { node: DocTreeNode; direction: 'previous' | 'next' }) {
+type PagerLinkProps = { from: string[]; node: DocTreeNode; direction: 'previous' | 'next' };
+
+function PagerLink({ from, node, direction }: PagerLinkProps) {
   const isNext = direction === 'next';
   const Icon = isNext ? ChevronRight : ChevronLeft;
+  const section = docsAncestors(node.slug).at(-1);
+  const newSection = section?.href !== docsAncestors(from).at(-1)?.href && section?.title;
 
   return (
     <Link
@@ -235,6 +197,7 @@ function PagerLink({ node, direction }: { node: DocTreeNode; direction: 'previou
       <span className="plate-caption flex items-center gap-1">
         {!isNext && <Icon className="size-3.5" />}
         {isNext ? 'Next' : 'Previous'}
+        {newSection && ` · ${newSection}`}
         {isNext && <Icon className="size-3.5" />}
       </span>
       <span className="font-semibold transition-colors group-hover:text-brand-ink">
@@ -244,41 +207,12 @@ function PagerLink({ node, direction }: { node: DocTreeNode; direction: 'previou
   );
 }
 
-type DocsSectionContentProps = Pick<DocsArticleProps, 'collection' | 'sectionContent'> & {
-  section: DocTreeNode;
-  tree: DocTreeNode[];
-  docsMeta: DocMeta[];
-};
+type DocsSectionContentProps = Pick<DocsArticleProps, 'sectionContent'> & { section: DocTreeNode };
 
-function DocsSectionContent({
-  collection,
-  section,
-  tree,
-  docsMeta,
-  sectionContent,
-}: DocsSectionContentProps) {
-  const {
-    basePath,
-    name,
-    pageNoun: [one, many],
-  } = collection;
-
-  const breadcrumb = [
-    { label: name, href: basePath },
-    ...section.slug.slice(0, -1).map((_, index) => {
-      const segments = section.slug.slice(0, index + 1);
-      return {
-        label: findTitle(tree, segments) ?? segments[index],
-        href: `${basePath}/${segments.join('/')}`,
-      };
-    }),
-    { label: section.title },
-  ];
-
+function DocsSectionContent({ section, sectionContent }: DocsSectionContentProps) {
+  const breadcrumb = docsBreadcrumb(section.slug, section.title);
+  const url = `${SITE_URL}${section.href}`;
   const children = section.children ?? [];
-  const getMetaDescription = (slug: string[]) =>
-    docsMeta.find((item) => item.slug.join('/') === slug.join('/'))?.description;
-  const url = `${SITE_URL}${basePath}/${section.slug.join('/')}`;
 
   return (
     <DocsShell
@@ -287,24 +221,17 @@ function DocsSectionContent({
         <div className="max-w-2xl">
           <h1 className="font-display text-[2.5rem] text-balance md:text-5xl">{section.title}</h1>
           <p className="mt-4 text-base text-pretty text-muted-foreground md:text-lg">
-            {children.length > 0
-              ? `${children.length} ${children.length === 1 ? one : many} in this section.`
-              : `${section.title} doesn't have published ${many} yet.`}
+            {section.description ??
+              `${children.length} ${children.length === 1 ? 'page' : 'pages'} in this section.`}
           </p>
         </div>
       }
     >
       <BreadcrumbJsonLd items={toBreadcrumbItems(breadcrumb, url)} />
-      {sectionContent ? (
-        sectionContent
-      ) : children.length === 0 ? (
-        <p className="rounded-xl bg-muted/60 p-6 text-[0.9375rem] text-muted-foreground">
-          We&apos;re still working on documentation for this area. Check back soon!
-        </p>
-      ) : (
+      {sectionContent ?? (
         <ul className="grid gap-4 md:grid-cols-2">
           {children.map((child) => {
-            const description = getMetaDescription(child.slug);
+            const { description } = child;
             const subtopics = child.children ?? [];
 
             return (

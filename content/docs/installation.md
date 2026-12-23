@@ -1,5 +1,6 @@
 ---
 title: Installation
+order: 2
 ---
 
 Installing Mue is a simple and straightforward process.

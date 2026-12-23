@@ -1,4 +1,10 @@
-import { docs, type DocsCollection, type DocTreeNode } from '@/app/lib/docs';
+import {
+  docsAncestors,
+  docsSource,
+  docsTree,
+  findDocsNode,
+  type DocTreeNode,
+} from '@/app/lib/docs';
 
 import { ogCard } from './card';
 import { Outline } from './illustrations';
@@ -48,38 +54,20 @@ function Navigation({ nodes, active }: { nodes: DocTreeNode[]; active: string })
   );
 }
 
-const indexCards = {
-  '/docs': { title: 'Mue documentation', description: 'Guides and API reference.' },
-  '/design': {
-    title: 'Mue design system',
-    description: 'Tokens and components shared by every Mue product.',
-  },
-};
+export function docsCard(slug: string[] = []) {
+  const { shortName, path } = docsSource(slug);
+  const page = findDocsNode(slug);
+  const ancestors = docsAncestors(slug);
 
-export async function docsCard(slug: string[] = [], collection: DocsCollection = docs) {
-  const { basePath, shortName } = collection;
-  const tree = await collection.getTree();
-  const doc = slug.length ? await collection.getBySlug(slug) : null;
-
-  let nodes = tree;
-  let section: DocTreeNode | undefined;
-  let current: DocTreeNode | undefined;
-
-  for (const part of slug) {
-    current = nodes.find((node) => node.slug.at(-1) === part);
-
-    if (current?.children) {
-      section = current;
-      nodes = current.children;
-    }
-  }
+  const nodes = page?.children ?? ancestors.at(-1)?.children ?? docsTree;
+  const section = ancestors.filter((node) => node.href !== path).at(-1);
 
   return ogCard({
     dark: true,
-    label: section && current !== section ? `${shortName} · ${section.title}` : shortName,
-    title: doc?.frontmatter.title ?? current?.title ?? indexCards[basePath].title,
-    description: slug.length ? doc?.frontmatter.description : indexCards[basePath].description,
-    path: basePath,
+    label: section ? `${shortName} · ${section.title}` : shortName,
+    title: page?.title ?? 'Mue documentation',
+    description: page ? page.description : 'Guides, API reference and the design system.',
+    path,
     illustration: <Navigation nodes={nodes} active={slug.join('/')} />,
   });
 }

@@ -1,5 +1,6 @@
 ---
 title: FAQ
+order: 3
 ---
 
 Frequently asked questions about the Mue project.

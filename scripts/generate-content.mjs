@@ -23,7 +23,9 @@ const root = process.cwd();
 const contentDir = join(root, 'content');
 
 const uiDir = join(root, 'node_modules', '@mue', 'ui');
-const uiPublicDir = join(root, 'public', 'design');
+const uiPublicDir = join(root, 'public', 'docs', 'design');
+
+const UI_CHANGELOG = 'CHANGELOG.md';
 
 const outFile = join(root, 'app', 'lib', 'content.generated.ts');
 const tokensFile = join(root, 'app', 'lib', 'design-tokens.generated.ts');
@@ -197,11 +199,11 @@ async function listUiPages() {
   const position = (file) => (order.includes(file) ? order.indexOf(file) : order.length);
   docs.sort((a, b) => position(a) - position(b) || a.localeCompare(b));
 
-  return [...docs, 'CHANGELOG.md'];
+  return [...docs, UI_CHANGELOG];
 }
 
 function uiSlug(file) {
-  return file === 'CHANGELOG.md' ? 'changelog' : file.replace(/^docs\//, '').replace(/\.md$/, '');
+  return file === UI_CHANGELOG ? 'changelog' : file.replace(/^docs\//, '').replace(/\.md$/, '');
 }
 
 function uiLinkResolver(file, pages) {
@@ -212,7 +214,7 @@ function uiLinkResolver(file, pages) {
     const target = posix.join(posix.dirname(file), path);
     if (!pages.includes(target)) throw new Error(`content: ${file} links to missing ${target}`);
 
-    return `/design/${uiSlug(target)}${hash ? `#${hash}` : ''}`;
+    return `/docs/design/${uiSlug(target)}${hash ? `#${hash}` : ''}`;
   };
 }
 
@@ -228,22 +230,25 @@ async function renderUiPage(file, order, pages) {
   await mkdir(dirname(markdownFile), { recursive: true });
   await writeFile(markdownFile, raw);
 
+  const description =
+    file === UI_CHANGELOG ? 'What changed in each version of the package.' : undefined;
+
   const entry = {
-    data: { title: heading, ...data, order },
+    data: { title: heading, description, ...data, order },
     html,
     toc,
     wordCount: content.split(/\s+/).filter(Boolean).length,
     firstParagraph: content.split('\n\n')[0] ?? '',
   };
 
-  return `  ${JSON.stringify(`/content/design/${uiSlug(file)}.md`)}: ${JSON.stringify(entry)},`;
+  return `  ${JSON.stringify(`/content/docs/design/${uiSlug(file)}.md`)}: ${JSON.stringify(entry)},`;
 }
 
 async function writeUiLlms() {
   const llms = await readFile(join(uiDir, 'llms.txt'), 'utf8');
   const linked = llms.replace(
     /\]\(([^)\s]+\.md)\)/g,
-    (_, file) => `](${SITE_URL}/design/${uiSlug(file)}.md)`,
+    (_, file) => `](${SITE_URL}/docs/design/${uiSlug(file)}.md)`,
   );
 
   await writeFile(join(uiPublicDir, 'llms.txt'), linked);

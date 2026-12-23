@@ -2,12 +2,12 @@ import Link from 'next/link';
 
 import { ArrowRight } from 'lucide-react';
 
-import { design } from '@/app/lib/docs';
+import { findDocsNode } from '@/app/lib/docs';
 
 import { ComponentPreview } from './ComponentPreviews';
 
-export async function ComponentGallery() {
-  const pages = (await design.getAllMeta()).filter(({ slug }) => slug[0] === 'components');
+export function ComponentGallery() {
+  const pages = findDocsNode(['design', 'components'])?.children ?? [];
 
   return (
     <ul className="grid gap-4 md:grid-cols-2">
@@ -17,7 +17,7 @@ export async function ComponentGallery() {
           className="flex flex-col overflow-hidden rounded-xl bg-card ring-1 ring-border"
         >
           <div className="flex min-h-48 flex-1 items-center justify-center bg-background p-6">
-            <ComponentPreview name={slug[1]} />
+            <ComponentPreview name={slug[2]} />
           </div>
           <Link
             href={href as any}

@@ -17,6 +17,7 @@ import {
   Package,
   Code2,
   LayoutGrid,
+  Palette,
 } from 'lucide-react';
 
 import {
@@ -65,6 +66,12 @@ const docsQuickLinks: {
     href: '/docs/api/introduction' as Route,
     description: 'REST API reference',
     icon: Code2,
+  },
+  {
+    title: 'Design system',
+    href: '/docs/design' as Route,
+    description: 'Colours, type and components',
+    icon: Palette,
   },
 ];
 

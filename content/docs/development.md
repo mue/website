@@ -1,5 +1,6 @@
 ---
 title: Development
+order: 4
 ---
 
 If you want to further customise Mue, fork it, or open a pull request implementing fixes or changes you can follow this guide here to get started.

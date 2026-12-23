@@ -228,7 +228,7 @@ export default function BrandingPage() {
           intro="The components, sizes and colours used in the extension, on this site and in the photo library."
         >
           <Button variant="outline" asChild>
-            <Link href="/design">
+            <Link href="/docs/design">
               Open the design system
               <ArrowRight />
             </Link>

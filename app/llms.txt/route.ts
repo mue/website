@@ -1,34 +1,15 @@
 import { getAllBlogPosts } from '@/app/lib/blog';
 import { SITE_URL } from '@/app/lib/constants/site';
-import { type DocMeta, type DocTreeNode, design, docs } from '@/app/lib/docs';
+import { type DocTreeNode, docsTree, flattenTree } from '@/app/lib/docs';
 
 export const dynamic = 'force-static';
 
-function formatDocLink(node: DocTreeNode, metaBySlug: Map<string, DocMeta>): string {
-  const meta = metaBySlug.get(node.slug.join('/'));
-  const desc = meta?.description ? `: ${meta.description}` : '';
-  return `- [${node.title}](${SITE_URL}${node.href})${desc}`;
-}
-
-function collectPages(node: DocTreeNode): DocTreeNode[] {
-  const pages: DocTreeNode[] = [];
-  if (node.hasPage) pages.push(node);
-
-  for (const child of node.children ?? []) {
-    pages.push(...collectPages(child));
-  }
-
-  return pages;
+function formatDocLink({ title, href, description }: DocTreeNode): string {
+  return `- [${title}](${SITE_URL}${href})${description ? `: ${description}` : ''}`;
 }
 
 export async function GET() {
-  const [tree, docsMeta, posts] = await Promise.all([
-    docs.getTree(),
-    docs.getAllMeta(),
-    getAllBlogPosts(),
-  ]);
-
-  const metaBySlug = new Map(docsMeta.map((doc) => [doc.slug.join('/'), doc]));
+  const posts = await getAllBlogPosts();
 
   const lines: string[] = [
     '# Mue',
@@ -52,34 +33,21 @@ export async function GET() {
     '',
   ];
 
-  const topLevelPages = tree.filter((node) => node.hasPage && !node.children?.length);
-  const topLevelSections = tree.filter((node) => node.children && node.children.length > 0);
+  const guides = docsTree.filter((node) => !node.children);
+  const sections = docsTree.filter((node) => node.children && node.slug[0] !== 'design');
 
-  if (topLevelPages.length > 0) {
-    lines.push('### Guides', '');
-    for (const page of topLevelPages) {
-      lines.push(formatDocLink(page, metaBySlug));
-    }
-    lines.push('');
-  }
+  lines.push('### Guides', '', ...guides.map(formatDocLink), '');
 
-  for (const section of topLevelSections) {
-    const pages = collectPages(section);
-    if (pages.length === 0) continue;
-
-    lines.push(`### ${section.title}`, '');
-    for (const page of pages) {
-      lines.push(formatDocLink(page, metaBySlug));
-    }
-
-    lines.push('');
+  for (const section of sections) {
+    const pages = flattenTree([section]).filter((node) => node.hasPage);
+    lines.push(`### ${section.title}`, '', ...pages.map(formatDocLink), '');
   }
 
   lines.push(
-    '## Design system',
+    '### Design system',
     '',
-    `- [${design.name}](${SITE_URL}/design): Tokens and React components shared by every Mue product.`,
-    `- [Index for agents](${SITE_URL}/design/llms.txt): Every design system page as Markdown.`,
+    `- [Design system](${SITE_URL}/docs/design): Tokens and React components shared by every Mue product.`,
+    `- [Index for agents](${SITE_URL}/docs/design/llms.txt): Every design system page as Markdown.`,
     '',
   );
 

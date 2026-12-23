@@ -3,8 +3,9 @@ import Link from 'next/link';
 
 import { ArrowRight } from 'lucide-react';
 
-import { ComponentGallery } from '@/app/(content)/design/_components/ComponentGallery';
-import { SettingsExample } from '@/app/(content)/design/_components/SettingsExample';
+import { ComponentGallery } from '@/app/(content)/docs/design/_components/ComponentGallery';
+import { SettingsExample } from '@/app/(content)/docs/design/_components/SettingsExample';
+import { docsBreadcrumb, pageMetadata } from '@/app/(content)/docs/_components/DocsArticle';
 import { DocsShell } from '@/app/(content)/docs/_components/DocsShell';
 import { TopicLink } from '@/app/(content)/docs/_components/TopicLink';
 import { GitHubIcon } from '@/app/components/BrandIcons';
@@ -12,46 +13,44 @@ import { Button } from '@/app/components/ui/Button';
 import { CopyButton } from '@/app/components/ui/CopyButton';
 
 import { uiVersion } from '@/app/lib/design-tokens.generated';
-import { design } from '@/app/lib/docs';
+import { designDocs, findDocsNode } from '@/app/lib/docs';
 
 const INSTALL = `bun add github:mue/ui#v${uiVersion} radix-ui lucide-react tw-animate-css`;
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/design' },
-  title: 'Design system | Mue',
-  description:
-    'The colours, sizes, type and React components shared by the Mue extension, website and photo library.',
-};
+const DESCRIPTION =
+  'The colours, sizes, type and React components shared by the Mue extension, website and photo library.';
+
+export const metadata: Metadata = pageMetadata('/docs/design', 'Design system | Mue', DESCRIPTION);
 
 const sectionTitle = 'font-display text-2xl sm:text-[1.75rem]';
 
-export default async function DesignIndexPage() {
-  const pages = await design.getAllMeta();
-  const pagesIn = (section: string) =>
-    pages
-      .filter(({ slug }) => slug.length > 1 && slug[0] === section)
-      .map(({ title, description = '', href }) => ({ title, description, href }));
+const topicsIn = (section: string) =>
+  (findDocsNode(['design', section])?.children ?? []).map(({ title, description = '', href }) => ({
+    title,
+    description,
+    href,
+  }));
 
+export default function DesignIndexPage() {
   return (
     <DocsShell
-      breadcrumb={[{ label: design.name }]}
+      breadcrumb={docsBreadcrumb(['design'], 'Design system')}
       header={
         <div className="max-w-2xl">
           <h1 className="font-display text-[2.5rem] text-balance md:text-5xl">Mue design system</h1>
           <p className="mt-4 text-base text-pretty text-muted-foreground md:text-lg">
-            The colours, sizes, type and React components shared by the Mue extension, website and
-            photo library.
+            {DESCRIPTION}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button size="lg" asChild>
-              <Link href={'/design/getting-started' as any}>
+              <Link href={'/docs/design/getting-started' as any}>
                 Get started
                 <ArrowRight />
               </Link>
             </Button>
             <Button size="lg" variant="outline" asChild>
-              <a href={design.repository} target="_blank" rel="noreferrer">
+              <a href={designDocs.repository} target="_blank" rel="noreferrer">
                 <GitHubIcon />
                 View on GitHub
               </a>
@@ -88,7 +87,7 @@ export default async function DesignIndexPage() {
           Foundations
         </h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-          {pagesIn('foundations').map((page) => (
+          {topicsIn('foundations').map((page) => (
             <TopicLink key={page.href} {...page} />
           ))}
         </ul>
@@ -108,7 +107,7 @@ export default async function DesignIndexPage() {
           Patterns
         </h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-          {pagesIn('patterns').map((page) => (
+          {topicsIn('patterns').map((page) => (
             <TopicLink key={page.href} {...page} />
           ))}
         </ul>
@@ -122,17 +121,17 @@ export default async function DesignIndexPage() {
           <TopicLink
             title="Changelog"
             description={`What changed, up to version ${uiVersion}.`}
-            href="/design/changelog"
+            href="/docs/design/changelog"
           />
           <TopicLink
             title="GitHub"
             description="The source, issues and releases."
-            href={design.repository}
+            href={designDocs.repository}
           />
           <TopicLink
             title="llms.txt"
             description="Every page as Markdown, for coding agents."
-            href="/design/llms.txt"
+            href="/docs/design/llms.txt"
           />
         </ul>
       </section>

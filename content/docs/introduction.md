@@ -1,6 +1,7 @@
 ---
 title: Introduction
 slug: /introduction
+order: 1
 ---
 
 Welcome to the documentation for Mue: a fast, free and opensource new tab extension for modern browsers.
