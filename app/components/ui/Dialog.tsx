@@ -1,10 +1,10 @@
 'use client';
 
 import * as React from 'react';
-import { IconButton } from '@mue/ui/button';
 import { XIcon } from 'lucide-react';
 import { Dialog as DialogPrimitive } from 'radix-ui';
 
+import { Button } from '@/app/components/ui/Button';
 import { cn } from '@/app/lib/utils';
 
 function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
@@ -61,15 +61,15 @@ function DialogContent({
         {children}
         {showCloseButton && (
           <DialogPrimitive.Close asChild>
-            <IconButton
+            <Button
               data-slot="dialog-close"
               variant="ghost"
-              size="sm"
-              label="Close"
-              className="absolute top-4 right-4"
+              size="icon"
+              aria-label="Close"
+              className="absolute top-4 right-4 size-(--size-control-sm)"
             >
               <XIcon aria-hidden />
-            </IconButton>
+            </Button>
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Content>
