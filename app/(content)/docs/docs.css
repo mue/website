@@ -7,7 +7,7 @@
   }
 
   .docs-prose :not(pre) > code {
-    @apply wrap-anywhere;
+    @apply wrap-break-word;
   }
 
   /* wide tables scroll instead of widening the page */
