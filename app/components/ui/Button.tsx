@@ -30,15 +30,11 @@ type ButtonVariants = {
 const linkStyles =
   'text-brand-ink underline-offset-4 hover:bg-transparent hover:text-brand-ink hover:underline';
 
-// The focus ring is the same orange as a primary button, so it needs a gap to be seen.
-const focusGap = 'focus-visible:ring-offset-2 focus-visible:ring-offset-background';
-
 function buttonVariants({ variant = 'default', size = 'default', className }: ButtonVariants = {}) {
   const styles = size.startsWith('icon') ? iconButtonStyles : buttonStyles;
 
   return cn(
     styles({ variant: variants[variant], size: sizes[size] }),
-    focusGap,
     variant === 'link' && linkStyles,
     className,
   );
