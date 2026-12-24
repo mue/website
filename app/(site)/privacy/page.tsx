@@ -8,34 +8,71 @@ import {
   LegalSection,
 } from '@/app/(site)/_components/legal/LegalPage';
 
+import { MUE_8_IS_OUT } from '@/app/lib/constants/site';
+
 export const metadata: Metadata = {
   alternates: { canonical: '/privacy' },
   title: 'Privacy Policy | Mue',
-  description: 'Learn how Mue handles your data and protects your privacy.',
+  description:
+    'What Mue keeps in your browser, every service it contacts and what each one is sent. The extension has no analytics and no accounts.',
 };
 
 const summary = [
-  ['Stored on your device', 'Settings, backgrounds and other data live in your browser.'],
-  ['Never shared', 'No personal information is shared with any third parties.'],
-  ['Yours to switch off', 'Every feature that makes a request can be turned off.'],
+  ['Kept on your device', 'Your settings, notes, tasks and uploaded photos stay in your browser.'],
+  ['No accounts or analytics', 'The extension has neither, and we can’t see how you use it.'],
+  ['Yours to switch off', 'Turn off a feature, or use offline mode, and its requests stop.'],
 ] as const;
 
-const widgets = [
+type Feature = readonly [name: string, body: string];
+
+/** What versions 7.1 to 7.6, the ones in the stores, contact. */
+const features: Feature[] = [
   [
-    'Weather',
-    "The weather feature of Mue only stores your inputted location (or estimated when clicking on 'Auto') locally, and it is only sent in a request to get the current weather in your area through our opensource proxy server (proxy.muetab.com).",
+    'Photos',
+    'Mue asks our API (api.muetab.com) for a photo and sends the categories and size you picked and the photos you hid. Photos from packs load straight from the sites that host them, such as Unsplash.',
   ],
   [
-    'Background',
-    'The photo map location feature of Mue will send a request with the information of the photo shown to Mapbox. The background feature requests to our API for a random image — only the background category and resolution are sent.',
+    'Photo map',
+    'When a photo has a place, our API gets a small map of it from Mapbox. Mapbox sees where the photo was taken and our server, but not you. You can turn the map off under Background.',
   ],
   [
     'Quotes',
-    'The quote feature requests to our API (api.muetab.com) to get a random quote. Your set quote language is sent in this request.',
+    'Mue asks our API for a random quote. On some older versions the request also has your quote language. If the author’s picture is on, it comes from Wikipedia, which sees the author’s name.',
   ],
   [
-    'Quick Links',
-    'When Quick Links is enabled, favicons are obtained from the DuckDuckGo favicon API. The only information sent is the URL you specified and this cannot be linked to you.',
+    'Weather',
+    'Off until you turn it on. Mue sends the place you typed to our API, which asks OpenWeather for the forecast. If you choose Auto, your browser asks for permission first, and your position is sent to our API once to find the name of the place.',
+  ],
+  [
+    'Quick links',
+    'If a link has no icon of its own, Mue gets one from Icon Horse, which sees the address of the link. When you add a link without a name, Mue opens the address to read its title.',
+  ],
+  [
+    'Search',
+    'What you search for goes to your search engine when you press Enter. In version 7.1, still the one for Edge, autocomplete also sends what you type to our API if you turn it on. If you use voice search, your browser turns your speech into text, and may send it to its maker to do that.',
+  ],
+  [
+    'Fonts',
+    'If you import a font from Google Fonts, it loads from there, and Google sees the name of the font.',
+  ],
+  [
+    'Marketplace',
+    'Discover shows pages from this website, so what we say about the website below counts there too. Adding something asks our API for it. We count how often each item is viewed and added, not by whom.',
+  ],
+  [
+    'About and news',
+    'The settings ask our server for news about Mue and the list of its sponsors, and GitHub for the list of people who work on it.',
+  ],
+  [
+    'Error reports',
+    'If Mue crashes, you can press a button to report it. Only then is the error sent to Sentry, a service we use to find problems. Nothing is sent by itself.',
+  ],
+];
+
+const comingIn8: Feature[] = [
+  [
+    'Photo map',
+    'Maps come from OpenFreeMap or CARTO, and OpenStreetMap is asked which country the photo is in. Your browser contacts them directly, so they see your IP address and where the photo was taken.',
   ],
   [
     'Embeds',
@@ -53,19 +90,51 @@ const widgets = [
     'Share links',
     'A share link holds the whole setup after the # in the link, a part that browsers never send. We do not receive, store or count what is in it, and it is read only in the browser of the person who opens it.',
   ],
+];
+
+const website: Feature[] = [
   [
-    'Marketplace',
-    'The Marketplace tab requests to our API (marketplace.muetab.com) to get a list of products. No information apart from this is sent.',
+    'Visits',
+    'We use Cloudflare Web Analytics to count visits to muetab.com. It uses no cookies. It is not used on the page that opens share links.',
   ],
-] as const;
+  [
+    'Logs',
+    'Cloudflare keeps a log of requests to this website for up to a week, so we can find problems.',
+  ],
+  [
+    'Pictures',
+    'Pictures in the marketplace load from the sites that host them, such as Unsplash and Imgur.',
+  ],
+  [
+    'Status',
+    'The line at the bottom of each page that says whether everything is working comes from GitHub.',
+  ],
+  [
+    'Survey',
+    'The page you see after removing Mue has an optional survey, made with Tally. We get the answers you send.',
+  ],
+];
+
+function FeatureList({ items }: { items: Feature[] }) {
+  return (
+    <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-[9rem_minmax(0,1fr)]">
+      {items.map(([name, body]) => (
+        <div key={name} className="contents">
+          <dt className="font-semibold text-foreground">{name}</dt>
+          <dd className="-mt-5 sm:mt-0">{body}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 export default function PrivacyPage() {
   return (
     <LegalPage
       current="/privacy"
       title="Privacy policy"
-      intro="Mue shares no personal information with any third parties and all of your settings, backgrounds and other data are stored locally via localStorage."
-      meta="Last updated: 23 December 2026"
+      intro="Mue has no accounts, no advertising and no analytics in the extension. Your settings stay in your browser. Some features need to ask a service for something, and this page lists every one."
+      meta="Last updated: 24 December 2026"
     >
       <ul className="grid gap-4 sm:grid-cols-3">
         {summary.map(([title, body]) => (
@@ -78,35 +147,48 @@ export default function PrivacyPage() {
         ))}
       </ul>
 
-      <LegalSection title="Widget API requests">
+      <LegalSection title="What the extension contacts">
+        <p>
+          This is what the versions in the browser stores do today. Any service that is contacted
+          sees what every website you visit does, such as your IP address and browser.
+        </p>
+        <FeatureList items={features} />
+      </LegalSection>
+
+      <LegalSection title="Our own server">
         <LegalList
           items={[
-            'No API request stores any identifiable information sent.',
+            'Cloudflare, which runs our API, keeps technical records of requests for up to a week so we can find problems. They can hold the address that was asked for, such as the town in a weather request, and the browser that asked.',
+            'We don’t use them to work out who you are, and we don’t sell or share them.',
             'All requests are sent securely with HTTPS.',
-            'All features which make requests can be disabled in settings.',
           ]}
         />
       </LegalSection>
 
-      <LegalSection title="What each widget sends">
-        <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-[9rem_minmax(0,1fr)]">
-          {widgets.map(([name, body]) => (
-            <div key={name} className="contents">
-              <dt className="font-semibold text-foreground">{name}</dt>
-              <dd className="-mt-5 sm:mt-0">{body}</dd>
-            </div>
-          ))}
-        </dl>
-      </LegalSection>
-
       <LegalSection title="Offline mode">
         <p>
-          Offline mode can be utilised to prevent requests to any of the services mentioned in this
-          privacy policy.
+          Turn on Offline mode under Advanced and Mue stops asking for photos, quotes, weather, news
+          and the marketplace. It uses the photos and quotes that come with it instead. In version 7
+          two things still load if you use them: icons of quick links, unless you give a link its
+          own icon, and a font from Google Fonts.
         </p>
       </LegalSection>
 
-      <LegalContact>We may update this privacy policy without notice at any time.</LegalContact>
+      {!MUE_8_IS_OUT && (
+        <LegalSection title="What changes in Mue 8">
+          <p>
+            Version 8 isn’t in the browser stores yet. If you try it early, these features contact
+            other services too.
+          </p>
+          <FeatureList items={comingIn8} />
+        </LegalSection>
+      )}
+
+      <LegalSection title="This website">
+        <FeatureList items={website} />
+      </LegalSection>
+
+      <LegalContact>We change this page when Mue changes what it contacts.</LegalContact>
     </LegalPage>
   );
 }

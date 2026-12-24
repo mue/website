@@ -1,5 +1,6 @@
 ---
 title: Submitting Add-ons
+description: How to send your add-on to the Mue marketplace, and the rules it has to follow.
 order: 3
 ---
 

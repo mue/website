@@ -47,12 +47,14 @@ async function load(withWidgets: boolean) {
 
 export const metadata: Metadata = {
   alternates: { canonical: '/marketplace/collections' },
-  title: 'Collections – Marketplace | Mue',
-  description: 'Browse all collections in the Mue marketplace.',
+  title: 'Photo and quote collections for your new tab | Mue',
+  description:
+    'Photo and quote packs for your new tab page, grouped by theme: cities, seasons, supercars, wonders of the world and more.',
   openGraph: {
     ...OG_DEFAULTS,
     title: 'Collections – Marketplace',
-    description: 'Browse all collections in the Mue marketplace.',
+    description:
+      'Photo and quote packs for your new tab page, grouped by theme: cities, seasons, supercars, wonders of the world and more.',
     url: `${SITE_URL}/marketplace/collections`,
   },
 };

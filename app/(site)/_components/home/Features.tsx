@@ -75,7 +75,7 @@ export function BackgroundsPlate() {
     <Feature
       icon={ImageIcon}
       title="Beautiful backgrounds that inspire"
-      description="Pick from our selection of exclusive library, choose your own, or explore the Marketplace for community packs."
+      description="Use our own photo library, add your own pictures and videos, or find community packs in the marketplace."
       bullets={[
         'Hand-picked selection from our in-house photography team',
         'Community submitted packs available in the Marketplace',
@@ -153,7 +153,7 @@ export function QuotesPlate({ quote }: { quote: Promise<HomeQuote> }) {
       ]}
       link={
         <Button variant="outline" asChild>
-          <Link href="/marketplace">
+          <Link href={'/marketplace/quote-packs' as any}>
             Browse quote packs <ArrowUpRight className="h-4 w-4" />
           </Link>
         </Button>
@@ -184,8 +184,11 @@ export function PrivacyPlate() {
     <Feature
       icon={ShieldCheck}
       title="Keeping your data secure"
-      description="Mue is open-source and contains no tracking. All data is stored on device and is never shared without your consent."
-      bullets={['No personal data collection', 'Fully open source on GitHub']}
+      description="Mue is open source, with no accounts and no analytics in the extension. Your settings, notes and tasks stay in your browser."
+      bullets={[
+        'No account to create',
+        'Every service it contacts is listed in the privacy policy',
+      ]}
       link={
         <Button variant="outline" asChild>
           <a href="https://github.com/mue/mue" target="_blank" rel="noreferrer">
@@ -212,10 +215,6 @@ export function PrivacyPlate() {
                   {
                     label: 'Offline mode',
                     subtitle: 'When enabled, all requests to online services will be disabled.',
-                  },
-                  {
-                    label: 'Use DuckDuckGo Image Proxy',
-                    subtitle: 'Proxy marketplace and photo pack images through DuckDuckGo.',
                   },
                 ].map((row) => (
                   <div key={row.label} className="flex items-center gap-4 py-3.5">

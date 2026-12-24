@@ -66,8 +66,8 @@ export function Cover({ cover, quote }: { cover: Promise<HomeCover>; quote: Prom
             Stop staring at blank tabs.
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-white/90">
-            Mue is a free, open-source extension that fills every new tab with a beautiful photo, a
-            quote and the widgets you choose.
+            Mue is a free, open-source new tab extension for Chrome, Edge and Firefox. It fills
+            every new tab with a beautiful photo, a quote and the widgets you choose.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 [text-shadow:none]">

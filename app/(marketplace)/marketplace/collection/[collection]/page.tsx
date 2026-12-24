@@ -9,7 +9,7 @@ import { BreadcrumbTracker } from '@/app/(marketplace)/marketplace/_components/B
 import { NoCollectionItemsEmptyState } from '@/app/(marketplace)/marketplace/_components/EmptyState';
 import { PackGrid } from '@/app/(marketplace)/marketplace/_components/PackGrid';
 
-import { getMarketplaceCollection } from '@/app/lib/marketplace';
+import { getMarketplaceCollection, isMissing } from '@/app/lib/marketplace';
 import { FavoritesProvider } from '@/app/lib/favorites-context';
 import { embedUrl, isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
@@ -25,25 +25,33 @@ async function load(params: { collection: string }) {
   try {
     const data = await getMarketplaceCollection(params.collection);
     return { data };
-  } catch {
-    notFound();
+  } catch (error) {
+    if (isMissing(error)) notFound();
+    throw error;
   }
 }
 
 export async function generateMetadata({ params }: Pick<PageProps, 'params'>): Promise<Metadata> {
   const { data } = await load(await params);
-  const description =
-    data.description ??
-    `Browse all items inside the ${data.display_name} collection on the Mue marketplace.`;
+  const names = (data.items ?? []).map((item) => item.display_name);
+  const about = data.description?.trim().replace(/[^.!?…]$/, '$&.');
+
+  const description = [
+    about,
+    names.length > 0 &&
+      `${names.length} free ${names.length === 1 ? 'pack' : 'packs'} for your new tab, including ${names.slice(0, 3).join(', ')}.`,
+  ]
+    .filter(Boolean)
+    .join(' ');
   const url = `${SITE_URL}/marketplace/collection/${encodeURIComponent(data.name)}`;
 
   return {
-    title: `${data.display_name} – Marketplace collection | Mue`,
+    title: `${data.display_name} – New tab photo and quote packs | Mue`,
     description,
     alternates: { canonical: url },
     openGraph: {
       ...OG_DEFAULTS,
-      title: `${data.display_name} – Marketplace collection`,
+      title: `${data.display_name} – New tab photo and quote packs`,
       description,
       url,
     },

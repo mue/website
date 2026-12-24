@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { FadeImage } from '@/app/components/ui/FadeImage';
 
+import { COLLECTION_WIDTH, sizedPhoto } from '@/app/lib/image-size';
 import { cn } from '@/app/lib/utils';
 
 type CollectionImageProps = {
@@ -28,7 +29,7 @@ export function CollectionImage({ src, name, className, eager }: CollectionImage
 
   return (
     <FadeImage
-      src={src}
+      src={sizedPhoto(src, COLLECTION_WIDTH)}
       alt=""
       fill
       unoptimized

@@ -49,9 +49,12 @@ export function docsMetadata(slug: string[]): Metadata {
       ? `Explore ${topicCount} ${topicCount === 1 ? 'topic' : 'topics'} in ${page.title}.`
       : `Learn about ${page.title} in the Mue documentation.`);
 
+  const section = docsAncestors(slug).at(-1)?.title;
+  const title = section && section !== page.title ? `${page.title} – ${section}` : page.title;
+
   return pageMetadata(
     `/docs/${slug.join('/')}`,
-    `${page.title} | Mue ${docsSource(slug).shortName}`,
+    `${title} | Mue ${docsSource(slug).shortName}`,
     description,
   );
 }

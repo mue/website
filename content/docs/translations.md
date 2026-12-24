@@ -1,5 +1,6 @@
 ---
 title: Translations
+description: Help translate the Mue new tab extension into your language on Weblate.
 order: 5
 ---
 

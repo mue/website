@@ -1,5 +1,6 @@
 import { getAllBlogPosts } from '@/app/lib/blog';
-import { SITE_URL } from '@/app/lib/constants/site';
+import { allArticles } from '@/app/lib/articles';
+import { SITE_DESCRIPTION, SITE_URL } from '@/app/lib/constants/site';
 import { type DocTreeNode, docsTree, flattenTree } from '@/app/lib/docs';
 
 export const dynamic = 'force-static';
@@ -14,13 +15,16 @@ export async function GET() {
   const lines: string[] = [
     '# Mue',
     '',
-    '> A fast, open and free-to-use browser extension that gives a new, fresh and customisable tab page to modern browsers.',
+    `> ${SITE_DESCRIPTION}`,
+    '',
+    'Mue has been made by volunteers since 2018. It is free, with no paid version, and its code is public under the BSD 3-Clause licence. It is for Chrome, Edge, Firefox and Naver Whale on a computer, and works in Brave and Vivaldi through the Chrome Web Store.',
     '',
     '## Main Pages',
     '',
     `- [Home](${SITE_URL}/): Overview of Mue Tab with a live preview.`,
     `- [Download](${SITE_URL}/download): Install Mue for Chrome, Edge, Firefox, and Whale.`,
     `- [Desktop](${SITE_URL}/desktop): Tray app that sets your wallpaper to Mue photos on Windows, macOS, and Linux.`,
+    `- [Privacy](${SITE_URL}/privacy): Every service Mue contacts and what it is sent.`,
     `- [Demo](${SITE_URL}/demo): Interactive browser preview of Mue.`,
     `- [Marketplace](${SITE_URL}/marketplace): Browse widgets, setups, photo packs and quote packs.`,
     `- [Create for the marketplace](${SITE_URL}/marketplace/create): Make a widget without code, or share a setup, photos or quotes.`,
@@ -29,6 +33,12 @@ export async function GET() {
     `- [Showcase](${SITE_URL}/showcase): Community setups and photography gallery.`,
     `- [Blog](${SITE_URL}/blog): News, updates, and release notes.`,
     `- [RSS Feed](${SITE_URL}/blog/feed.xml): Blog RSS 2.0 feed.`,
+    '',
+    '## Guides and comparisons',
+    '',
+    ...allArticles.map(
+      ({ title, path, description }) => `- [${title}](${SITE_URL}${path}): ${description}`,
+    ),
     '',
     '## Documentation',
     '',

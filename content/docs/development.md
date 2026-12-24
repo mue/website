@@ -1,5 +1,6 @@
 ---
 title: Development
+description: Run Mue on your computer, change its code and open a pull request.
 order: 4
 ---
 

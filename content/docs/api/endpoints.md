@@ -1,5 +1,6 @@
 ---
 title: Endpoints
+description: Every endpoint of the Mue API for images, quotes, weather and the marketplace, with parameters and example answers.
 order: 2
 ---
 

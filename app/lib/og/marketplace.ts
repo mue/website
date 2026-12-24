@@ -1,6 +1,5 @@
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 import {
-  getItemCategory,
   getMarketplaceItem,
   type MarketplaceItemDetail,
   type MarketplaceItemSummary,
@@ -150,7 +149,7 @@ export async function groupPreview(
   for (const item of (packs.length ? packs : items).slice(0, 3)) {
     if (deadline.aborted) break;
 
-    const detail = await getMarketplaceItem(getItemCategory(item.type), item.id).catch(() => null);
+    const detail = await getMarketplaceItem(item.id).catch(() => null);
     if (!detail) continue;
 
     const preview = await itemPreview(detail, deadline);

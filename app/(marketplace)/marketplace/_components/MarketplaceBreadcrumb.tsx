@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 
-import { getMarketplaceTypeLabel, normalizeTypeForFilter } from '@/app/lib/marketplace';
+import { getMarketplaceTypeLabel, marketplaceKindPath } from '@/app/lib/marketplace';
 
 type BreadcrumbProps =
   | {
@@ -50,7 +50,7 @@ function crumbsFor(props: BreadcrumbProps): Crumb[] {
         root,
         {
           label: getMarketplaceTypeLabel(props.itemType),
-          href: `/marketplace?type=${normalizeTypeForFilter(props.itemType)}`,
+          href: marketplaceKindPath(props.itemType),
         },
         { label: props.itemName },
       ];

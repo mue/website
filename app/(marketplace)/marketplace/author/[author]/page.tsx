@@ -42,11 +42,16 @@ async function load(params: { author: string }, withWidgets = true) {
 
 export async function generateMetadata({ params }: Pick<PageProps, 'params'>): Promise<Metadata> {
   const resolved = await params;
-  const { authorName } = await load(resolved);
-  const description = `Browse all marketplace items created by ${authorName}.`;
+  const { items, authorName } = await load(resolved);
+  const names = items.map((item) => item.display_name);
+
+  const description =
+    names.length === 1
+      ? `${names[0]}, made by ${authorName} for the Mue new tab page.`
+      : `${names.length} free items for the Mue new tab page by ${authorName}, including ${names.slice(0, 3).join(', ')}.`;
 
   return {
-    title: `${authorName} – Marketplace | Mue`,
+    title: `${authorName} – New tab packs and widgets | Mue`,
     description,
     alternates: {
       canonical: `/marketplace/author/${encodeURIComponent(resolved.author.toLowerCase())}`,

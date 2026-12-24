@@ -15,9 +15,11 @@ const footerLinks = {
     { name: 'Desktop', href: '/desktop' },
     { name: 'Demo', href: '/demo' },
     { name: 'Marketplace', href: '/marketplace' },
+    { name: 'Compare', href: '/compare' },
     { name: 'Blog', href: '/blog' },
   ],
   Resources: [
+    { name: 'Guides', href: '/guides' },
     { name: 'Documentation', href: '/docs' },
     { name: 'API', href: '/docs/api/introduction' },
     { name: 'Design system', href: '/docs/design' },

@@ -1,5 +1,6 @@
 ---
 title: Creating Add-ons
+description: Make a widget, setup, photo pack or quote pack for the Mue new tab page, with or without writing JSON.
 order: 2
 ---
 

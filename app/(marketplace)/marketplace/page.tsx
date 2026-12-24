@@ -5,6 +5,7 @@ import { preload } from 'react-dom';
 import { MarketplaceExplorer } from '@/app/(marketplace)/marketplace/_components/Explorer';
 import { MarketplaceLoadingSkeleton } from '@/app/(marketplace)/marketplace/_components/MarketplaceLoadingSkeleton';
 
+import { COLLECTION_WIDTH, sizedPhoto } from '@/app/lib/image-size';
 import { isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
 import { getMarketplaceCollections, getMarketplaceItems } from '@/app/lib/marketplace';
 
@@ -61,11 +62,12 @@ async function load(withWidgets: boolean) {
   return { collections, items, randomCollections };
 }
 
-const DESCRIPTION = 'Browse widgets, setups, photo packs and quote packs for Mue.';
+const DESCRIPTION =
+  'Free photo packs, quote packs, setups and widgets for the Mue new tab page, made by the community. Look inside each one before you add it.';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/marketplace' },
-  title: 'Marketplace | Mue',
+  title: 'New tab wallpapers, quotes and widgets – Mue marketplace',
   description: DESCRIPTION,
 };
 export default async function MarketplacePage({ searchParams }: PageProps) {
@@ -73,7 +75,9 @@ export default async function MarketplacePage({ searchParams }: PageProps) {
   const loaderData = await load(showsWidgets(search));
 
   const { collections, items, randomCollections } = loaderData;
-  randomCollections.forEach((c) => c.img && preload(c.img, { as: 'image' }));
+  randomCollections.forEach(
+    (c) => c.img && preload(sizedPhoto(c.img, COLLECTION_WIDTH), { as: 'image' }),
+  );
 
   const isEmbed = isEmbedded(search);
 

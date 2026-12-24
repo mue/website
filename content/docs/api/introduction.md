@@ -1,5 +1,6 @@
 ---
 title: Introduction
+description: How the free Mue API serves photos and quotes, its versions, and what you may use them for.
 order: 1
 ---
 

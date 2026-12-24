@@ -1,6 +1,7 @@
 ---
 title: Introduction
 slug: /introduction
+description: What the Mue new tab extension is, how it is licensed and where to try it.
 order: 1
 ---
 

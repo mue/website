@@ -1,5 +1,8 @@
 import type { FC } from 'react';
 
+import { BROWSER_STORE_URLS } from '@/app/lib/constants/browser-links';
+import { SITE_DESCRIPTION, SITE_URL } from '@/app/lib/constants/site';
+
 type JsonLdProps = {
   data: Record<string, unknown>;
 };
@@ -15,19 +18,26 @@ export const JsonLd: FC<JsonLdProps> = ({ data }) => {
   );
 };
 
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+
+const publisher = {
+  '@type': 'Organization',
+  '@id': ORGANIZATION_ID,
+  name: 'Mue',
+  url: SITE_URL,
+  logo: { '@type': 'ImageObject', url: `${SITE_URL}/icon-512.png` },
+};
+
 export const OrganizationJsonLd: FC = () => {
   const data = {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'Mue',
-    url: 'https://muetab.com',
-    logo: 'https://muetab.com/icon-512.png',
-    description:
-      'A fast, open and free-to-use browser extension that gives a new, fresh and customisable tab page to modern browsers.',
+    ...publisher,
+    description: SITE_DESCRIPTION,
     sameAs: [
-      'https://github.com/mue/mue',
-      'https://twitter.com/getmue',
+      'https://github.com/mue',
+      'https://x.com/getmue',
       'https://discord.gg/zv8C9F8',
+      ...Object.values(BROWSER_STORE_URLS),
     ],
     foundingDate: '2018',
   };
@@ -40,52 +50,37 @@ export const WebSiteJsonLd: FC = () => {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Mue',
-    url: 'https://muetab.com',
-    description:
-      'A fast, open and free-to-use browser extension that gives a new, fresh and customisable tab page to modern browsers.',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: 'https://muetab.com/marketplace?search={search_term_string}',
-      },
-      'query-input': 'required name=search_term_string',
-    },
+    alternateName: ['Mue New Tab', 'Mue Tab'],
+    url: `${SITE_URL}/`,
+    description: SITE_DESCRIPTION,
+    inLanguage: 'en-GB',
+    publisher: { '@id': ORGANIZATION_ID },
   };
 
   return <JsonLd data={data} />;
 };
 
-type SoftwareApplicationJsonLdProps = {
-  operatingSystem?: string;
-  applicationCategory?: string;
-};
-
-export const SoftwareApplicationJsonLd: FC<SoftwareApplicationJsonLdProps> = ({
-  operatingSystem = 'Chrome, Firefox, Edge, Whale',
-  applicationCategory = 'BrowserExtension',
-}) => {
+/** The extension. It has no rating here because ours would have to come from the stores. */
+export const SoftwareApplicationJsonLd: FC = () => {
   const data = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
+    '@id': `${SITE_URL}/#extension`,
     name: 'Mue',
-    applicationCategory,
-    operatingSystem,
-    description:
-      'A fast, open and free-to-use browser extension that gives a new, fresh and customisable tab page to modern browsers.',
-    url: 'https://muetab.com',
-    downloadUrl: 'https://muetab.com/download',
-    screenshot: 'https://muetab.com/muetab_screenshot_2.webp',
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-    },
-    author: {
-      '@type': 'Organization',
-      name: 'The Mue Authors',
-      url: 'https://muetab.com',
-    },
+    alternateName: 'Mue New Tab',
+    applicationCategory: 'BrowserApplication',
+    applicationSubCategory: 'New tab extension',
+    operatingSystem: 'Windows, macOS, Linux, ChromeOS',
+    browserRequirements: 'Requires Chrome, Edge, Firefox, Whale or Brave on a computer',
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    downloadUrl: `${SITE_URL}/download`,
+    installUrl: Object.values(BROWSER_STORE_URLS),
+    screenshot: `${SITE_URL}/muetab_screenshot_2.webp`,
+    license: 'https://opensource.org/license/bsd-3-clause',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
+    publisher: { '@id': ORGANIZATION_ID },
   };
 
   return <JsonLd data={data} />;
@@ -122,28 +117,16 @@ export const ArticleJsonLd: FC<ArticleJsonLdProps> = ({
     headline,
     datePublished,
     dateModified: dateModified || datePublished,
-    ...(author && {
-      author: {
-        '@type': 'Person',
-        name: author,
-      },
-    }),
+    author: author ? { '@type': 'Person', name: author } : publisher,
     ...(description && { description }),
-    ...(image && { image: [image] }),
+    ...(image && { image: [new URL(image, SITE_URL).href] }),
     ...(keywords && keywords.length && { keywords: keywords.join(', ') }),
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': url,
     },
     url,
-    publisher: {
-      '@type': 'Organization',
-      name: 'Mue',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://muetab.com/icon-512.png',
-      },
-    },
+    publisher,
     ...(wordCount && { wordCount }),
     ...(timeRequired && { timeRequired }),
   };
@@ -176,43 +159,34 @@ export const BreadcrumbJsonLd: FC<BreadcrumbJsonLdProps> = ({ items }) => {
   return <JsonLd data={data} />;
 };
 
-type ProductJsonLdProps = {
+type MarketplaceItemJsonLdProps = {
   name: string;
   description?: string;
   image?: string;
   url: string;
-  brand?: string;
-  category?: string;
+  author?: string;
+  genre?: string;
+  keywords?: string[];
   datePublished?: string;
   dateModified?: string;
 };
 
-export const ProductJsonLd: FC<ProductJsonLdProps> = ({
-  name,
-  description,
-  image,
-  url,
-  brand,
-  category,
-  datePublished,
-  dateModified,
+export const MarketplaceItemJsonLd: FC<MarketplaceItemJsonLdProps> = ({
+  author,
+  keywords,
+  ...item
 }) => {
   const data = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
-    name,
-    ...(description && { description }),
-    ...(image && { image }),
-    url,
-    ...(brand && { brand: { '@type': 'Brand', name: brand } }),
-    ...(category && { category }),
-    ...(datePublished && { datePublished }),
-    ...(dateModified && { releaseDate: dateModified }),
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
+    '@type': 'CreativeWork',
+    ...item,
+    ...(author && { author: { '@type': 'Thing', name: author } }),
+    ...(keywords?.length && { keywords: keywords.join(', ') }),
+    isAccessibleForFree: true,
+    isPartOf: {
+      '@type': 'CollectionPage',
+      name: 'Mue marketplace',
+      url: `${SITE_URL}/marketplace`,
     },
   };
 
@@ -242,14 +216,7 @@ export const TechArticleJsonLd: FC<TechArticleJsonLdProps> = ({
       '@type': 'WebPage',
       '@id': url,
     },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Mue',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://muetab.com/icon-512.png',
-      },
-    },
+    publisher,
     ...(wordCount && { wordCount }),
   };
 

@@ -10,8 +10,9 @@ import { SetupGallery } from './_components/SetupGallery';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/showcase' },
-  title: 'Community Showcase | Mue',
-  description: 'Explore community setups and the photography behind Mue backgrounds.',
+  title: 'New tab page ideas and setups | Mue',
+  description:
+    'See how other people set up their new tab page with Mue, and meet the photographers behind its backgrounds.',
 };
 
 const setups = {

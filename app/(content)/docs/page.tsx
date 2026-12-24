@@ -10,11 +10,11 @@ import { buttonVariants } from '@/app/components/ui/Button';
 import { findDocsNode } from '@/app/lib/docs';
 
 const DESCRIPTION =
-  'Read up on how to install, extend and contribute to Mue Tab. Covers everything from quickstart guides to API changelogs and more!';
+  'How to install Mue, make widgets and packs for it, use its API, translate it and work on its code.';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/docs' },
-  title: 'Documentation | Mue',
+  title: 'Documentation: install, extend and translate Mue | Mue',
   description: DESCRIPTION,
 };
 
@@ -31,7 +31,7 @@ const startHere = [
   },
   {
     title: 'FAQ',
-    description: 'Quick answers about privacy, branding and common issues.',
+    description: 'Quick answers about price, privacy, browsers and your data.',
     href: '/docs/faq',
   },
 ];

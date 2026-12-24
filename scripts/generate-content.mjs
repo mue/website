@@ -47,7 +47,30 @@ const ogCoverDir = join(root, '.og-cache', 'blog');
 const HEADING_LINK_CLASSES = {
   blog: ['no-underline'],
   docs: ['no-underline', 'font-medium', 'text-inherit', 'hover:text-foreground'],
+  article: ['no-underline', 'text-inherit', 'hover:text-foreground'],
 };
+
+/** Folders of content/ whose files are pages with their own route. */
+const ARTICLE_FOLDERS = ['compare', 'guides'];
+
+/** Lets a wide table scroll by itself on a small screen, with the keyboard too. */
+function scrollableTable(node) {
+  const table = { ...node };
+
+  Object.assign(node, {
+    tagName: 'div',
+    properties: { className: ['article-table'], role: 'region', ariaLabel: 'Table', tabIndex: 0 },
+    children: [table],
+  });
+}
+
+async function describeImage(node) {
+  const src = String(node.properties.src);
+  if (!src.startsWith('/')) return;
+
+  const { width, height } = await sharp(join(root, 'public', src)).metadata();
+  Object.assign(node.properties, { width, height, loading: 'lazy', decoding: 'async' });
+}
 
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -98,7 +121,7 @@ async function renderMarkdown(markdown, kind, resolveLink) {
         }
 
         if (kind === 'blog' && node.tagName === 'img') images.push(node.properties.src);
-        if (kind !== 'docs') return;
+        if (kind === 'blog') return;
         if (!/^h[2-4]$/.test(node.tagName) || !node.properties?.id) return;
 
         toc.push({
@@ -107,6 +130,20 @@ async function renderMarkdown(markdown, kind, resolveLink) {
           depth: Number(node.tagName[1]),
         });
       });
+    })
+    .use(() => async (tree) => {
+      if (kind !== 'article') return;
+
+      const tables = [];
+      const pictures = [];
+
+      visit(tree, 'element', (node) => {
+        if (node.tagName === 'table') tables.push(node);
+        if (node.tagName === 'img') pictures.push(node);
+      });
+
+      tables.forEach(scrollableTable);
+      await Promise.all(pictures.map(describeImage));
     })
     .use(rehypeStringify, { allowDangerousHtml: true })
     .process(markdown);
@@ -322,7 +359,8 @@ const files = (await walk(contentDir)).sort();
 const entries = await Promise.all(
   files.map(async (file) => {
     const key = '/' + relative(root, file).split(sep).join('/');
-    const kind = key.startsWith('/content/docs/') ? 'docs' : 'blog';
+    const folder = key.split('/')[2];
+    const kind = ARTICLE_FOLDERS.includes(folder) ? 'article' : folder === 'docs' ? 'docs' : 'blog';
 
     const { data, body } = parseFrontmatter(await readFile(file, 'utf8'));
     const { html, toc, images } = await renderMarkdown(body, kind);

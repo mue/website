@@ -54,12 +54,14 @@ async function load(withWidgets: boolean) {
 
 export const metadata: Metadata = {
   alternates: { canonical: '/marketplace/authors' },
-  title: 'Authors – Marketplace | Mue',
-  description: 'Browse all authors in the Mue marketplace.',
+  title: 'Marketplace authors | Mue',
+  description:
+    'Everyone who has made a photo pack, quote pack, setup or widget for the Mue new tab page.',
   openGraph: {
     ...OG_DEFAULTS,
     title: 'Authors – Marketplace',
-    description: 'Browse all authors in the Mue marketplace.',
+    description:
+      'Everyone who has made a photo pack, quote pack, setup or widget for the Mue new tab page.',
     url: `${SITE_URL}/marketplace/authors`,
   },
 };

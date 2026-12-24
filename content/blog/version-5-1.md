@@ -2,9 +2,7 @@
 title: Version 5.1
 date: '2021-06-16'
 author: David Ralph
-description: >-
-  A bug fixing update for Mue with some new extra features and optimisation,
-  further improving your experience.
+description: The changes in Mue 5.1, the first round of fixes and improvements after the big 5.0 release.
 image: /blog/version-5-1.webp
 tags:
   - release

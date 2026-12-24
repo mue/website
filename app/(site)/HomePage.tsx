@@ -96,7 +96,8 @@ export function HomePage({
               Features that make a difference.
             </h2>
             <p className="mt-5 text-lg text-muted-foreground">
-              Mue boasts unique widgets and a design tailored towards productivity and wellbeing.
+              A clock, weather, quick links, notes and a to-do list, on top of a photo worth looking
+              at.
             </p>
           </header>
 

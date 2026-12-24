@@ -11,8 +11,8 @@ export default async function Image({
 }: {
   params: Promise<{ category: string; id: string }>;
 }) {
-  const { category, id } = await params;
-  const item = await getMarketplaceItem(category as 'packs' | 'presets', id);
+  const { id } = await params;
+  const item = await getMarketplaceItem(id);
 
   return ogCard({
     label: item.type ? `Marketplace · ${getMarketplaceTypeNoun(item.type)}` : 'Marketplace',

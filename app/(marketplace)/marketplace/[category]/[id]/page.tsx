@@ -8,19 +8,23 @@ import { GitHubIcon } from '@/app/components/BrandIcons';
 import { buttonVariants } from '@/app/components/ui/Button';
 import { ItemLead } from '@/app/(marketplace)/marketplace/_components/ItemLead';
 import { ItemContents } from '@/app/(marketplace)/marketplace/_components/ItemContents';
-import { ProductJsonLd, BreadcrumbJsonLd } from '@/app/components/JsonLd';
+import { MarketplaceItemJsonLd, BreadcrumbJsonLd } from '@/app/components/JsonLd';
 
 import { SetupPicture } from '@/app/components/mue/SetupPicture';
 import { WidgetShowcase } from '@/app/(marketplace)/marketplace/_components/WidgetShowcase';
 
 import { embedUrl, isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
 import {
+  describeItem,
+  getItemCategory,
   getMarketplaceItem,
   getMarketplaceItems,
   getMarketplaceTypeLabel,
+  getMarketplaceTypeNoun,
   getWidgetSample,
+  isMissing,
+  marketplaceKindPath,
   normalizeTypeForFilter,
-  type ItemCategory,
 } from '@/app/lib/marketplace';
 import { FavoritesProvider } from '@/app/lib/favorites-context';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
@@ -41,17 +45,17 @@ type PageProps = {
   searchParams: Promise<EmbedSearch>;
 };
 
-async function load(params: { category: string; id: string }, withWidgets = true) {
-  const { category, id } = params;
-
+async function load({ id }: { id: string }, withWidgets = true) {
   let data;
   try {
-    data = await getMarketplaceItem(category as ItemCategory, id);
-  } catch {
-    notFound();
+    data = await getMarketplaceItem(id);
+  } catch (error) {
+    if (isMissing(error)) notFound();
+    throw error;
   }
 
   const type = normalizeTypeForFilter(data.type ?? '');
+  const category = getItemCategory(type);
   if (type === 'widgets' && !withWidgets) notFound();
 
   const collectionNames = data.in_collections?.map((c) => (typeof c === 'string' ? c : c.name));
@@ -81,17 +85,17 @@ async function load(params: { category: string; id: string }, withWidgets = true
 }
 
 export async function generateMetadata({ params }: Pick<PageProps, 'params'>): Promise<Metadata> {
-  const { data, category, id } = await load(await params);
-  const description =
-    data.description ?? `Learn more about ${data.display_name} on the Mue marketplace.`;
+  const { data, type, category, id } = await load(await params);
+  const title = `${data.display_name} – ${getMarketplaceTypeNoun(type)} for your new tab`;
+  const description = describeItem(data, type);
   const url = `${SITE_URL}/marketplace/${encodeURIComponent(category)}/${encodeURIComponent(id)}`;
   return {
-    title: `${data.display_name} – Marketplace | Mue`,
+    title: `${title} | Mue`,
     description,
     alternates: { canonical: url },
     openGraph: {
       ...OG_DEFAULTS,
-      title: `${data.display_name} – Marketplace`,
+      title,
       description,
       url,
     },
@@ -153,13 +157,14 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
           isEmbed ? 'gap-6 px-4 py-6' : 'gap-10 px-6 pt-2 pb-24 sm:pt-6 lg:px-8'
         }`}
       >
-        <ProductJsonLd
+        <MarketplaceItemJsonLd
           name={data.display_name}
-          description={data.description}
+          description={describeItem(data, type)}
           image={data.icon_url || data.screenshot_url}
           url={`${SITE_URL}/marketplace/${encodeURIComponent(category)}/${encodeURIComponent(id)}`}
-          brand={data.author}
-          category={label}
+          author={data.author}
+          genre={getMarketplaceTypeNoun(type)}
+          keywords={data.keywords}
           datePublished={data.created_at}
           dateModified={data.updated_at}
         />
@@ -170,7 +175,7 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
             {
               position: 3,
               name: label,
-              item: `${SITE_URL}/marketplace?type=${type}`,
+              item: `${SITE_URL}${marketplaceKindPath(type)}`,
             },
             {
               position: 4,

@@ -9,8 +9,9 @@ import { DESKTOP_REPO_URL } from '@/app/lib/constants/apps';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/desktop' },
-  title: 'Mue Desktop | Mue',
-  description: 'A small tray app that sets your wallpaper to a new Mue photo every so often.',
+  title: 'Mue Desktop: a new wallpaper as often as you like | Mue',
+  description:
+    'A free, open-source tray app for Windows, macOS and Linux that sets your wallpaper to a new Mue photo every so often.',
 };
 
 const features = [

@@ -5,12 +5,15 @@ import { Key, Wifi } from 'lucide-react';
 import {
   describePackContents,
   getMarketplaceTypeNoun,
+  marketplaceKindPath,
   normalizeTypeForFilter,
   slugifyAuthor,
   type MarketplaceItemDetail,
 } from '@/app/lib/marketplace';
 
 import { embedUrl, isEmbedded, type EmbedSearch } from '@/app/lib/embed';
+
+import { MUE_8_IS_OUT } from '@/app/lib/constants/site';
 
 import { ItemActions } from './ItemActions';
 import { PackCover } from './PackCover';
@@ -160,7 +163,7 @@ export function ItemLead({
                 <span>{getMarketplaceTypeNoun(type)}</span>
               ) : (
                 <Link
-                  href={`/marketplace?type=${type}` as any}
+                  href={marketplaceKindPath(type) as any}
                   className="hover:text-foreground hover:underline"
                 >
                   {getMarketplaceTypeNoun(type)}
@@ -210,8 +213,27 @@ export function ItemLead({
             <h2 className="text-2xl font-bold text-foreground">Overview</h2>
             {type === 'widgets' && !isEmbed && (
               <p className="mt-5 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
-                Widgets need Mue 8. Open <strong>Discover</strong> in Mue and search for{' '}
-                {data.display_name} to add it.
+                {MUE_8_IS_OUT ? (
+                  <>
+                    Widgets need Mue 8. Open <strong>Discover</strong> in Mue and search for{' '}
+                    {data.display_name} to add it.
+                  </>
+                ) : (
+                  <>Widgets need Mue 8, which isn’t out yet.</>
+                )}
+              </p>
+            )}
+            {type !== 'widgets' && !isEmbed && (
+              <p className="mt-5 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
+                To use this,{' '}
+                <Link
+                  href="/download"
+                  className="font-medium text-foreground underline underline-offset-4"
+                >
+                  add Mue to your browser
+                </Link>
+                , open <strong>Discover</strong> in its settings and search for {data.display_name}.
+                It’s free.
               </p>
             )}
             {data.api_enabled && (

@@ -9,7 +9,7 @@ const DESCRIPTION = 'View the latest release notes and updates for Mue.';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/blog/changelog' },
-  title: 'Latest Changelog | Mue',
+  title: 'What’s new in Mue: latest release notes | Mue',
   description: DESCRIPTION,
 };
 

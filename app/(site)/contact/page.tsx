@@ -40,7 +40,8 @@ const otherMethods = [
 export const metadata: Metadata = {
   alternates: { canonical: '/contact' },
   title: 'Contact | Mue',
-  description: 'Get in touch with the Mue team. Reach out for support, feedback, or inquiries.',
+  description:
+    'Get help with Mue, report a problem or ask a question. Write to us, or find the people who make it on GitHub and Discord.',
 };
 
 export default function ContactPage() {

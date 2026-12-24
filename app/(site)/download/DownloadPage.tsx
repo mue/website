@@ -82,6 +82,7 @@ const steps = [
 function detectBrowser(): string | null {
   if (typeof window === 'undefined') return null;
   const ua = navigator.userAgent;
+  if (ua.includes('OPR/')) return null;
   if (ua.includes('Whale/')) return 'Whale';
   if (ua.includes('Edg/')) return 'Edge';
   if (ua.includes('Firefox')) return 'Firefox';
@@ -139,6 +140,7 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
     setDetected(true);
   }, []);
 
+  const isOpera = detected && navigator.userAgent.includes('OPR/');
   const isUnsupported = detected && !isMobile && detectedBrowser === null;
   const primary = browsers.find((b) => b.name === detectedBrowser) ?? browsers[0];
 
@@ -171,9 +173,9 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
               <div>
                 <p className="font-semibold">Your browser isn't supported</p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Mue is available for Chrome, Edge, Firefox and Whale, plus Chromium browsers such
-                  as Brave, Opera and Vivaldi through the Chrome Web Store. Open this page in one of
-                  them to install.
+                  {isOpera && 'Opera doesn’t let extensions replace its new tab page. '}
+                  Mue is available for Chrome, Edge, Firefox and Whale, and works in Brave and
+                  Vivaldi through the Chrome Web Store. Open this page in one of them to install.
                 </p>
               </div>
             </div>
@@ -185,8 +187,8 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
                 Get Mue for {detectedBrowser ?? 'your browser'}
               </h1>
               <p className="mt-6 max-w-lg text-lg text-muted-foreground">
-                A new tab with a beautiful photo, a quote and the widgets you choose. Free, open
-                source and set up in under a minute.
+                A new tab page with a beautiful photo, a quote and the widgets you choose. Free,
+                open source, with no account, and set up in under a minute.
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -226,9 +228,10 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
 
       <section id="browsers" className="scroll-mt-20 py-20 sm:py-24">
         <div className="mx-auto w-full max-w-7xl px-6 lg:px-12">
-          <h2 className="font-display text-3xl sm:text-4xl">Available for every major browser</h2>
+          <h2 className="font-display text-3xl sm:text-4xl">Pick your browser</h2>
           <p className="mt-3 text-muted-foreground">
-            Same extension, same features, from each browser's official store.
+            From each browser’s official store. A new version can reach some stores later than
+            others. Brave and Vivaldi use the Chrome Web Store.
           </p>
 
           <ul className="mt-10 grid gap-px overflow-hidden rounded-xl bg-border shadow-[0_0_0_1px_var(--border)] sm:grid-cols-2">
@@ -255,7 +258,25 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
             })}
           </ul>
 
-          <p className="mt-5 flex items-center gap-2 text-sm text-muted-foreground">
+          <p className="mt-5 text-sm text-muted-foreground">
+            Not sure how to replace your new tab page, or using another browser? Read{' '}
+            <Link
+              href="/guides/change-new-tab-page"
+              className="font-medium text-foreground underline-offset-4 hover:underline"
+            >
+              how to change your new tab page
+            </Link>{' '}
+            or{' '}
+            <Link
+              href="/compare"
+              className="font-medium text-foreground underline-offset-4 hover:underline"
+            >
+              how Mue compares with others
+            </Link>
+            .
+          </p>
+
+          <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
             <GitHubIcon className="h-4 w-4" aria-hidden="true" />
             Prefer to build it yourself?
             <a

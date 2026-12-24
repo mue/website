@@ -1,7 +1,9 @@
+import { cache } from 'react';
+
 import type { Recipe } from '@mue/widget-kit/recipe';
 import type { Setup, SetupWidget } from '@mue/widget-kit/setup';
 
-import { edgeCachedFetch, HOUR, MINUTE } from '@/app/lib/edge-cache';
+import { cachedJson, HOUR, MINUTE, UpstreamError } from '@/app/lib/edge-cache';
 
 const MARKETPLACE_BASE_URL = 'https://api.muetab.com/v2/marketplace';
 const MARKETPLACE_DATA_URL = 'https://marketplace-data.muetab.com';
@@ -46,6 +48,7 @@ export type MarketplaceItemSummary = {
   views?: number;
   downloads?: number;
   item_count?: number;
+  canonical_path?: string;
   api_enabled?: boolean;
   keywords?: string[];
   kind?: 'custom' | 'ready';
@@ -62,6 +65,7 @@ export type MarketplaceItemDetail = {
   description?: string;
   icon_url?: string;
   screenshot_url?: string;
+  keywords?: string[];
   type?: string;
   version?: string;
   author?: string;
@@ -117,15 +121,14 @@ export type MarketplaceItemDetail = {
   [key: string]: unknown;
 };
 
-async function fetchMarketplace<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await edgeCachedFetch(`${MARKETPLACE_BASE_URL}/${path}`, 5 * MINUTE, init);
+const fetchMarketplace = <T>(path: string) => {
+  return cachedJson<T>(`${MARKETPLACE_BASE_URL}/${path}`, 5 * MINUTE);
+};
 
-  if (!response.ok) {
-    throw new Error(`Marketplace request failed: ${response.status} ${response.statusText}`);
-  }
-
-  return response.json() as Promise<T>;
-}
+/** True when the marketplace answered that something doesn't exist, rather than not answering. */
+export const isMissing = (error: unknown) => {
+  return error instanceof UpstreamError && error.status === 404;
+};
 
 export function getMarketplaceTypeLabel(type: string): string {
   return MARKETPLACE_TYPE_LABELS[type] ?? type.replace(/_/g, ' ');
@@ -167,6 +170,29 @@ export function getMarketplaceTypeNoun(type: string): string {
   if (type === 'widgets' || type === 'widget') return 'Widget';
 
   return getMarketplaceTypeLabel(type);
+}
+
+/** One or two sentences for search results: the maker's own words, then what is in it. */
+export function describeItem(item: MarketplaceItemDetail, type: string): string {
+  const own = (item.description ?? '')
+    .replace(/\\n/g, '\n')
+    .replace(/^.*https?:\/\/.*$/gm, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/[^.!?…]$/, '$&.');
+
+  const contents = item.photos
+    ? describePackContents({ type, item_count: item.photos.length, api_enabled: item.api_enabled })
+    : item.quotes
+      ? describePackContents({ type, item_count: item.quotes.length })
+      : '';
+
+  const noun = getMarketplaceTypeNoun(type).toLowerCase();
+  const by = item.author ? ` by ${item.author}` : '';
+  const start = item.requires_api_key ? `A ${noun}` : `Free ${noun}`;
+  const kind = `${start}${by} for the Mue new tab page${contents ? `: ${contents.toLowerCase()}` : ''}.`;
+
+  return [own, kind].filter(Boolean).join(' ');
 }
 
 export type ItemCategory = 'packs' | 'presets' | 'widgets';
@@ -221,7 +247,7 @@ export async function getMarketplaceCollections(): Promise<MarketplaceCollection
   return payload.data;
 }
 
-export async function getMarketplaceItems(
+export const getMarketplaceItems = cache(async function getMarketplaceItems(
   includeAnalytics: boolean = false,
 ): Promise<MarketplaceItemSummary[]> {
   const params = includeAnalytics ? '&include_analytics=true' : '';
@@ -229,41 +255,125 @@ export async function getMarketplaceItems(
     `items/all?features=widgets${params}`,
   );
   return payload.data;
+});
+
+type StoredItem = MarketplaceItemDetail & { canonical_path?: string };
+
+/** The same item from the files the API reads, for when the API can't answer. */
+async function getStoredItem(id: string): Promise<StoredItem> {
+  const [items, collections] = await Promise.all([
+    getMarketplaceItems(),
+    getMarketplaceCollections().catch(() => []),
+  ]);
+
+  const summary = items.find((item) => item.id === id);
+  if (!summary?.canonical_path) throw new UpstreamError(id, 404);
+
+  const path = summary.canonical_path;
+  const file = await cachedJson<StoredItem>(`${MARKETPLACE_DATA_URL}/${path}.json`, HOUR);
+
+  return {
+    ...file,
+    id,
+    display_name: summary.display_name,
+    name: summary.name,
+    canonical_path: path,
+    in_collections: collections.filter(({ name }) => summary.in_collections.includes(name)),
+  };
 }
 
-export async function getMarketplaceItem(
-  _category: ItemCategory,
-  id: string,
-): Promise<MarketplaceItemDetail> {
-  const payload = await fetchMarketplace<
-    MarketplaceResponse<MarketplaceItemDetail & { canonical_path?: string }>
-  >(`item/${id}`);
+export const getMarketplaceItem = cache(async (id: string): Promise<MarketplaceItemDetail> => {
+  const item = await fetchMarketplace<MarketplaceResponse<StoredItem>>(
+    `item/${encodeURIComponent(id)}`,
+  ).then(
+    ({ data }) => data,
+    (error) => {
+      if (isMissing(error)) throw error;
+      return getStoredItem(id);
+    },
+  );
 
-  const item = payload.data;
-  item.type ??= item.canonical_path?.split('/')[0];
-  return item;
-}
+  return { ...item, type: item.type ?? item.canonical_path?.split('/')[0] };
+});
 
 export type WidgetSample = { now: string; data: Record<string, unknown> };
 
 /** Saved answers for a widget's preview, so visitors don't contact the sites it reads. */
 export async function getWidgetSample(name: string): Promise<WidgetSample | null> {
   try {
-    const response = await edgeCachedFetch(
+    return await cachedJson<WidgetSample>(
       `${MARKETPLACE_DATA_URL}/widget_samples/${encodeURIComponent(name)}.json`,
       HOUR,
     );
-
-    return response.ok ? ((await response.json()) as WidgetSample) : null;
   } catch {
     return null;
   }
 }
 
 export async function getMarketplaceCollection(name: string): Promise<MarketplaceCollectionDetail> {
-  const payload = await fetchMarketplace<MarketplaceResponse<MarketplaceCollectionDetail>>(
-    `collection/${name}?features=widgets`,
-  );
+  try {
+    const payload = await fetchMarketplace<MarketplaceResponse<MarketplaceCollectionDetail>>(
+      `collection/${encodeURIComponent(name)}?features=widgets`,
+    );
 
-  return payload.data;
+    return payload.data;
+  } catch (error) {
+    if (isMissing(error)) throw error;
+
+    const [items, collections] = await Promise.all([
+      getMarketplaceItems(),
+      getMarketplaceCollections(),
+    ]);
+
+    const collection = collections.find((known) => known.name === name);
+    if (!collection) throw new UpstreamError(name, 404);
+
+    return { ...collection, items: items.filter((item) => item.in_collections.includes(name)) };
+  }
+}
+
+/** The marketplace's pages for one kind of item. */
+export const MARKETPLACE_KINDS = {
+  'photo-packs': {
+    type: 'photo_packs',
+    title: 'New tab wallpapers and photo packs',
+    description:
+      'Free photo packs for your new tab page: landscapes, cities, animals, cars and more. Add one to Mue and every new tab shows a different photo.',
+    intro:
+      'Each pack is a set of photos for the background of your new tab. Add as many as you like, and Mue shows a different one as you browse.',
+  },
+  'quote-packs': {
+    type: 'quote_packs',
+    title: 'New tab quote packs',
+    description:
+      'Free quote packs for your new tab page, from motivational and philosophical to films and games, in several languages. Read every quote before you add it.',
+    intro:
+      'Pick what Mue quotes to you on a new tab. Every pack lists all of its quotes, so you can read them before you add it.',
+  },
+  setups: {
+    type: 'preset_settings',
+    title: 'New tab setups',
+    description:
+      'Ready-made looks for the Mue new tab page: background, fonts and layout set up for you. See what is in each one before you use it.',
+    intro: 'A setup changes the look and layout of your new tab in one go.',
+  },
+  widgets: {
+    type: 'widgets',
+    title: 'New tab widgets',
+    description:
+      'Free widgets made for the Mue new tab page, such as exchange rates, tube status, sunrise times and tech news. Made without code, and each one lists the sites it contacts.',
+    intro: 'Extra widgets to add to your new tab. Each one lists the sites it contacts.',
+  },
+} as const;
+
+export type MarketplaceKind = keyof typeof MARKETPLACE_KINDS;
+
+export const isMarketplaceKind = (value: string): value is MarketplaceKind =>
+  Object.hasOwn(MARKETPLACE_KINDS, value);
+
+/** The page that lists every item of a type. */
+export function marketplaceKindPath(type: string) {
+  const wanted = normalizeTypeForFilter(type);
+  const kind = Object.entries(MARKETPLACE_KINDS).find(([, { type }]) => type === wanted)?.[0];
+  return kind ? `/marketplace/${kind}` : '/marketplace';
 }

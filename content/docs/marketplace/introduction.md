@@ -1,5 +1,6 @@
 ---
 title: Introduction
+description: What the Mue marketplace is and what you can add to your new tab page from it.
 order: 1
 ---
 

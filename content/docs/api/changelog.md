@@ -1,5 +1,6 @@
 ---
 title: Changelog
+description: What changed in each version of the Mue API.
 order: 3
 ---
 

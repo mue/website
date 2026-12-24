@@ -2,9 +2,7 @@
 title: Version 4.1
 date: '2020-10-04'
 author: David Ralph
-description: >-
-  A bug fixing update for Mue with some new extra features and optimisation,
-  further improving your experience.
+description: The changes in Mue 4.1, a small update with fixes and a few new options after the marketplace arrived in 4.0.
 image: /blog/version-4-1.webp
 tags:
   - release

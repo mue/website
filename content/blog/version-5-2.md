@@ -2,9 +2,7 @@
 title: Version 5.2
 date: '2021-08-02'
 author: David Ralph
-description: >-
-  A bug fixing update for Mue with some new extra features and optimisation,
-  further improving your experience.
+description: The changes in Mue 5.2, a small update that mostly fixes bugs and makes the new tab page faster.
 image: /blog/version-5-2.webp
 tags:
   - release

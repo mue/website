@@ -1,5 +1,6 @@
 ---
 title: Installation
+description: How to add Mue to Chrome, Edge, Firefox and Whale, and how to install it by hand from GitHub.
 order: 2
 ---
 

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, FunnelX, Heart, Plus, Search, X } from 'lucide-react';
 
 import type { MarketplaceCollection, MarketplaceItemSummary } from '@/app/lib/marketplace';
-import { getMarketplaceTypeLabel } from '@/app/lib/marketplace';
+import { getMarketplaceTypeLabel, MARKETPLACE_KINDS } from '@/app/lib/marketplace';
 import { FavoritesProvider } from '@/app/lib/favorites-context';
 import { useEmbed } from '@/app/lib/embed-context';
 import { cn } from '@/app/lib/utils';
@@ -157,6 +157,23 @@ function MarketplaceExplorerContent({
           )}
         </div>
       </section>
+
+      {!x.isEmbed && (
+        <nav aria-labelledby="browse-by-kind" className="border-t border-border pt-8">
+          <h2 id="browse-by-kind" className="text-base font-bold text-foreground">
+            See everything of one kind
+          </h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {Object.entries(MARKETPLACE_KINDS).map(([kind, { type }]) => (
+              <li key={kind}>
+                <Button asChild variant="outline">
+                  <Link href={`/marketplace/${kind}` as any}>{getMarketplaceTypeLabel(type)}</Link>
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </>
   );
 }

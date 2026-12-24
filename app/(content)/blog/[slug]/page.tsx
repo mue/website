@@ -18,14 +18,16 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const post = await getBlogPostBySlug((await params).slug);
   if (!post) return {};
 
-  const title = post.frontmatter.title;
+  const { title: name } = post.frontmatter;
+  const release = /^Version ([\d.]+)/.exec(name)?.[1];
+  const title = release ? `Mue ${release} release notes` : name;
   const description =
     post.excerpt || post.frontmatter.description || 'Read the latest from the Mue blog.';
   const url = `${SITE_URL}/blog/${post.slug}`;
   const tags = post.frontmatter.tags || [];
 
   return {
-    title,
+    title: `${title} | Mue Blog`,
     description,
     ...(tags.length ? { keywords: tags } : {}),
     alternates: { canonical: url },

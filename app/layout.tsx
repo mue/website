@@ -5,7 +5,12 @@ import { Lexend_Deca } from 'next/font/google';
 import { ThemeProvider } from '@/app/components/ThemeProvider';
 import { EmbedProvider, EmbedLayoutWrapper } from '@/app/lib/embed-context';
 import { OrganizationJsonLd, WebSiteJsonLd } from '@/app/components/JsonLd';
-import { OG_DEFAULTS, SITE_URL, TWITTER_DEFAULTS } from '@/app/lib/constants/site';
+import {
+  OG_DEFAULTS,
+  SITE_DESCRIPTION,
+  SITE_URL,
+  TWITTER_DEFAULTS,
+} from '@/app/lib/constants/site';
 
 import './globals.css';
 
@@ -20,14 +25,12 @@ const HEAD_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');va
 // Counts visits, except on the share page: its address holds what somebody shared.
 const ANALYTICS_SCRIPT = `if(location.pathname.replace(/\\/$/,'')!=='/share'){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token":"9afb1f4a6f99424590b9f96620879e2a"}');document.body.appendChild(s)}`;
 
-const TITLE = 'Mue - Modifiable. User-centric. Experience.';
-const DESCRIPTION =
-  'A fast, open and free-to-use browser extension that gives a new, fresh and customisable tab page to modern browsers.';
+const TITLE = 'Mue: free, open-source new tab extension';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
-  description: DESCRIPTION,
+  description: SITE_DESCRIPTION,
   openGraph: OG_DEFAULTS,
   twitter: TWITTER_DEFAULTS,
   alternates: {
