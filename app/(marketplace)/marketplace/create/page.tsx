@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   alternates: { canonical: '/marketplace/create' },
   title: 'Create – Marketplace | Mue',
   description:
-    'Create and submit your own photo packs, quote packs, and preset settings to the Mue marketplace.',
+    'Make a widget without code, or share your setup, photos and quotes with everyone who uses Mue.',
 };
 
 export default function Page() {
   return (
-    <RequiresJs message="The pack creator runs in your browser, so it needs JavaScript. Turn it on and reload the page.">
+    <RequiresJs message="This page runs in your browser, so it needs JavaScript. Turn it on and reload the page.">
       <CreateAddonPage />
     </RequiresJs>
   );

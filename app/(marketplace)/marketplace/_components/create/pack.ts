@@ -1,19 +1,27 @@
-import type { AddonType, Draft, Photo, Quote } from './types';
+import { checkWidgetItem } from '@mue/widget-kit/item';
+import { buildRequests, checkRecipe, readOptions, type Recipe } from '@mue/widget-kit/recipe';
+import { readItems, readSetup } from '@mue/widget-kit/setup';
+
+import { lineOf, readJson } from './read-json';
+import { recipeText } from './recipe-text';
+import type { AddonType, Draft, Photo, Quote, WidgetDraft } from './types';
 
 export const TYPE_FOLDERS: Record<AddonType, string> = {
+  widget: 'widgets',
   photos: 'photo_packs',
   quotes: 'quote_packs',
   settings: 'preset_settings',
 };
 
 export const TYPE_NOUNS: Record<AddonType, string> = {
+  widget: 'Widget',
   photos: 'Photo pack',
   quotes: 'Quote pack',
-  settings: 'Preset',
+  settings: 'Setup',
 };
 
 export const isUnder = (path: string, prefix: string) => {
-  return path === prefix || path.startsWith(`${prefix}.`);
+  return path === prefix || path.startsWith(`${prefix}.`) || path.startsWith(`${prefix}[`);
 };
 
 export const REVEAL_EVENT = 'mue-creator-reveal';
@@ -22,7 +30,25 @@ export function uid() {
   return Math.random().toString(36).slice(2, 10);
 }
 
-export function emptyDraft(type: AddonType = 'photos'): Draft {
+export const FIRST_RECIPE = `{
+  "v": 1,
+  "view": [
+    { "label": "Today" },
+    { "value": "{now | date:weekday}" }
+  ]
+}
+`;
+
+export const emptyWidget = (): WidgetDraft => ({
+  icon: 'sparkles',
+  colour: '#46566b',
+  recipe: FIRST_RECIPE,
+  items: null,
+  sample: null,
+  sampleFor: '',
+});
+
+export function emptyDraft(type: AddonType = 'widget'): Draft {
   return {
     type,
     name: '',
@@ -35,97 +61,46 @@ export function emptyDraft(type: AddonType = 'photos'): Draft {
     language: 'en',
     photos: [],
     quotes: [],
-    settings: null,
-    personalKeys: [],
+    setup: null,
+    widget: emptyWidget(),
   };
-}
-
-const INTERNAL_KEYS = new Set([
-  'undefined',
-  'language',
-  'statsData',
-  'statsdata',
-  'installed',
-  'enabledPacks',
-  'uninstalledPacks',
-  'photo_packs',
-  'quote_packs',
-  'backup_settings',
-  'api_pack_cache',
-  'api_packs_ready',
-  'api_migration_completed',
-  'defaultPacksNeedInstall',
-  'firstRun',
-  'showWelcome',
-  'showReminder',
-  'currentQuote',
-  'currentBackground',
-  'nextImage',
-  'nextquote',
-  'welcomeImage',
-  'welcomePreview',
-  'quoteQueue',
-  'quoteStartTime',
-  'backgroundStartTime',
-  'backgroundchange',
-  'quotechange',
-  'oldBackgroundType',
-  'oldQuoteType',
-  'customBackgroundMigrated',
-  'customBackgroundCount',
-  'achievements',
-  'achievementTimestamps',
-  'addonsViewType',
-  'sidebarCollapsed',
-  'sortMarketplace',
-  'quicklinks_version',
-  'debugtimeout',
-]);
-const INTERNAL_PREFIXES = ['photopack_settings_'];
-
-export const PERSONAL_KEYS: Record<string, string> = {
-  greetingName: 'Your name in the greeting',
-  birthday: 'Your birthday',
-  location: 'Your weather location',
-  notes: 'Your notes',
-  todo: 'Your to-do list',
-  quicklinks: 'Your quick links',
-  quicklinks_groups: 'Your quick link groups',
-  quicklinks_config: 'Your quick link layout',
-  applinks: 'Your app links',
-  customBackground: 'Your own background images',
-  customQuote: 'Your own quotes',
-  customEvents: 'Your events',
-  messages: 'Your messages',
-  favourite: 'Your favourite background',
-  favouriteQuote: 'Your favourite quote',
-  customWidgets: 'Your custom widgets',
-};
-
-export type SettingsSplit = {
-  kept: [string, unknown][];
-  personal: [string, unknown][];
-  dropped: string[];
-};
-
-export function splitSettings(settings: Record<string, unknown> | null): SettingsSplit {
-  const split: SettingsSplit = { kept: [], personal: [], dropped: [] };
-  if (!settings) return split;
-
-  for (const [key, value] of Object.entries(settings)) {
-    if (INTERNAL_KEYS.has(key) || INTERNAL_PREFIXES.some((p) => key.startsWith(p))) {
-      split.dropped.push(key);
-    } else if (key in PERSONAL_KEYS) {
-      split.personal.push([key, value]);
-    } else {
-      split.kept.push([key, value]);
-    }
-  }
-  return split;
 }
 
 const isBlankPhoto = (p: Photo) => !p.photographer.trim() && !p.location.trim() && !p.url.trim();
 const isBlankQuote = (q: Quote) => !q.quote.trim() && !q.author.trim();
+
+/** Tells whether saved answers still belong to a recipe. */
+export const sampleKey = (recipe: Recipe) =>
+  JSON.stringify([recipe.data ?? {}, readOptions(recipe)]);
+
+/** The recipe in a draft, when it can be drawn. */
+export function readRecipe(text: string) {
+  const { value, mistake, lines } = readJson(text);
+  if (mistake) return { recipe: null, mistake, lines, problems: [] };
+
+  return { ...checkRecipe(value), lines, mistake: undefined };
+}
+
+const LARGEST_SAMPLE = 18_000;
+
+const shorten = (value: unknown, most: number): unknown => {
+  if (Array.isArray(value)) return value.slice(0, most).map((entry) => shorten(entry, most));
+  if (typeof value !== 'object' || value === null) return value;
+
+  return Object.fromEntries(
+    Object.entries(value).map(([name, entry]) => [name, shorten(entry, most)]),
+  );
+};
+
+/** Cuts long lists in saved answers until they are small enough for the marketplace. */
+export function trimSample<Sample>(sample: Sample): Sample {
+  for (const most of [200, 60, 25, 12, 6, 3]) {
+    const small = shorten(sample, most) as Sample;
+    if (JSON.stringify(small).length <= LARGEST_SAMPLE) return small;
+  }
+
+  return shorten(sample, 1) as Sample;
+}
 
 export function buildPack(draft: Draft): Record<string, unknown> {
   const pack: Record<string, unknown> = {
@@ -138,6 +113,20 @@ export function buildPack(draft: Draft): Record<string, unknown> {
   };
 
   if (draft.type === 'quotes' && draft.language.trim()) pack.language = draft.language.trim();
+  if (draft.type === 'widget') {
+    const { icon, colour, items, recipe: text, sample, sampleFor } = draft.widget;
+    const { recipe } = readRecipe(text);
+    const saved = recipe?.data && sampleFor === sampleKey(recipe) ? sample : null;
+
+    return {
+      $schema: '../../schema/widget.json',
+      ...pack,
+      icon,
+      colour,
+      ...(items ? { items } : { recipe: recipe ?? undefined, ...(saved && { sample: saved }) }),
+    };
+  }
+
   if (draft.type === 'photos' || draft.icon_url.trim()) pack.icon_url = draft.icon_url.trim();
   if (draft.screenshot_url.trim()) pack.screenshot_url = draft.screenshot_url.trim();
 
@@ -154,11 +143,7 @@ export function buildPack(draft: Draft): Record<string, unknown> {
       .filter((q) => !isBlankQuote(q))
       .map((q) => ({ quote: q.quote.trim(), author: q.author.trim() }));
   } else {
-    const { kept, personal } = splitSettings(draft.settings);
-    pack.settings = Object.fromEntries([
-      ...kept,
-      ...personal.filter(([key]) => draft.personalKeys.includes(key)),
-    ]);
+    pack.setup = draft.setup ?? undefined;
   }
 
   return pack;
@@ -231,6 +216,8 @@ export function packText(pack: Record<string, unknown>): string {
 export type Issue = {
   level: 'error' | 'warning';
   path: string;
+  /** The line of the recipe it is on. */
+  line?: number;
   message: string;
 };
 
@@ -242,19 +229,69 @@ const isHttpUrl = (url: string) => {
   }
 };
 
+const under = (path: string) =>
+  path ? (path.startsWith('[') ? `recipe${path}` : `recipe.${path}`) : 'recipe';
+
+function checkWidgetDraft(draft: Draft): Issue[] {
+  const { items, recipe: text, sample, sampleFor } = draft.widget;
+
+  if (items) {
+    const { problems } = checkWidgetItem({ ...buildPack(draft), $schema: undefined });
+
+    return problems
+      .filter(({ path }) => path.startsWith('items'))
+      .map(({ message }) => ({ level: 'error', path: 'items', message }));
+  }
+
+  const { recipe, mistake, problems, lines } = readRecipe(text);
+  if (mistake) return [{ level: 'error', path: 'recipe', ...mistake }];
+
+  const issues: Issue[] = problems.map(({ level, path, message }) => ({
+    // the marketplace takes no recipe with a part that does nothing
+    level: level === 'warning' ? 'error' : level,
+    path: under(path),
+    message,
+    line: lineOf(lines, path),
+  }));
+
+  if (!recipe) return issues;
+
+  const missing = buildRequests(recipe, { now: Date.now() }).filter((one) => 'missing' in one);
+
+  missing.forEach(({ name }) => {
+    issues.push({
+      level: 'error',
+      path: under(`data.${name}`),
+      message: 'Give each option in this address a default, so the widget works straight away.',
+      line: lineOf(lines, `data.${name}`),
+    });
+  });
+
+  if (recipe.data && !missing.length && (!sample || sampleFor !== sampleKey(recipe))) {
+    issues.push({
+      level: 'error',
+      path: 'sample',
+      message: 'Press Show live data once, so the marketplace has an example to show.',
+    });
+  }
+
+  return issues;
+}
+
 export function checkPack(draft: Draft): Issue[] {
   const issues: Issue[] = [];
   const error = (path: string, message: string) => issues.push({ level: 'error', path, message });
   const warn = (path: string, message: string) => issues.push({ level: 'warning', path, message });
 
-  if (!draft.name.trim()) error('name', 'Give the pack a name.');
-  if (!draft.description.trim()) error('description', 'Describe what the pack holds.');
+  if (!draft.name.trim()) error('name', 'Give it a name.');
+  if (!draft.description.trim()) error('description', 'Describe what it is in a sentence or two.');
   if (!draft.author.trim()) error('author', 'Add your name or handle as the author.');
   if (!draft.version.trim()) error('version', 'Mue won’t sideload a pack without a version.');
   else if (!/^\d+\.\d+\.\d+$/.test(draft.version.trim()))
     warn('version', 'Use three numbers, like 1.0.0.');
 
-  if (draft.type === 'photos' && !draft.icon_url.trim())
+  if (draft.type === 'widget') issues.push(...checkWidgetDraft(draft));
+  else if (draft.type === 'photos' && !draft.icon_url.trim())
     error('icon_url', 'Photo packs need an icon for their listing.');
   else if (draft.icon_url.trim() && !isHttpUrl(draft.icon_url.trim()))
     error('icon_url', 'The icon URL has to start with https://.');
@@ -310,9 +347,7 @@ export function checkPack(draft: Draft): Issue[] {
   }
 
   if (draft.type === 'settings') {
-    if (!draft.settings) error('settings', 'Load a settings file exported from Mue.');
-    else if (Object.keys(buildPack(draft).settings as object).length === 0)
-      error('settings', 'None of the loaded settings can go in a preset.');
+    if (!draft.setup) error('setup', 'Paste your share link from Mue.');
   }
 
   return issues;
@@ -334,13 +369,31 @@ export function submitTarget(draft: Draft, text: string): { url: string; prefill
 
 const str = (v: unknown) => (typeof v === 'string' ? v : '');
 
-export function readFile(json: unknown, current: Draft): Draft | null {
+function readWidget(file: Record<string, unknown>): WidgetDraft {
+  const widget = emptyWidget();
+  const { recipe } = checkRecipe(file.recipe);
+  const { items } = readItems(file.items ?? []);
+  const sample = file.sample as WidgetDraft['sample'] | undefined;
+
+  return {
+    ...widget,
+    icon: str(file.icon) || widget.icon,
+    colour: str(file.colour) || widget.colour,
+    recipe: file.recipe ? `${recipeText(file.recipe)}\n` : widget.recipe,
+    items: items.length ? items : null,
+    ...(recipe && sample?.data && sample.now && { sample, sampleFor: sampleKey(recipe) }),
+  };
+}
+
+export function readFile(json: unknown): Draft | null {
   if (!json || typeof json !== 'object' || Array.isArray(json)) return null;
   const file = json as Record<string, unknown>;
   const type = file.type;
 
-  if (type === 'photos' || type === 'quotes' || type === 'settings') {
+  if (type === 'photos' || type === 'quotes' || type === 'settings' || type === 'widget') {
     const draft = emptyDraft(type);
+    const isSetup = typeof file.setup === 'object' && file.setup !== null;
+    if (type === 'settings' && !isSetup) return null;
 
     return {
       ...draft,
@@ -369,17 +422,9 @@ export function readFile(json: unknown, current: Draft): Draft | null {
             author: str(q?.author),
           }))
         : [],
-      settings:
-        file.settings && typeof file.settings === 'object'
-          ? (file.settings as Record<string, unknown>)
-          : null,
-      personalKeys:
-        file.settings && typeof file.settings === 'object' ? Object.keys(file.settings) : [],
+      setup: isSetup ? readSetup(file.setup).setup : null,
+      widget: type === 'widget' ? readWidget(file) : draft.widget,
     };
-  }
-
-  if (!('name' in file) && Object.keys(file).length > 0) {
-    return { ...current, type: 'settings', settings: file, personalKeys: [] };
   }
 
   return null;

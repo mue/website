@@ -12,20 +12,22 @@ import {
   getMarketplaceItems,
   getMarketplaceTypeLabel,
 } from '@/app/lib/marketplace';
+import { embedUrl, isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 
 export const dynamic = 'force-dynamic';
 
 type PageProps = {
-  searchParams: Promise<{ embed?: string; preview?: string }>;
+  searchParams: Promise<EmbedSearch>;
 };
 
-async function load() {
-  const [collections, items] = await Promise.all([
+async function load(withWidgets: boolean) {
+  const [collections, allItems] = await Promise.all([
     getMarketplaceCollections(),
     getMarketplaceItems(),
   ]);
 
+  const items = allItems.filter((item) => withWidgets || item.type !== 'widgets');
   const collectionsWithMetadata = collections.map((collection) => {
     const collectionItems = items.filter((item) => item.in_collections.includes(collection.name));
     const types = [...new Set(collectionItems.map((item) => item.type))];
@@ -56,21 +58,12 @@ export const metadata: Metadata = {
 };
 
 export default async function CollectionsPage({ searchParams }: PageProps) {
-  const loaderData = await load();
-  const { sortedCollections } = loaderData;
-  const { embed, preview } = await searchParams;
-
-  const isEmbed = embed === 'true';
-  const isPreview = preview === 'true';
-
-  const buildEmbedUrl = (path: string) => {
-    if (!isEmbed) return path;
-    const params = isPreview ? 'embed=true&preview=true' : 'embed=true';
-    return `${path}?${params}`;
-  };
+  const search = await searchParams;
+  const { sortedCollections } = await load(showsWidgets(search));
+  const isEmbed = isEmbedded(search);
 
   const href = (name: string) => {
-    return buildEmbedUrl(`/marketplace/collection/${encodeURIComponent(name)}`) as any;
+    return embedUrl(`/marketplace/collection/${encodeURIComponent(name)}`, search) as any;
   };
 
   const meta = (c: (typeof sortedCollections)[number]) =>

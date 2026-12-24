@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { ArrowRight, Layers3, Palette, PlugZap } from 'lucide-react';
+import { ArrowRight, Layers3, LayoutGrid, Palette, PlugZap } from 'lucide-react';
 
 import { DocsShell } from '@/app/(content)/docs/_components/DocsShell';
 import { TopicLink } from '@/app/(content)/docs/_components/TopicLink';
@@ -38,6 +38,7 @@ const startHere = [
 
 const sections = [
   { slug: 'marketplace', icon: Layers3 },
+  { slug: 'widgets', icon: LayoutGrid },
   { slug: 'api', icon: PlugZap },
   { slug: 'design', icon: Palette },
 ].flatMap(({ slug, icon }) => {
@@ -103,12 +104,9 @@ export default function DocsIndexPage() {
         <h2 id="sections-title" className={sectionTitle}>
           Guides and reference
         </h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
           {sections.map((section) => (
-            <div
-              key={section.href}
-              className="rounded-xl bg-muted/60 p-6 md:max-xl:last:col-span-2"
-            >
+            <div key={section.href} className="rounded-xl bg-muted/60 p-6">
               <h3 className="text-lg font-bold">
                 <Link
                   href={section.href as any}

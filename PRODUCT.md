@@ -11,7 +11,7 @@ web
 Three audiences, weighted equally. Each section of the site serves its own audience, and none outranks the others:
 
 - **Prospective users** deciding whether to install Mue: home, download and demo, then the browser's extension store.
-- **Existing users** extending Mue with marketplace addons (photo packs, quote packs, preset settings), on the site and inside the extension, where the marketplace is embedded. They also reach the blog, changelog and uninstall pages from the extension.
+- **Existing users** extending Mue with marketplace addons (widgets, setups, photo packs, quote packs), on the site and inside the extension, where the marketplace is embedded. They also reach the blog, changelog and uninstall pages from the extension.
 - **Contributors and developers** using the docs and API reference, the in-browser addon creator, and translations.
 
 ## Product Purpose

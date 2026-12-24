@@ -17,6 +17,9 @@ const lexendDeca = Lexend_Deca({
 
 const HEAD_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');var d=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.classList.toggle('dark',d==='dark')}catch(e){}try{if(new URLSearchParams(location.search).get('embed')==='true')document.documentElement.classList.add('embed')}catch(e){}})();`;
 
+// Counts visits, except on the share page: its address holds what somebody shared.
+const ANALYTICS_SCRIPT = `if(location.pathname.replace(/\\/$/,'')!=='/share'){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token":"9afb1f4a6f99424590b9f96620879e2a"}');document.body.appendChild(s)}`;
+
 const TITLE = 'Mue - Modifiable. User-centric. Experience.';
 const DESCRIPTION =
   'A fast, open and free-to-use browser extension that gives a new, fresh and customisable tab page to modern browsers.';
@@ -85,11 +88,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </EmbedProvider>
         </ThemeProvider>
 
-        <script
-          defer
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon='{"token":"9afb1f4a6f99424590b9f96620879e2a"}'
-        />
+        <script id="analytics" dangerouslySetInnerHTML={{ __html: ANALYTICS_SCRIPT }} />
       </body>
     </html>
   );

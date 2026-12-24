@@ -14,7 +14,7 @@ export default async function Image() {
     ...(await groupPreview(items)),
     label: 'Marketplace',
     title: 'Make your new tab yours',
-    description: 'Community photo packs, quote packs and presets.',
+    description: 'Widgets, setups, photos and quotes.',
     path: '/marketplace',
   });
 }

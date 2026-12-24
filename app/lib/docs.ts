@@ -37,14 +37,15 @@ const DOCS_PATH = '/content/docs/';
 
 /** Sections in the order the sidebar lists them, after the pages that aren't in one. */
 const sections: Partial<Record<string, Partial<DocTreeNode>>> = {
-  marketplace: { order: 10, description: 'Make and submit photo, quote and preset packs.' },
+  marketplace: { order: 10, description: 'Make and submit widgets, setups and packs.' },
+  widgets: { order: 11, title: 'Making widgets', description: 'Build a widget without code.' },
   api: {
-    order: 11,
+    order: 12,
     title: 'API',
     description: 'The open REST API behind Mue’s images and quotes.',
   },
   design: {
-    order: 12,
+    order: 13,
     title: 'Design system',
     description: 'Tokens and components shared by every Mue product.',
     hasPage: true,
@@ -60,8 +61,16 @@ export const designDocs = {
   repository: 'https://github.com/mue/ui',
 };
 
+/** The guides of @mue/widget-kit, read from the package the same way. */
+const widgetDocs = {
+  shortName: 'Widgets',
+  path: '/docs/widgets',
+  repository: 'https://github.com/mue/widget-kit',
+};
+
 /** Which project a page documents. */
-export const docsSource = (slug: string[]) => (slug[0] === 'design' ? designDocs : mueDocs);
+export const docsSource = (slug: string[]) =>
+  slug[0] === 'design' ? designDocs : slug[0] === 'widgets' ? widgetDocs : mueDocs;
 
 function formatTitleFromSlug(slug: string) {
   const title = slug.replaceAll('-', ' ');

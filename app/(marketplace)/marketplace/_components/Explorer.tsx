@@ -64,7 +64,7 @@ function MarketplaceExplorerContent({
           <div>
             <h1 className="font-display text-[2.5rem] text-foreground sm:text-5xl">Marketplace</h1>
             <p className="mt-2 text-sm text-muted-foreground tabular">
-              {items.length} packs · {authorCount} authors
+              {items.length} items · {authorCount} authors
             </p>
           </div>
 
@@ -116,7 +116,7 @@ function MarketplaceExplorerContent({
           {(x.hasActiveFilters || x.isSearching) && (
             <p className="mb-3 text-sm text-muted-foreground tabular" aria-live="polite">
               <strong className="font-semibold text-foreground">{x.filteredItems.length}</strong>{' '}
-              {x.filteredItems.length === 1 ? 'pack' : 'packs'}
+              {x.filteredItems.length === 1 ? 'item' : 'items'}
               {x.isSearching && <> matching “{x.query.trim()}”</>}
               {x.collectionFilterLabel && <> in {x.collectionFilterLabel}</>}
             </p>
@@ -127,13 +127,13 @@ function MarketplaceExplorerContent({
             empty={
               <div className="flex flex-col items-center rounded-xl border border-dashed border-border px-6 py-16 text-center">
                 <Search className="h-6 w-6 text-muted-foreground" aria-hidden />
-                <h3 className="mt-4 text-lg font-semibold text-foreground">No packs found</h3>
+                <h3 className="mt-4 text-lg font-semibold text-foreground">Nothing found</h3>
                 <p className="mt-2 max-w-sm text-sm text-muted-foreground">
                   {x.showFavoritesOnly && x.favoritesCount === 0
-                    ? 'Tap the heart on any pack to keep it here.'
+                    ? 'Press the heart on anything to keep it here.'
                     : x.isSearching
-                      ? `Nothing matches “${x.query.trim()}”. Try a pack name or an author.`
-                      : 'No packs match these filters.'}
+                      ? `Nothing matches “${x.query.trim()}”. Try another name or an author.`
+                      : 'Nothing matches these filters.'}
                 </p>
 
                 {x.hasActiveFilters && (
@@ -188,8 +188,8 @@ function Toolbar({ x }: { x: Explorer }) {
           value={x.query}
           onChange={(e) => x.setQuery(e.target.value)}
           onKeyDown={(e) => e.key === 'Escape' && x.setQuery('')}
-          placeholder="Search packs or authors"
-          aria-label="Search marketplace packs"
+          placeholder="Search by name, author or keyword"
+          aria-label="Search the marketplace"
           className="h-(--size-control-lg) w-full rounded-(--radius-control) bg-muted pr-12 pl-11 text-base text-foreground outline-none ring-1 ring-transparent transition-[box-shadow,background-color] placeholder:text-muted-foreground hover:ring-border focus:bg-background focus:ring-2 focus:ring-ring [&::-webkit-search-cancel-button]:hidden"
         />
 
@@ -350,7 +350,7 @@ function CollectionTile({
           <span className="block truncate text-base font-bold">{collection.display_name}</span>
           {count > 0 && (
             <span className="text-xs text-white/75 tabular">
-              {count} {count === 1 ? 'pack' : 'packs'}
+              {count} {count === 1 ? 'item' : 'items'}
             </span>
           )}
         </span>

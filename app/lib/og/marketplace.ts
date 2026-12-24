@@ -13,6 +13,7 @@ const hosts = new Set([
   'images.unsplash.com',
   'i.imgur.com',
   'cdn.muetab.com',
+  'marketplace-data.muetab.com',
   'avatars.githubusercontent.com',
   'i.ibb.co',
   'images.pexels.com',
@@ -110,7 +111,7 @@ export async function itemPreview(
       .map((src) => ({ src, photographer }));
   });
 
-  if (item.screenshot_url && item.screenshot_url !== item.icon_url) {
+  if (!item.setup && item.screenshot_url && item.screenshot_url !== item.icon_url) {
     candidates.push({ src: item.screenshot_url });
   }
 

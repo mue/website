@@ -46,6 +46,14 @@ const widgets = [
     'The addresses of the feeds you pick are sent to muetab.com, which reads the feeds and sends back the headlines. We do not store or log which feeds you read. If you turn on pictures, they load straight from the news sites.',
   ],
   [
+    'Custom widgets',
+    'Custom widgets from the marketplace contact the sites they name, straight from your browser. Mue lists those sites before you add one. They see what any site you visit does, such as your IP address, and the options you pick. We are not involved and see none of it.',
+  ],
+  [
+    'Share links',
+    'A share link holds the whole setup after the # in the link, a part that browsers never send. We do not receive, store or count what is in it, and it is read only in the browser of the person who opens it.',
+  ],
+  [
     'Marketplace',
     'The Marketplace tab requests to our API (marketplace.muetab.com) to get a list of products. No information apart from this is sent.',
   ],

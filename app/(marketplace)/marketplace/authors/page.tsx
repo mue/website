@@ -12,16 +12,18 @@ import {
   getMarketplaceTypeLabel,
   slugifyAuthor,
 } from '@/app/lib/marketplace';
+import { embedUrl, isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 
 export const dynamic = 'force-dynamic';
 
 type PageProps = {
-  searchParams: Promise<{ embed?: string; preview?: string }>;
+  searchParams: Promise<EmbedSearch>;
 };
 
-async function load() {
-  const items = await getMarketplaceItems();
+async function load(withWidgets: boolean) {
+  const allItems = await getMarketplaceItems();
+  const items = allItems.filter((item) => withWidgets || item.type !== 'widgets');
 
   const authorMap = new Map<string, { items: typeof items; types: Set<string> }>();
   items.forEach((item) => {
@@ -62,17 +64,9 @@ export const metadata: Metadata = {
   },
 };
 export default async function AuthorsPage({ searchParams }: PageProps) {
-  const loaderData = await load();
-  const { sortedAuthors } = loaderData;
-
-  const { embed, preview } = await searchParams;
-  const isEmbed = embed === 'true';
-
-  const embedQuery = isEmbed
-    ? preview === 'true'
-      ? '?embed=true&preview=true'
-      : '?embed=true'
-    : '';
+  const search = await searchParams;
+  const { sortedAuthors } = await load(showsWidgets(search));
+  const isEmbed = isEmbedded(search);
 
   return (
     <div
@@ -102,7 +96,9 @@ export default async function AuthorsPage({ searchParams }: PageProps) {
         {sortedAuthors.map((author) => (
           <li key={author.slug}>
             <Link
-              href={`/marketplace/author/${encodeURIComponent(author.slug)}${embedQuery}` as any}
+              href={
+                embedUrl(`/marketplace/author/${encodeURIComponent(author.slug)}`, search) as any
+              }
               className="group flex h-full flex-col rounded-xl bg-card p-5 ring-1 ring-border transition-[box-shadow,translate] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] outline-none hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-18px_rgba(0,0,0,0.45)] hover:ring-foreground/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <span className="flex items-center gap-4">

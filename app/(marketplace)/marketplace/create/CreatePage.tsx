@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   FileUp,
   Image as ImageIcon,
+  LayoutGrid,
   Quote as QuoteIcon,
   RotateCcw,
   SlidersHorizontal,
@@ -29,7 +30,9 @@ import { PackFile } from '@/app/(marketplace)/marketplace/_components/create/Pac
 import { PhotoGrid } from '@/app/(marketplace)/marketplace/_components/create/PhotoGrid';
 import { QuoteList } from '@/app/(marketplace)/marketplace/_components/create/QuoteList';
 import { ReadinessBar } from '@/app/(marketplace)/marketplace/_components/create/ReadinessBar';
-import { SettingsSection } from '@/app/(marketplace)/marketplace/_components/create/SettingsSection';
+import { SetupSection } from '@/app/(marketplace)/marketplace/_components/create/SetupSection';
+import { WidgetPane } from '@/app/(marketplace)/marketplace/_components/create/WidgetPane';
+import { WidgetSection } from '@/app/(marketplace)/marketplace/_components/create/WidgetSection';
 import {
   REVEAL_EVENT,
   TYPE_NOUNS,
@@ -42,15 +45,20 @@ import {
   readFile,
   submitTarget,
 } from '@/app/(marketplace)/marketplace/_components/create/pack';
-import type { AddonType, Draft } from '@/app/(marketplace)/marketplace/_components/create/types';
+import type {
+  AddonType,
+  Draft,
+  WidgetDraft,
+} from '@/app/(marketplace)/marketplace/_components/create/types';
 import { cn } from '@/app/lib/utils';
 
 const STORAGE_KEY = 'mue-creator-draft';
 
 const TYPES: Array<{ type: AddonType; icon: typeof ImageIcon; hint: string }> = [
+  { type: 'widget', icon: LayoutGrid, hint: 'No code needed' },
+  { type: 'settings', icon: SlidersHorizontal, hint: 'Looks and layout' },
   { type: 'photos', icon: ImageIcon, hint: 'Backgrounds, credited' },
   { type: 'quotes', icon: QuoteIcon, hint: 'Lines, attributed' },
-  { type: 'settings', icon: SlidersHorizontal, hint: 'Your Mue setup' },
 ];
 
 function loadDraft(): Draft | null {
@@ -101,6 +109,10 @@ export function CreateAddonPage() {
   const update = useCallback((patch: Partial<Draft>) => {
     setDraft((d) => ({ ...d, ...patch }));
     setSubmitted(null);
+  }, []);
+
+  const updateWidget = useCallback((patch: Partial<WidgetDraft>) => {
+    setDraft((d) => ({ ...d, widget: { ...d.widget, ...patch } }));
   }, []);
 
   const pack = useMemo(() => buildPack(draft), [draft]);
@@ -160,7 +172,7 @@ export function CreateAddonPage() {
   const openFile = async (file: File) => {
     setFileError(null);
     try {
-      const next = readFile(JSON.parse(await file.text()), draft);
+      const next = readFile(JSON.parse(await file.text()));
       if (!next) throw new Error();
 
       setDraft(next);
@@ -169,7 +181,7 @@ export function CreateAddonPage() {
       setSubmitted(null);
     } catch {
       setFileError(
-        `${file.name} isn’t a Mue pack or a settings export. Open a .json file from the marketplace or from Mue’s Export button.`,
+        `${file.name} isn’t something from the marketplace. To share your setup, choose Setup and paste your share link.`,
       );
     }
   };
@@ -221,9 +233,9 @@ export function CreateAddonPage() {
 
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>Start a new pack?</AlertDialogTitle>
+                <AlertDialogTitle>Start again?</AlertDialogTitle>
                 <AlertDialogDescription>
-                  This clears the draft saved in this browser. Download the pack first if you want
+                  This clears the draft saved in this browser. Download the file first if you want
                   to keep it.
                 </AlertDialogDescription>
               </AlertDialogHeader>
@@ -238,10 +250,10 @@ export function CreateAddonPage() {
       </div>
 
       <header className="mt-8 flex flex-col gap-3 embed:mt-4">
-        <h1 className="font-display text-[2.25rem] sm:text-5xl">Create a pack</h1>
+        <h1 className="font-display text-[2.25rem] sm:text-5xl">Make something for Mue</h1>
         <p className="max-w-[60ch] text-muted-foreground">
-          Make a photo pack, quote pack or preset for the Mue marketplace. The file on the right is
-          what you submit. Your draft saves in this browser as you go.
+          Make a widget, setup, photo pack or quote pack for the marketplace. Your draft saves in
+          this browser as you go.
         </p>
       </header>
 
@@ -256,8 +268,8 @@ export function CreateAddonPage() {
 
       <div
         role="radiogroup"
-        aria-label="Pack type"
-        className="mt-8 grid grid-cols-3 gap-1 self-start rounded-xl bg-secondary p-1 ring-1 ring-border max-sm:self-stretch"
+        aria-label="What to make"
+        className="mt-8 grid grid-cols-2 gap-1 sm:grid-cols-4 self-start rounded-xl bg-secondary p-1 ring-1 ring-border max-sm:self-stretch"
       >
         {TYPES.map(({ type, icon: Icon, hint }) => {
           const on = draft.type === type;
@@ -271,7 +283,7 @@ export function CreateAddonPage() {
               disabled={!loaded}
               onClick={() => update({ type })}
               className={cn(
-                'flex items-center gap-2.5 rounded-lg px-3.5 py-2 text-left transition-[background-color,box-shadow,color] duration-200 sm:min-w-44',
+                'flex items-center gap-2.5 rounded-lg px-3.5 py-2 text-left transition-[background-color,box-shadow,color] duration-200 sm:min-w-40',
                 on
                   ? 'bg-card text-foreground shadow-[0_1px_3px_rgba(0,0,0,0.12)] ring-1 ring-border'
                   : 'text-muted-foreground hover:text-foreground',
@@ -301,18 +313,23 @@ export function CreateAddonPage() {
         <CreatorContext.Provider value={context}>
           <div className="mt-8 grid flex-1 grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-10">
             <div className="flex min-w-0 flex-col gap-10">
-              <DetailsSection draft={draft} onChange={update} />
-              <div className="border-t border-border pt-8">
-                {draft.type === 'photos' && (
-                  <PhotoGrid photos={draft.photos} onChange={(photos) => update({ photos })} />
-                )}
-                {draft.type === 'quotes' && (
-                  <QuoteList quotes={draft.quotes} onChange={(quotes) => update({ quotes })} />
-                )}
-                {draft.type === 'settings' && (
-                  <SettingsSection draft={draft} onChange={update} onOpenFile={openFile} />
-                )}
+              {draft.type === 'widget' && <WidgetSection draft={draft} onChange={update} />}
+              {draft.type === 'settings' && <SetupSection draft={draft} onChange={update} />}
+
+              <div className="not-first:border-t not-first:border-border not-first:pt-8">
+                <DetailsSection draft={draft} onChange={update} />
               </div>
+
+              {draft.type === 'photos' && (
+                <div className="border-t border-border pt-8">
+                  <PhotoGrid photos={draft.photos} onChange={(photos) => update({ photos })} />
+                </div>
+              )}
+              {draft.type === 'quotes' && (
+                <div className="border-t border-border pt-8">
+                  <QuoteList quotes={draft.quotes} onChange={(quotes) => update({ quotes })} />
+                </div>
+              )}
 
               <ReadinessBar
                 issues={issues}
@@ -324,16 +341,26 @@ export function CreateAddonPage() {
               />
             </div>
 
-            <div className="h-[30rem] lg:sticky lg:top-20 lg:mb-4 lg:h-[calc(100dvh-6rem)] embed:lg:top-4 embed:lg:h-[calc(100dvh-2rem)]">
-              <PackFile
-                draft={draft}
-                pack={pack}
-                lines={lines}
-                text={text}
-                issues={issues}
-                activePath={activePath}
-                onJump={jump}
-              />
+            <div
+              className={cn(
+                'lg:sticky',
+                draft.type === 'widget' ? 'max-lg:order-first' : 'h-[30rem]',
+                'lg:top-20 lg:mb-4 lg:h-[calc(100dvh-6rem)] embed:lg:top-4 embed:lg:h-[calc(100dvh-2rem)]',
+              )}
+            >
+              {draft.type === 'widget' ? (
+                <WidgetPane widget={draft.widget} onChange={updateWidget} />
+              ) : (
+                <PackFile
+                  draft={draft}
+                  pack={pack}
+                  lines={lines}
+                  text={text}
+                  issues={issues}
+                  activePath={activePath}
+                  onJump={jump}
+                />
+              )}
             </div>
           </div>
         </CreatorContext.Provider>

@@ -10,6 +10,8 @@ import {
   type MarketplaceItemDetail,
 } from '@/app/lib/marketplace';
 
+import { embedUrl, isEmbedded, type EmbedSearch } from '@/app/lib/embed';
+
 import { ItemActions } from './ItemActions';
 import { PackCover } from './PackCover';
 import { PackSwatch } from './PackSwatch';
@@ -19,12 +21,12 @@ type ItemLeadProps = {
   data: MarketplaceItemDetail;
   id: string;
   category: string;
-  isEmbed: boolean;
-  isPreview: boolean;
+  search: EmbedSearch;
   formattedCreatedAt: string | null;
   formattedUpdatedAt: string | null;
   providerName?: string;
-  presetSettingCount?: number;
+  /** Shown at the top in place of the pack's photos or quotes. */
+  cover?: React.ReactNode;
   children?: React.ReactNode;
 };
 
@@ -56,36 +58,26 @@ function Description({ text }: { text: string }) {
   );
 }
 
-function embedUrl(path: string, isEmbed: boolean, isPreview: boolean, hasExistingParams = false) {
-  if (!isEmbed) return path;
-  const sep = hasExistingParams ? '&' : '?';
-  const qs = isPreview ? 'embed=true&preview=true' : 'embed=true';
-
-  return `${path}${sep}${qs}`;
-}
-
 export function ItemLead({
   data,
   id,
   category,
-  isEmbed,
-  isPreview,
+  search,
   formattedCreatedAt,
   formattedUpdatedAt,
   providerName,
-  presetSettingCount,
+  cover,
   children,
 }: ItemLeadProps) {
+  const isEmbed = isEmbedded(search);
   const type = normalizeTypeForFilter(data.type ?? '');
 
   const count =
-    data.photos?.length ??
-    data.quotes?.length ??
-    presetSettingCount ??
-    (data.item_count as number | undefined);
+    data.photos?.length ?? data.quotes?.length ?? (data.item_count as number | undefined);
 
-  const contents =
-    count !== undefined
+  const contents = data.items
+    ? 'Ready-made'
+    : count !== undefined
       ? describePackContents({ type, item_count: count, api_enabled: data.api_enabled })
       : '';
 
@@ -125,7 +117,6 @@ export function ItemLead({
     ]);
   }
 
-  if (presetSettingCount) stats.push(['Settings', String(presetSettingCount)]);
   if (data.version) facts.push(['Version', data.version]);
   if (language) facts.push(['Language', language]);
   if (formattedCreatedAt) facts.push(['Created', formattedCreatedAt]);
@@ -154,11 +145,7 @@ export function ItemLead({
                 <>
                   <Link
                     href={
-                      embedUrl(
-                        `/marketplace/author/${slugifyAuthor(data.author)}`,
-                        isEmbed,
-                        isPreview,
-                      ) as any
+                      embedUrl(`/marketplace/author/${slugifyAuthor(data.author)}`, search) as any
                     }
                     className="font-medium text-foreground hover:text-brand-ink hover:underline"
                   >
@@ -198,26 +185,35 @@ export function ItemLead({
           category={category}
           itemType={data.type}
           itemData={data}
-          isPreview={isPreview}
+          isPreview={search.preview === 'true'}
         />
       </header>
 
-      <div className="overflow-hidden rounded-2xl ring-1 ring-border">
-        <PackCover
-          name={data.display_name}
-          iconUrl={data.icon_url}
-          colour={data.colour}
-          detail={data}
-          screenshotUrl={presetSettingCount !== undefined ? data.screenshot_url : undefined}
-          className="aspect-[16/9] sm:aspect-[21/9]"
-          large
-        />
-      </div>
+      {!cover && (
+        <div className="overflow-hidden rounded-2xl ring-1 ring-border">
+          <PackCover
+            name={data.display_name}
+            iconUrl={data.icon_url}
+            colour={data.colour}
+            detail={data}
+            className="aspect-[16/9] sm:aspect-[21/9]"
+            large
+          />
+        </div>
+      )}
 
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
         <div className="min-w-0 space-y-12">
+          {cover}
+
           <section>
             <h2 className="text-2xl font-bold text-foreground">Overview</h2>
+            {type === 'widgets' && !isEmbed && (
+              <p className="mt-5 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
+                Widgets need Mue 8. Open <strong>Discover</strong> in Mue and search for{' '}
+                {data.display_name} to add it.
+              </p>
+            )}
             {data.api_enabled && (
               <div className="mt-5 space-y-2 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
                 <p className="flex gap-2.5">
@@ -288,8 +284,7 @@ export function ItemLead({
                       href={
                         embedUrl(
                           `/marketplace/collection/${encodeURIComponent(collection.name)}`,
-                          isEmbed,
-                          isPreview,
+                          search,
                         ) as any
                       }
                       className="inline-flex h-8 items-center rounded-full bg-muted px-3 text-sm font-medium text-foreground transition-colors hover:bg-foreground hover:text-background"

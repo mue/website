@@ -3,13 +3,17 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 
+import { Select } from '@mue/ui/select';
+import { ICON_NAMES } from '@mue/widget-kit/recipe';
+import { WidgetIcon } from '@mue/widget-kit/view';
+
 import { Input } from '@/app/components/ui/Input';
 import { Textarea } from '@/app/components/ui/Textarea';
 import { cn } from '@/app/lib/utils';
 
-import { Field, Section, useFieldEvents } from './Field';
+import { Field, Section, fieldId, useFieldEvents } from './Field';
 import { CreatorImageLightbox } from './CreatorImageLightbox';
-import type { Draft } from './types';
+import type { Draft, WidgetDraft } from './types';
 
 type DetailsSectionProps = {
   draft: Draft;
@@ -118,6 +122,47 @@ function KeywordsInput({
   );
 }
 
+const iconLabel = (name: string) => {
+  const words = name.replace(/-\d+$/, '').replace(/-/g, ' ');
+  return words.charAt(0).toUpperCase() + words.slice(1);
+};
+
+const ICONS = ICON_NAMES.map((name) => ({
+  value: name as string,
+  label: iconLabel(name),
+  icon: <WidgetIcon name={name} />,
+}));
+
+function IconFields({
+  widget,
+  onChange,
+}: {
+  widget: WidgetDraft;
+  onChange: (widget: WidgetDraft) => void;
+}) {
+  return (
+    <div className="grid grid-cols-2 gap-5">
+      <Field path="icon" label="Icon">
+        <Select
+          label="Icon"
+          value={widget.icon}
+          onChange={(icon) => onChange({ ...widget, icon })}
+          options={ICONS}
+        />
+      </Field>
+      <Field path="colour" label="Colour">
+        <input
+          type="color"
+          id={fieldId('colour')}
+          value={widget.colour}
+          onChange={(e) => onChange({ ...widget, colour: e.target.value })}
+          className="h-(--size-control) w-full cursor-pointer rounded-(--radius-control) bg-muted p-1.5 ring-1 ring-transparent hover:ring-border [&::-webkit-color-swatch]:rounded-md [&::-webkit-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0"
+        />
+      </Field>
+    </div>
+  );
+}
+
 export function DetailsSection({ draft, onChange }: DetailsSectionProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
@@ -150,7 +195,9 @@ export function DetailsSection({ draft, onChange }: DetailsSectionProps) {
                 ? 'Coastal Mornings'
                 : draft.type === 'quotes'
                   ? 'Lines from Stoic Letters'
-                  : 'Quiet Dark'
+                  : draft.type === 'settings'
+                    ? 'Quiet Dark'
+                    : 'Cat fact'
             }
             autoComplete="off"
           />
@@ -159,7 +206,7 @@ export function DetailsSection({ draft, onChange }: DetailsSectionProps) {
         <Field
           path="description"
           label="Description"
-          hint="Shown on the pack’s page. Say what’s in it and where it comes from."
+          hint="Shown on its page. Say what it is and where it comes from."
         >
           <Textarea
             {...description}
@@ -194,54 +241,55 @@ export function DetailsSection({ draft, onChange }: DetailsSectionProps) {
           </Field>
         </div>
 
-        <Field
-          path="icon_url"
-          label="Icon URL"
-          optional={draft.type !== 'photos'}
-          hint="A square image, 256 px or more."
-        >
-          <div className="flex items-center gap-2">
-            <Input
-              {...icon}
-              type="url"
-              value={draft.icon_url}
-              onChange={(e) => onChange({ icon_url: e.target.value })}
-              placeholder="https://"
-            />
-            <UrlThumb
-              url={draft.icon_url.trim()}
-              square
-              onOpen={() => {
-                setLightboxIndex(0);
-                setLightboxOpen(true);
-              }}
-            />
-          </div>
-        </Field>
+        {draft.type === 'widget' ? (
+          <IconFields widget={draft.widget} onChange={(widget) => onChange({ widget })} />
+        ) : (
+          <>
+            <Field
+              path="icon_url"
+              label="Icon URL"
+              optional={draft.type !== 'photos'}
+              hint="A square image, 256 px or more."
+            >
+              <div className="flex items-center gap-2">
+                <Input
+                  {...icon}
+                  type="url"
+                  value={draft.icon_url}
+                  onChange={(e) => onChange({ icon_url: e.target.value })}
+                  placeholder="https://"
+                />
+                <UrlThumb
+                  url={draft.icon_url.trim()}
+                  square
+                  onOpen={() => {
+                    setLightboxIndex(0);
+                    setLightboxOpen(true);
+                  }}
+                />
+              </div>
+            </Field>
 
-        <Field
-          path="screenshot_url"
-          label="Screenshot URL"
-          optional
-          hint="Mue with your pack in use. It leads the pack’s page."
-        >
-          <div className="flex items-center gap-2">
-            <Input
-              {...screenshot}
-              type="url"
-              value={draft.screenshot_url}
-              onChange={(e) => onChange({ screenshot_url: e.target.value })}
-              placeholder="https://"
-            />
-            <UrlThumb
-              url={draft.screenshot_url.trim()}
-              onOpen={() => {
-                setLightboxIndex(draft.icon_url.trim() ? 1 : 0);
-                setLightboxOpen(true);
-              }}
-            />
-          </div>
-        </Field>
+            <Field path="screenshot_url" label="Screenshot URL" optional hint="Mue with it in use.">
+              <div className="flex items-center gap-2">
+                <Input
+                  {...screenshot}
+                  type="url"
+                  value={draft.screenshot_url}
+                  onChange={(e) => onChange({ screenshot_url: e.target.value })}
+                  placeholder="https://"
+                />
+                <UrlThumb
+                  url={draft.screenshot_url.trim()}
+                  onOpen={() => {
+                    setLightboxIndex(draft.icon_url.trim() ? 1 : 0);
+                    setLightboxOpen(true);
+                  }}
+                />
+              </div>
+            </Field>
+          </>
+        )}
 
         <div
           className={cn(

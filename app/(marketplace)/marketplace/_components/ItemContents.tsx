@@ -1,17 +1,17 @@
-import { PresetSettingsTable } from '@/app/(marketplace)/marketplace/_components/PresetSettingsTable';
+import { SetupContents } from '@/app/components/mue/SetupContents';
+import { WidgetSites } from '@/app/(marketplace)/marketplace/_components/WidgetSites';
 import { QuotesTable } from '@/app/(marketplace)/marketplace/_components/QuotesTable';
 import { PhotoGallery } from '@/app/(marketplace)/marketplace/_components/PhotoGallery';
 import { NoContentEmptyState } from '@/app/(marketplace)/marketplace/_components/EmptyState';
 
 import type { MarketplaceItemDetail } from '@/app/lib/marketplace';
-import type { PresetSettingGroup } from '@/app/lib/preset-settings';
+import type { PackNames } from '@/app/lib/setup-words';
 
 type ItemContentsProps = {
   data: MarketplaceItemDetail;
   isPhotoPack: boolean;
   isQuotePack: boolean;
-  isPresetSettings: boolean;
-  presetSettings: PresetSettingGroup[];
+  names: PackNames;
   providerName?: string;
 };
 
@@ -30,8 +30,7 @@ export function ItemContents({
   data,
   isPhotoPack,
   isQuotePack,
-  isPresetSettings,
-  presetSettings,
+  names,
   providerName,
 }: ItemContentsProps) {
   if (isPhotoPack) {
@@ -69,17 +68,22 @@ export function ItemContents({
     );
   }
 
-  if (isPresetSettings) {
-    const count = presetSettings.reduce((n, group) => n + group.settings.length, 0);
-    if (count === 0) return <NoContentEmptyState />;
+  if (data.recipe) return <WidgetSites recipe={data.recipe} />;
 
-    return (
-      <section>
-        <SectionHeading title="Settings" count={count} noun="setting" />
-        <PresetSettingsTable groups={presetSettings} />
-      </section>
-    );
-  }
+  const setup = data.setup ?? (data.items && { v: 1, widgets: data.items });
+  if (!setup) return <NoContentEmptyState />;
 
-  return null;
+  return (
+    <section>
+      <h2 className="mb-6 border-b border-border pb-4 text-2xl font-bold text-foreground">
+        What’s inside
+      </h2>
+      <SetupContents setup={setup} names={names} />
+      <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
+        {data.setup
+          ? 'Mue shows you what will change before you use it. Your notes, todos, name and location stay as they are, and you can go back.'
+          : 'Everything can be changed after you add it.'}
+      </p>
+    </section>
+  );
 }

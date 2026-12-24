@@ -11,6 +11,7 @@ import {
 } from 'react';
 import type { Route } from 'next';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { embedUrl, type EmbedSearch } from '@/app/lib/embed';
 import { ScrollToTop } from '@/app/components/ScrollToTop';
 import Navbar from '@/app/components/Navbar';
 import Footer from '@/app/components/Footer';
@@ -20,7 +21,7 @@ type EmbedContextType = {
   isPreview: boolean;
   sendMessage: (type: string, payload: unknown) => void;
   config: EmbedConfig;
-  buildEmbedUrl: (path: string, hasExistingParams?: boolean) => string;
+  buildEmbedUrl: (path: string) => string;
 };
 
 type EmbedConfig = {
@@ -52,16 +53,8 @@ export function EmbedProvider({ children }: { children: ReactNode }) {
   const [config, setConfig] = useState<EmbedConfig>({});
   const previousPathRef = useRef(pathname);
 
-  const buildEmbedUrl = (path: string, hasExistingParams = false) => {
-    if (!isEmbed) return path;
-
-    const separator = hasExistingParams ? '&' : '?';
-    const params: string[] = ['embed=true'];
-
-    if (isPreview) params.push('preview=true');
-    if (themeParam) params.push(`theme=${themeParam}`);
-
-    return `${path}${separator}${params.join('&')}`;
+  const buildEmbedUrl = (path: string) => {
+    return embedUrl(path, Object.fromEntries(searchParams) as EmbedSearch);
   };
 
   const sendMessage = (type: string, payload: unknown) => {
@@ -95,18 +88,14 @@ export function EmbedProvider({ children }: { children: ReactNode }) {
           );
         }
       } else if (type === 'marketplace:navigate' && payload?.path) {
-        const params = new URLSearchParams({ embed: 'true' });
-
-        if (isPreview) params.set('preview', 'true');
-        if (themeParam) params.set('theme', themeParam);
-
-        router.push(`${payload.path}?${params.toString()}` as Route);
+        const current = Object.fromEntries(new URLSearchParams(search)) as EmbedSearch;
+        router.push(embedUrl(payload.path, current) as Route);
       }
     };
 
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [isEmbed, router, isPreview, themeParam]);
+  }, [isEmbed, router, search]);
 
   useEffect(() => {
     if (isEmbed && pathname !== previousPathRef.current) {

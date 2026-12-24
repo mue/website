@@ -58,7 +58,7 @@ const docsQuickLinks: {
   {
     title: 'Marketplace',
     href: '/docs/marketplace/introduction' as Route,
-    description: 'Packs, presets and publishing',
+    description: 'Widgets, setups, packs and publishing',
     icon: Package,
   },
   {

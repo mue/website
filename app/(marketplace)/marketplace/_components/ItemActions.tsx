@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
+import Link from 'next/link';
 import { Flag, Heart, Settings, Share2 } from 'lucide-react';
 
 import Logo from '@/app/components/Logo';
@@ -11,6 +12,7 @@ import { AddButton } from '@/app/(marketplace)/marketplace/_components/AddButton
 import { ShareModal } from '@/app/(marketplace)/marketplace/_components/ShareModal';
 
 import { useFavoritesContext } from '@/app/lib/favorites-context';
+import { EMBED_PARAMS } from '@/app/lib/embed';
 import { useEmbed } from '@/app/lib/embed-context';
 import { cn } from '@/app/lib/utils';
 
@@ -79,7 +81,7 @@ export function ItemActions({
     typeof window !== 'undefined'
       ? (() => {
           const pageUrl = new URL(window.location.href);
-          pageUrl.searchParams.delete('embed');
+          EMBED_PARAMS.forEach((name) => pageUrl.searchParams.delete(name));
           return pageUrl.toString();
         })()
       : '';
@@ -102,6 +104,13 @@ export function ItemActions({
               className={primary}
             />
           )
+        ) : itemType === 'widget' ? (
+          <Button asChild size="lg" className={primary}>
+            <Link href="/download">
+              <Logo width={16} height={16} className="h-4 w-4" />
+              Get Mue
+            </Link>
+          </Button>
         ) : (
           <Button asChild size="lg" className={primary}>
             <a

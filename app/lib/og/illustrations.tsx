@@ -86,3 +86,53 @@ export function IconStack({ icons }: { icons: [ReactNode, ReactNode, ReactNode] 
     </div>
   );
 }
+
+const bar = (width: number, height: number, opacity = 1) => (
+  <div style={{ width, height, borderRadius: height / 2, backgroundColor: 'white', opacity }} />
+);
+
+/** A new tab in outline, with a clock, a greeting and two cards. */
+export function PageDrawing() {
+  const card = {
+    display: 'flex',
+    flexDirection: 'column' as const,
+    justifyContent: 'center',
+    gap: 10,
+    width: 118,
+    height: 88,
+    padding: 16,
+    borderRadius: 18,
+    backgroundColor: 'rgba(255,255,255,0.92)',
+  };
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 20,
+        width: 500,
+        height: 320,
+        marginRight: 10,
+        borderRadius: 30,
+        border: '3px solid rgba(255,255,255,0.85)',
+        backgroundColor: 'rgba(20,17,15,0.42)',
+        boxShadow: '0 24px 60px rgba(75,0,0,0.28)',
+        transform: 'rotate(3deg)',
+      }}
+    >
+      {bar(170, 18, 0.75)}
+      {bar(240, 56)}
+      <div style={{ display: 'flex', gap: 18, marginTop: 10 }}>
+        {[72, 54, 64].map((width) => (
+          <div key={width} style={card}>
+            <div style={{ width: 40, height: 9, borderRadius: 5, backgroundColor: '#ee4a23' }} />
+            <div style={{ width, height: 18, borderRadius: 9, backgroundColor: '#211c1b' }} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

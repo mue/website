@@ -5,6 +5,7 @@ import { preload } from 'react-dom';
 import { MarketplaceExplorer } from '@/app/(marketplace)/marketplace/_components/Explorer';
 import { MarketplaceLoadingSkeleton } from '@/app/(marketplace)/marketplace/_components/MarketplaceLoadingSkeleton';
 
+import { isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
 import { getMarketplaceCollections, getMarketplaceItems } from '@/app/lib/marketplace';
 
 function hashString(str: string) {
@@ -31,16 +32,19 @@ function seededShuffle<T>(arr: T[], seed: number): T[] {
 export const dynamic = 'force-dynamic';
 
 type PageProps = {
-  searchParams: Promise<{ embed?: string; preview?: string }>;
+  searchParams: Promise<EmbedSearch>;
 };
 
-async function load() {
-  const [collections, items] = await Promise.all([
+async function load(withWidgets: boolean) {
+  const [collections, allItems] = await Promise.all([
     getMarketplaceCollections(),
     getMarketplaceItems(true),
   ]);
 
-  const highlightCandidates = collections.filter((c) => c.img);
+  const items = allItems.filter((item) => withWidgets || item.type !== 'widgets');
+  const highlightCandidates = collections.filter(
+    (c) => c.img && items.some((item) => item.in_collections.includes(c.name)),
+  );
   const now = new Date();
 
   const seedKey = `${now.getUTCFullYear()}-${now.getUTCMonth()}-${now.getUTCDate()}-${now.getUTCHours()}`;
@@ -57,7 +61,7 @@ async function load() {
   return { collections, items, randomCollections };
 }
 
-const DESCRIPTION = 'Browse the full catalogue of Mue marketplace packs, presets, and quotes.';
+const DESCRIPTION = 'Browse widgets, setups, photo packs and quote packs for Mue.';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/marketplace' },
@@ -65,13 +69,13 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
 };
 export default async function MarketplacePage({ searchParams }: PageProps) {
-  const loaderData = await load();
+  const search = await searchParams;
+  const loaderData = await load(showsWidgets(search));
 
   const { collections, items, randomCollections } = loaderData;
   randomCollections.forEach((c) => c.img && preload(c.img, { as: 'image' }));
 
-  const { embed } = await searchParams;
-  const isEmbed = embed === 'true';
+  const isEmbed = isEmbedded(search);
 
   return (
     <div

@@ -16,6 +16,7 @@ import { visit } from 'unist-util-visit';
 import { parse as parseYaml } from 'yaml';
 
 import { SITE_URL } from '../app/lib/constants/site.ts';
+import { addWidgetExamples } from './widget-examples.tsx';
 import { COVER_PHOTOS } from '../app/lib/cover-photos.ts';
 import { showcaseItems } from '../app/lib/showcase.ts';
 
@@ -23,9 +24,21 @@ const root = process.cwd();
 const contentDir = join(root, 'content');
 
 const uiDir = join(root, 'node_modules', '@mue', 'ui');
-const uiPublicDir = join(root, 'public', 'docs', 'design');
 
-const UI_CHANGELOG = 'CHANGELOG.md';
+const CHANGELOG = 'CHANGELOG.md';
+
+/** Packages whose own docs are pages here, at /docs/<section>. */
+const PACKAGES = [
+  { dir: uiDir, section: 'design', includes: () => true, extras: [CHANGELOG] },
+  {
+    dir: join(root, 'node_modules', '@mue', 'widget-kit'),
+    section: 'widgets',
+    // the rest is for people who use the package in code
+    includes: (file) => !file.startsWith('docs/developing/'),
+    extras: [],
+    prepare: addWidgetExamples,
+  },
+];
 
 const outFile = join(root, 'app', 'lib', 'content.generated.ts');
 const tokensFile = join(root, 'app', 'lib', 'design-tokens.generated.ts');
@@ -185,28 +198,30 @@ async function blurPlaceholder(existing, image) {
   }
 }
 
-// The design system's pages in the order llms.txt lists them, then its changelog.
-async function listUiPages() {
-  const llms = await readFile(join(uiDir, 'llms.txt'), 'utf8');
+const publicDirOf = ({ section }) => join(root, 'public', 'docs', section);
+
+// A package's pages in the order its llms.txt lists them, then its extras.
+async function listPages({ dir, includes, extras }) {
+  const llms = await readFile(join(dir, 'llms.txt'), 'utf8');
   const order = [...llms.matchAll(/\]\(([^)\s]+\.md)\)/g)].map((match) => match[1]);
-  const docs = (await walk(join(uiDir, 'docs'))).map((file) =>
-    relative(uiDir, file).split(sep).join('/'),
+  const docs = (await walk(join(dir, 'docs'))).map((file) =>
+    relative(dir, file).split(sep).join('/'),
   );
 
   const missing = order.filter((file) => !docs.includes(file));
-  if (missing.length) throw new Error(`content: @mue/ui has no ${missing.join(', ')}`);
+  if (missing.length) throw new Error(`content: ${dir} has no ${missing.join(', ')}`);
 
   const position = (file) => (order.includes(file) ? order.indexOf(file) : order.length);
   docs.sort((a, b) => position(a) - position(b) || a.localeCompare(b));
 
-  return [...docs, UI_CHANGELOG];
+  return [...docs.filter(includes), ...extras];
 }
 
-function uiSlug(file) {
-  return file === UI_CHANGELOG ? 'changelog' : file.replace(/^docs\//, '').replace(/\.md$/, '');
+function pageSlug(file) {
+  return file === CHANGELOG ? 'changelog' : file.replace(/^docs\//, '').replace(/\.md$/, '');
 }
 
-function uiLinkResolver(file, pages) {
+function linkResolver({ section }, file, pages) {
   return (href) => {
     if (/^([a-z][a-z\d+.-]*:|\/|#)/i.test(href)) return href;
 
@@ -214,24 +229,30 @@ function uiLinkResolver(file, pages) {
     const target = posix.join(posix.dirname(file), path);
     if (!pages.includes(target)) throw new Error(`content: ${file} links to missing ${target}`);
 
-    return `/docs/design/${uiSlug(target)}${hash ? `#${hash}` : ''}`;
+    return `/docs/${section}/${pageSlug(target)}${hash ? `#${hash}` : ''}`;
   };
 }
 
-async function renderUiPage(file, order, pages) {
-  const raw = await readFile(join(uiDir, file), 'utf8');
+async function renderPage(source, file, order, pages) {
+  const { dir, section, prepare = (markdown) => markdown } = source;
+  const raw = await readFile(join(dir, file), 'utf8');
   const { data, body } = parseFrontmatter(raw);
   const [firstLine] = body.split('\n');
   const heading = firstLine.startsWith('# ') ? firstLine.slice(2) : undefined;
   const content = heading ? body.slice(firstLine.length).trimStart() : body;
-  const { html, toc } = await renderMarkdown(content, 'docs', uiLinkResolver(file, pages));
+  const { html, toc } = await renderMarkdown(
+    prepare(content),
+    'docs',
+    linkResolver(source, file, pages),
+  );
 
-  const markdownFile = join(uiPublicDir, `${uiSlug(file)}.md`);
+  const slug = pageSlug(file);
+  const markdownFile = join(publicDirOf(source), `${slug}.md`);
   await mkdir(dirname(markdownFile), { recursive: true });
   await writeFile(markdownFile, raw);
 
   const description =
-    file === UI_CHANGELOG ? 'What changed in each version of the package.' : undefined;
+    file === CHANGELOG ? 'What changed in each version of the package.' : undefined;
 
   const entry = {
     data: { title: heading, description, ...data, order },
@@ -241,17 +262,21 @@ async function renderUiPage(file, order, pages) {
     firstParagraph: content.split('\n\n')[0] ?? '',
   };
 
-  return `  ${JSON.stringify(`/content/docs/design/${uiSlug(file)}.md`)}: ${JSON.stringify(entry)},`;
+  return `  ${JSON.stringify(`/content/docs/${section}/${slug}.md`)}: ${JSON.stringify(entry)},`;
 }
 
-async function writeUiLlms() {
-  const llms = await readFile(join(uiDir, 'llms.txt'), 'utf8');
-  const linked = llms.replace(
-    /\]\(([^)\s]+\.md)\)/g,
-    (_, file) => `](${SITE_URL}/docs/design/${uiSlug(file)}.md)`,
+async function writeLlms(source, pages) {
+  const llms = await readFile(join(source.dir, 'llms.txt'), 'utf8');
+  const { repository } = JSON.parse(await readFile(join(source.dir, 'package.json'), 'utf8'));
+  const github = `https://github.com/${repository.replace('github:', '')}/tree/main`;
+
+  const linked = llms.replace(/\]\((?!https?:)([^)\s]+)\)/g, (_, file) =>
+    pages.includes(file)
+      ? `](${SITE_URL}/docs/${source.section}/${pageSlug(file)}.md)`
+      : `](${github}/${file})`,
   );
 
-  await writeFile(join(uiPublicDir, 'llms.txt'), linked);
+  await writeFile(join(publicDirOf(source), 'llms.txt'), linked);
 }
 
 async function writeUiTokens() {
@@ -278,14 +303,20 @@ async function writeUiTokens() {
   );
 }
 
-await rm(uiPublicDir, { recursive: true, force: true });
-await mkdir(uiPublicDir, { recursive: true });
-await Promise.all([writeUiLlms(), writeUiTokens()]);
+await writeUiTokens();
 
-const uiPages = await listUiPages();
-const uiEntries = await Promise.all(
-  uiPages.map((file, index) => renderUiPage(file, index, uiPages)),
-);
+const packageEntries = [];
+
+for (const source of PACKAGES) {
+  await rm(publicDirOf(source), { recursive: true, force: true });
+  await mkdir(publicDirOf(source), { recursive: true });
+
+  const pages = await listPages(source);
+  await writeLlms(source, pages);
+  packageEntries.push(
+    ...(await Promise.all(pages.map((file, index) => renderPage(source, file, index, pages)))),
+  );
+}
 
 const files = (await walk(contentDir)).sort();
 const entries = await Promise.all(
@@ -324,7 +355,7 @@ await writeFile(
     `  wordCount: number;\n` +
     `  firstParagraph: string;\n` +
     `};\n\n` +
-    `export const contentFiles: Record<string, ContentEntry> = {\n${[...entries, ...uiEntries].join('\n')}\n};\n`,
+    `export const contentFiles: Record<string, ContentEntry> = {\n${[...entries, ...packageEntries].join('\n')}\n};\n`,
 );
 
-console.log(`content: rendered ${files.length + uiPages.length} files`);
+console.log(`content: rendered ${files.length + packageEntries.length} files`);

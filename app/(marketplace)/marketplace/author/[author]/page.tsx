@@ -15,19 +15,23 @@ import {
   deslugifyAuthor,
 } from '@/app/lib/marketplace';
 import { FavoritesProvider } from '@/app/lib/favorites-context';
+import { embedUrl, isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 
 export const dynamic = 'force-dynamic';
 
 type PageProps = {
   params: Promise<{ author: string }>;
-  searchParams: Promise<{ embed?: string; preview?: string }>;
+  searchParams: Promise<EmbedSearch>;
 };
 
-async function load(params: { author: string }) {
+async function load(params: { author: string }, withWidgets = true) {
   const allItems = await getMarketplaceItems();
   const items = allItems.filter(
-    (item) => item.author && slugifyAuthor(item.author) === params.author.toLowerCase(),
+    (item) =>
+      (withWidgets || item.type !== 'widgets') &&
+      item.author &&
+      slugifyAuthor(item.author) === params.author.toLowerCase(),
   );
 
   if (items.length === 0) notFound();
@@ -56,18 +60,9 @@ export async function generateMetadata({ params }: Pick<PageProps, 'params'>): P
   };
 }
 export default async function AuthorPage({ params, searchParams }: PageProps) {
-  const loaderData = await load(await params);
-  const { items, authorName } = loaderData;
-  const { embed, preview } = await searchParams;
-
-  const isEmbed = embed === 'true';
-  const isPreview = preview === 'true';
-
-  const buildEmbedUrl = (path: string) => {
-    if (!isEmbed) return path;
-    const params = isPreview ? 'embed=true&preview=true' : 'embed=true';
-    return `${path}?${params}`;
-  };
+  const search = await searchParams;
+  const { items, authorName } = await load(await params, showsWidgets(search));
+  const isEmbed = isEmbedded(search);
 
   const types = [...new Set(items.map((i) => getMarketplaceTypeLabel(i.type)))];
 
@@ -83,7 +78,7 @@ export default async function AuthorPage({ params, searchParams }: PageProps) {
           <BreadcrumbTracker
             breadcrumbs={[
               { label: 'Marketplace', href: '/marketplace' },
-              { label: 'Authors', href: buildEmbedUrl('/marketplace/authors') },
+              { label: 'Authors', href: embedUrl('/marketplace/authors', search) },
               { label: authorName },
             ]}
           />
@@ -103,7 +98,7 @@ export default async function AuthorPage({ params, searchParams }: PageProps) {
             title={authorName}
             description={
               <span className="tabular">
-                {items.length} {items.length === 1 ? 'pack' : 'packs'} · {types.join(', ')}
+                {items.length} {items.length === 1 ? 'item' : 'items'} · {types.join(', ')}
               </span>
             }
           />
@@ -111,8 +106,8 @@ export default async function AuthorPage({ params, searchParams }: PageProps) {
           <p className="flex w-fit max-w-full items-start gap-2.5 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
             <Info aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
-              Packs are matched by author name, so a pack from someone with the same name may turn
-              up here.
+              Items are matched by author name, so something from another person with the same name
+              may turn up here.
             </span>
           </p>
         </div>

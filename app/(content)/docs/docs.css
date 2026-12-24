@@ -55,3 +55,21 @@
     @apply mt-2;
   }
 }
+
+@layer components {
+  .docs-prose pre:has(+ .docs-widget) {
+    @apply mb-0 rounded-b-none;
+  }
+
+  .docs-widget {
+    @apply mb-7 flex flex-col gap-3 rounded-b-xl border border-t-0 border-border bg-muted/50 p-5;
+  }
+
+  .docs-widget > figcaption {
+    @apply text-xs font-medium text-muted-foreground;
+  }
+
+  .docs-widget > div {
+    @apply w-full max-w-[300px] rounded-[14px] bg-card p-4 text-foreground ring-1 ring-border;
+  }
+}

@@ -1,15 +1,15 @@
 import { OG_CONTENT_TYPE, OG_SIZE, ogCard } from '@/app/lib/og/card';
 import { IconStack, Outline } from '@/app/lib/og/illustrations';
 
-export const alt = 'Create a Mue marketplace pack';
+export const alt = 'Make something for the Mue marketplace';
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
   return ogCard({
     label: 'Marketplace',
-    title: 'Create a pack',
-    description: 'Share your photos, quotes or presets.',
+    title: 'Make something for Mue',
+    description: 'Widgets, setups, photos and quotes. No code.',
     path: '/marketplace/create',
     illustration: (
       <IconStack

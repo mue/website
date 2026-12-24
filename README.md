@@ -8,7 +8,7 @@
 
 - **Blog** - News, updates, and announcements
 - **Documentation** - Complete guides and API references
-- **Marketplace** - Browse and discover preset settings, quote packs, and more
+- **Marketplace** - Browse widgets, setups, photo packs and quote packs, or make your own
 - **Landing** - Beautifully designed landing pages to showcase Mue's features
 
 ## 💻 Development

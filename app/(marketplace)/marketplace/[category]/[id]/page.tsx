@@ -10,10 +10,20 @@ import { ItemLead } from '@/app/(marketplace)/marketplace/_components/ItemLead';
 import { ItemContents } from '@/app/(marketplace)/marketplace/_components/ItemContents';
 import { ProductJsonLd, BreadcrumbJsonLd } from '@/app/components/JsonLd';
 
-import { getMarketplaceItem, getMarketplaceItems } from '@/app/lib/marketplace';
+import { SetupPicture } from '@/app/components/mue/SetupPicture';
+import { WidgetShowcase } from '@/app/(marketplace)/marketplace/_components/WidgetShowcase';
+
+import { embedUrl, isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
+import {
+  getMarketplaceItem,
+  getMarketplaceItems,
+  getMarketplaceTypeLabel,
+  getWidgetSample,
+  normalizeTypeForFilter,
+  type ItemCategory,
+} from '@/app/lib/marketplace';
 import { FavoritesProvider } from '@/app/lib/favorites-context';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
-import { getPresetSettingGroups } from '@/app/lib/preset-settings';
 
 const PROVIDER_NAMES: Record<string, string> = {
   mue: 'MUE',
@@ -28,25 +38,36 @@ export const dynamic = 'force-dynamic';
 
 type PageProps = {
   params: Promise<{ category: string; id: string }>;
-  searchParams: Promise<{ embed?: string; preview?: string }>;
+  searchParams: Promise<EmbedSearch>;
 };
 
-async function load(params: { category: string; id: string }) {
+async function load(params: { category: string; id: string }, withWidgets = true) {
   const { category, id } = params;
 
   let data;
   try {
-    data = await getMarketplaceItem(category as 'packs' | 'presets', id);
+    data = await getMarketplaceItem(category as ItemCategory, id);
   } catch {
     notFound();
   }
 
+  const type = normalizeTypeForFilter(data.type ?? '');
+  if (type === 'widgets' && !withWidgets) notFound();
+
   const collectionNames = data.in_collections?.map((c) => (typeof c === 'string' ? c : c.name));
 
-  const allItems = await getMarketplaceItems();
+  const [allItems, sample] = await Promise.all([
+    getMarketplaceItems(),
+    data.recipe?.data ? getWidgetSample(data.name) : null,
+  ]);
+
+  const names = Object.fromEntries(allItems.map((item) => [item.id, item.display_name]));
+
   const relatedItems = allItems
     .filter((item) => {
-      if (item.name === data.name) return false;
+      if (item.id === data.id) return false;
+      if (item.type === 'widgets' && !withWidgets) return false;
+      if (type === 'widgets') return item.type === 'widgets';
       if (data.author && item.author?.toLowerCase() === data.author.toLowerCase()) return true;
       if (collectionNames && collectionNames.length > 0) {
         return item.in_collections.some((col) => collectionNames.includes(col));
@@ -56,7 +77,7 @@ async function load(params: { category: string; id: string }) {
     .sort(() => Math.random() - 0.5)
     .slice(0, 4);
 
-  return { data, relatedItems, category, id };
+  return { data, type, relatedItems, category, id, sample, names };
 }
 
 export async function generateMetadata({ params }: Pick<PageProps, 'params'>): Promise<Metadata> {
@@ -77,18 +98,12 @@ export async function generateMetadata({ params }: Pick<PageProps, 'params'>): P
   };
 }
 export default async function MarketplaceItemPage({ params, searchParams }: PageProps) {
-  const loaderData = await load(await params);
-  const { data, relatedItems, category, id } = loaderData;
-  const { embed, preview } = await searchParams;
-  const isEmbed = embed === 'true';
-  const isPreview = preview === 'true';
-
-  const buildEmbedUrl = (path: string, hasExistingParams = false) => {
-    if (!isEmbed) return path;
-    const sep = hasExistingParams ? '&' : '?';
-    const qs = isPreview ? 'embed=true&preview=true' : 'embed=true';
-    return `${path}${sep}${qs}`;
-  };
+  const search = await searchParams;
+  const isEmbed = isEmbedded(search);
+  const { data, type, relatedItems, category, id, sample, names } = await load(
+    await params,
+    showsWidgets(search),
+  );
 
   const formattedUpdatedAt = data.updated_at
     ? new Date(data.updated_at).toLocaleDateString(undefined, {
@@ -112,9 +127,24 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
 
   const isPhotoPack = data.type === 'photo_packs' || data.type === 'photos';
   const isQuotePack = data.type === 'quote_packs' || data.type === 'quotes';
-  const isPresetSettings = data.type === 'preset_settings' || data.type === 'settings';
+  const setup = data.setup ?? (data.items && { v: 1, widgets: data.items });
+  const label = getMarketplaceTypeLabel(type);
 
-  const presetSettings = isPresetSettings ? getPresetSettingGroups(data) : [];
+  const cover = data.recipe ? (
+    <WidgetShowcase
+      recipe={data.recipe}
+      sample={sample}
+      openedAt={Date.now()}
+      name={data.display_name}
+    />
+  ) : setup ? (
+    <SetupPicture
+      setup={setup}
+      label={`Where everything goes in ${data.display_name}`}
+      className="overflow-hidden rounded-2xl ring-1 ring-border"
+      eager
+    />
+  ) : undefined;
 
   return (
     <FavoritesProvider>
@@ -129,7 +159,7 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
           image={data.icon_url || data.screenshot_url}
           url={`${SITE_URL}/marketplace/${encodeURIComponent(category)}/${encodeURIComponent(id)}`}
           brand={data.author}
-          category={data.type?.replace(/_/g, ' ')}
+          category={label}
           datePublished={data.created_at}
           dateModified={data.updated_at}
         />
@@ -139,8 +169,8 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
             { position: 2, name: 'Marketplace', item: `${SITE_URL}/marketplace` },
             {
               position: 3,
-              name: data.type?.replace(/_/g, ' ') || 'Item',
-              item: `${SITE_URL}/marketplace?type=${data.type}`,
+              name: label,
+              item: `${SITE_URL}/marketplace?type=${type}`,
             },
             {
               position: 4,
@@ -159,8 +189,8 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
           breadcrumbs={[
             { label: 'Marketplace', href: '/marketplace' },
             {
-              label: data.type?.replace(/_/g, ' ') || 'Item',
-              href: buildEmbedUrl(`/marketplace?type=${data.type}`, true),
+              label,
+              href: embedUrl(`/marketplace?type=${type}`, search),
             },
             { label: data.display_name },
           ]}
@@ -170,23 +200,17 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
           data={data}
           id={id}
           category={category}
-          isEmbed={isEmbed}
-          isPreview={isPreview}
+          search={search}
           formattedCreatedAt={formattedCreatedAt}
           formattedUpdatedAt={formattedUpdatedAt}
           providerName={providerName}
-          presetSettingCount={
-            isPresetSettings
-              ? presetSettings.reduce((n, group) => n + group.settings.length, 0)
-              : undefined
-          }
+          cover={cover}
         >
           <ItemContents
             data={data}
             isPhotoPack={isPhotoPack}
             isQuotePack={isQuotePack}
-            isPresetSettings={isPresetSettings}
-            presetSettings={presetSettings}
+            names={names}
             providerName={providerName}
           />
         </ItemLead>
@@ -198,7 +222,9 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
                 You might also like
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
-                Similar items {data.author && `by ${data.author} or `}from the same collections
+                {type === 'widgets'
+                  ? 'More widgets for your new tab'
+                  : `Similar items ${data.author ? `by ${data.author} or ` : ''}from the same collections`}
               </p>
             </div>
             <PackGrid items={relatedItems} />

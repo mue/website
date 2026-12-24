@@ -5,6 +5,7 @@ import { getMarketplaceTypeLabel } from '@/app/lib/marketplace';
 import type { MarketplaceCollection, MarketplaceItemSummary } from '@/app/lib/marketplace';
 
 import { useFavoritesContext } from '@/app/lib/favorites-context';
+import { EMBED_PARAMS } from '@/app/lib/embed';
 import { useEmbed } from '@/app/lib/embed-context';
 
 export const PAGE_SIZE = 24;
@@ -162,7 +163,7 @@ export function useMarketplaceExplorer(
       if (!matchesType || !matchesCollection || !matchesFavorites) return false;
       if (!normalizedQuery) return true;
 
-      return [item.display_name, item.name, item.author]
+      return [item.display_name, item.name, item.author, ...(item.keywords ?? [])]
         .filter(Boolean)
         .some((value) => value!.toLowerCase().includes(normalizedQuery));
     });
@@ -264,7 +265,7 @@ export function useMarketplaceExplorer(
     // Kept from the address: the embed context may not have read them yet when this first runs.
     const current = new URLSearchParams(window.location.search);
 
-    for (const name of ['embed', 'preview', 'theme']) {
+    for (const name of EMBED_PARAMS) {
       const value = current.get(name);
 
       if (value) params.set(name, value);

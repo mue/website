@@ -11,13 +11,14 @@ import { PackGrid } from '@/app/(marketplace)/marketplace/_components/PackGrid';
 
 import { getMarketplaceCollection } from '@/app/lib/marketplace';
 import { FavoritesProvider } from '@/app/lib/favorites-context';
+import { embedUrl, isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 
 export const dynamic = 'force-dynamic';
 
 type PageProps = {
   params: Promise<{ collection: string }>;
-  searchParams: Promise<{ embed?: string; preview?: string }>;
+  searchParams: Promise<EmbedSearch>;
 };
 
 async function load(params: { collection: string }) {
@@ -51,21 +52,12 @@ export async function generateMetadata({ params }: Pick<PageProps, 'params'>): P
 export default async function CollectionPage({ params, searchParams }: PageProps) {
   const loaderData = await load(await params);
   const { data } = loaderData;
-  const { embed, preview } = await searchParams;
-
-  const isEmbed = embed === 'true';
-  const isPreview = preview === 'true';
-
-  const buildEmbedUrl = (path: string, hasExistingParams = false) => {
-    if (!isEmbed) return path;
-
-    const separator = hasExistingParams ? '&' : '?';
-    const params = isPreview ? 'embed=true&preview=true' : 'embed=true';
-    return `${path}${separator}${params}`;
-  };
+  const search = await searchParams;
+  const isEmbed = isEmbedded(search);
+  const withWidgets = showsWidgets(search);
 
   const items = (data.items ?? [])
-    .slice()
+    .filter((item) => withWidgets || item.type !== 'widgets')
     .sort((a, b) => a.display_name.localeCompare(b.display_name));
   const hasItems = items.length > 0;
 
@@ -85,7 +77,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
               { label: 'Marketplace', href: '/marketplace' },
               {
                 label: 'Collections',
-                href: buildEmbedUrl('/marketplace/collections'),
+                href: embedUrl('/marketplace/collections', search),
               },
               { label: data.display_name },
             ]}
@@ -134,8 +126,8 @@ export default async function CollectionPage({ params, searchParams }: PageProps
               <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/75">
                 <span className="tabular">
                   {hasItems
-                    ? `${items.length} ${items.length === 1 ? 'pack' : 'packs'}`
-                    : 'No packs yet'}
+                    ? `${items.length} ${items.length === 1 ? 'item' : 'items'}`
+                    : 'Nothing here yet'}
                 </span>
                 {data.news && (
                   <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-medium text-white">

@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import '@mue/ui/theme.css';
+@import '@mue/widget-kit/theme.css';
 
 @custom-variant dark (&:is(.dark *));
 @custom-variant embed (&:is(.embed *));

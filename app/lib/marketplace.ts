@@ -1,15 +1,21 @@
-import { edgeCachedFetch, MINUTE } from '@/app/lib/edge-cache';
+import type { Recipe } from '@mue/widget-kit/recipe';
+import type { Setup, SetupWidget } from '@mue/widget-kit/setup';
+
+import { edgeCachedFetch, HOUR, MINUTE } from '@/app/lib/edge-cache';
 
 const MARKETPLACE_BASE_URL = 'https://api.muetab.com/v2/marketplace';
+const MARKETPLACE_DATA_URL = 'https://marketplace-data.muetab.com';
 
 const MARKETPLACE_TYPE_LABELS: Record<string, string> = {
-  preset_settings: 'Preset Settings',
+  widgets: 'Widgets',
+  preset_settings: 'Setups',
   photo_packs: 'Photo Packs',
   quote_packs: 'Quote Packs',
   // detail page
   photos: 'Photo Packs',
   quotes: 'Quote Packs',
-  settings: 'Preset Settings',
+  settings: 'Setups',
+  widget: 'Widgets',
 };
 
 type MarketplaceResponse<T> = {
@@ -41,6 +47,8 @@ export type MarketplaceItemSummary = {
   downloads?: number;
   item_count?: number;
   api_enabled?: boolean;
+  keywords?: string[];
+  kind?: 'custom' | 'ready';
 };
 
 export type MarketplaceCollectionDetail = MarketplaceCollection & {
@@ -72,6 +80,14 @@ export type MarketplaceItemDetail = {
   updated_at?: string;
   created_at?: string;
   in_collections?: Array<MarketplaceCollection>;
+
+  // setups
+  setup?: Setup;
+
+  // widgets: a recipe, or built-in widgets that are already set up
+  icon?: string;
+  recipe?: Recipe;
+  items?: SetupWidget[];
 
   // API
   api_enabled?: boolean;
@@ -127,8 +143,10 @@ export function describePackContents(item: {
   type: string;
   item_count?: number;
   api_enabled?: boolean;
+  kind?: string;
 }): string {
   if (item.api_enabled) return 'Live feed';
+  if (item.type === 'preset_settings') return '';
   const n = item.item_count ?? 0;
 
   if (item.type === 'photo_packs' || item.type === 'photos') {
@@ -139,18 +157,22 @@ export function describePackContents(item: {
     return `${n} ${n === 1 ? 'quote' : 'quotes'}`;
   }
 
-  return n > 0 ? `${n} ${n === 1 ? 'setting' : 'settings'}` : '';
+  return item.kind === 'ready' ? 'Ready-made' : '';
 }
 
 export function getMarketplaceTypeNoun(type: string): string {
   if (type === 'photo_packs' || type === 'photos') return 'Photo pack';
   if (type === 'quote_packs' || type === 'quotes') return 'Quote pack';
-  if (type === 'preset_settings' || type === 'settings') return 'Preset';
+  if (type === 'preset_settings' || type === 'settings') return 'Setup';
+  if (type === 'widgets' || type === 'widget') return 'Widget';
 
   return getMarketplaceTypeLabel(type);
 }
 
-export function getItemCategory(type: string): 'packs' | 'presets' {
+export type ItemCategory = 'packs' | 'presets' | 'widgets';
+
+export function getItemCategory(type: string): ItemCategory {
+  if (type === 'widgets') return 'widgets';
   if (type === 'preset_settings') return 'presets';
 
   return 'packs';
@@ -168,6 +190,7 @@ export function normalizeTypeForFilter(type: string): string {
     photos: 'photo_packs',
     quotes: 'quote_packs',
     settings: 'preset_settings',
+    widget: 'widgets',
   };
 
   return mapping[type] || type;
@@ -192,23 +215,24 @@ export function deslugifyAuthor(slug: string): string {
 }
 
 export async function getMarketplaceCollections(): Promise<MarketplaceCollection[]> {
-  const payload =
-    await fetchMarketplace<MarketplaceResponse<MarketplaceCollection[]>>('collections');
+  const payload = await fetchMarketplace<MarketplaceResponse<MarketplaceCollection[]>>(
+    'collections?features=widgets',
+  );
   return payload.data;
 }
 
 export async function getMarketplaceItems(
   includeAnalytics: boolean = false,
 ): Promise<MarketplaceItemSummary[]> {
-  const params = includeAnalytics ? '?include_analytics=true' : '';
+  const params = includeAnalytics ? '&include_analytics=true' : '';
   const payload = await fetchMarketplace<MarketplaceResponse<MarketplaceItemSummary[]>>(
-    `items/all${params}`,
+    `items/all?features=widgets${params}`,
   );
   return payload.data;
 }
 
 export async function getMarketplaceItem(
-  _category: 'packs' | 'presets',
+  _category: ItemCategory,
   id: string,
 ): Promise<MarketplaceItemDetail> {
   const payload = await fetchMarketplace<
@@ -220,9 +244,25 @@ export async function getMarketplaceItem(
   return item;
 }
 
+export type WidgetSample = { now: string; data: Record<string, unknown> };
+
+/** Saved answers for a widget's preview, so visitors don't contact the sites it reads. */
+export async function getWidgetSample(name: string): Promise<WidgetSample | null> {
+  try {
+    const response = await edgeCachedFetch(
+      `${MARKETPLACE_DATA_URL}/widget_samples/${encodeURIComponent(name)}.json`,
+      HOUR,
+    );
+
+    return response.ok ? ((await response.json()) as WidgetSample) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function getMarketplaceCollection(name: string): Promise<MarketplaceCollectionDetail> {
   const payload = await fetchMarketplace<MarketplaceResponse<MarketplaceCollectionDetail>>(
-    `collection/${name}`,
+    `collection/${name}?features=widgets`,
   );
 
   return payload.data;

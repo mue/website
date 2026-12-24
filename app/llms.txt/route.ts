@@ -22,7 +22,8 @@ export async function GET() {
     `- [Download](${SITE_URL}/download): Install Mue for Chrome, Edge, Firefox, and Whale.`,
     `- [Desktop](${SITE_URL}/desktop): Tray app that sets your wallpaper to Mue photos on Windows, macOS, and Linux.`,
     `- [Demo](${SITE_URL}/demo): Interactive browser preview of Mue.`,
-    `- [Marketplace](${SITE_URL}/marketplace): Browse photo packs, quote packs, and preset settings.`,
+    `- [Marketplace](${SITE_URL}/marketplace): Browse widgets, setups, photo packs and quote packs.`,
+    `- [Create for the marketplace](${SITE_URL}/marketplace/create): Make a widget without code, or share a setup, photos or quotes.`,
     `- [Marketplace Collections](${SITE_URL}/marketplace/collections): Curated collections of marketplace items.`,
     `- [Marketplace Authors](${SITE_URL}/marketplace/authors): Creators contributing to the Mue marketplace.`,
     `- [Showcase](${SITE_URL}/showcase): Community setups and photography gallery.`,
@@ -39,8 +40,16 @@ export async function GET() {
   lines.push('### Guides', '', ...guides.map(formatDocLink), '');
 
   for (const section of sections) {
+    const index = section.slug[0] === 'widgets';
+
     const pages = flattenTree([section]).filter((node) => node.hasPage);
-    lines.push(`### ${section.title}`, '', ...pages.map(formatDocLink), '');
+    lines.push(`### ${section.title}`, '', ...pages.map(formatDocLink));
+    if (index) {
+      lines.push(
+        `- [Index for agents](${SITE_URL}/docs/widgets/llms.txt): Every widget guide as Markdown.`,
+      );
+    }
+    lines.push('');
   }
 
   lines.push(
