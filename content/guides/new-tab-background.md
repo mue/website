@@ -27,7 +27,7 @@ Mue replaces the whole page, so there is more to choose from. It is free and nee
 There you can choose what to show:
 
 - **Photos from Mue.** The default. They come from our own photographers, and each one says where it was taken and by whom. Pick the categories you like.
-- **Photo packs.** Sets of photos on one subject, made by the community. [Look through them](/marketplace/photo-packs) first, then add one from **Discover** in Mue.
+- **Photo packs.** Sets of photos on one subject, made by the community. [Look through them](/marketplace/photo-packs) first, then add one under **Background** in Mue’s settings.
 - **Your own pictures and videos.** Add several, and Mue chooses between them.
 - **A colour or gradient**, picked by you or at random.
 
