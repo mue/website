@@ -4,8 +4,8 @@ import type { ReactNode } from 'react';
 
 import Link, { useLinkStatus } from 'next/link';
 import { createPortal } from 'react-dom';
-import { PackCard as UIPackCard, packTitleStyles } from '@mue/ui/pack-card';
-import { Heart } from 'lucide-react';
+import { packActionStyles, PackCard as UIPackCard, packTitleStyles } from '@mue/ui/pack-card';
+import { Check, Heart, Plus } from 'lucide-react';
 
 import { cn } from '@/app/lib/utils';
 import {
@@ -79,8 +79,40 @@ function OpeningVeil() {
   );
 }
 
+/** Adds without opening the pack. Mue gets the rest of it, and asks first when there is something to agree to. */
+function AddToLibrary({ item, library }: { item: MarketplaceItemSummary; library: Set<string> }) {
+  const { sendMessage } = useEmbed();
+
+  if (library.has(item.id) || library.has(item.name)) {
+    return (
+      <span
+        role="img"
+        aria-label="In your Library"
+        className={cn(packActionStyles, 'cursor-default text-brand-ink')}
+      >
+        <Check className="h-4 w-4" strokeWidth={2.5} />
+      </span>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      aria-label={`Add: ${item.display_name}`}
+      onClick={() =>
+        sendMessage('marketplace:item:install', {
+          item: { id: item.id, name: item.name, display_name: item.display_name },
+        })
+      }
+      className={cn(packActionStyles, 'group/add')}
+    >
+      <Plus className="h-[18px] w-[18px] transition-[rotate] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/add:rotate-90 motion-reduce:transition-none" />
+    </button>
+  );
+}
+
 function PackCard({ item, hideAuthor }: { item: MarketplaceItemSummary; hideAuthor: boolean }) {
-  const { buildEmbedUrl } = useEmbed();
+  const { buildEmbedUrl, isPreview, library } = useEmbed();
   const { toggleFavorite, isFavorite } = useFavoritesContext();
 
   const favourite = isFavorite(item.type, item.name);
@@ -119,7 +151,7 @@ function PackCard({ item, hideAuthor }: { item: MarketplaceItemSummary; hideAuth
       caption={[getMarketplaceTypeNoun(item.type), describePackContents(item)]
         .filter(Boolean)
         .join(' · ')}
-      action={
+      mark={
         <button
           type="button"
           onClick={() => toggleFavorite(item.type, item.name)}
@@ -130,7 +162,8 @@ function PackCard({ item, hideAuthor }: { item: MarketplaceItemSummary; hideAuth
               : `Add ${item.display_name} to favourites`
           }
           className={cn(
-            'grid size-9 cursor-pointer place-items-center rounded-full bg-background/90 transition-[opacity,color] hover:text-brand-ink focus-visible:opacity-100',
+            packActionStyles,
+            'focus-visible:opacity-100',
             favourite
               ? 'text-brand'
               : 'text-muted-foreground md:opacity-0 md:group-focus-within/card:opacity-100 md:group-hover/card:opacity-100',
@@ -139,6 +172,7 @@ function PackCard({ item, hideAuthor }: { item: MarketplaceItemSummary; hideAuth
           <Heart className={cn('h-4 w-4', favourite && 'fill-current')} />
         </button>
       }
+      action={library && !isPreview && <AddToLibrary item={item} library={library} />}
     />
   );
 }

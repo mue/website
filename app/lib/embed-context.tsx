@@ -21,6 +21,8 @@ type EmbedContextType = {
   isPreview: boolean;
   sendMessage: (type: string, payload: unknown) => void;
   config: EmbedConfig;
+  /** The ids and names of what is in someone's Library. Null outside Mue, and in versions that don't say. */
+  library: Set<string> | null;
   buildEmbedUrl: (path: string) => string;
 };
 
@@ -90,6 +92,7 @@ export function EmbedProvider({ children }: { children: ReactNode }) {
 
   const themeParam = searchParams.get('theme') as 'light' | 'dark' | 'system' | null;
   const [config, setConfig] = useState<EmbedConfig>({});
+  const [library, setLibrary] = useState<Set<string> | null>(null);
   const previousPathRef = useRef(pathname);
 
   const buildEmbedUrl = (path: string) => {
@@ -127,6 +130,8 @@ export function EmbedProvider({ children }: { children: ReactNode }) {
             new CustomEvent('embed-theme-change', { detail: { theme: payload.theme } }),
           );
         }
+      } else if (type === 'marketplace:library' && Array.isArray(payload?.installed)) {
+        setLibrary(new Set(payload.installed));
       } else if (type === 'marketplace:navigate' && payload?.path) {
         const current = Object.fromEntries(new URLSearchParams(search)) as EmbedSearch;
         router.push(embedUrl(payload.path, current) as Route);
@@ -150,7 +155,9 @@ export function EmbedProvider({ children }: { children: ReactNode }) {
   }, [pathname, search, isEmbed]);
 
   return (
-    <EmbedContext.Provider value={{ isEmbed, isPreview, sendMessage, config, buildEmbedUrl }}>
+    <EmbedContext.Provider
+      value={{ isEmbed, isPreview, sendMessage, config, library, buildEmbedUrl }}
+    >
       <Suspense fallback={null}>
         <SearchParamsSync onChange={setSearch} />
       </Suspense>
