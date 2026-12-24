@@ -58,6 +58,10 @@ function MarketplaceExplorerContent({
     gridTop.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   };
 
+  // they are photo packs, so they'd push everything else down
+  const showCollections =
+    randomCollections.length > 0 && ['all', 'photo_packs'].includes(x.typeFilter);
+
   return (
     <>
       {!x.isEmbed && (
@@ -88,7 +92,7 @@ function MarketplaceExplorerContent({
         </header>
       )}
 
-      {randomCollections.length > 0 && (
+      {showCollections && (
         <section aria-labelledby="featured-collections">
           <div className="mb-3 flex items-center justify-between gap-4">
             <h2 id="featured-collections" className="text-base font-bold text-foreground">
