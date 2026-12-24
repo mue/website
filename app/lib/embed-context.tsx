@@ -31,12 +31,34 @@ type EmbedConfig = {
   viewMode?: 'grid' | 'list';
 };
 
-const ACCENT_VARIABLES = ['--brand', '--brand-ink', '--primary', '--primary-foreground', '--ring'];
+const THEME_VARIABLES = [
+  '--brand',
+  '--brand-ink',
+  '--primary',
+  '--primary-foreground',
+  '--ring',
+  '--background',
+  '--foreground',
+  '--card',
+  '--card-foreground',
+  '--popover',
+  '--popover-foreground',
+  '--secondary',
+  '--secondary-foreground',
+  '--muted',
+  '--muted-foreground',
+  '--accent',
+  '--accent-foreground',
+  '--border',
+  '--input',
+  '--destructive',
+  '--destructive-foreground',
+];
 const PLAIN_COLOUR = /^(#[\da-f]{6}|rgb\(\d{1,3} \d{1,3} \d{1,3}\))$/i;
 
-/** The accent someone chose in Mue. Only plain colours are used, because any page can send a message. */
-function showAccent(colours: EmbedConfig['colours']) {
-  for (const name of ACCENT_VARIABLES) {
+/** The theme someone chose in Mue. Only plain colours are used, because any page can send a message. */
+function showTheme(colours: EmbedConfig['colours']) {
+  for (const name of THEME_VARIABLES) {
     const value = colours?.[name];
 
     if (typeof value === 'string' && PLAIN_COLOUR.test(value)) {
@@ -99,7 +121,7 @@ export function EmbedProvider({ children }: { children: ReactNode }) {
 
       if (type === 'marketplace:config') {
         setConfig(payload);
-        showAccent(payload.colours);
+        showTheme(payload.colours);
         if (payload.theme) {
           window.dispatchEvent(
             new CustomEvent('embed-theme-change', { detail: { theme: payload.theme } }),

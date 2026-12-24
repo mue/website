@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 
 import Link, { useLinkStatus } from 'next/link';
+import { createPortal } from 'react-dom';
 import { PackCard as UIPackCard, packTitleStyles } from '@mue/ui/pack-card';
 import { Heart } from 'lucide-react';
 
@@ -17,6 +18,7 @@ import {
 import { useEmbed } from '@/app/lib/embed-context';
 import { useFavoritesContext } from '@/app/lib/favorites-context';
 
+import { ItemSkeleton } from './MarketplaceLoadingSkeleton';
 import { PackImage } from './PackSwatch';
 
 type PackGridProps = {
@@ -49,9 +51,22 @@ export function PackGrid({ items, hideAuthor = false, empty, className }: PackGr
   );
 }
 
-/** Shows that a card was pressed while its page is on the way. */
+/** Shows that a card was pressed while its page is on the way: its shape in Mue, a pulse on the site. */
 function OpeningVeil() {
   const { pending } = useLinkStatus();
+  const { isEmbed } = useEmbed();
+
+  if (isEmbed) {
+    return (
+      pending &&
+      createPortal(
+        <div className="fixed inset-0 z-50 animate-in overflow-hidden bg-background fill-mode-both fade-in delay-100 duration-150">
+          <ItemSkeleton />
+        </div>,
+        document.body,
+      )
+    );
+  }
 
   return (
     <span

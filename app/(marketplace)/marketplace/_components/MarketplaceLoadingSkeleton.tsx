@@ -92,3 +92,25 @@ export function PackGridSkeleton({ count = 8, className }: { count?: number; cla
     </div>
   );
 }
+
+/** The shape of an item's page. */
+export function ItemSkeleton({ className }: { className?: string }) {
+  return (
+    <MarketplacePageSkeleton label="Loading" className={cn('min-h-0', className)}>
+      <div className="grid gap-6 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <Skeleton className="aspect-[16/10] rounded-2xl" />
+
+        <div className="flex flex-col gap-3">
+          <Skeleton className="h-8 w-4/5" />
+          <Skeleton className="h-4 w-1/3" />
+          <Skeleton className="mt-3 h-(--size-control-lg) w-full rounded-(--radius-control)" />
+          <Skeleton className="mt-3 h-3.5 w-full" />
+          <Skeleton className="h-3.5 w-11/12" />
+          <Skeleton className="h-3.5 w-2/3" />
+        </div>
+      </div>
+
+      <PackGridSkeleton count={4} />
+    </MarketplacePageSkeleton>
+  );
+}
