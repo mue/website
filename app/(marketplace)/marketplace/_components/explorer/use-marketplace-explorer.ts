@@ -152,23 +152,29 @@ export function useMarketplaceExplorer(
       );
   }, [items]);
 
-  const filteredItems = useMemo(() => {
+  const matchingItems = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
 
-    const filtered = items.filter((item) => {
+    return items.filter((item) => {
       const matchesType = typeFilter === 'all' || item.type === typeFilter;
       const matchesCollection = !collectionFilter || item.in_collections.includes(collectionFilter);
-      const matchesFavorites = !showFavoritesOnly || isFavorite(item.type, item.name);
 
-      if (!matchesType || !matchesCollection || !matchesFavorites) return false;
+      if (!matchesType || !matchesCollection) return false;
       if (!normalizedQuery) return true;
 
       return [item.display_name, item.name, item.author, ...(item.keywords ?? [])]
         .filter(Boolean)
         .some((value) => value!.toLowerCase().includes(normalizedQuery));
     });
+  }, [collectionFilter, items, query, typeFilter]);
 
-    return filtered.sort((a, b) => {
+  const favoriteItems = useMemo(
+    () => matchingItems.filter((item) => isFavorite(item.type, item.name)),
+    [matchingItems, isFavorite],
+  );
+
+  const filteredItems = useMemo(() => {
+    return (showFavoritesOnly ? favoriteItems : matchingItems).toSorted((a, b) => {
       switch (sortBy) {
         case 'trending': {
           const aScore = (a.views || 0) * 0.3 + (a.downloads || 0) * 0.7;
@@ -196,16 +202,7 @@ export function useMarketplaceExplorer(
           return stableHash(a.name, randomSeed) - stableHash(b.name, randomSeed);
       }
     });
-  }, [
-    collectionFilter,
-    items,
-    query,
-    typeFilter,
-    sortBy,
-    randomSeed,
-    showFavoritesOnly,
-    isFavorite,
-  ]);
+  }, [matchingItems, favoriteItems, sortBy, randomSeed, showFavoritesOnly]);
 
   useEffect(() => {
     if (isEmbed && query) {
@@ -298,6 +295,8 @@ export function useMarketplaceExplorer(
     showFavoritesOnly,
     setShowFavoritesOnly,
     filteredItems,
+    matchingCount: matchingItems.length,
+    matchingFavoritesCount: favoriteItems.length,
     visibleItems,
     page,
     totalPages,

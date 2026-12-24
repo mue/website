@@ -219,7 +219,7 @@ function Toolbar({ x }: { x: Explorer }) {
         )}
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-4">
+      <div className="mt-3 flex flex-wrap items-center gap-x-2 sm:gap-x-4">
         {x.isEmbed ? (
           <>
             <Segmented
@@ -227,15 +227,27 @@ function Toolbar({ x }: { x: Explorer }) {
               value={x.showFavoritesOnly ? 'favourites' : 'all'}
               onChange={(value) => x.setShowFavoritesOnly(value === 'favourites')}
               options={[
-                { value: 'all', label: 'All' },
+                { value: 'all', label: <CountedLabel label="All" count={x.matchingCount} /> },
                 {
                   value: 'favourites',
-                  label: 'Favourites',
-                  icon: <Heart className={cn(x.showFavoritesOnly && 'fill-current text-brand')} />,
+                  label: (
+                    <CountedLabel
+                      label="Favourites"
+                      count={x.favoritesLoaded ? x.matchingFavoritesCount : 0}
+                    />
+                  ),
+                  icon: (
+                    <Heart
+                      className={cn(
+                        'max-sm:hidden',
+                        x.showFavoritesOnly && 'fill-current text-brand',
+                      )}
+                    />
+                  ),
                 },
               ]}
             />
-            <ItemCount x={x} className="max-sm:order-last max-sm:mt-3 max-sm:basis-full" />
+            <ItemCount x={x} className="sr-only" />
             <CollectionChip x={x} />
           </>
         ) : (
@@ -301,6 +313,15 @@ function Toolbar({ x }: { x: Explorer }) {
         </Select>
       </div>
     </div>
+  );
+}
+
+function CountedLabel({ label, count }: { label: string; count: number }) {
+  return (
+    <>
+      {label}
+      {count > 0 && <span className="text-xs text-muted-foreground tabular">{count}</span>}
+    </>
   );
 }
 
