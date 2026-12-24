@@ -25,10 +25,27 @@ type EmbedContextType = {
 };
 
 type EmbedConfig = {
+  colours?: Record<string, unknown> | null;
   theme?: 'light' | 'dark' | 'system';
   filters?: { type?: string; collection?: string };
   viewMode?: 'grid' | 'list';
 };
+
+const ACCENT_VARIABLES = ['--brand', '--brand-ink', '--primary', '--primary-foreground', '--ring'];
+const PLAIN_COLOUR = /^(#[\da-f]{6}|rgb\(\d{1,3} \d{1,3} \d{1,3}\))$/i;
+
+/** The accent someone chose in Mue. Only plain colours are used, because any page can send a message. */
+function showAccent(colours: EmbedConfig['colours']) {
+  for (const name of ACCENT_VARIABLES) {
+    const value = colours?.[name];
+
+    if (typeof value === 'string' && PLAIN_COLOUR.test(value)) {
+      document.documentElement.style.setProperty(name, value);
+    } else {
+      document.documentElement.style.removeProperty(name);
+    }
+  }
+}
 
 const EmbedContext = createContext<EmbedContextType | undefined>(undefined);
 
@@ -82,6 +99,7 @@ export function EmbedProvider({ children }: { children: ReactNode }) {
 
       if (type === 'marketplace:config') {
         setConfig(payload);
+        showAccent(payload.colours);
         if (payload.theme) {
           window.dispatchEvent(
             new CustomEvent('embed-theme-change', { detail: { theme: payload.theme } }),
