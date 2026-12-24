@@ -14,6 +14,7 @@ import { Button } from '@/app/components/ui/Button';
 import { Select, SelectContent, SelectItem, SelectTrigger } from '@/app/components/ui/Select';
 
 import { PackGrid } from './PackGrid';
+import { SearchField } from './SearchField';
 import { CollectionImage } from './CollectionImage';
 import { Pagination } from './explorer/Pagination';
 import {
@@ -181,6 +182,11 @@ function MarketplaceExplorerContent({
                 </Button>
               </li>
             ))}
+            <li>
+              <Button asChild variant="outline">
+                <Link href={'/marketplace/themes' as any}>Themes</Link>
+              </Button>
+            </li>
           </ul>
         </nav>
       )}
@@ -203,35 +209,16 @@ function Toolbar({ x }: { x: Explorer }) {
   const sortLabel = SORT_OPTIONS.find((o) => o.value === x.sortBy)?.label ?? 'Recommended';
 
   return (
-    <div className={cn(!x.isEmbed && 'border-b border-border')}>
-      <div className="relative">
-        <Search
-          className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-          aria-hidden
-        />
-        <input
-          type="search"
-          value={x.query}
-          onChange={(e) => x.setQuery(e.target.value)}
-          onKeyDown={(e) => e.key === 'Escape' && x.setQuery('')}
-          placeholder="Search by name, author or keyword"
-          aria-label="Search the marketplace"
-          className="h-(--size-control-lg) w-full rounded-(--radius-control) bg-muted pr-12 pl-11 text-base text-foreground outline-none ring-1 ring-transparent transition-[box-shadow,background-color] placeholder:text-muted-foreground hover:ring-border focus:bg-background focus:ring-2 focus:ring-ring [&::-webkit-search-cancel-button]:hidden"
-        />
+    <div className={x.isEmbed ? 'flex flex-wrap items-center gap-2' : 'border-b border-border'}>
+      <SearchField
+        value={x.query}
+        onChange={x.setQuery}
+        placeholder={x.isEmbed ? 'Search packs or authors' : 'Search by name, author or keyword'}
+        label="Search the marketplace"
+        className={x.isEmbed ? 'min-w-0 flex-1 basis-60' : undefined}
+      />
 
-        {x.query && (
-          <button
-            type="button"
-            onClick={() => x.setQuery('')}
-            className="absolute top-1/2 right-3 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-background hover:text-foreground"
-            aria-label="Clear search"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        )}
-      </div>
-
-      <div className="mt-3 flex flex-wrap items-center gap-x-2 sm:gap-x-4">
+      <div className={cn('flex flex-wrap items-center gap-x-2', !x.isEmbed && 'mt-3 sm:gap-x-4')}>
         {x.isEmbed ? (
           <>
             <Segmented
@@ -308,11 +295,12 @@ function Toolbar({ x }: { x: Explorer }) {
           <SelectTrigger
             aria-label={`Sort: ${sortLabel}`}
             className={cn(
-              'ml-auto shrink-0 gap-1.5 bg-transparent px-2 font-medium hover:bg-muted hover:ring-transparent',
-              !x.isEmbed && 'max-sm:order-first',
+              'shrink-0 gap-1.5 font-medium',
+              !x.isEmbed &&
+                'ml-auto bg-transparent px-2 hover:bg-muted hover:ring-transparent max-sm:order-first',
             )}
           >
-            <span className="hidden text-muted-foreground sm:inline">Sort</span>
+            {!x.isEmbed && <span className="hidden text-muted-foreground sm:inline">Sort</span>}
             <span>{sortLabel}</span>
           </SelectTrigger>
           <SelectContent align="end">

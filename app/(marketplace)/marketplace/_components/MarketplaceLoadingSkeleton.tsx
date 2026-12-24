@@ -75,7 +75,7 @@ export function PackGridSkeleton({ count = 8, className }: { count?: number; cla
   return (
     <div
       className={cn(
-        'grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5 embed:lg:gap-4',
+        'grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-5 embed:md:grid-cols-4 embed:lg:gap-4',
         className,
       )}
     >
@@ -97,20 +97,25 @@ export function PackGridSkeleton({ count = 8, className }: { count?: number; cla
 export function ItemSkeleton({ className }: { className?: string }) {
   return (
     <MarketplacePageSkeleton label="Loading" className={cn('min-h-0', className)}>
-      <div className="grid gap-6 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-        <Skeleton className="aspect-[16/10] rounded-2xl" />
-
-        <div className="flex flex-col gap-3">
-          <Skeleton className="h-8 w-4/5" />
-          <Skeleton className="h-4 w-1/3" />
-          <Skeleton className="mt-3 h-(--size-control-lg) w-full rounded-(--radius-control)" />
-          <Skeleton className="mt-3 h-3.5 w-full" />
-          <Skeleton className="h-3.5 w-11/12" />
-          <Skeleton className="h-3.5 w-2/3" />
+      <div className="flex items-center gap-4">
+        <Skeleton className="h-14 w-14 shrink-0 rounded-xl" />
+        <div className="flex flex-1 flex-col gap-2">
+          <Skeleton className="h-4 w-32" />
+          <Skeleton className="h-3.5 w-44" />
         </div>
+        <Skeleton className="h-(--size-control-lg) w-60 rounded-(--radius-control) max-sm:hidden" />
       </div>
 
-      <PackGridSkeleton count={4} />
+      <Skeleton className="aspect-[21/9] rounded-2xl" />
+
+      <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_15rem]">
+        <div className="flex flex-col gap-3">
+          <Skeleton className="h-3.5 w-full" />
+          <Skeleton className="h-3.5 w-5/6" />
+          <Skeleton className="h-3.5 w-2/3" />
+        </div>
+        <Skeleton className="h-44 rounded-xl" />
+      </div>
     </MarketplacePageSkeleton>
   );
 }

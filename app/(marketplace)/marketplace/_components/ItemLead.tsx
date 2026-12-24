@@ -15,6 +15,7 @@ import { embedUrl, isEmbedded, type EmbedSearch } from '@/app/lib/embed';
 
 import { MUE_8_IS_OUT } from '@/app/lib/constants/site';
 
+import { DetailRow } from './DetailRow';
 import { ItemActions } from './ItemActions';
 import { PackCover } from './PackCover';
 import { PackSwatch } from './PackSwatch';
@@ -37,7 +38,7 @@ function Description({ text }: { text: string }) {
   const paragraphs = text.split(/\\n|\n/).filter((line) => line.trim());
 
   return (
-    <div className="space-y-3 text-pretty text-base leading-relaxed text-muted-foreground">
+    <div className="space-y-3 text-pretty text-base leading-relaxed embed:text-[15px] text-muted-foreground">
       {paragraphs.map((line, i) => (
         <p key={i}>
           {line.split(/(https?:\/\/[^\s]+)/g).map((part, j) =>
@@ -78,9 +79,8 @@ export function ItemLead({
   const count =
     data.photos?.length ?? data.quotes?.length ?? (data.item_count as number | undefined);
 
-  const contents = data.items
-    ? 'Ready-made'
-    : count !== undefined
+  const contents =
+    count !== undefined && !data.items
       ? describePackContents({ type, item_count: count, api_enabled: data.api_enabled })
       : '';
 
@@ -126,24 +126,27 @@ export function ItemLead({
   if (formattedUpdatedAt) facts.push(['Updated', formattedUpdatedAt]);
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-10 embed:gap-6">
       <header className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div className="flex min-w-0 items-center gap-5">
           <PackSwatch
             name={data.display_name}
             iconUrl={data.icon_url}
             colour={data.colour}
-            className={isEmbed ? 'h-16 w-16 text-lg' : 'h-20 w-20 text-xl sm:h-24 sm:w-24'}
+            className={isEmbed ? 'h-14 w-14 text-lg' : 'h-20 w-20 text-xl sm:h-24 sm:w-24'}
           />
           <div className="min-w-0">
+            {/* Mue shows the name in its own title bar */}
             <h1
-              className={`font-display text-balance text-foreground ${
-                isEmbed ? 'text-3xl' : 'text-[2.25rem] sm:text-5xl'
-              }`}
+              className={
+                isEmbed
+                  ? 'sr-only'
+                  : 'font-display text-balance text-[2.25rem] text-foreground sm:text-5xl'
+              }
             >
               {data.display_name}
             </h1>
-            <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+            <p className="mt-2 flex embed:mt-0 flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
               {data.author && (
                 <>
                   <Link
@@ -205,12 +208,12 @@ export function ItemLead({
         </div>
       )}
 
-      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
-        <div className="min-w-0 space-y-12">
+      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16 embed:gap-8 embed:md:grid-cols-[minmax(0,1fr)_15rem]">
+        <div className="min-w-0 space-y-12 embed:space-y-8">
           {cover}
 
           <section>
-            <h2 className="text-2xl font-bold text-foreground">Overview</h2>
+            <h2 className="text-2xl font-bold text-foreground embed:sr-only">Overview</h2>
             {type === 'widgets' && !isEmbed && (
               <p className="mt-5 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
                 {MUE_8_IS_OUT ? (
@@ -237,7 +240,7 @@ export function ItemLead({
               </p>
             )}
             {data.api_enabled && (
-              <div className="mt-5 space-y-2 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
+              <div className="mt-5 space-y-2 rounded-xl bg-muted embed:mt-0 embed:mb-5 px-4 py-3 text-sm text-muted-foreground">
                 <p className="flex gap-2.5">
                   <Wifi className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
                   <span>
@@ -255,7 +258,7 @@ export function ItemLead({
               </div>
             )}
 
-            <div className="mt-5 max-w-3xl">
+            <div className="mt-5 max-w-3xl embed:mt-0">
               {data.description ? (
                 <Description text={data.description} />
               ) : (
@@ -268,13 +271,10 @@ export function ItemLead({
         </div>
 
         <aside className="lg:sticky lg:top-6">
-          <h2 className="text-lg font-bold text-foreground">Details</h2>
-          <dl className="mt-4 grid grid-cols-2 gap-2">
+          <h2 className="text-lg font-bold text-foreground embed:text-[15px]">Details</h2>
+          <dl className="mt-3 divide-y divide-border rounded-xl px-4 text-sm ring-1 ring-border">
             {stats.map(([label, value]) => (
-              <div key={label} className="flex flex-col-reverse rounded-xl bg-muted px-4 py-3">
-                <dt className="plate-caption">{label}</dt>
-                <dd className="text-xl font-bold text-foreground tabular">{value}</dd>
-              </div>
+              <DetailRow key={label} label={label} value={value} />
             ))}
 
             <ViewTracker
@@ -283,23 +283,16 @@ export function ItemLead({
               itemType={data.type}
               itemDisplayName={data.display_name}
             />
+
+            {facts.map(([label, value]) => (
+              <DetailRow key={label} label={label} value={value} />
+            ))}
           </dl>
 
-          {facts.length > 0 && (
-            <dl className="mt-4 space-y-2.5 rounded-xl px-1 text-sm">
-              {facts.map(([label, value]) => (
-                <div key={label} className="flex justify-between gap-4">
-                  <dt className="text-muted-foreground">{label}</dt>
-                  <dd className="text-right font-medium text-foreground tabular">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-
           {data.in_collections && data.in_collections.length > 0 && (
-            <div className="mt-8">
-              <h2 className="text-lg font-bold text-foreground">Collections</h2>
-              <ul role="list" className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-6">
+              <h2 className="text-lg font-bold text-foreground embed:text-[15px]">Collections</h2>
+              <ul role="list" className="mt-3 flex flex-wrap gap-2">
                 {data.in_collections.map((collection) => (
                   <li key={collection.name}>
                     <Link

@@ -10,6 +10,7 @@ const MARKETPLACE_DATA_URL = 'https://marketplace-data.muetab.com';
 
 const MARKETPLACE_TYPE_LABELS: Record<string, string> = {
   widgets: 'Widgets',
+  themes: 'Themes',
   preset_settings: 'Setups',
   photo_packs: 'Photo Packs',
   quote_packs: 'Quote Packs',
@@ -146,7 +147,6 @@ export function describePackContents(item: {
   type: string;
   item_count?: number;
   api_enabled?: boolean;
-  kind?: string;
 }): string {
   if (item.api_enabled) return 'Live feed';
   if (item.type === 'preset_settings') return '';
@@ -160,7 +160,7 @@ export function describePackContents(item: {
     return `${n} ${n === 1 ? 'quote' : 'quotes'}`;
   }
 
-  return item.kind === 'ready' ? 'Ready-made' : '';
+  return '';
 }
 
 export function getMarketplaceTypeNoun(type: string): string {
@@ -295,6 +295,25 @@ export const getMarketplaceItem = cache(async (id: string): Promise<MarketplaceI
 
   return { ...item, type: item.type ?? item.canonical_path?.split('/')[0] };
 });
+
+export type MarketplaceTheme = {
+  name: string;
+  author?: string;
+  background: string;
+  accent: string;
+  text?: string;
+};
+
+const HEX = /^#[\da-f]{6}$/i;
+
+/** Page colours for Mue. They are one list rather than items, because Mue copies the colours. */
+export async function getMarketplaceThemes(): Promise<MarketplaceTheme[]> {
+  const themes = await cachedJson<MarketplaceTheme[]>(`${MARKETPLACE_DATA_URL}/themes.json`, HOUR);
+
+  return themes.filter(({ background, accent, text }) =>
+    [background, accent, text ?? background].every((colour) => HEX.test(colour)),
+  );
+}
 
 export type WidgetSample = { now: string; data: Record<string, unknown> };
 

@@ -6,6 +6,8 @@ import { Skeleton } from '@/app/components/ui/Skeleton';
 import { useEmbed } from '@/app/lib/embed-context';
 import { trackMarketplaceView } from '@/app/server/api/marketplace-view';
 
+import { DetailRow } from './DetailRow';
+
 interface ViewTrackerProps {
   itemId: string;
   initialViews?: number;
@@ -57,42 +59,20 @@ export function ViewTracker({
     }
   }, [itemId, hasTracked, isEmbed, sendMessage, itemType, itemDisplayName]);
 
-  const tile = 'flex flex-col-reverse rounded-xl bg-muted px-4 py-3';
-
   if (isLoading) {
-    return (
-      <>
-        {['Views', 'Downloads'].map((label) => (
-          <div key={label} className={tile} aria-busy="true">
-            <dt className="plate-caption">{label}</dt>
-            <dd>
-              <Skeleton className="my-1 h-5 w-10 rounded bg-background/60" />
-            </dd>
-          </div>
-        ))}
-      </>
-    );
+    return ['Views', 'Downloads'].map((label) => (
+      <DetailRow
+        key={label}
+        label={label}
+        value={<Skeleton className="my-0.5 h-4 w-10 rounded" />}
+      />
+    ));
   }
-
-  if (views === null && downloads === null) return null;
 
   return (
     <>
-      {views !== null && (
-        <div className={tile}>
-          <dt className="plate-caption">Views</dt>
-          <dd className="text-xl font-bold text-foreground tabular">{views.toLocaleString()}</dd>
-        </div>
-      )}
-
-      {downloads !== null && (
-        <div className={tile}>
-          <dt className="plate-caption">Downloads</dt>
-          <dd className="text-xl font-bold text-foreground tabular">
-            {downloads.toLocaleString()}
-          </dd>
-        </div>
-      )}
+      {views !== null && <DetailRow label="Views" value={views.toLocaleString()} />}
+      {downloads !== null && <DetailRow label="Downloads" value={downloads.toLocaleString()} />}
     </>
   );
 }

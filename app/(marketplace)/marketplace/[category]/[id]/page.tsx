@@ -225,12 +225,12 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
         </ItemLead>
 
         {relatedItems.length > 0 && (
-          <section className="mt-12 rounded-3xl bg-muted p-5 sm:p-8 lg:p-10">
-            <div className="mb-6 sm:mb-8">
-              <h2 className="font-display text-3xl text-foreground sm:text-4xl">
+          <section className="mt-12 rounded-3xl bg-muted p-5 sm:p-8 lg:p-10 embed:mt-2 embed:rounded-none embed:bg-transparent embed:p-0">
+            <div className="mb-6 sm:mb-8 embed:mb-3">
+              <h2 className="font-display text-3xl text-foreground sm:text-4xl embed:font-sans embed:text-[17px] embed:font-semibold">
                 You might also like
               </h2>
-              <p className="mt-2 text-sm text-muted-foreground">
+              <p className="mt-2 text-sm text-muted-foreground embed:hidden">
                 {type === 'widgets'
                   ? 'More widgets for your new tab'
                   : `Similar items ${data.author ? `by ${data.author} or ` : ''}from the same collections`}
