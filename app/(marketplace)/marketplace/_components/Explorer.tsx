@@ -2,7 +2,8 @@
 
 import { useRef } from 'react';
 import Link from 'next/link';
-import { ArrowRight, FunnelX, Heart, Plus, Search, X } from 'lucide-react';
+import { Segmented } from '@mue/ui/segmented';
+import { ArrowRight, FunnelX, Heart, Images, Plus, Search, X } from 'lucide-react';
 
 import type { MarketplaceCollection, MarketplaceItemSummary } from '@/app/lib/marketplace';
 import { getMarketplaceTypeLabel, MARKETPLACE_KINDS } from '@/app/lib/marketplace';
@@ -69,9 +70,11 @@ function MarketplaceExplorerContent({
           </div>
 
           <div className="flex shrink-0 flex-wrap items-center gap-2">
-            <Button asChild variant="outline">
-              <Link href={'/marketplace/collections' as any}>Collections</Link>
-            </Button>
+            {randomCollections.length === 0 && (
+              <Button asChild variant="outline">
+                <Link href={'/marketplace/collections' as any}>Collections</Link>
+              </Button>
+            )}
             <Button asChild variant="outline">
               <Link href={'/marketplace/authors' as any}>Authors</Link>
             </Button>
@@ -87,16 +90,16 @@ function MarketplaceExplorerContent({
 
       {randomCollections.length > 0 && (
         <section aria-labelledby="featured-collections">
-          <div className="mb-3 flex items-baseline justify-between gap-4">
+          <div className="mb-3 flex items-center justify-between gap-4">
             <h2 id="featured-collections" className="text-base font-bold text-foreground">
               Featured collections
             </h2>
-            <Link
-              href={buildEmbedUrl('/marketplace/collections') as any}
-              className="text-sm font-medium text-brand-ink hover:underline"
-            >
-              All collections
-            </Link>
+            <Button asChild variant="outline" size="sm">
+              <Link href={buildEmbedUrl('/marketplace/collections') as any}>
+                <Images className="h-4 w-4" />
+                All collections
+              </Link>
+            </Button>
           </div>
 
           <ul className="grid gap-2 sm:grid-cols-3 sm:gap-3" role="list">
@@ -113,13 +116,8 @@ function MarketplaceExplorerContent({
         <Toolbar x={x} />
 
         <div ref={gridTop} className="scroll-mt-6">
-          {(x.hasActiveFilters || x.isSearching) && (
-            <p className="mb-3 text-sm text-muted-foreground tabular" aria-live="polite">
-              <strong className="font-semibold text-foreground">{x.filteredItems.length}</strong>{' '}
-              {x.filteredItems.length === 1 ? 'item' : 'items'}
-              {x.isSearching && <> matching “{x.query.trim()}”</>}
-              {x.collectionFilterLabel && <> in {x.collectionFilterLabel}</>}
-            </p>
+          {!x.isEmbed && (x.hasActiveFilters || x.isSearching) && (
+            <ItemCount x={x} className="mb-3" />
           )}
 
           <PackGrid
@@ -129,7 +127,7 @@ function MarketplaceExplorerContent({
                 <Search className="h-6 w-6 text-muted-foreground" aria-hidden />
                 <h3 className="mt-4 text-lg font-semibold text-foreground">Nothing found</h3>
                 <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-                  {x.showFavoritesOnly && x.favoritesCount === 0
+                  {x.showFavoritesOnly && !x.isSearching
                     ? 'Press the heart on anything to keep it here.'
                     : x.isSearching
                       ? `Nothing matches “${x.query.trim()}”. Try another name or an author.`
@@ -182,19 +180,18 @@ type Explorer = ReturnType<typeof useMarketplaceExplorer>;
 
 function Toolbar({ x }: { x: Explorer }) {
   const total = x.typeCounts.reduce((n, t) => n + t.count, 0);
-  const tabs = [{ type: 'all', label: 'All', count: total }].concat(
-    x.isEmbed
-      ? []
-      : x.typeCounts.map((t) => ({
-          type: t.type,
-          label: getMarketplaceTypeLabel(t.type),
-          count: t.count,
-        })),
-  );
+  const tabs = [
+    { type: 'all', label: 'All', count: total },
+    ...x.typeCounts.map((t) => ({
+      type: t.type,
+      label: getMarketplaceTypeLabel(t.type),
+      count: t.count,
+    })),
+  ];
   const sortLabel = SORT_OPTIONS.find((o) => o.value === x.sortBy)?.label ?? 'Recommended';
 
   return (
-    <div className="border-b border-border">
+    <div className={cn(!x.isEmbed && 'border-b border-border')}>
       <div className="relative">
         <Search
           className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-muted-foreground"
@@ -223,62 +220,73 @@ function Toolbar({ x }: { x: Explorer }) {
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-x-4">
-        <div
-          role="group"
-          aria-label="Filter by type"
-          className="flex min-w-0 basis-full flex-wrap items-center gap-1 sm:-mb-px sm:basis-0 sm:flex-1 sm:flex-nowrap sm:overflow-x-auto sm:[scrollbar-width:none]"
-        >
-          {tabs.map((t) => (
+        {x.isEmbed ? (
+          <>
+            <Segmented
+              label="Show"
+              value={x.showFavoritesOnly ? 'favourites' : 'all'}
+              onChange={(value) => x.setShowFavoritesOnly(value === 'favourites')}
+              options={[
+                { value: 'all', label: 'All' },
+                {
+                  value: 'favourites',
+                  label: 'Favourites',
+                  icon: <Heart className={cn(x.showFavoritesOnly && 'fill-current text-brand')} />,
+                },
+              ]}
+            />
+            <ItemCount x={x} className="max-sm:order-last max-sm:mt-3 max-sm:basis-full" />
+            <CollectionChip x={x} />
+          </>
+        ) : (
+          <div
+            role="group"
+            aria-label="Filter by type"
+            className="flex min-w-0 basis-full flex-wrap items-center gap-1 sm:-mb-px sm:basis-0 sm:flex-1 sm:flex-nowrap sm:overflow-x-auto sm:[scrollbar-width:none]"
+          >
+            {tabs.map((t) => (
+              <TabButton
+                key={t.type}
+                active={!x.showFavoritesOnly && x.typeFilter === t.type}
+                onClick={() => {
+                  x.setShowFavoritesOnly(false);
+                  x.setTypeFilter(t.type);
+                }}
+              >
+                {t.label}
+                <CountBadge active={!x.showFavoritesOnly && x.typeFilter === t.type}>
+                  {t.count}
+                </CountBadge>
+              </TabButton>
+            ))}
+
             <TabButton
-              key={t.type}
-              active={!x.showFavoritesOnly && x.typeFilter === t.type}
+              active={x.showFavoritesOnly}
               onClick={() => {
-                x.setShowFavoritesOnly(false);
-                x.setTypeFilter(t.type);
+                if (!x.showFavoritesOnly) x.setTypeFilter('all');
+                x.setShowFavoritesOnly(!x.showFavoritesOnly);
               }}
             >
-              {t.label}
-              <CountBadge active={!x.showFavoritesOnly && x.typeFilter === t.type}>
-                {t.count}
-              </CountBadge>
+              <Heart
+                className={cn('h-3.5 w-3.5', x.showFavoritesOnly && 'fill-current text-brand')}
+              />
+              Favourites
+              {x.favoritesLoaded && x.favoritesCount > 0 && (
+                <CountBadge active={x.showFavoritesOnly}>{x.favoritesCount}</CountBadge>
+              )}
             </TabButton>
-          ))}
 
-          <TabButton
-            active={x.showFavoritesOnly}
-            onClick={() => {
-              if (!x.showFavoritesOnly) x.setTypeFilter('all');
-              x.setShowFavoritesOnly(!x.showFavoritesOnly);
-            }}
-          >
-            <Heart
-              className={cn('h-3.5 w-3.5', x.showFavoritesOnly && 'fill-current text-brand')}
-            />
-            Favourites
-            {x.favoritesLoaded && x.favoritesCount > 0 && (
-              <CountBadge active={x.showFavoritesOnly}>{x.favoritesCount}</CountBadge>
-            )}
-          </TabButton>
-
-          {x.collectionFilterLabel && (
-            <span className="ml-2 flex shrink-0 items-center gap-1 rounded-full bg-muted py-1 pr-1 pl-3 text-sm text-foreground">
-              {x.collectionFilterLabel}
-              <button
-                type="button"
-                onClick={() => x.setCollectionFilter(null)}
-                className="grid h-6 w-6 place-items-center rounded-full text-muted-foreground hover:bg-background hover:text-foreground"
-                aria-label={`Stop filtering by ${x.collectionFilterLabel}`}
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            </span>
-          )}
-        </div>
+            <CollectionChip x={x} />
+          </div>
+        )}
 
         <Select value={x.sortBy} onValueChange={x.setSortBy}>
           <SelectTrigger
             aria-label={`Sort: ${sortLabel}`}
-            className="order-first ml-auto shrink-0 gap-1.5 bg-transparent px-2 font-medium hover:bg-muted hover:ring-transparent sm:order-none"
+            className={cn(
+              'ml-auto shrink-0 gap-1.5 bg-transparent px-2 font-medium hover:bg-muted hover:ring-transparent',
+              !x.isEmbed && 'max-sm:order-first',
+            )}
           >
             <span className="hidden text-muted-foreground sm:inline">Sort</span>
             <span>{sortLabel}</span>
@@ -293,6 +301,35 @@ function Toolbar({ x }: { x: Explorer }) {
         </Select>
       </div>
     </div>
+  );
+}
+
+function ItemCount({ x, className }: { x: Explorer; className?: string }) {
+  return (
+    <p className={cn('text-sm text-muted-foreground tabular', className)} aria-live="polite">
+      <strong className="font-semibold text-foreground">{x.filteredItems.length}</strong>{' '}
+      {x.filteredItems.length === 1 ? 'item' : 'items'}
+      {x.isSearching && <> matching “{x.query.trim()}”</>}
+      {!x.isEmbed && x.collectionFilterLabel && <> in {x.collectionFilterLabel}</>}
+    </p>
+  );
+}
+
+function CollectionChip({ x }: { x: Explorer }) {
+  if (!x.collectionFilterLabel) return null;
+
+  return (
+    <span className="flex shrink-0 items-center gap-1 rounded-full bg-muted py-1 pr-1 pl-3 text-sm text-foreground">
+      {x.collectionFilterLabel}
+      <button
+        type="button"
+        onClick={() => x.setCollectionFilter(null)}
+        className="grid h-6 w-6 place-items-center rounded-full text-muted-foreground hover:bg-background hover:text-foreground"
+        aria-label={`Stop filtering by ${x.collectionFilterLabel}`}
+      >
+        <X className="h-3.5 w-3.5" />
+      </button>
+    </span>
   );
 }
 

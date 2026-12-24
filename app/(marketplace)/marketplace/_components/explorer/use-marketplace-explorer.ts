@@ -228,7 +228,7 @@ export function useMarketplaceExplorer(
 
   const resetFilters = () => {
     setQuery('');
-    setTypeFilter('all');
+    if (!isEmbed) setTypeFilter('all');
     setCollectionFilter(null);
     setSortBy('recommended');
     setShowFavoritesOnly(false);
@@ -280,7 +280,7 @@ export function useMarketplaceExplorer(
   const isSearching = query.trim().length > 0;
   const hasActiveFilters = !!(
     query ||
-    typeFilter !== 'all' ||
+    (!isEmbed && typeFilter !== 'all') ||
     collectionFilter ||
     showFavoritesOnly
   );
