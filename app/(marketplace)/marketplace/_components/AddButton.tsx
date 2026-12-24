@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 import { X } from 'lucide-react';
 
-import { LogoMark } from '@/app/components/LogoMark';
+import Logo from '@/app/components/Logo';
 import { Button } from '@/app/components/ui/Button';
 import { cn } from '@/app/lib/utils';
 
@@ -43,14 +43,19 @@ export function AddButton({ added, onAdd, onRemove, className }: AddButtonProps)
       onBlur={() => setFresh(false)}
       aria-label={added ? 'Added. Remove from Mue' : 'Add to Mue'}
       className={cn(
-        'group/add grid min-w-32 overflow-hidden transition-[background-color,color,box-shadow] duration-300 motion-reduce:transition-none',
+        'group/add grid min-w-36 overflow-hidden transition-[background-color,color,box-shadow,scale] duration-300 active:scale-[0.97] motion-reduce:transition-none',
         still,
         className,
       )}
     >
       <span className={cn(face, still, added && '-translate-y-full opacity-0')}>
-        Add to
-        <LogoMark className="size-5" />
+        <Logo
+          width={20}
+          height={20}
+          aria-hidden
+          className="rounded-full ring-2 ring-white/90 transition-[scale] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/add:scale-115 motion-reduce:transition-none"
+        />
+        Add to Mue
       </span>
 
       <span

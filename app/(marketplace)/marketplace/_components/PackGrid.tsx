@@ -38,7 +38,7 @@ export function PackGrid({ items, hideAuthor = false, empty, className }: PackGr
       role="list"
       className={cn(
         'grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3',
-        isEmbed ? 'lg:grid-cols-4' : 'lg:grid-cols-4 lg:gap-5',
+        isEmbed ? 'md:grid-cols-4' : 'lg:grid-cols-4 lg:gap-5',
         className,
       )}
     >
@@ -104,9 +104,9 @@ function AddToLibrary({ item, library }: { item: MarketplaceItemSummary; library
           item: { id: item.id, name: item.name, display_name: item.display_name },
         })
       }
-      className={cn(packActionStyles, 'group/add')}
+      className={packActionStyles}
     >
-      <Plus className="h-[18px] w-[18px] transition-[rotate] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/add:rotate-90 motion-reduce:transition-none" />
+      <Plus className="h-4 w-4" />
     </button>
   );
 }
@@ -163,10 +163,10 @@ function PackCard({ item, hideAuthor }: { item: MarketplaceItemSummary; hideAuth
           }
           className={cn(
             packActionStyles,
-            'focus-visible:opacity-100',
-            favourite
-              ? 'text-brand'
-              : 'text-muted-foreground md:opacity-0 md:group-focus-within/card:opacity-100 md:group-hover/card:opacity-100',
+            favourite && 'text-brand',
+            !library &&
+              !favourite &&
+              'focus-visible:opacity-100 md:opacity-0 md:group-focus-within/card:opacity-100 md:group-hover/card:opacity-100',
           )}
         >
           <Heart className={cn('h-4 w-4', favourite && 'fill-current')} />

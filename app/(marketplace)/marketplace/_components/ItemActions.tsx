@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 
 import Link from 'next/link';
-import { Flag, Heart, Settings, Share2 } from 'lucide-react';
+import { Eye, Flag, Heart, Settings, Share2 } from 'lucide-react';
 
 import Logo from '@/app/components/Logo';
 import { Button } from '@/app/components/ui/Button';
@@ -37,6 +37,8 @@ export function ItemActions({
 }: ItemActionsProps) {
   const { toggleFavorite, isFavorite } = useFavoritesContext();
   const { isEmbed, sendMessage } = useEmbed();
+  // Mue shows what these change first, so they aren't added until someone agrees there
+  const opensInMue = itemType === 'settings' || itemType === 'widget';
   const isItemFavorited = isFavorite(category, itemId);
   const [isInstalled, setIsInstalled] = useState(false);
   const [hasSettings, setHasSettings] = useState(false);
@@ -62,7 +64,7 @@ export function ItemActions({
     sendMessage('marketplace:item:install', {
       item: itemData || { id: itemId, type: itemType, display_name: displayName, name: itemId },
     });
-    setIsInstalled(true);
+    if (!opensInMue) setIsInstalled(true);
   };
 
   const handleUninstall = () => {
@@ -96,6 +98,11 @@ export function ItemActions({
             <div className="flex h-11 items-center rounded-lg bg-muted px-4 text-sm text-muted-foreground">
               You can add this once Mue is set up
             </div>
+          ) : opensInMue && !isInstalled ? (
+            <Button size="lg" onClick={handleInstall} className={primary}>
+              <Eye className="h-4 w-4" />
+              {itemType === 'widget' ? 'Preview widget' : 'Preview setup'}
+            </Button>
           ) : (
             <AddButton
               added={isInstalled}

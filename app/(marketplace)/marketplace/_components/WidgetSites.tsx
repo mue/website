@@ -10,7 +10,7 @@ export function WidgetSites({ recipe }: { recipe: Recipe }) {
 
   return (
     <section>
-      <h2 className="mb-6 border-b border-border pb-4 text-2xl font-bold text-foreground">
+      <h2 className="mb-6 border-b border-border pb-4 text-2xl font-bold embed:mb-4 embed:pb-3 embed:text-[17px] text-foreground">
         Sites it contacts
       </h2>
 

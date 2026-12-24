@@ -27,6 +27,8 @@ type EmbedContextType = {
 };
 
 type EmbedConfig = {
+  /** The colours someone chose in Mue, or null when it uses a built-in theme. */
+  palette?: { background: string; accent: string; text: string } | null;
   colours?: Record<string, unknown> | null;
   theme?: 'light' | 'dark' | 'system';
   filters?: { type?: string; collection?: string };

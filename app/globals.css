@@ -366,6 +366,10 @@
   }
 }
 
+html.embed {
+  scrollbar-gutter: stable;
+}
+
 html.embed [data-site-chrome] {
   display: none;
 }

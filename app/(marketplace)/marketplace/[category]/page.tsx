@@ -125,6 +125,11 @@ export default async function MarketplaceKindPage({ params, searchParams }: Page
               ))}
               <li>
                 <Button variant="outline" asChild>
+                  <Link href="/marketplace/themes">Themes</Link>
+                </Button>
+              </li>
+              <li>
+                <Button variant="outline" asChild>
                   <Link href="/marketplace/collections">Collections</Link>
                 </Button>
               </li>

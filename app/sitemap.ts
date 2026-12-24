@@ -20,6 +20,7 @@ const staticRoutes = [
   '/guides',
   '/marketplace',
   ...Object.keys(MARKETPLACE_KINDS).map((kind) => `/marketplace/${kind}`),
+  '/marketplace/themes',
   '/marketplace/collections',
   '/marketplace/authors',
   '/marketplace/create',

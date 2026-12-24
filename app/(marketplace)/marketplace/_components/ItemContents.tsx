@@ -17,8 +17,8 @@ type ItemContentsProps = {
 
 function SectionHeading({ title, count, noun }: { title: string; count: number; noun: string }) {
   return (
-    <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-border pb-4">
-      <h2 className="text-2xl font-bold text-foreground">{title}</h2>
+    <div className="mb-6 embed:mb-4 flex items-baseline justify-between gap-4 border-b border-border pb-4 embed:pb-3">
+      <h2 className="text-2xl font-bold embed:text-[17px] text-foreground">{title}</h2>
       <span className="plate-caption tabular">
         {count} {count === 1 ? noun : `${noun}s`}
       </span>
@@ -45,7 +45,9 @@ export function ItemContents({
     if (data.api_enabled) {
       return (
         <section>
-          <h2 className="border-b border-border pb-4 text-2xl font-bold text-foreground">Photos</h2>
+          <h2 className="border-b border-border pb-4 embed:pb-3 text-2xl font-bold embed:text-[17px] text-foreground">
+            Photos
+          </h2>
           <p className="mt-6 max-w-xl text-sm text-muted-foreground">
             Photos are fetched live from the {providerName ?? 'provider'} API and are not previewed
             here.
@@ -75,7 +77,7 @@ export function ItemContents({
 
   return (
     <section>
-      <h2 className="mb-6 border-b border-border pb-4 text-2xl font-bold text-foreground">
+      <h2 className="mb-6 embed:mb-4 border-b border-border pb-4 embed:pb-3 text-2xl font-bold embed:text-[17px] text-foreground">
         What’s inside
       </h2>
       <SetupContents setup={setup} names={names} />

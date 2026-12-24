@@ -17,6 +17,8 @@ import { Tooltip, TooltipProvider } from '@/app/components/ui/Tooltip';
 import { useEmbed } from '@/app/lib/embed-context';
 import { shownPhoto } from '@/app/lib/image-size';
 
+import { Pagination } from './explorer/Pagination';
+
 type Photo = {
   url?: Record<string, string>;
   photographer?: string;
@@ -28,8 +30,19 @@ type PhotoGalleryProps = {
   itemName: string;
 };
 
+const PAGE_SIZE = 12;
+
 export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
   const { isEmbed, sendMessage } = useEmbed();
+  const top = useRef<HTMLDivElement>(null);
+  const [page, setPage] = useState(1);
+  const first = (page - 1) * PAGE_SIZE;
+
+  const goToPage = (next: number) => {
+    setPage(next);
+    top.current?.scrollIntoView({ block: 'start' });
+  };
+
   const [viewMode, setViewMode] = useState<'carousel' | 'grid'>('grid');
 
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -146,9 +159,9 @@ export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
   }, [lightboxOpen, lightboxIndex, photos.length, nextImage, prevImage]);
 
   return (
-    <div>
-      <div className="mb-6 flex items-center justify-between gap-4 border-b border-border pb-4">
-        <h2 className="text-2xl font-bold text-foreground">Photos</h2>
+    <div ref={top} className="scroll-mt-24 embed:scroll-mt-4">
+      <div className="mb-6 flex embed:mb-4 embed:pb-3 items-center justify-between gap-4 border-b border-border pb-4">
+        <h2 className="text-2xl font-bold embed:text-[17px] text-foreground">Photos</h2>
         <div className="flex items-center gap-3">
           <span className="plate-caption tabular">
             {photos.length} {photos.length === 1 ? 'photo' : 'photos'}
@@ -241,7 +254,8 @@ export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
         </Carousel>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-          {photos.map((photo, index) => {
+          {photos.slice(first, first + PAGE_SIZE).map((photo, onPage) => {
+            const index = first + onPage;
             const photoUrl = photo.url?.default ?? Object.values(photo.url ?? {})[0];
             if (!photoUrl) return null;
 
@@ -281,6 +295,16 @@ export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
               </button>
             );
           })}
+        </div>
+      )}
+
+      {viewMode === 'grid' && photos.length > PAGE_SIZE && (
+        <div className="mt-6">
+          <Pagination
+            page={page}
+            totalPages={Math.ceil(photos.length / PAGE_SIZE)}
+            onChange={goToPage}
+          />
         </div>
       )}
 
