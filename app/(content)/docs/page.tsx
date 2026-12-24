@@ -30,6 +30,11 @@ const startHere = [
     href: '/docs/installation',
   },
   {
+    title: 'Guides to your new tab',
+    description: 'Change your new tab page, and get ideas for how it can look.',
+    href: '/guides',
+  },
+  {
     title: 'FAQ',
     description: 'Quick answers about price, privacy, browsers and your data.',
     href: '/docs/faq',

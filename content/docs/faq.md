@@ -4,9 +4,29 @@ description: Is Mue free, which browsers does it work in, does it track you, whe
 order: 3
 ---
 
+## What is Mue?
+
+A browser extension that replaces your new tab page with a photo, the time, a quote and the widgets you choose. The [about page](https://muetab.com/about) has the facts and the official download pages.
+
 ## Is Mue free?
 
-Yes. There is no paid version, no advertising in the extension and no account. The [code is public](https://github.com/mue/mue) under the BSD 3-Clause licence.
+Yes, completely. There is no paid version, no trial and no advertising in the extension. The [code is public](https://github.com/mue/mue) under the BSD 3-Clause licence.
+
+## Do I need an account?
+
+No. Mue has no accounts, so there is nothing to sign up for.
+
+## Can I try Mue without installing it?
+
+Yes. The [demo](https://muetab.com/demo) runs in a normal tab on a computer.
+
+## Can Mue look minimalist?
+
+Yes. Turn off everything you don't want, down to a single clock or only the photo. There are [ideas with pictures](https://muetab.com/guides/new-tab-ideas).
+
+## What are the alternatives to Mue?
+
+Momentum, Bonjourr and TablissNG are the closest. We [compare them](https://muetab.com/compare), including where they are better.
 
 ## Which browsers does Mue work in?
 

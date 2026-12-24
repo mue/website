@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 
-import Link from 'next/link';
+import Link, { useLinkStatus } from 'next/link';
 import { PackCard as UIPackCard, packTitleStyles } from '@mue/ui/pack-card';
 import { Heart } from 'lucide-react';
 
@@ -49,6 +49,21 @@ export function PackGrid({ items, hideAuthor = false, empty, className }: PackGr
   );
 }
 
+/** Shows that a card was pressed while its page is on the way. */
+function OpeningVeil() {
+  const { pending } = useLinkStatus();
+
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        'pointer-events-none absolute inset-0 rounded-(--radius-panel) bg-background/50 opacity-0 transition-opacity duration-200',
+        pending && 'animate-pulse opacity-100 delay-150',
+      )}
+    />
+  );
+}
+
 function PackCard({ item, hideAuthor }: { item: MarketplaceItemSummary; hideAuthor: boolean }) {
   const { buildEmbedUrl } = useEmbed();
   const { toggleFavorite, isFavorite } = useFavoritesContext();
@@ -68,6 +83,7 @@ function PackCard({ item, hideAuthor }: { item: MarketplaceItemSummary; hideAuth
         <h3 className="m-0 font-[inherit]">
           <Link href={href as any} className={packTitleStyles}>
             {item.display_name}
+            <OpeningVeil />
           </Link>
         </h3>
       }

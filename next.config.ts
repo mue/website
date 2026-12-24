@@ -9,15 +9,16 @@ const PLAIN_HTML_BOTS =
 
 /** Addresses the site had before, some of them still linked to from elsewhere. */
 const OLD_ADDRESSES = {
-  '/about': '/',
-  '/about.html': '/',
-  '/features': '/',
+  '/about.html': '/about',
+  '/features': '/about',
+  '/press': '/about',
   '/brand': '/branding',
   '/branding.html': '/branding',
   '/contact.html': '/contact',
   '/terms': '/license',
   '/faq': '/docs/faq',
   '/changelog': '/blog/changelog',
+  '/marketplace/collection/n_sfw.com': '/marketplace/photo-packs',
   '/marketplace/packs': '/marketplace',
   '/marketplace/photo_packs': '/marketplace/photo-packs',
   '/marketplace/quote_packs': '/marketplace/quote-packs',

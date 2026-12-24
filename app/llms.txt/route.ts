@@ -22,6 +22,7 @@ export async function GET() {
     '## Main Pages',
     '',
     `- [Home](${SITE_URL}/): Overview of Mue Tab with a live preview.`,
+    `- [About](${SITE_URL}/about): What Mue is, facts, official pages and screenshots.`,
     `- [Download](${SITE_URL}/download): Install Mue for Chrome, Edge, Firefox, and Whale.`,
     `- [Desktop](${SITE_URL}/desktop): Tray app that sets your wallpaper to Mue photos on Windows, macOS, and Linux.`,
     `- [Privacy](${SITE_URL}/privacy): Every service Mue contacts and what it is sent.`,

@@ -16,6 +16,7 @@ import {
   QuotesPlate,
 } from '@/app/(site)/_components/home/Features';
 import { InAction } from '@/app/(site)/_components/home/InAction';
+import { Questions } from '@/app/(site)/_components/home/Questions';
 import { Community } from '@/app/(site)/_components/home/Community';
 import Logo from '@/app/components/Logo';
 import { SoftwareApplicationJsonLd } from '@/app/components/JsonLd';
@@ -112,6 +113,8 @@ export function HomePage({
       <InAction setups={setups} />
 
       <Community />
+
+      <Questions />
 
       {/* closing call to action, set on one of Mue's photos */}
       <section className="relative isolate overflow-hidden bg-ink">

@@ -13,8 +13,9 @@ import { circleColors, markColors } from './palette';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/branding' },
-  title: 'Branding | Mue',
-  description: 'Download Mue logos, learn about our brand colours, and discover usage guidelines.',
+  title: 'Mue logo and brand guidelines | Mue',
+  description:
+    'Download the official Mue logo as SVG or PNG, with its colours, its font and a few rules for using them.',
 };
 
 const weights = [
@@ -74,7 +75,11 @@ export default function BrandingPage() {
         </h1>
         <p className="mt-6 max-w-2xl text-pretty text-lg text-muted-foreground">
           Logos, colours, and usage guidelines for representing Mue consistently across all
-          contexts.
+          contexts. For facts and screenshots, see{' '}
+          <Link href="/about" className="font-medium text-foreground underline underline-offset-4">
+            what is Mue
+          </Link>
+          .
         </p>
       </header>
 

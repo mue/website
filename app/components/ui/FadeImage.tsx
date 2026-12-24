@@ -14,6 +14,8 @@ type FadeImageProps = ComponentProps<typeof Image> & { ref?: Ref<HTMLImageElemen
 export function FadeImage({ ref, className, onLoad, src, ...props }: FadeImageProps) {
   const [loadedSrc, setLoadedSrc] = useState<typeof src | null>(null);
   const loaded = loadedSrc === src;
+  // the first pictures on a page show as they arrive, instead of waiting for our script
+  const eager = props.loading === 'eager' || props.preload;
 
   return (
     <Image
@@ -21,7 +23,7 @@ export function FadeImage({ ref, className, onLoad, src, ...props }: FadeImagePr
       src={src}
       // shown by the <noscript> style in app/layout.tsx, as onLoad never runs without JS
       data-js-fade
-      className={cn(className, loaded ? 'animate-image-in' : 'opacity-0')}
+      className={cn(className, !eager && (loaded ? 'animate-image-in' : 'opacity-0'))}
       onLoad={(e) => {
         setLoadedSrc(src);
         onLoad?.(e);

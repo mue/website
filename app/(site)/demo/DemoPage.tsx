@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ArrowUpRight, Monitor } from 'lucide-react';
 
 import { Button } from '@/app/components/ui/Button';
+import { SendToComputer } from '@/app/components/SendToComputer';
 
 const DEMO_URL = 'https://demo.muetab.com?nointro=true';
 
@@ -52,6 +53,7 @@ export function DemoPage() {
             The demo is made for desktop browsers. Visit on your computer to try it out.
           </p>
         </div>
+        {isMobile && <SendToComputer />}
       </div>
 
       {!isMobile && (

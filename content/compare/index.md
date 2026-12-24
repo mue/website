@@ -15,6 +15,15 @@ We make Mue, so read this knowing that. We checked every fact about the others o
 - **Pick Mue** if you want a photo, a clock and a quote with weather and notes around them, plus community packs of photos and quotes, free and without an account.
 - **Be careful with Tabliss.** People like it, but its last release was in April 2022. TablissNG is a fork that is still updated.
 
+## Quick answers
+
+- **Which of these are completely free?** Mue, Bonjourr, Tabliss and TablissNG. Momentum has a free plan and a paid one.
+- **Which work without an account?** All of them. Momentum's paid plan needs one.
+- **Which is the most minimalist?** Bonjourr is made for it. Mue can be just as empty if you [turn things off](/guides/new-tab-ideas).
+- **Which has the most ways to change how it looks?** For themes made by others, Mue, through its packs. For fine control of each widget, Tabliss or TablissNG.
+- **Which can I try without installing?** Mue has [a demo](/demo), and Bonjourr and Tabliss have web versions.
+- **Which work in Firefox?** All of them.
+
 ## Side by side
 
 |                                            | Mue 7.6                                    | Momentum                                 | Bonjourr                            | Tabliss                      |

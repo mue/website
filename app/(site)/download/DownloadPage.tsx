@@ -14,6 +14,7 @@ import {
   NaverIcon,
 } from '@/app/components/BrandIcons';
 import { Button } from '@/app/components/ui/Button';
+import { SendToComputer } from '@/app/components/SendToComputer';
 import { BrowserCard } from '@/app/(site)/download/_components/BrowserCard';
 import { NumberedStep } from '@/app/(site)/download/_components/NumberedStep';
 import { OtherPlaces } from '@/app/(site)/download/_components/OtherPlaces';
@@ -157,8 +158,8 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
               <div>
                 <p className="font-semibold">Desktop only</p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Mue is a browser extension for desktop computers. Visit this page on your computer
-                  to install.
+                  Phone browsers don’t let an extension replace the new tab page. Send yourself the
+                  link and open it on a computer with Chrome, Edge or Firefox.
                 </p>
               </div>
             </div>
@@ -184,7 +185,7 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
           <div className="grid items-start gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
             <div>
               <h1 className="font-display text-balance text-[2.75rem] sm:text-6xl lg:text-[4.25rem]">
-                Get Mue for {detectedBrowser ?? 'your browser'}
+                Get Mue for {isMobile ? 'your computer' : (detectedBrowser ?? 'your browser')}
               </h1>
               <p className="mt-6 max-w-lg text-lg text-muted-foreground">
                 A new tab page with a beautiful photo, a quote and the widgets you choose. Free,
@@ -192,12 +193,16 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <Button size="lg" asChild>
-                  <a href={primary.url} target="_blank" rel="noreferrer">
-                    <primary.Icon className="h-5 w-5" aria-hidden="true" />
-                    Add to {primary.name}
-                  </a>
-                </Button>
+                {isMobile ? (
+                  <SendToComputer />
+                ) : (
+                  <Button size="lg" asChild>
+                    <a href={primary.url} target="_blank" rel="noreferrer">
+                      <primary.Icon className="h-5 w-5" aria-hidden="true" />
+                      Add to {primary.name}
+                    </a>
+                  </Button>
+                )}
                 <Link
                   href="/demo"
                   className="py-2 text-sm font-medium underline-offset-4 hover:underline"

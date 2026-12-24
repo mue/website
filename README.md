@@ -17,6 +17,7 @@ Install dependencies with `bun install`, and then you can run any of the followi
 
 - `bun dev` - start development server
 - `bun build` - build production copy of the site
+- `bun run indexnow <paths>` - tell Bing which pages changed, after they are live (`--all` for every page)
 - `bun lint` - run linter (oxlint)
 - `bun format` - format code with oxfmt
 - `bun format:check` - check code formatting
