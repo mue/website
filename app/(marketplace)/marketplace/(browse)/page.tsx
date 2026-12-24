@@ -44,7 +44,7 @@ async function load(withWidgets: boolean) {
 
   const items = allItems.filter((item) => withWidgets || item.type !== 'widgets');
   const highlightCandidates = collections.filter(
-    (c) => c.img && items.some((item) => item.in_collections.includes(c.name)),
+    (c) => c.img && items.filter((item) => item.in_collections.includes(c.name)).length > 1,
   );
   const now = new Date();
 
@@ -85,7 +85,7 @@ export default async function MarketplacePage({ searchParams }: PageProps) {
     <div
       className={`animate-page-in mx-auto flex w-full max-w-7xl flex-col ${
         isEmbed
-          ? 'min-h-screen gap-4 px-4 pt-6 pb-12'
+          ? 'min-h-screen gap-8 px-4 pt-6 pb-12'
           : 'min-h-screen gap-10 px-6 pt-16 pb-24 sm:pt-24 lg:px-8'
       }`}
     >

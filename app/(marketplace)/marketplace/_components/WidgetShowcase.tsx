@@ -55,7 +55,7 @@ export function WidgetShowcase({ recipe, sample, openedAt, name }: WidgetShowcas
 
           {options.length > 0 && (
             <div>
-              <h2 className="mb-4 text-base font-bold text-foreground">Try its options</h2>
+              <h2 className="mb-4 text-[17px] leading-[1.35] font-semibold tracking-[-0.01em] text-foreground">Try its options</h2>
               <OptionFields
                 options={options}
                 values={preview.options}

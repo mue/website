@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import Link from 'next/link';
 import { Segmented } from '@mue/ui/segmented';
-import { ArrowRight, FunnelX, Heart, Images, Plus, Search, X } from 'lucide-react';
+import { ArrowRight, FunnelX, Heart, Plus, Search, X } from 'lucide-react';
 
 import type { MarketplaceCollection, MarketplaceItemSummary } from '@/app/lib/marketplace';
 import { getMarketplaceTypeLabel, MARKETPLACE_KINDS } from '@/app/lib/marketplace';
@@ -21,6 +21,9 @@ import {
   PAGE_SIZE,
   SORT_OPTIONS,
 } from './explorer/use-marketplace-explorer';
+
+// The same as a section title in Mue's settings, where these pages are shown
+const sectionTitle = 'text-[17px] leading-[1.35] font-semibold tracking-[-0.01em] text-foreground';
 
 type CollectionWithTypes = MarketplaceCollection & {
   contentTypes: string[];
@@ -94,16 +97,21 @@ function MarketplaceExplorerContent({
 
       {showCollections && (
         <section aria-labelledby="featured-collections">
-          <div className="mb-3 flex items-center justify-between gap-4">
-            <h2 id="featured-collections" className="text-base font-bold text-foreground">
+          <div className="mb-3 flex items-baseline justify-between gap-4">
+            <h2 id="featured-collections" className={sectionTitle}>
               Featured collections
             </h2>
-            <Button asChild variant="outline" size="sm">
-              <Link href={buildEmbedUrl('/marketplace/collections') as any}>
-                <Images className="h-4 w-4" />
-                All collections
-              </Link>
-            </Button>
+            <Link
+              href={buildEmbedUrl('/marketplace/collections') as any}
+              className="group shrink-0 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              See all
+              <span className="sr-only"> collections</span>
+              <ArrowRight
+                aria-hidden
+                className="ml-1.5 inline h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none"
+              />
+            </Link>
           </div>
 
           <ul className="grid gap-2 sm:grid-cols-3 sm:gap-3" role="list">
@@ -162,7 +170,7 @@ function MarketplaceExplorerContent({
 
       {!x.isEmbed && (
         <nav aria-labelledby="browse-by-kind" className="border-t border-border pt-8">
-          <h2 id="browse-by-kind" className="text-base font-bold text-foreground">
+          <h2 id="browse-by-kind" className={sectionTitle}>
             See everything of one kind
           </h2>
           <ul className="mt-3 flex flex-wrap gap-2">
@@ -426,7 +434,7 @@ function CollectionTile({
 
       <span className="relative flex w-full items-end justify-between gap-3 p-4 text-white">
         <span className="min-w-0">
-          <span className="block truncate text-base font-bold">{collection.display_name}</span>
+          <span className="block truncate text-sm font-semibold">{collection.display_name}</span>
           {count > 0 && (
             <span className="text-xs text-white/75 tabular">
               {count} {count === 1 ? 'item' : 'items'}
