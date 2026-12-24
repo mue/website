@@ -158,7 +158,7 @@ export default function PrivacyPage() {
       <LegalSection title="Our own server">
         <LegalList
           items={[
-            'Cloudflare, which runs our API, keeps technical records of requests for up to a week so we can find problems. They can hold the address that was asked for, such as the town in a weather request, and the browser that asked.',
+            'Cloudflare, which runs our API, keeps technical records of requests for up to a week so we can find problems. They leave out what was asked for, such as the town in a weather request. They can include the browser that asked and roughly where it was.',
             'We don’t use them to work out who you are, and we don’t sell or share them.',
             'All requests are sent securely with HTTPS.',
           ]}
