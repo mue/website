@@ -241,6 +241,29 @@
     background: var(--brand);
   }
 
+  @supports selector(::-webkit-scrollbar) {
+    html.embed {
+      scrollbar-color: auto;
+    }
+  }
+
+  html.embed::-webkit-scrollbar,
+  html.embed ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  html.embed::-webkit-scrollbar-thumb,
+  html.embed ::-webkit-scrollbar-thumb {
+    border: 0;
+    background: color-mix(in srgb, var(--foreground) 25%, transparent);
+  }
+
+  html.embed::-webkit-scrollbar-thumb:hover,
+  html.embed ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--foreground) 45%, transparent);
+  }
+
   .preview-motion {
     transform: translate3d(var(--preview-translate-x, -12%), var(--preview-translate-y, 0px), 0)
       scale(var(--preview-scale, 1));
