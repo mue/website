@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { FadeImage } from '@/app/components/ui/FadeImage';
 import { PackSwatch } from './PackSwatch';
 
+import { shownPhoto } from '@/app/lib/image-size';
 import { cn } from '@/app/lib/utils';
 import type { MarketplaceItemDetail } from '@/app/lib/marketplace';
 
@@ -38,7 +39,7 @@ export function PackCover({
     return (
       <div className={cn('bg-muted', className)}>
         <FadeImage
-          src={screenshotUrl}
+          src={shownPhoto(screenshotUrl)}
           alt={`${name} preview`}
           className="h-full w-full object-cover"
           width={0}
@@ -61,7 +62,7 @@ export function PackCover({
         {photos.map((src) => (
           <FadeImage
             key={src}
-            src={src}
+            src={shownPhoto(src)}
             alt=""
             className="h-full w-full object-cover"
             width={0}
@@ -77,7 +78,7 @@ export function PackCover({
     return (
       <div className={cn('bg-muted', className)}>
         <FadeImage
-          src={photos[0]}
+          src={shownPhoto(photos[0])}
           alt=""
           className="h-full w-full object-cover"
           width={0}

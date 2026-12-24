@@ -9,6 +9,7 @@ import { BreadcrumbTracker } from '@/app/(marketplace)/marketplace/_components/B
 import { NoCollectionItemsEmptyState } from '@/app/(marketplace)/marketplace/_components/EmptyState';
 import { PackGrid } from '@/app/(marketplace)/marketplace/_components/PackGrid';
 
+import { shownPhoto } from '@/app/lib/image-size';
 import { getMarketplaceCollection, isMissing } from '@/app/lib/marketplace';
 import { FavoritesProvider } from '@/app/lib/favorites-context';
 import { embedUrl, isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
@@ -98,7 +99,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
           >
             {data.img && (
               <Image
-                src={data.img}
+                src={shownPhoto(data.img)}
                 alt=""
                 fill
                 unoptimized

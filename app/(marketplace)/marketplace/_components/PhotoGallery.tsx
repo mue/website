@@ -15,6 +15,7 @@ import {
 
 import { Tooltip, TooltipProvider } from '@/app/components/ui/Tooltip';
 import { useEmbed } from '@/app/lib/embed-context';
+import { shownPhoto } from '@/app/lib/image-size';
 
 type Photo = {
   url?: Record<string, string>;
@@ -203,7 +204,7 @@ export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
                       className="relative mx-auto h-64 w-full max-w-4xl cursor-zoom-in overflow-hidden rounded-xl bg-muted transition hover:opacity-90 md:h-96"
                     >
                       <FadeImage
-                        src={photoUrl}
+                        src={shownPhoto(photoUrl)}
                         alt={photo.location ?? photo.photographer ?? itemName}
                         className="object-cover"
                         fill
@@ -251,7 +252,7 @@ export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
                 className="group relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-xl bg-muted"
               >
                 <FadeImage
-                  src={photoUrl}
+                  src={shownPhoto(photoUrl)}
                   alt={photo.location ?? photo.photographer ?? itemName}
                   className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                   fill
@@ -332,7 +333,7 @@ export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
             className={`relative max-h-[90vh] max-w-[90vw] w-full h-full flex items-center justify-center transition-all duration-250 ${lightboxVisible ? 'scale-100 opacity-100' : 'scale-[0.97] opacity-0'}`}
           >
             <FadeImage
-              src={currentPhotoUrl}
+              src={shownPhoto(currentPhotoUrl)}
               alt={currentPhoto?.location ?? currentPhoto?.photographer ?? itemName}
               className="h-auto max-h-full w-auto max-w-full object-contain"
               width={0}

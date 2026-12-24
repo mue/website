@@ -23,6 +23,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { Button } from '@/app/components/ui/Button';
 import { Input } from '@/app/components/ui/Input';
 import { Textarea } from '@/app/components/ui/Textarea';
+import { shownPhoto } from '@/app/lib/image-size';
 import { cn } from '@/app/lib/utils';
 
 import { Field, IssueText, Section, useCreator, useFieldEvents } from './Field';
@@ -92,7 +93,7 @@ function PhotoCell({
         {url && !broken ? (
           // oxlint-disable-next-line nextjs/no-img-element
           <img
-            src={url}
+            src={shownPhoto(url)}
             alt=""
             loading="lazy"
             draggable={false}

@@ -9,6 +9,7 @@ import { WidgetIcon } from '@mue/widget-kit/view';
 
 import { Input } from '@/app/components/ui/Input';
 import { Textarea } from '@/app/components/ui/Textarea';
+import { shownPhoto } from '@/app/lib/image-size';
 import { cn } from '@/app/lib/utils';
 
 import { Field, Section, fieldId, useFieldEvents } from './Field';
@@ -40,7 +41,7 @@ function UrlThumb({ url, square, onOpen }: { url: string; square?: boolean; onOp
         // oxlint-disable-next-line nextjs/no-img-element
         <img
           key={url}
-          src={url}
+          src={shownPhoto(url)}
           alt=""
           className="h-full w-full object-cover transition-transform duration-300 ease-out-expo group-hover:scale-105"
           onError={() => setFailedUrl(url)}

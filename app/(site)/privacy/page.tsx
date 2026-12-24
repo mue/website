@@ -71,6 +71,10 @@ const features: Feature[] = [
 
 const comingIn8: Feature[] = [
   [
+    'Pictures on Imgur',
+    'Pictures from the marketplace and photo packs that are on Imgur load through DuckDuckGo, because Imgur blocks some countries. DuckDuckGo sees that request instead of Imgur.',
+  ],
+  [
     'Photo map',
     'Maps come from OpenFreeMap or CARTO, and OpenStreetMap is asked which country the photo is in. Your browser contacts them directly, so they see your IP address and where the photo was taken.',
   ],
@@ -103,7 +107,7 @@ const website: Feature[] = [
   ],
   [
     'Pictures',
-    'Pictures in the marketplace load from the sites that host them, such as Unsplash and Imgur.',
+    'Pictures in the marketplace load from the sites that host them, such as Unsplash. Those on Imgur load through DuckDuckGo, because Imgur blocks some countries, so DuckDuckGo sees that request instead of Imgur.',
   ],
   [
     'Status',

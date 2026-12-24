@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
+import { shownPhoto } from '@/app/lib/image-size';
+
 export type CreatorLightboxImage = {
   src: string;
   alt: string;
@@ -127,7 +129,7 @@ export function CreatorImageLightbox({
       >
         {/* oxlint-disable-next-line nextjs/no-img-element */}
         <img
-          src={image.src}
+          src={shownPhoto(image.src)}
           alt={image.alt}
           className="h-auto max-h-[90vh] w-auto max-w-[90vw] object-contain"
         />
