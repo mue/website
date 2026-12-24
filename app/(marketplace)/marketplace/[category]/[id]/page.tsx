@@ -144,7 +144,11 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
   ) : setup ? (
     <SetupPicture
       setup={setup}
-      label={`Where everything goes in ${data.display_name}`}
+      label={
+        setup.widgets?.length
+          ? `Where everything goes in ${data.display_name}`
+          : `How a page looks with ${data.display_name}`
+      }
       className="overflow-hidden rounded-2xl ring-1 ring-border"
       eager
     />

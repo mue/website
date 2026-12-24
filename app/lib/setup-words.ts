@@ -140,24 +140,42 @@ const FILTERS: Record<string, string> = {
   contrast: 'More contrast',
 };
 
+const SURFACES: Record<string, string> = { glass: 'Glass', solid: 'Solid', none: 'None' };
+
+const TEXTURES: Record<string, string> = {
+  dots: 'Dots',
+  grid: 'Grid',
+  lines: 'Lines',
+  grain: 'Grain',
+  vignette: 'Darker edges',
+};
+
 /** The looks a setup changes, as a name and a value. */
 export function looksOf({ look }: Setup): Array<[name: string, value: string]> {
   if (!look) return [];
 
-  const { theme, widgetFont, animations, widgetStyle, textShadow, background = {} } = look;
+  const { theme, accent, widgetFont, widgetColour, animations } = look;
+  const { widgetStyle, textShadow, surface, background = {} } = look;
   const { type, blur, brightness, filter, transition, photoInformation } = background;
   const found: Array<[string, string | false | undefined]> = [
     ['Theme', theme && THEMES[theme]],
+    ['Accent colour', accent],
     ['Font', widgetFont?.family],
+    ['Text colour', widgetColour],
+    ['Widget background', surface?.background && SURFACES[surface.background]],
     ['Background', background.enabled === false && 'Off'],
     [
       'Background',
       type === 'colour'
-        ? 'One colour'
+        ? background.colour?.includes('gradient')
+          ? 'A gradient'
+          : 'One colour'
         : type === 'random_colour'
           ? 'A new colour each time'
           : type === 'random_gradient' && 'A new gradient each time',
     ],
+    ['Texture', background.texture && TEXTURES[background.texture]],
+    ['Movement', background.moving && 'Drifts slowly'],
     ['Blur', blur !== undefined && `${blur}%`],
     ['Brightness', brightness !== undefined && `${brightness}%`],
     ['Filter', filter && FILTERS[filter]],
