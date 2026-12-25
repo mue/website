@@ -1,5 +1,7 @@
 'use client';
 
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
@@ -37,7 +39,7 @@ export function DemoPage() {
           <Button asChild variant="outline" className="hidden lg:inline-flex">
             <a href={DEMO_URL} target="_blank" rel="noreferrer">
               Open in new tab
-              <ArrowUpRight className="size-4" />
+              <ArrowUpRight className={cn('size-4', nudgeStyles.out)} />
             </a>
           </Button>
         )}

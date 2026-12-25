@@ -1,3 +1,5 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import type { Metadata } from 'next';
 
 import { ArrowUpRight, Download } from 'lucide-react';
@@ -115,7 +117,7 @@ export default function Page() {
               className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline"
             >
               Report a problem
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowUpRight className={cn('h-3.5 w-3.5', nudgeStyles.out)} aria-hidden="true" />
             </a>
           </p>
         </div>

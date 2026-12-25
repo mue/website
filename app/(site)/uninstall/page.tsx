@@ -1,3 +1,5 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -71,7 +73,7 @@ export default function UninstallPage() {
             <Button asChild>
               <Link href="/download">
                 Reinstall Mue
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className={cn('h-4 w-4', nudgeStyles.forward)} />
               </Link>
             </Button>
             <Button variant="outline" asChild>

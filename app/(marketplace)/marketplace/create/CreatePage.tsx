@@ -1,5 +1,6 @@
 'use client';
 
+import { glideStyles, useGlide } from '@mue/ui/motion';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   FileUp,
@@ -80,6 +81,7 @@ function saveFile(text: string, name: string) {
 }
 
 export function CreateAddonPage() {
+  const glide = useGlide();
   const [draft, setDraft] = useState<Draft>(() => emptyDraft());
   const [loaded, setLoaded] = useState(false);
 
@@ -269,7 +271,7 @@ export function CreateAddonPage() {
       <div
         role="radiogroup"
         aria-label="What to make"
-        className="mt-8 grid grid-cols-2 gap-1 sm:grid-cols-4 self-start rounded-xl bg-secondary p-1 ring-1 ring-border max-sm:self-stretch"
+        className="isolate mt-8 grid grid-cols-2 gap-1 sm:grid-cols-4 self-start rounded-xl bg-secondary p-1 ring-1 ring-border max-sm:self-stretch"
       >
         {TYPES.map(({ type, icon: Icon, hint }) => {
           const on = draft.type === type;
@@ -283,12 +285,22 @@ export function CreateAddonPage() {
               disabled={!loaded}
               onClick={() => update({ type })}
               className={cn(
-                'flex items-center gap-2.5 rounded-lg px-3.5 py-2 text-left transition-[background-color,box-shadow,color] duration-200 sm:min-w-40',
-                on
-                  ? 'bg-card text-foreground shadow-[0_1px_3px_rgba(0,0,0,0.12)] ring-1 ring-border'
-                  : 'text-muted-foreground hover:text-foreground',
+                'relative flex items-center gap-2.5 rounded-lg px-3.5 py-2 text-left transition-colors duration-200 sm:min-w-40',
+                on ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
               )}
             >
+              {on && (
+                <span
+                  ref={glide}
+                  aria-hidden
+                  data-glide
+                  className={cn(
+                    glideStyles,
+                    'inset-0 -z-1 rounded-lg bg-card shadow-[0_1px_3px_rgba(0,0,0,0.12)] ring-1 ring-border',
+                  )}
+                />
+              )}
+
               <Icon className={cn('size-4 shrink-0', on && 'text-brand-ink')} aria-hidden />
               <span className="flex min-w-0 flex-col">
                 <span className="truncate text-sm font-semibold">{TYPE_NOUNS[type]}</span>

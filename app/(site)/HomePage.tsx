@@ -1,5 +1,7 @@
 'use client';
 
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import { FadeImage } from '@/app/components/ui/FadeImage';
 import Link from 'next/link';
 
@@ -137,7 +139,7 @@ export function HomePage({
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button size="lg" asChild>
               <Link href="/download">
-                Get Started <ArrowRight className="h-4 w-4" />
+                Get Started <ArrowRight className={cn('h-4 w-4', nudgeStyles.forward)} />
               </Link>
             </Button>
             <Button

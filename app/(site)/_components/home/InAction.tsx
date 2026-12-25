@@ -1,5 +1,7 @@
 'use client';
 
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import * as React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -38,7 +40,7 @@ export function InAction({ setups }: { setups: ShowcaseItem[] }) {
           </div>
           <Button variant="outline" asChild>
             <Link href="/showcase">
-              View the showcase <ArrowRight className="h-4 w-4" />
+              View the showcase <ArrowRight className={cn('h-4 w-4', nudgeStyles.forward)} />
             </Link>
           </Button>
         </div>

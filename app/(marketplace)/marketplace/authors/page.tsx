@@ -1,3 +1,5 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
@@ -134,7 +136,10 @@ export default async function AuthorsPage({ searchParams }: PageProps) {
                 </span>
                 <ArrowRight
                   aria-hidden
-                  className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-brand-ink"
+                  className={cn(
+                    'h-4 w-4 shrink-0 text-muted-foreground group-hover:text-brand-ink',
+                    nudgeStyles.forward,
+                  )}
                 />
               </span>
             </Link>

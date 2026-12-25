@@ -1,3 +1,5 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Image from 'next/image';
@@ -125,7 +127,7 @@ export default function AboutPage() {
           <Button size="lg" variant="outline" asChild>
             <Link href="/demo">
               Try it here
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className={cn('h-4 w-4', nudgeStyles.forward)} />
             </Link>
           </Button>
         </div>

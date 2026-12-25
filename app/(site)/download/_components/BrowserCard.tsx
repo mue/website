@@ -1,3 +1,5 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import type { ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import type { BrandIcon } from '@/app/components/BrandIcons';
@@ -43,7 +45,9 @@ export function BrowserCard({
           </span>
         </span>
 
-        <ArrowUpRight className="ml-auto h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        <ArrowUpRight
+          className={cn('ml-auto h-5 w-5 shrink-0 text-muted-foreground', nudgeStyles.out)}
+        />
       </a>
     </li>
   );

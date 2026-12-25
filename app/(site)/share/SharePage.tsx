@@ -1,5 +1,6 @@
 'use client';
 
+import { popStyles } from '@mue/ui/motion-styles';
 import { useMemo, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { Check, Copy, Link2, LoaderCircle, MonitorPlay } from 'lucide-react';
@@ -211,7 +212,7 @@ function SharedSetup({
             </a>
           </Button>
           <Button size="lg" variant="outline" onClick={copyLink}>
-            {copied ? <Check /> : <Copy />}
+            {copied ? <Check className={popStyles} /> : <Copy />}
             {copied ? 'Copied' : 'Copy link'}
           </Button>
         </div>

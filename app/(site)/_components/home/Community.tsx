@@ -1,3 +1,5 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import Link from 'next/link';
 
 import { ArrowRight, ArrowUpRight, CircleDot, Languages } from 'lucide-react';
@@ -78,7 +80,10 @@ export function Community() {
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <Arrow
-                      className="h-5 w-5 text-muted-foreground transition-[color,translate] duration-300 ease-out-expo group-hover:translate-x-0.5 group-hover:text-foreground"
+                      className={cn(
+                        'h-5 w-5 text-muted-foreground group-hover:text-foreground',
+                        nudgeStyles[external ? 'out' : 'forward'],
+                      )}
                       aria-hidden="true"
                     />
                   </span>

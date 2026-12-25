@@ -1,5 +1,6 @@
 'use client';
 
+import { nudgeStyles } from '@mue/ui/motion-styles';
 import type { ComponentProps } from 'react';
 import Link from 'next/link';
 
@@ -54,7 +55,7 @@ export function BlogPostView({ post, allPosts }: { post: BlogPost; allPosts: Blo
                 className={buttonVariants()}
               >
                 Add to Chrome
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className={cn('h-4 w-4', nudgeStyles.forward)} />
               </a>
               <Link href="/docs/introduction" className={buttonVariants({ variant: 'outline' })}>
                 View docs
@@ -101,8 +102,7 @@ function AdjacentPost({
         >
           {isNext ? (
             <>
-              Newer post{' '}
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              Newer post <ArrowRight className={cn('h-3.5 w-3.5', nudgeStyles.forward)} />
             </>
           ) : (
             <>

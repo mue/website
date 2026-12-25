@@ -1,3 +1,5 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import type { ReactNode } from 'react';
 
 import type { LucideIcon } from 'lucide-react';
@@ -35,7 +37,12 @@ export function ContactCard({
           {handle && <p className="font-caption mt-2 truncate text-sm text-foreground">{handle}</p>}
         </div>
 
-        <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-ink" />
+        <ArrowUpRight
+          className={cn(
+            'mt-0.5 h-4 w-4 shrink-0 text-muted-foreground group-hover:text-brand-ink',
+            nudgeStyles.out,
+          )}
+        />
       </a>
     </li>
   );

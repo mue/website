@@ -412,6 +412,10 @@ html.embed [data-site-chrome] {
   animation: none;
 }
 
+.blending * {
+  view-transition-name: none !important;
+}
+
 @keyframes page-out {
   from {
     opacity: 1;

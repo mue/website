@@ -1,5 +1,6 @@
 'use client';
 
+import { popStyles } from '@mue/ui/motion-styles';
 import { useEffect } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
@@ -22,7 +23,7 @@ export function CodeBlockCopy() {
         'copy-code-button group/btn absolute right-2 top-2 rounded-lg border border-border bg-background p-2 opacity-0 transition-all hover:bg-muted focus-visible:opacity-100 group-hover:opacity-100';
       button.innerHTML = `
         <span class="copy-icon">${renderToStaticMarkup(<Copy className="h-4 w-4" />)}</span>
-        <span class="check-icon hidden">${renderToStaticMarkup(<Check className="h-4 w-4" />)}</span>
+        <span class="check-icon hidden">${renderToStaticMarkup(<Check className={`h-4 w-4 ${popStyles}`} />)}</span>
       `;
 
       const tooltip = document.createElement('span');

@@ -1,3 +1,5 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -46,7 +48,7 @@ export default function DesignIndexPage() {
             <Button size="lg" asChild>
               <Link href={'/docs/design/getting-started' as any}>
                 Get started
-                <ArrowRight />
+                <ArrowRight className={cn(nudgeStyles.forward)} />
               </Link>
             </Button>
             <Button size="lg" variant="outline" asChild>

@@ -1,3 +1,5 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import Link from 'next/link';
 
 import { ArrowRight } from 'lucide-react';
@@ -25,7 +27,7 @@ export function ComponentGallery() {
           >
             <span className="flex items-center gap-2 font-semibold transition-colors group-hover:text-brand-ink">
               {title}
-              <ArrowRight className="size-4 text-brand-ink transition-transform group-hover:translate-x-1" />
+              <ArrowRight className={cn('size-4 text-brand-ink', nudgeStyles.forward)} />
             </span>
             <span className="mt-1 block text-(length:--text-body) text-muted-foreground">
               {description}

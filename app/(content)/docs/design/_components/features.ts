@@ -6,6 +6,7 @@ import { DialogDemo } from './demos/DialogDemo';
 import { FieldDemo } from './demos/FieldDemo';
 import { InputDemo } from './demos/InputDemo';
 import { MenuDemo } from './demos/MenuDemo';
+import { MotionDemo } from './demos/MotionDemo';
 import { PackCardDemo } from './demos/PackCardDemo';
 import { PanelDemo } from './demos/PanelDemo';
 import { SegmentedDemo } from './demos/SegmentedDemo';
@@ -36,6 +37,7 @@ export const features: Partial<Record<string, ComponentType>> = {
   'components/pack-card': PackCardDemo,
   'components/dialog': DialogDemo,
   'components/menu': MenuDemo,
+  'components/motion': MotionDemo,
   'components/tooltip': TooltipDemo,
   'components/skeleton': SkeletonDemo,
   'patterns/settings': SettingsExample,

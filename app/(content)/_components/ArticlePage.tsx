@@ -1,3 +1,5 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -183,7 +185,7 @@ export function ArticleList({ articles }: { articles: Article[] }) {
           >
             <span className="flex items-center gap-2 font-semibold transition-colors group-hover:text-brand-ink">
               {heading}
-              <ArrowRight className="size-4 shrink-0 text-brand-ink transition-transform group-hover:translate-x-1" />
+              <ArrowRight className={cn('size-4 shrink-0 text-brand-ink', nudgeStyles.forward)} />
             </span>
             <span className="mt-1 text-[0.9375rem] text-muted-foreground">{description}</span>
           </Link>

@@ -1,3 +1,5 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import type { Metadata } from 'next';
 
 import { ArrowUpRight } from 'lucide-react';
@@ -88,7 +90,9 @@ export default function LicensePage() {
                   >
                     <GitHubIcon className="size-4" />
                     {link.label}
-                    <ArrowUpRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight
+                      className={cn('size-3.5 text-muted-foreground', nudgeStyles.out)}
+                    />
                   </a>
                 ))}
               </div>

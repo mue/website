@@ -1,5 +1,7 @@
 'use client';
 
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import * as React from 'react';
 import Link from 'next/link';
 
@@ -83,7 +85,7 @@ export function BackgroundsPlate() {
       link={
         <Button variant="outline" asChild>
           <Link href="/showcase?view=photography">
-            Meet the photographers <ArrowUpRight className="h-4 w-4" />
+            Meet the photographers <ArrowUpRight className={cn('h-4 w-4', nudgeStyles.out)} />
           </Link>
         </Button>
       }
@@ -154,7 +156,7 @@ export function QuotesPlate({ quote }: { quote: Promise<HomeQuote> }) {
       link={
         <Button variant="outline" asChild>
           <Link href={'/marketplace/quote-packs' as any}>
-            Browse quote packs <ArrowUpRight className="h-4 w-4" />
+            Browse quote packs <ArrowUpRight className={cn('h-4 w-4', nudgeStyles.out)} />
           </Link>
         </Button>
       }
@@ -192,7 +194,7 @@ export function PrivacyPlate() {
       link={
         <Button variant="outline" asChild>
           <a href="https://github.com/mue/mue" target="_blank" rel="noreferrer">
-            Read the code <ArrowUpRight className="h-4 w-4" />
+            Read the code <ArrowUpRight className={cn('h-4 w-4', nudgeStyles.out)} />
           </a>
         </Button>
       }

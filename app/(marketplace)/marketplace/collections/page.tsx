@@ -1,3 +1,5 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
@@ -125,7 +127,7 @@ export default async function CollectionsPage({ searchParams }: PageProps) {
                     <span className="truncate">{meta(collection)}</span>
                     <ArrowRight
                       aria-hidden
-                      className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5"
+                      className={cn('h-4 w-4 shrink-0', nudgeStyles.forward)}
                     />
                   </span>
                 </span>

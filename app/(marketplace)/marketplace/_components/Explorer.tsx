@@ -1,5 +1,6 @@
 'use client';
 
+import { nudgeStyles } from '@mue/ui/motion-styles';
 import { useRef } from 'react';
 import Link from 'next/link';
 import { Segmented } from '@mue/ui/segmented';
@@ -110,7 +111,7 @@ function MarketplaceExplorerContent({
               <span className="sr-only"> collections</span>
               <ArrowRight
                 aria-hidden
-                className="ml-1.5 inline h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                className={cn('ml-1.5 inline h-3.5 w-3.5', nudgeStyles.forward)}
               />
             </Link>
           </div>
@@ -432,7 +433,7 @@ function CollectionTile({
 
         <ArrowRight
           aria-hidden
-          className="h-4 w-4 shrink-0 text-white/80 transition-transform duration-300 group-hover:translate-x-0.5"
+          className={cn('h-4 w-4 shrink-0 text-white/80', nudgeStyles.forward)}
         />
       </span>
     </Link>

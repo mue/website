@@ -1,5 +1,6 @@
 'use client';
 
+import { popStyles } from '@mue/ui/motion-styles';
 import { useState } from 'react';
 
 import { Check, Copy } from 'lucide-react';
@@ -28,7 +29,11 @@ export function ColorSwatch({ name, hex }: { name: string; hex: string }) {
           <span className="block font-mono text-xs text-muted-foreground">{hex}</span>
         </span>
         <span aria-live="polite" className="text-muted-foreground group-hover:text-foreground">
-          {copied ? <Check className="size-4 text-brand-ink" /> : <Copy className="size-4" />}
+          {copied ? (
+            <Check className={`size-4 text-brand-ink ${popStyles}`} />
+          ) : (
+            <Copy className="size-4" />
+          )}
         </span>
       </span>
     </button>

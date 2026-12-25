@@ -1,3 +1,5 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -91,7 +93,7 @@ export default function ContactPage() {
             >
               <a href={DISCORD_URL} target="_blank" rel="noreferrer">
                 Join the Discord
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className={cn('h-4 w-4', nudgeStyles.forward)} />
               </a>
             </Button>
           </div>

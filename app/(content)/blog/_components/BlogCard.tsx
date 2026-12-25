@@ -1,3 +1,4 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
 import Link from 'next/link';
 
 import { ArrowRight } from 'lucide-react';
@@ -130,7 +131,11 @@ export function BlogLeadCard({ post }: { post: BlogCardPostLike }) {
           <span className="flex items-center gap-1.5 font-medium text-brand-ink">
             Read the post
             <ArrowRight
-              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+              className={cn(
+                'h-4 w-4',
+                nudgeStyles.forward,
+                'motion-safe:group-hover:translate-x-0.5',
+              )}
               aria-hidden
             />
           </span>

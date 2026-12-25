@@ -1,3 +1,5 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -93,7 +95,7 @@ function PaginationNav({ current, total }: { current: number; total: number }) {
           className={buttonVariants({ variant: 'outline' })}
           rel="next"
         >
-          Older posts <ArrowRight className="h-4 w-4" />
+          Older posts <ArrowRight className={cn('h-4 w-4', nudgeStyles.forward)} />
         </Link>
       ) : (
         <span />

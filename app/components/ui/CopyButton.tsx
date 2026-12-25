@@ -1,5 +1,6 @@
 'use client';
 
+import { popStyles } from '@mue/ui/motion-styles';
 import { useState } from 'react';
 import { Copy, Check } from 'lucide-react';
 import { Button } from '@/app/components/ui/Button';
@@ -44,7 +45,7 @@ export function CopyButton({
         >
           {copied ? (
             <>
-              <Check className="h-4 w-4" />
+              <Check className={cn('h-4 w-4', popStyles)} />
               {showText && <span>Copied!</span>}
             </>
           ) : (

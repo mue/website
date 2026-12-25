@@ -1,3 +1,5 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -85,7 +87,7 @@ export default function DocsIndexPage() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link href="/docs/introduction" className={buttonVariants({ size: 'lg' })}>
               Get started
-              <ArrowRight className="size-4" />
+              <ArrowRight className={cn('size-4', nudgeStyles.forward)} />
             </Link>
             <Link href="/demo" className={buttonVariants({ variant: 'outline', size: 'lg' })}>
               View live demo
@@ -130,7 +132,12 @@ export default function DocsIndexPage() {
                       className="group flex items-center gap-2 py-1.5 text-[0.9375rem] font-medium transition-colors hover:text-brand-ink"
                     >
                       {page.title}
-                      <ArrowRight className="size-4 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-brand-ink" />
+                      <ArrowRight
+                        className={cn(
+                          'size-4 text-muted-foreground group-hover:text-brand-ink',
+                          nudgeStyles.forward,
+                        )}
+                      />
                     </Link>
                   </li>
                 ))}

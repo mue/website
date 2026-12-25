@@ -1,3 +1,5 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import Link from 'next/link';
 
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
@@ -12,7 +14,7 @@ export function TopicLink({ title, description, href }: Topic) {
     <>
       <span className="flex items-center gap-2 font-semibold transition-colors group-hover:text-brand-ink">
         {title}
-        <Icon className="size-4 text-brand-ink transition-transform group-hover:translate-x-1" />
+        <Icon className={cn('size-4 text-brand-ink', nudgeStyles[external ? 'out' : 'forward'])} />
       </span>
       <span className="mt-1 block text-[0.9375rem] text-muted-foreground">{description}</span>
     </>

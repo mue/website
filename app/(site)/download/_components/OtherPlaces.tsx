@@ -1,3 +1,5 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 
@@ -63,7 +65,10 @@ export function OtherPlaces() {
                 <p className="mt-1.5 mb-6 text-muted-foreground">{body}</p>
                 <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium underline-offset-4 group-hover:underline">
                   {action}
-                  <Arrow className="h-4 w-4" aria-hidden="true" />
+                  <Arrow
+                    className={cn('h-4 w-4', nudgeStyles[external ? 'out' : 'forward'])}
+                    aria-hidden="true"
+                  />
                 </span>
               </>
             );

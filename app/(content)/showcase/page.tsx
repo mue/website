@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Camera, Monitor } from 'lucide-react';
 
 import { DiscordIcon } from '@/app/components/BrandIcons';
 import { Button } from '@/app/components/ui/Button';
 
+import { GalleryTabs } from './_components/GalleryTabs';
 import { PhotoShowcase } from './_components/PhotoShowcase';
 import { SetupGallery } from './_components/SetupGallery';
 
@@ -16,9 +16,6 @@ export const metadata: Metadata = {
 };
 
 const setups = {
-  label: 'Setups',
-  href: '/showcase' as const,
-  icon: Monitor,
   id: 'share',
   action: 'Submit your setup',
   title: 'Share your setup',
@@ -31,9 +28,6 @@ const setups = {
 };
 
 const photography = {
-  label: 'Photography',
-  href: '/showcase?view=photography' as const,
-  icon: Camera,
   id: 'contribute',
   action: 'Submit a photo',
   title: 'Share your photography',
@@ -78,20 +72,7 @@ export default async function ShowcasePage({
           </Button>
         </div>
 
-        <nav aria-label="Showcase galleries" className="mt-8 flex gap-7 border-b border-border">
-          {[setups, photography].map(({ label, href, icon: Icon }) => (
-            <Link
-              key={href}
-              href={href}
-              scroll={false}
-              aria-current={href === gallery.href ? 'page' : undefined}
-              className="-mb-px inline-flex items-center gap-2 border-b-2 border-transparent py-3 font-semibold text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:border-brand aria-[current=page]:text-foreground"
-            >
-              <Icon className="size-4" aria-hidden="true" />
-              {label}
-            </Link>
-          ))}
-        </nav>
+        <GalleryTabs />
       </header>
 
       {showPhotos ? <PhotoShowcase /> : <SetupGallery />}

@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 
+import { crossFade } from '@mue/ui/motion';
 import { Moon, Sun } from 'lucide-react';
 
 import { useTheme } from '@/app/components/ThemeProvider';
@@ -27,7 +29,7 @@ export function ThemeToggle() {
   }
 
   const toggleTheme = () => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
+    crossFade(() => flushSync(() => setTheme(theme === 'dark' ? 'light' : 'dark')));
   };
 
   return (

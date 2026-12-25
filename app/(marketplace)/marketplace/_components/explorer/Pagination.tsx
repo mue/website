@@ -1,5 +1,6 @@
 'use client';
 
+import { glideStyles, useCarryingGlide } from '@mue/ui/motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 import { cn } from '@/app/lib/utils';
@@ -11,6 +12,8 @@ type PaginationProps = {
 };
 
 export function Pagination({ page, totalPages, onChange }: PaginationProps) {
+  const glide = useCarryingGlide({ item: 'button[data-page]', colour: 'var(--background)' });
+
   if (totalPages <= 1) return null;
 
   const pages: Array<number | 'gap'> = [];
@@ -23,7 +26,7 @@ export function Pagination({ page, totalPages, onChange }: PaginationProps) {
     'grid h-(--size-control) min-w-(--size-control) place-items-center rounded-(--radius-control) px-3 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40';
 
   return (
-    <nav aria-label="Pages" className="flex items-center justify-center gap-1">
+    <nav aria-label="Pages" className="relative isolate flex items-center justify-center gap-1">
       <button
         type="button"
         onClick={() => onChange(page - 1)}
@@ -43,16 +46,25 @@ export function Pagination({ page, totalPages, onChange }: PaginationProps) {
           <button
             key={p}
             type="button"
+            data-page
             onClick={() => onChange(p)}
             aria-current={p === page ? 'page' : undefined}
             className={cn(
               step,
-              'tabular',
+              'relative tabular',
               p === page
-                ? 'bg-foreground text-background'
+                ? 'text-background'
                 : 'text-muted-foreground hover:bg-muted hover:text-foreground',
             )}
           >
+            {p === page && (
+              <span
+                ref={glide}
+                aria-hidden
+                data-glide
+                className={cn(glideStyles, 'inset-0 -z-1 rounded-(--radius-control) bg-foreground')}
+              />
+            )}
             {p}
           </button>
         ),

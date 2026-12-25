@@ -1,3 +1,4 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -245,7 +246,7 @@ function DocsSectionContent({ section, sectionContent }: DocsSectionContentProps
                 >
                   <span className="flex items-center gap-2 font-semibold transition-colors group-hover:text-brand-ink">
                     {child.title}
-                    <ArrowRight className="size-4 text-brand-ink transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className={cn('size-4 text-brand-ink', nudgeStyles.forward)} />
                   </span>
                   {description && (
                     <span className="mt-1 text-[0.9375rem] text-muted-foreground">

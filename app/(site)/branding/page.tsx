@@ -1,3 +1,5 @@
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { cn } from '@/app/lib/utils';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
@@ -235,7 +237,7 @@ export default function BrandingPage() {
           <Button variant="outline" asChild>
             <Link href="/docs/design">
               Open the design system
-              <ArrowRight />
+              <ArrowRight className={cn(nudgeStyles.forward)} />
             </Link>
           </Button>
         </BrandSection>

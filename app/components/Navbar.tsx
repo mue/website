@@ -8,6 +8,7 @@ import Logo from './Logo';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import { glideStyles, Trail, useGlide } from '@mue/ui/motion';
 import {
   Download,
   Menu,
@@ -77,6 +78,7 @@ const docsQuickLinks: {
 
 export default function Navbar() {
   const pathname = usePathname();
+  const glide = useGlide();
   const isDocsActive = pathname.startsWith('/docs');
 
   const navLinks: { href: Route; label: string; isActive: boolean }[] = [
@@ -102,6 +104,18 @@ export default function Navbar() {
     },
   ];
 
+  const activeMark = (
+    <span
+      ref={glide}
+      aria-hidden
+      data-glide
+      className={cn(
+        glideStyles,
+        'inset-0 -z-1 rounded-(--radius-control) bg-foreground/[0.06] dark:bg-foreground/[0.1]',
+      )}
+    />
+  );
+
   return (
     <nav className="flex h-16 w-full items-center gap-6">
       <div className="flex flex-1 items-center">
@@ -118,10 +132,16 @@ export default function Navbar() {
       </div>
 
       <div className="hidden lg:flex">
-        <NavigationMenu viewport={false}>
+        <NavigationMenu viewport={false} className="isolate">
+          <Trail
+            item='[data-slot="navigation-menu-item"]'
+            className="rounded-(--radius-control) bg-foreground/[0.04] dark:bg-foreground/[0.06]"
+          />
+
           <NavigationMenuList>
             <NavigationMenuItem>
               <NavigationMenuTrigger data-active={isDocsActive ? 'true' : undefined}>
+                {isDocsActive && activeMark}
                 Docs
               </NavigationMenuTrigger>
               <NavigationMenuContent className="group-data-[viewport=false]/navigation-menu:rounded-xl group-data-[viewport=false]/navigation-menu:border-0 group-data-[viewport=false]/navigation-menu:shadow-[0_0_0_1px_var(--border),0_12px_32px_-12px_rgba(0,0,0,0.35)]">
@@ -177,7 +197,10 @@ export default function Navbar() {
                   className={navigationMenuTriggerStyle()}
                   active={isActive}
                 >
-                  <Link href={href}>{label}</Link>
+                  <Link href={href}>
+                    {isActive && activeMark}
+                    {label}
+                  </Link>
                 </NavigationMenuLink>
               </NavigationMenuItem>
             ))}
