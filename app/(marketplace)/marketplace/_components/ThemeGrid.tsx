@@ -146,6 +146,7 @@ export function ThemeGrid({ themes }: { themes: MarketplaceTheme[] }) {
         />
 
         <SearchField
+          inline
           value={query}
           onChange={setQuery}
           placeholder="Search themes"
