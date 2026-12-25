@@ -2,28 +2,15 @@
 
 import { nudgeStyles } from '@mue/ui/motion-styles';
 import { cn } from '@/app/lib/utils';
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
-import { ArrowUpRight, Monitor } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 import { Button } from '@/app/components/ui/Button';
-import { SendToComputer } from '@/app/components/SendToComputer';
 
 const DEMO_URL = 'https://demo.muetab.com?nointro=true';
 
-function isMobileDevice(): boolean {
-  if (typeof window === 'undefined') return false;
-  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-}
-
 export function DemoPage() {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    setIsMobile(isMobileDevice());
-  }, []);
-
   return (
     <div className="mx-auto w-full max-w-7xl px-6 pt-16 pb-24 sm:pt-24 sm:pb-32 lg:px-12">
       <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
@@ -35,40 +22,23 @@ export function DemoPage() {
           </p>
         </div>
 
-        {!isMobile && (
-          <Button asChild variant="outline" className="hidden lg:inline-flex">
-            <a href={DEMO_URL} target="_blank" rel="noreferrer">
-              Open in new tab
-              <ArrowUpRight className={cn('size-4', nudgeStyles.out)} />
-            </a>
-          </Button>
-        )}
+        <Button asChild variant="outline">
+          <a href={DEMO_URL} target="_blank" rel="noreferrer">
+            Open in new tab
+            <ArrowUpRight className={cn('size-4', nudgeStyles.out)} />
+          </a>
+        </Button>
       </header>
 
-      <div
-        className={`mt-10 flex flex-col items-center gap-4 rounded-xl bg-muted/60 px-6 py-16 text-center ${isMobile ? '' : 'lg:hidden'}`}
-      >
-        <Monitor className="size-8 text-muted-foreground" />
-        <div>
-          <p className="font-semibold">Best on a computer</p>
-          <p className="mt-1 text-[0.9375rem] text-muted-foreground">
-            The demo is made for desktop browsers. Visit on your computer to try it out.
-          </p>
-        </div>
-        {isMobile && <SendToComputer />}
+      <div className="relative mt-10 h-[75svh] max-h-[720px] w-full overflow-hidden rounded-xl bg-muted shadow-2xl shadow-black/20 lg:aspect-video lg:h-auto lg:max-h-none">
+        <iframe
+          src={DEMO_URL}
+          title="Mue demo"
+          className="absolute inset-0 h-full w-full"
+          allow="fullscreen"
+          loading="lazy"
+        />
       </div>
-
-      {!isMobile && (
-        <div className="relative mt-10 hidden aspect-video w-full overflow-hidden rounded-xl bg-muted shadow-2xl shadow-black/20 lg:block">
-          <iframe
-            src={DEMO_URL}
-            title="Mue demo"
-            className="absolute inset-0 h-full w-full"
-            allow="fullscreen"
-            loading="lazy"
-          />
-        </div>
-      )}
 
       <section
         aria-labelledby="demo-cta"
