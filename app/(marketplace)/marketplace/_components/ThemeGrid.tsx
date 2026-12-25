@@ -100,44 +100,8 @@ function ThemeCard({ theme }: { theme: MarketplaceTheme }) {
   );
 }
 
-/** The theme Mue is using, shown above the list because its own card can be far down. */
-function UsingNow({ theme }: { theme: MarketplaceTheme }) {
-  return (
-    <section aria-label="Using now">
-      <h2 className="mb-3 text-[17px] leading-[1.35] font-semibold text-foreground">Using now</h2>
-
-      <div className="flex w-full items-center gap-4 rounded-xl bg-card p-3 ring-1 ring-border sm:max-w-sm">
-        <span className="w-28 shrink-0 overflow-hidden rounded-lg ring-1 ring-border">
-          <ThemePicture theme={theme} />
-        </span>
-
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-[15px] font-semibold text-foreground">
-            {theme.name}
-          </span>
-          {theme.author && (
-            <span className="block truncate text-sm text-muted-foreground">by {theme.author}</span>
-          )}
-        </span>
-      </div>
-    </section>
-  );
-}
-
 export function ThemeGrid({ themes }: { themes: MarketplaceTheme[] }) {
-  const { isEmbed, isPreview, config } = useEmbed();
   const [query, setQuery] = useState('');
-  const [startedWithTheme, setStartedWithTheme] = useState<boolean | null>(null);
-
-  const { palette } = config;
-  const current = palette ? themes.find((theme) => idOf(theme) === idOf(palette)) : undefined;
-
-  // Only when a theme was already in use on opening, so choosing the first one
-  // doesn't push the cards away from under the pointer.
-  if (startedWithTheme === null && palette !== undefined) {
-    setStartedWithTheme(Boolean(current));
-  }
-
   const wanted = query.trim().toLowerCase();
 
   const found = themes.filter(({ name, author }) =>
@@ -157,10 +121,6 @@ export function ThemeGrid({ themes }: { themes: MarketplaceTheme[] }) {
         placeholder="Search themes"
         label="Search themes"
       />
-
-      {isEmbed && !isPreview && startedWithTheme && current && !wanted && (
-        <UsingNow theme={current} />
-      )}
 
       {groups.map(({ label, items }) => (
         <section key={label} aria-label={label}>
