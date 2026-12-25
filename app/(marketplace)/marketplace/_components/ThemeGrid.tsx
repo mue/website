@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type CSSProperties } from 'react';
+import { Segmented } from '@mue/ui/segmented';
 import { Check } from 'lucide-react';
 
 import { useEmbed } from '@/app/lib/embed-context';
@@ -100,43 +101,72 @@ function ThemeCard({ theme }: { theme: MarketplaceTheme }) {
   );
 }
 
+type Shade = 'all' | 'dark' | 'light';
+
+const SHADES: { value: Shade; label: string }[] = [
+  { value: 'all', label: 'All' },
+  { value: 'dark', label: 'Dark' },
+  { value: 'light', label: 'Light' },
+];
+
 export function ThemeGrid({ themes }: { themes: MarketplaceTheme[] }) {
   const [query, setQuery] = useState('');
+  const [shade, setShade] = useState<Shade>('all');
   const wanted = query.trim().toLowerCase();
 
   const found = themes.filter(({ name, author }) =>
     [name, author ?? ''].some((value) => value.toLowerCase().includes(wanted)),
   );
 
-  const groups = [
-    { label: 'Dark', items: found.filter(({ background }) => isDark(background)) },
-    { label: 'Light', items: found.filter(({ background }) => !isDark(background)) },
-  ].filter(({ items }) => items.length > 0);
+  const dark = found.filter(({ background }) => isDark(background));
+  const light = found.filter(({ background }) => !isDark(background));
+  const byShade = { all: [...dark, ...light], dark, light };
+  const shown = byShade[shade];
 
   return (
-    <div className="flex flex-col gap-8">
-      <SearchField
-        value={query}
-        onChange={setQuery}
-        placeholder="Search themes"
-        label="Search themes"
-      />
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-wrap items-center gap-2">
+        <Segmented
+          label="Show"
+          value={shade}
+          onChange={(value) => setShade(value as Shade)}
+          options={SHADES.map(({ value, label }) => ({
+            value,
+            label: (
+              <>
+                {label}
+                {byShade[value].length > 0 && (
+                  <span className="text-xs text-muted-foreground tabular">
+                    {byShade[value].length}
+                  </span>
+                )}
+              </>
+            ),
+          }))}
+        />
 
-      {groups.map(({ label, items }) => (
-        <section key={label} aria-label={label}>
-          <h2 className="mb-3 text-[17px] leading-[1.35] font-semibold text-foreground">{label}</h2>
+        <SearchField
+          value={query}
+          onChange={setQuery}
+          placeholder="Search themes"
+          label="Search themes"
+          className="min-w-0 flex-1 basis-60"
+        />
+      </div>
 
-          <ul role="list" className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4">
-            {items.map((theme) => (
-              <li key={theme.name}>
-                <ThemeCard theme={theme} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <p className="sr-only" aria-live="polite">
+        {shown.length} {shown.length === 1 ? 'theme' : 'themes'}
+      </p>
 
-      {groups.length === 0 && (
+      {shown.length > 0 ? (
+        <ul role="list" className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4">
+          {shown.map((theme) => (
+            <li key={theme.name}>
+              <ThemeCard theme={theme} />
+            </li>
+          ))}
+        </ul>
+      ) : (
         <p className="py-16 text-center text-sm text-muted-foreground">
           {wanted ? `Nothing matches “${query.trim()}”.` : 'Themes couldn’t be loaded.'}
         </p>
