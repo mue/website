@@ -16,6 +16,8 @@ next-env.d.ts
 cloudflare-env.d.ts
 app/lib/*.generated.ts
 public/docs/
+public/**/*.md
+public/llms-full.txt
 tsconfig.tsbuildinfo
 .impeccable/hook.cache.json
 .og-cache/

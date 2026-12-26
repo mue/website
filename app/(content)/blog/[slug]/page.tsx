@@ -6,6 +6,7 @@ import { ArticleJsonLd, BreadcrumbJsonLd } from '@/app/components/JsonLd';
 
 import { getAllBlogPosts, getBlogPostBySlug } from '@/app/lib/blog';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
+import { markdownAlternate } from '@/app/lib/markdown';
 
 type BlogPostPageProps = { params: Promise<{ slug: string }> };
 
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     title: `${title} | Mue Blog`,
     description,
     ...(tags.length ? { keywords: tags } : {}),
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...markdownAlternate(`/blog/${post.slug}`) },
     openGraph: {
       ...OG_DEFAULTS,
       type: 'article',

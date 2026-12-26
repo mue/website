@@ -34,6 +34,10 @@ bun run stores             # what the browser stores say about Mue and the exten
 bun run indexnow <paths>   # tells Bing which pages changed, once they are live (--all for every page)
 ```
 
+## Markdown for AI assistants
+
+`scripts/markdown-pages.mjs` writes every page in `content/` and the packages' docs as Markdown too, at the page's address with `.md` after it. `/llms.txt` lists them and `/llms-full.txt` has the docs, guides and comparisons in one file. `worker.ts` sends the Markdown to anyone who asks for a page with `Accept: text/markdown`, which `bun run preview` shows but `bun run dev` doesn't.
+
 ## When Mue 8 is out
 
 Pages in `content/` hold the text for before and after Mue 8 side by side, explained in `scripts/mue-8-text.mjs`. When it is in the Chrome, Edge and Firefox stores:

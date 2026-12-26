@@ -5,6 +5,7 @@ import Link from 'next/link';
 
 import { ArrowRight } from 'lucide-react';
 
+import { CopyPage } from '@/app/(content)/_components/CopyPage';
 import { BlogProse } from '@/app/(content)/_components/BlogProse';
 import { ArticleJsonLd, BreadcrumbJsonLd } from '@/app/components/JsonLd';
 import { Button } from '@/app/components/ui/Button';
@@ -24,6 +25,7 @@ import {
   type ArticleSection,
 } from '@/app/lib/articles';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
+import { markdownAlternate } from '@/app/lib/markdown';
 import { formatDate } from '@/app/lib/utils';
 
 import './prose.css';
@@ -39,7 +41,7 @@ export function articleMetadata({ title, description, path }: Article): Metadata
   return {
     title: `${title} | Mue`,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, ...markdownAlternate(path) },
     openGraph: { ...OG_DEFAULTS, type: 'article', title, description, url: path },
   };
 }
@@ -94,9 +96,12 @@ export function ArticlePage({ article }: { article: Article }) {
 
         <h1 className="mt-8 font-display text-[2.5rem] text-balance sm:text-6xl">{heading}</h1>
         <p className="mt-5 text-lg text-pretty text-muted-foreground">{description}</p>
-        <p className="plate-caption mt-4">
-          Facts checked on <time dateTime={checked}>{formatDate(checked)}</time>
-        </p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <CopyPage path={path} />
+          <p className="plate-caption">
+            Facts checked on <time dateTime={checked}>{formatDate(checked)}</time>
+          </p>
+        </div>
       </header>
 
       <div className="mt-12 gap-16 lg:grid lg:grid-cols-[minmax(0,1fr)_14rem]">

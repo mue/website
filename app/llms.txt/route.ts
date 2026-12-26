@@ -2,11 +2,12 @@ import { getAllBlogPosts } from '@/app/lib/blog';
 import { allArticles } from '@/app/lib/articles';
 import { SITE_DESCRIPTION, SITE_URL } from '@/app/lib/constants/site';
 import { type DocTreeNode, docsTree, flattenTree } from '@/app/lib/docs';
+import { markdownUrl } from '@/app/lib/markdown';
 
 export const dynamic = 'force-static';
 
 function formatDocLink({ title, href, description }: DocTreeNode): string {
-  return `- [${title}](${SITE_URL}${href})${description ? `: ${description}` : ''}`;
+  return `- [${title}](${markdownUrl(href)})${description ? `: ${description}` : ''}`;
 }
 
 export async function GET() {
@@ -18,6 +19,8 @@ export async function GET() {
     `> ${SITE_DESCRIPTION}`,
     '',
     'Mue has been made by volunteers since 2018. It is free, with no paid version, and its code is public under the BSD 3-Clause licence. It is for Chrome, Edge, Firefox and Naver Whale on a computer, and works in Brave and Vivaldi through the Chrome Web Store.',
+    '',
+    `Guides, comparisons, documentation and blog posts are also Markdown: add \`.md\` to the address, or ask for it with \`Accept: text/markdown\`. [llms-full.txt](${SITE_URL}/llms-full.txt) has the documentation, guides and comparisons in one file.`,
     '',
     '## Main Pages',
     '',
@@ -38,7 +41,7 @@ export async function GET() {
     '## Guides and comparisons',
     '',
     ...allArticles.map(
-      ({ title, path, description }) => `- [${title}](${SITE_URL}${path}): ${description}`,
+      ({ title, path, description }) => `- [${title}](${markdownUrl(path)}): ${description}`,
     ),
     '',
     '## Documentation',
@@ -76,7 +79,7 @@ export async function GET() {
     const date = post.frontmatter.date ? ` (${post.frontmatter.date.slice(0, 10)})` : '';
     const desc = post.excerpt ? `: ${post.excerpt}` : '';
 
-    lines.push(`- [${post.frontmatter.title}](${SITE_URL}/blog/${post.slug})${date}${desc}`);
+    lines.push(`- [${post.frontmatter.title}](${markdownUrl(`/blog/${post.slug}`)})${date}${desc}`);
   }
 
   lines.push('');

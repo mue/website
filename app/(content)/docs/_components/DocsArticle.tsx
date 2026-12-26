@@ -8,6 +8,7 @@ import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
 import { GitHubIcon } from '@/app/components/BrandIcons';
 import { DocsShell } from '@/app/(content)/docs/_components/DocsShell';
+import { CopyPage } from '@/app/(content)/_components/CopyPage';
 import { CodeBlockCopy } from '@/app/(content)/docs/_components/CodeBlockCopy';
 import { BlogProse } from '@/app/(content)/_components/BlogProse';
 import { BreadcrumbJsonLd, TechArticleJsonLd } from '@/app/components/JsonLd';
@@ -24,15 +25,21 @@ import {
 } from '@/app/lib/docs';
 import { cn } from '@/app/lib/utils';
 import { OG_DEFAULTS, SITE_URL, TWITTER_DEFAULTS } from '@/app/lib/constants/site';
+import { markdownAlternate } from '@/app/lib/markdown';
 
-export function pageMetadata(path: string, title: string, description: string): Metadata {
+export function pageMetadata(
+  path: string,
+  title: string,
+  description: string,
+  hasMarkdown = false,
+): Metadata {
   const url = `${SITE_URL}${path}`;
   const image = { url: `/og${path}`, width: 1200, height: 630, alt: title };
 
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...(hasMarkdown && markdownAlternate(path)) },
     openGraph: { ...OG_DEFAULTS, url, title, description, images: [image] },
     twitter: { ...TWITTER_DEFAULTS, title, description, images: [image] },
   };
@@ -57,6 +64,7 @@ export function docsMetadata(slug: string[]): Metadata {
     `/docs/${slug.join('/')}`,
     `${title} | Mue ${docsSource(slug).shortName}`,
     description,
+    Boolean(getDocBySlug(slug)),
   );
 }
 
@@ -90,13 +98,11 @@ type DocsArticleProps = {
   feature?: ReactNode;
   /** Replaces the list of pages on a section's own page. */
   sectionContent?: ReactNode;
-  /** Shown under the heading instead of the reading time. */
-  caption?: ReactNode;
 };
 
-export function DocsArticle({ slug, feature, sectionContent, caption }: DocsArticleProps) {
+export function DocsArticle({ slug, feature, sectionContent }: DocsArticleProps) {
   const doc = getDocBySlug(slug);
-  if (doc) return <DocsArticleContent doc={doc} feature={feature} caption={caption} />;
+  if (doc) return <DocsArticleContent doc={doc} feature={feature} />;
 
   const section = findDocsNode(slug);
   if (!section) notFound();
@@ -104,9 +110,9 @@ export function DocsArticle({ slug, feature, sectionContent, caption }: DocsArti
   return <DocsSectionContent section={section} sectionContent={sectionContent} />;
 }
 
-type DocsArticleContentProps = Pick<DocsArticleProps, 'feature' | 'caption'> & { doc: LoadedDoc };
+type DocsArticleContentProps = Pick<DocsArticleProps, 'feature'> & { doc: LoadedDoc };
 
-function DocsArticleContent({ doc, feature, caption }: DocsArticleContentProps) {
+function DocsArticleContent({ doc, feature }: DocsArticleContentProps) {
   const { slug, frontmatter } = doc;
   const path = `/docs/${slug.join('/')}`;
   const url = `${SITE_URL}${path}`;
@@ -130,7 +136,10 @@ function DocsArticleContent({ doc, feature, caption }: DocsArticleContentProps) 
               {frontmatter.description}
             </p>
           )}
-          <div className="plate-caption mt-4">{caption ?? computeReadingTime(doc.wordCount)}</div>
+          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <CopyPage path={path} />
+            <span className="plate-caption">{computeReadingTime(doc.wordCount)}</span>
+          </div>
         </div>
       }
     >

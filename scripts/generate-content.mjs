@@ -16,6 +16,7 @@ import { visit } from 'unist-util-visit';
 import { parse as parseYaml } from 'yaml';
 
 import { MUE_8_IS_OUT, SITE_URL } from '../app/lib/constants/site.ts';
+import { asMarkdownPage, clearMarkdown, writeFullText, writeMarkdown } from './markdown-pages.mjs';
 import { forMueVersion } from './mue-8-text.mjs';
 import { addWidgetExamples } from './widget-examples.tsx';
 import { COVER_PHOTOS } from '../app/lib/cover-photos.ts';
@@ -292,15 +293,19 @@ async function renderPage(source, file, order, pages) {
   );
 
   const slug = pageSlug(file);
-  const markdownFile = join(publicDirOf(source), `${slug}.md`);
-  await mkdir(dirname(markdownFile), { recursive: true });
-  await writeFile(markdownFile, raw);
-
   const description =
-    file === CHANGELOG ? 'What changed in each version of the package.' : undefined;
+    file === CHANGELOG ? 'What changed in each version of the package.' : data.description;
+
+  const path = `/docs/${section}/${slug}`;
+  const resolve = linkResolver(source, file, pages);
+
+  await writeMarkdown(
+    path,
+    asMarkdownPage({ title: data.title ?? heading, description, body: content, resolve }),
+  );
 
   const entry = {
-    data: { title: heading, description, ...data, order },
+    data: { title: heading, ...data, description, order },
     html,
     toc,
     wordCount: content.split(/\s+/).filter(Boolean).length,
@@ -349,6 +354,7 @@ async function writeUiTokens() {
 }
 
 await writeUiTokens();
+await clearMarkdown();
 
 const packageEntries = [];
 
@@ -373,6 +379,9 @@ const entries = await Promise.all(
     const raw = forMueVersion(await readFile(file, 'utf8'), MUE_8_IS_OUT, key);
     const { data, body } = parseFrontmatter(raw);
     const { html, toc, images } = await renderMarkdown(body, kind);
+
+    const path = key.replace(/^\/content/, '').replace(/(\/index)?\.md$/, '');
+    await writeMarkdown(path, asMarkdownPage({ ...data, body }));
 
     if (kind === 'blog') {
       const placeholder = await blurPlaceholder(data.imagePlaceholder, data.image);
@@ -404,5 +413,7 @@ await writeFile(
     `};\n\n` +
     `export const contentFiles: Record<string, ContentEntry> = {\n${[...entries, ...packageEntries].join('\n')}\n};\n`,
 );
+
+await writeFullText();
 
 console.log(`content: rendered ${files.length + packageEntries.length} files`);

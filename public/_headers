@@ -28,7 +28,12 @@
 /*.webp
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-# The design system's markdown, copied from @mue/ui by scripts/generate-content.mjs
-/docs/design/*
+# Pages as Markdown, written by scripts/generate-content.mjs
+/*.md
   Content-Type: text/markdown; charset=utf-8
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Link: <https://muetab.com/:splat>; rel="canonical"
+  Access-Control-Allow-Origin: *
+
+/*.txt
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *

@@ -28,14 +28,6 @@ export default async function DesignArticlePage({ params }: DesignPageProps) {
       slug={['design', ...slug]}
       feature={Feature && <Feature />}
       sectionContent={path === 'components' ? <ComponentGallery /> : undefined}
-      caption={
-        <a
-          href={`/docs/design/${path}.md`}
-          className="underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
-        >
-          View as Markdown
-        </a>
-      }
     />
   );
 }
