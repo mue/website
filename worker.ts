@@ -1,3 +1,4 @@
+// @ts-ignore: `opennextjs-cloudflare build` writes it
 import site from './.open-next/worker.js';
 
 type Env = { ASSETS: { fetch: (request: Request) => Promise<Response> } };
