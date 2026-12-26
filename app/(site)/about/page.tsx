@@ -191,8 +191,8 @@ export default function AboutPage() {
           Watch a new tab grow up
         </h2>
         <p className="mt-5 max-w-xl text-lg text-pretty text-muted-foreground">
-          The same page, from 2017 to today. The oldest two are the original files, opened again in
-          a browser of 2026.
+          The same page, from 2017 to today. The oldest three are the original files, opened again
+          in a browser of 2026.
         </p>
 
         <div className="mt-14 lg:mt-0">
