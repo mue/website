@@ -3,16 +3,15 @@ type PropValue = string | boolean | undefined | { code: string };
 const INDENT = '  ';
 const LINE_LENGTH = 72;
 
-const indent = (text: string) =>
-  text
+const indent = (text: string) => {
+  return text
     .split('\n')
     .map((line) => (line ? INDENT + line : line))
     .join('\n');
+};
 
-/** Marks a prop value as an expression instead of a string. */
 export const code = (expression: string) => ({ code: expression });
 
-/** Writes a JSX element the way oxfmt would, leaving out props that are false or undefined. */
 export function element(
   name: string,
   props: Record<string, PropValue> = {},
@@ -23,6 +22,7 @@ export function element(
     if (value === true) return [key];
     return [typeof value === 'string' ? `${key}="${value}"` : `${key}={${value.code}}`];
   });
+
   const lines = [children].flat().filter(Boolean);
 
   const oneLineTag = [name, ...attributes].join(' ');
@@ -39,7 +39,6 @@ export function element(
   return `<${tag}>\n${indent(lines.join('\n'))}\n</${name}>`;
 }
 
-/** Joins imports, state and markup into one snippet. */
 export function snippet(...parts: Array<string | string[] | false>) {
   return parts
     .filter((part) => part !== false)

@@ -1,6 +1,5 @@
 import { useId, type SVGProps } from 'react';
 
-/** The Mue logo in one colour, taken from the text around it. The photos are cut out of the circle. */
 export function LogoMark(props: SVGProps<SVGSVGElement>) {
   const mask = useId();
 

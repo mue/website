@@ -30,7 +30,6 @@ import { FavoritesProvider } from '@/app/lib/favorites-context';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 import { markdownAlternate } from '@/app/lib/markdown';
 
-// marketplace data comes live from api.muetab.com on every request
 export const dynamic = 'force-dynamic';
 
 type PageProps = {
@@ -63,12 +62,16 @@ async function load({ id }: { id: string }, withWidgets = true) {
   const relatedItems = allItems
     .filter((item) => {
       if (item.id === data.id) return false;
+
       if (item.type === 'widgets' && !withWidgets) return false;
       if (type === 'widgets') return item.type === 'widgets';
+
       if (data.author && item.author?.toLowerCase() === data.author.toLowerCase()) return true;
+
       if (collectionNames && collectionNames.length > 0) {
         return item.in_collections.some((col) => collectionNames.includes(col));
       }
+
       return false;
     })
     .sort(() => Math.random() - 0.5)
@@ -82,6 +85,7 @@ export async function generateMetadata({ params }: Pick<PageProps, 'params'>): P
   const title = `${data.display_name} – ${getMarketplaceTypeNoun(type)} for your new tab`;
   const description = describeItem(data, type);
   const url = `${SITE_URL}/marketplace/${encodeURIComponent(category)}/${encodeURIComponent(id)}`;
+
   return {
     title: `${title} | Mue`,
     description,

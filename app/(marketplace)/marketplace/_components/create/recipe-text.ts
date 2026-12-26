@@ -1,6 +1,5 @@
 const WIDTH = 72;
 
-/** Writes a recipe the way the guides do: short parts stay on one line. */
 export function recipeText(value: unknown, depth = 0): string {
   const flat = JSON.stringify(value, null, 1).replace(/\n\s*/g, ' ');
   if (typeof value !== 'object' || value === null) return flat;

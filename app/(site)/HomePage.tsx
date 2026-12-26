@@ -53,7 +53,6 @@ export function HomePage({
 
       <Cover cover={cover} quote={quote} />
 
-      {/* proof and platforms */}
       <section className="border-b border-border">
         <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-12 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16 lg:px-12">
           <dl className="grid grid-cols-3 divide-x divide-border">
@@ -73,6 +72,7 @@ export function HomePage({
               </div>
             ))}
           </dl>
+
           <div>
             <p className="text-sm text-muted-foreground">Available for</p>
             <ul className="mt-3 flex flex-wrap gap-2">
@@ -91,7 +91,6 @@ export function HomePage({
         </div>
       </section>
 
-      {/* features: one shared layout, alternating sides */}
       <section className="py-24 sm:py-32">
         <div className="mx-auto w-full max-w-7xl px-6 lg:px-12">
           <header className="mx-auto max-w-2xl text-center">
@@ -118,7 +117,6 @@ export function HomePage({
 
       <Questions />
 
-      {/* closing call to action, set on one of Mue's photos */}
       <section className="relative isolate overflow-hidden bg-ink">
         <FadeImage
           src={COVER_PHOTOS[5].src}
@@ -129,6 +127,7 @@ export function HomePage({
           className="-z-10 object-cover"
         />
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/50" />
+
         <div className="mx-auto flex max-w-4xl flex-col items-center px-6 py-20 text-center text-white sm:py-24">
           <Logo className="h-12 w-12" aria-hidden="true" />
           <h2 className="font-display mt-5 text-[clamp(2rem,3.6vw,3rem)] [text-shadow:0_2px_24px_rgba(0,0,0,0.25)]">
@@ -136,6 +135,7 @@ export function HomePage({
             <span className="whitespace-nowrap">User-centric.</span>{' '}
             <span className="whitespace-nowrap">Experience.</span>
           </h2>
+
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button size="lg" asChild>
               <Link href="/download">

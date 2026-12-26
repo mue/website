@@ -12,10 +12,11 @@ type OptionFieldsProps = {
   onChange: (key: string, value: OptionValue) => void;
 };
 
-const choicesOf = ({ choices = [] }: RecipeOption) =>
-  choices.map((choice) =>
+const choicesOf = ({ choices = [] }: RecipeOption) => {
+  return choices.map((choice) =>
     typeof choice === 'string' ? { value: choice, label: choice } : { ...choice },
   );
+};
 
 function OptionControl({
   option,
@@ -66,7 +67,6 @@ function OptionControl({
   }
 }
 
-/** The options of a custom widget, to try next to its preview. */
 export function OptionFields({ options, values, onChange }: OptionFieldsProps) {
   return (
     <div className="grid gap-5 sm:grid-cols-2">

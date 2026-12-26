@@ -1,13 +1,12 @@
-// @ts-ignore: `opennextjs-cloudflare build` writes it
 import site from './.open-next/worker.js';
 
 type Env = { ASSETS: { fetch: (request: Request) => Promise<Response> } };
 type Handler = { fetch: (request: Request, env: Env, context: unknown) => Promise<Response> };
 
-const wantsMarkdown = ({ method, headers }: Request) =>
-  (method === 'GET' || method === 'HEAD') && headers.get('Accept')?.includes('text/markdown');
+const wantsMarkdown = ({ method, headers }: Request) => {
+  return (method === 'GET' || method === 'HEAD') && headers.get('Accept')?.includes('text/markdown');
+};
 
-/** A page as Markdown: a file from scripts/markdown-pages.mjs, or made on request for the marketplace. */
 async function markdownOf(request: Request, env: Env, context: unknown) {
   const { origin, pathname } = new URL(request.url);
   const path = pathname.replace(/\/+$/, '');

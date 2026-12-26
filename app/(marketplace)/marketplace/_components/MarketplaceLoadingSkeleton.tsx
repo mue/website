@@ -93,7 +93,6 @@ export function PackGridSkeleton({ count = 8, className }: { count?: number; cla
   );
 }
 
-/** The shape of an item's page. */
 export function ItemSkeleton({ className }: { className?: string }) {
   return (
     <MarketplacePageSkeleton label="Loading" className={cn('min-h-0', className)}>

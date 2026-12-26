@@ -30,7 +30,6 @@ const example = (item: object, sample: WidgetSample | null = null): Example => {
   return { name, icon: icon ?? 'sparkles', recipe, sample };
 };
 
-/** Finished widgets to start from, simplest first. Each shows something different. */
 export const EXAMPLES = [
   example(catFact, catFactSample),
   example(yearProgress),

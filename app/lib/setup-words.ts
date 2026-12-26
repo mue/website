@@ -31,7 +31,6 @@ const CLOCKS: Record<string, string> = {
   world: 'World clock',
 };
 
-/** Settings that hold somebody's own words or addresses, rather than how a widget looks. */
 const CONTENT: Record<string, string[]> = {
   time: ['name', 'cities'],
   quicklinks: ['links', 'groups'],
@@ -101,7 +100,6 @@ function sayValue(value: unknown): string[] {
   ];
 }
 
-/** The words and addresses a person put in a widget. */
 export function widgetContent(widget: GroupMember): string[] {
   const settings = settingsOf(widget);
   const names = Object.hasOwn(CONTENT, widget.type) ? CONTENT[widget.type] : [];
@@ -116,7 +114,6 @@ export const BUTTONS = ['refresh', 'maximise', 'settingsButton'];
 
 export type SetupPart = { widget: GroupMember; group?: string };
 
-/** Every widget of a setup, with what is in its groups. */
 export function partsOf(widgets: Setup['widgets'] = []): SetupPart[] {
   return widgets.flatMap((widget): SetupPart[] => {
     if (!widget.items) return [{ widget }];
@@ -150,13 +147,13 @@ const TEXTURES: Record<string, string> = {
   vignette: 'Darker edges',
 };
 
-/** The looks a setup changes, as a name and a value. */
 export function looksOf({ look }: Setup): Array<[name: string, value: string]> {
   if (!look) return [];
 
   const { theme, accent, widgetFont, widgetColour, animations } = look;
   const { widgetStyle, textShadow, surface, background = {} } = look;
   const { type, blur, brightness, filter, transition, photoInformation } = background;
+
   const found: Array<[string, string | false | undefined]> = [
     ['Theme', theme && THEMES[theme]],
     ['Accent colour', accent],

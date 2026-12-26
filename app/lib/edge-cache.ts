@@ -69,11 +69,6 @@ async function saveCopy(url: string, copy: Copy) {
     .catch(() => {});
 }
 
-/**
- * Reads JSON through a cache of our own. api.muetab.com limits requests per address and counts
- * cached ones too, and every visitor shares the Worker's address, so a busy moment or a crawler
- * would otherwise empty the marketplace. An old copy is used when a new one can't be had.
- */
 export async function cachedJson<T>(url: string, ttl: number): Promise<T> {
   const copy = await readCopy(url);
 

@@ -109,7 +109,6 @@ function DialogPreview() {
   );
 }
 
-/** A small working example of each component, by the slug of its page. */
 const previews: Partial<Record<string, ReactNode>> = {
   button: (
     <div className="flex gap-2">

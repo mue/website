@@ -8,7 +8,6 @@ import { getMarketplaceItems } from '@/app/lib/marketplace';
 const TITLE = 'A Mue setup, shared with you';
 const DESCRIPTION = 'See what’s in it, then add it to your new tab.';
 
-// the code after the # never gets here, so there is nothing to keep out of a log
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
@@ -19,7 +18,6 @@ export const metadata: Metadata = {
   openGraph: { ...OG_DEFAULTS, title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/share` },
 };
 
-/** Every name is sent with the page, so looking one up never says what is in a link. */
 const loadNames = async () => {
   const items = await getMarketplaceItems().catch(() => []);
   return Object.fromEntries(items.map((item) => [item.id, item.display_name]));

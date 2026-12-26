@@ -15,7 +15,6 @@ const parser = new XMLParser({
   ignoreAttributes: false,
   attributeNamePrefix: '@',
   parseTagValue: false,
-  // titles can hold markup, as Atom allows
   stopNodes: ['*.title', '*.description', '*.summary', '*.content', '*.content:encoded'],
 });
 
@@ -99,7 +98,6 @@ function storyOf(entry: Node, base: string): Story[] {
     : [];
 }
 
-/** Reads RSS 0.9 to 2.0 and Atom. Returns null when the text is neither. */
 export function parseFeed(xml: string, base: string): Feed | null {
   const root = node(parser.parse(xml));
   const rdf = node(root['rdf:RDF']);
@@ -117,7 +115,6 @@ export function parseFeed(xml: string, base: string): Feed | null {
   };
 }
 
-/** The feed a web page points to, so people can paste the address of a site. */
 export function feedLinkIn(html: string, base: string) {
   const links = html.slice(0, MAX_HEAD).match(/<link\b[^<>]*>/gi) ?? [];
   const feed = links.find((link) => /application\/(rss|atom)\+xml/i.test(link));

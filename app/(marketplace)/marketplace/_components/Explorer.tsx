@@ -24,7 +24,6 @@ import {
   SORT_OPTIONS,
 } from './explorer/use-marketplace-explorer';
 
-// The same as a section title in Mue's settings, where these pages are shown
 const sectionTitle = 'text-[17px] leading-[1.35] font-semibold tracking-[-0.01em] text-foreground';
 
 type CollectionWithTypes = MarketplaceCollection & {
@@ -63,7 +62,6 @@ function MarketplaceExplorerContent({
     gridTop.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   };
 
-  // they are photo packs, so they'd push everything else down
   const showCollections =
     randomCollections.length > 0 && ['all', 'photo_packs'].includes(x.typeFilter);
 

@@ -94,9 +94,7 @@ export function docsBreadcrumb(slug: string[], title: string) {
 
 type DocsArticleProps = {
   slug: string[];
-  /** Shown between the page's heading and its text. */
   feature?: ReactNode;
-  /** Replaces the list of pages on a section's own page. */
   sectionContent?: ReactNode;
 };
 

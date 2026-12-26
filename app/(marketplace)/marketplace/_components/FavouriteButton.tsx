@@ -9,7 +9,6 @@ import { cn } from '@/app/lib/utils';
 
 type FavouriteButtonProps = { type: string; name: string; label: string };
 
-/** The heart in the corner of a card. It waits for the pointer on the site, and always shows in Mue. */
 export function FavouriteButton({ type, name, label }: FavouriteButtonProps) {
   const { library } = useEmbed();
   const { toggleFavorite, isFavorite } = useFavoritesContext();

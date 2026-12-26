@@ -36,7 +36,6 @@ type PhotoGridProps = {
   onChange: (photos: Photo[]) => void;
 };
 
-/** Image URLs pasted any way: one a line, or separated by spaces or commas. */
 function parseUrls(text: string) {
   return text
     .split(/[\s,]+/)
@@ -186,6 +185,7 @@ function PhotoInspector({
           placeholder="https://"
         />
       </Field>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <Field path={`photos.${index}.photographer`} label="Photographer">
           <Input
@@ -211,10 +211,13 @@ function PhotoInspector({
 
 export function PhotoGrid({ photos, onChange }: PhotoGridProps) {
   const [selectedId, setSelectedId] = useState<string | null>(photos[0]?.id ?? null);
+
   const [pasting, setPasting] = useState(photos.length === 0);
   const [pasted, setPasted] = useState('');
+
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+
   const lightboxImages = photos
     .filter((photo) => photo.url.trim())
     .map((photo) => ({
@@ -223,17 +226,16 @@ export function PhotoGrid({ photos, onChange }: PhotoGridProps) {
     }));
 
   const sensors = useSensors(
-    // a short drag threshold, so a click still selects
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   );
 
-  // the readiness bar asks for a photo's field: open that photo so the field exists to focus
   useEffect(() => {
     const reveal = (e: Event) => {
       const match = /^photos\.(\d+)/.exec((e as CustomEvent<string>).detail);
       if (match && photos[Number(match[1])]) setSelectedId(photos[Number(match[1])].id);
     };
+
     window.addEventListener(REVEAL_EVENT, reveal);
     return () => window.removeEventListener(REVEAL_EVENT, reveal);
   }, [photos]);
@@ -245,6 +247,7 @@ export function PhotoGrid({ photos, onChange }: PhotoGridProps) {
   const addPasted = () => {
     const added = pastedUrls.map((url) => ({ id: uid(), url, photographer: '', location: '' }));
     if (!added.length) return;
+
     onChange([...photos, ...added]);
     setSelectedId(added[0].id);
     setPasted('');
@@ -256,7 +259,6 @@ export function PhotoGrid({ photos, onChange }: PhotoGridProps) {
     onChange([...photos, photo]);
     setSelectedId(photo.id);
     setPasting(false);
-    // the inspector renders this frame; focus its first field on the next
     requestAnimationFrame(() =>
       document.getElementById(`pack-photos-${photos.length}-url`)?.focus(),
     );
@@ -266,6 +268,7 @@ export function PhotoGrid({ photos, onChange }: PhotoGridProps) {
     if (!over || active.id === over.id) return;
     const from = photos.findIndex((p) => p.id === active.id);
     const to = photos.findIndex((p) => p.id === over.id);
+
     onChange(arrayMove(photos, from, to));
   };
 

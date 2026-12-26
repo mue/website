@@ -1,6 +1,3 @@
-// Prints what the browser stores say about Mue and the extensions in content/compare and
-// content/alternatives, to check the numbers on those pages.
-//   bun run stores
 const CHROME = {
   Mue: 'bngmbednanpcfochchhgbkookpiaiaid',
   Momentum: 'laookkfknpbbblfpciffpaejjkokdgca',

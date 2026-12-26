@@ -10,7 +10,6 @@
     @apply wrap-break-word;
   }
 
-  /* wide tables scroll instead of widening the page */
   .docs-prose table {
     @apply max-sm:block max-sm:overflow-x-auto;
   }

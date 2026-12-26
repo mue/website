@@ -21,13 +21,11 @@ type EmbedContextType = {
   isPreview: boolean;
   sendMessage: (type: string, payload: unknown) => void;
   config: EmbedConfig;
-  /** The ids and names of what is in someone's Library. Null outside Mue, and in versions that don't say. */
   library: Set<string> | null;
   buildEmbedUrl: (path: string) => string;
 };
 
 type EmbedConfig = {
-  /** The colours someone chose in Mue, or null when it uses a built-in theme. */
   palette?: { background: string; accent: string; text: string } | null;
   colours?: Record<string, unknown> | null;
   theme?: 'light' | 'dark' | 'system';
@@ -60,7 +58,6 @@ const THEME_VARIABLES = [
 ];
 const PLAIN_COLOUR = /^(#[\da-f]{6}|rgb\(\d{1,3} \d{1,3} \d{1,3}\))$/i;
 
-/** The theme someone chose in Mue. Only plain colours are used, because any page can send a message. */
 function showTheme(colours: EmbedConfig['colours']) {
   for (const name of THEME_VARIABLES) {
     const value = colours?.[name];

@@ -2,7 +2,6 @@ import { Database, Image as ImageIcon, WifiOff } from 'lucide-react';
 
 import { imageSitesOf, sitesOf, type Recipe } from '@mue/widget-kit/recipe';
 
-/** The sites a custom widget contacts once somebody adds it. */
 export function WidgetSites({ recipe }: { recipe: Recipe }) {
   const pictures = imageSitesOf(recipe);
   const data = sitesOf({ ...recipe, images: [], view: [] });

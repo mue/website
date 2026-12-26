@@ -73,7 +73,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Only shown to browsers too old for the site, so keep to CSS that IE11 understands. */
 .browser-unsupported {
   position: fixed;
   top: 0;

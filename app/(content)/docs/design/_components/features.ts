@@ -20,7 +20,6 @@ import { SettingsExample } from './SettingsExample';
 import { SizeSpecimen } from './SizeSpecimen';
 import { TypeSpecimen } from './TypeSpecimen';
 
-/** What a page shows above its text, by slug. Pages that are missing here only have text. */
 export const features: Partial<Record<string, ComponentType>> = {
   'foundations/colour': ColourSpecimen,
   'foundations/type': TypeSpecimen,

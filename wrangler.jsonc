@@ -4,11 +4,9 @@
   "main": "worker.ts",
   "compatibility_date": "2026-12-16",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  // Workers Logs: request logs and uncaught errors in the dashboard
   "observability": {
     "enabled": true,
   },
-  // run near api.muetab.com when that is faster than running near the visitor
   "placement": {
     "mode": "smart",
   },
@@ -23,7 +21,6 @@
     },
   ],
   "images": {
-    // next/image optimisation, see https://opennext.js.org/cloudflare/howtos/image
     "binding": "IMAGES",
   },
   "services": [

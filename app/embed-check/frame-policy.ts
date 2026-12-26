@@ -26,7 +26,6 @@ function sourceAllows(source: string, origin: URL) {
   );
 }
 
-/** Whether these response headers stop `origin` from showing the page in a frame. */
 export function refusesFraming(headers: Headers, origin: URL) {
   const ancestors = (headers.get('content-security-policy') ?? '')
     .toLowerCase()
@@ -35,7 +34,6 @@ export function refusesFraming(headers: Headers, origin: URL) {
     .filter(([name]) => name === 'frame-ancestors')
     .map(([, ...sources]) => sources);
 
-  // frame-ancestors replaces X-Frame-Options, and every policy sent has to allow the page
   if (ancestors.length > 0) {
     return ancestors.some((sources) => !sources.some((source) => sourceAllows(source, origin)));
   }

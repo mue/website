@@ -16,7 +16,6 @@ type LiveDataProps = {
 const inWords = (sites: string[]) =>
   sites.length > 1 ? `${sites.slice(0, -1).join(', ')} and ${sites.at(-1)}` : sites[0];
 
-/** Says where what is on screen comes from, and asks before contacting anyone. */
 export function LiveData({ sites, live, loading, failed, needsLive, onStart }: LiveDataProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">

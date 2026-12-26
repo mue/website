@@ -60,7 +60,6 @@ export const WebSiteJsonLd: FC = () => {
   return <JsonLd data={data} />;
 };
 
-/** The extension. It has no rating here because ours would have to come from the stores. */
 export const SoftwareApplicationJsonLd: FC = () => {
   const data = {
     '@context': 'https://schema.org',

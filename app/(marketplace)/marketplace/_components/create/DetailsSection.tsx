@@ -21,7 +21,6 @@ type DetailsSectionProps = {
   onChange: (patch: Partial<Draft>) => void;
 };
 
-/** A small look at an image URL, so a broken link shows before it ships. */
 function UrlThumb({ url, square, onOpen }: { url: string; square?: boolean; onOpen?: () => void }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const failed = failedUrl === url;
@@ -167,6 +166,7 @@ function IconFields({
 export function DetailsSection({ draft, onChange }: DetailsSectionProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+
   const name = useFieldEvents('name');
   const description = useFieldEvents('description');
   const author = useFieldEvents('author');
@@ -174,6 +174,7 @@ export function DetailsSection({ draft, onChange }: DetailsSectionProps) {
   const icon = useFieldEvents('icon_url');
   const screenshot = useFieldEvents('screenshot_url');
   const language = useFieldEvents('language');
+
   const lightboxImages = [
     ...(draft.icon_url.trim()
       ? [{ src: draft.icon_url.trim(), alt: `${draft.name.trim() || 'Pack'} icon` }]
@@ -321,6 +322,7 @@ export function DetailsSection({ draft, onChange }: DetailsSectionProps) {
           )}
         </div>
       </Section>
+
       <CreatorImageLightbox
         open={lightboxOpen}
         images={lightboxImages}

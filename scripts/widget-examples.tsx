@@ -15,7 +15,6 @@ const saved = Object.assign(
   ),
 ) as Record<string, unknown>;
 
-/** What the short examples in the guides read, which show one block and no address. */
 const DATA = {
   ...saved,
   cat: { fact: 'Cats sleep for most of the day.', length: 31 },
@@ -51,7 +50,6 @@ function recipeIn(value: Record<string, unknown>): Recipe | null {
 
 const NAME_OPTION = [{ key: 'name', type: 'text', label: 'Name', default: 'Ada' }];
 
-/** A block on its own doesn't say where its data is from, which a recipe has to. */
 const sourcesIn = (text: string) =>
   Object.fromEntries(
     [...text.matchAll(/\bdata\.(\w+)/g)].map(([, name]) => [
@@ -78,7 +76,6 @@ function drawExample(json: string) {
   return `\n<figure class="docs-widget"><figcaption>Shows</figcaption><div>${html}</div></figure>\n`;
 }
 
-/** Draws what each JSON example in the widget guides shows, right under it. */
 export function addWidgetExamples(markdown: string) {
   return markdown.replace(/^```json\n([\s\S]*?)^```$/gm, (block, json: string) => {
     return `${block}\n${drawExample(json)}`;

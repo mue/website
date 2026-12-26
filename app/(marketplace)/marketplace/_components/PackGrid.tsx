@@ -28,11 +28,12 @@ type PackGridProps = {
   className?: string;
 };
 
-export const gridStyles = (isEmbed: boolean) =>
-  cn(
+export const gridStyles = (isEmbed: boolean) => {
+  return cn(
     'grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3',
     isEmbed ? 'md:grid-cols-4' : 'lg:grid-cols-4 lg:gap-5',
   );
+};
 
 export function PackGrid({ items, hideAuthor = false, empty, className }: PackGridProps) {
   const { isEmbed } = useEmbed();
@@ -50,7 +51,6 @@ export function PackGrid({ items, hideAuthor = false, empty, className }: PackGr
   );
 }
 
-/** Shows that a card was pressed while its page is on the way: its shape in Mue, a pulse on the site. */
 function OpeningVeil() {
   const { pending } = useLinkStatus();
   const { isEmbed } = useEmbed();
@@ -78,7 +78,6 @@ function OpeningVeil() {
   );
 }
 
-/** Adds without opening the pack. Mue gets the rest of it, and asks first when there is something to agree to. */
 function AddToLibrary({ item, library }: { item: MarketplaceItemSummary; library: Set<string> }) {
   const { sendMessage } = useEmbed();
 

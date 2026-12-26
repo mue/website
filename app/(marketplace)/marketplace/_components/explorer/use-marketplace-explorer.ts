@@ -259,12 +259,10 @@ export function useMarketplaceExplorer(
     if (sortBy && sortBy !== 'recommended') params.set('sort', sortBy);
     if (page > 1) params.set('page', String(page));
 
-    // Kept from the address: the embed context may not have read them yet when this first runs.
     const current = new URLSearchParams(window.location.search);
 
     for (const name of EMBED_PARAMS) {
       const value = current.get(name);
-
       if (value) params.set(name, value);
     }
 

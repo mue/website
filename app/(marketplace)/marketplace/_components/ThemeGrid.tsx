@@ -30,7 +30,6 @@ const idOf = ({
   text?: string;
 }) => [background, accent, text ?? ''].join().toLowerCase();
 
-/** A small Mue window in the colours of a theme. */
 function ThemePicture({ theme }: { theme: MarketplaceTheme }) {
   const text = theme.text ?? (isDark(theme.background) ? '#ffffff' : '#0a0a0a');
   const line = 'block h-1 rounded-full bg-(--text)';
@@ -67,8 +66,10 @@ function ThemePicture({ theme }: { theme: MarketplaceTheme }) {
 
 function ThemeCard({ theme }: { theme: MarketplaceTheme }) {
   const { isEmbed, isPreview, config, sendMessage } = useEmbed();
+
   const chosen = Boolean(config.palette) && idOf(config.palette!) === idOf(theme);
   const usable = isEmbed && !isPreview;
+
   const use = () => sendMessage('marketplace:theme:apply', { theme });
 
   return (

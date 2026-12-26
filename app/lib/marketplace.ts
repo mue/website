@@ -53,7 +53,6 @@ export type MarketplaceItemSummary = {
   api_enabled?: boolean;
   keywords?: string[];
   kind?: 'custom' | 'ready';
-  /** Name, description, author, type and file name in lower case, for searching. */
   search_text?: string;
   requires_api_key?: boolean;
 };
@@ -129,7 +128,6 @@ const fetchMarketplace = <T>(path: string) => {
   return cachedJson<T>(`${MARKETPLACE_BASE_URL}/${path}`, 5 * MINUTE);
 };
 
-/** True when the marketplace answered that something doesn't exist, rather than not answering. */
 export const isMissing = (error: unknown) => {
   return error instanceof UpstreamError && error.status === 404;
 };
@@ -174,7 +172,6 @@ export function getMarketplaceTypeNoun(type: string): string {
   return getMarketplaceTypeLabel(type);
 }
 
-/** One or two sentences for search results: the maker's own words, then what is in it. */
 export function describeItem(item: MarketplaceItemDetail, type: string): string {
   const own = (item.description ?? '')
     .replace(/\\n/g, '\n')
@@ -261,7 +258,6 @@ export const getMarketplaceItems = cache(async function getMarketplaceItems(
 
 type StoredItem = MarketplaceItemDetail & { canonical_path?: string };
 
-/** The same item from the files the API reads, for when the API can't answer. */
 async function getStoredItem(id: string): Promise<StoredItem> {
   const [items, collections] = await Promise.all([
     getMarketplaceItems(),
@@ -308,7 +304,6 @@ export type MarketplaceTheme = {
 
 const HEX = /^#[\da-f]{6}$/i;
 
-/** Page colours for Mue. They are one list rather than items, because Mue copies the colours. */
 export async function getMarketplaceThemes(): Promise<MarketplaceTheme[]> {
   const themes = await cachedJson<MarketplaceTheme[]>(`${MARKETPLACE_DATA_URL}/themes.json`, HOUR);
 
@@ -319,7 +314,6 @@ export async function getMarketplaceThemes(): Promise<MarketplaceTheme[]> {
 
 export type WidgetSample = { now: string; data: Record<string, unknown> };
 
-/** Saved answers for a widget's preview, so visitors don't contact the sites it reads. */
 export async function getWidgetSample(name: string): Promise<WidgetSample | null> {
   try {
     return await cachedJson<WidgetSample>(
@@ -353,7 +347,6 @@ export async function getMarketplaceCollection(name: string): Promise<Marketplac
   }
 }
 
-/** The marketplace's pages for one kind of item. */
 export const MARKETPLACE_KINDS = {
   'photo-packs': {
     type: 'photo_packs',
@@ -392,9 +385,9 @@ export type MarketplaceKind = keyof typeof MARKETPLACE_KINDS;
 export const isMarketplaceKind = (value: string): value is MarketplaceKind =>
   Object.hasOwn(MARKETPLACE_KINDS, value);
 
-/** The page that lists every item of a type. */
 export function marketplaceKindPath(type: string) {
   const wanted = normalizeTypeForFilter(type);
   const kind = Object.entries(MARKETPLACE_KINDS).find(([, { type }]) => type === wanted)?.[0];
+
   return kind ? `/marketplace/${kind}` : '/marketplace';
 }

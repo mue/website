@@ -34,7 +34,6 @@ const REPORT_URL =
   'https://github.com/mue/website/issues/new?title=' +
   encodeURIComponent('Mistake on a comparison page');
 
-/** Sections that make claims about other people's products. */
 const NAMES_OTHERS: ArticleSection[] = ['alternatives', 'compare'];
 
 export function articleMetadata({ title, description, path }: Article): Metadata {
@@ -49,6 +48,7 @@ export function articleMetadata({ title, description, path }: Article): Metadata
 export function ArticlePage({ article }: { article: Article }) {
   const { section, path, title, heading, description, date, checked, html, toc, image } = article;
   const { label } = ARTICLE_SECTIONS[section];
+
   const isIndex = path === `/${section}`;
   const more = articlesIn(section).filter((other) => other.path !== path);
   const headings = toc.filter(({ depth }) => depth === 2);

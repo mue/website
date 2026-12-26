@@ -24,7 +24,6 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
     title: `${title} | Mue Blog`,
     description,
     alternates: { canonical: `${SITE_URL}/blog/tag/${tag}` },
-    // the same posts as /blog, in fewer words
     robots: { index: false, follow: true },
   };
 }

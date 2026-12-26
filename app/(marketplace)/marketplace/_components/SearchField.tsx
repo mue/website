@@ -9,12 +9,10 @@ type SearchFieldProps = {
   onChange: (value: string) => void;
   placeholder: string;
   label: string;
-  /** Beside other controls: the same height as them, instead of the large one it has on its own. */
   inline?: boolean;
   className?: string;
 };
 
-/** The marketplace's search box. In Mue it is the size of the one in its Library. */
 export function SearchField({
   value,
   onChange,

@@ -13,7 +13,6 @@ type WidgetShowcaseProps = {
   name: string;
 };
 
-/** A custom widget drawn from its recipe and saved answers, so opening its page contacts nobody. */
 export function WidgetShowcase({ recipe, sample, openedAt, name }: WidgetShowcaseProps) {
   const preview = useRecipePreview(recipe, sample, openedAt);
 

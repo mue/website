@@ -49,7 +49,6 @@ function read(text: string): Shared {
 
     if (!setup.look && !setup.widgets && !setup.packs) return { problem: 'empty' };
 
-    // made again from what was read, so nothing hidden in the link is passed on
     return { setup, code: encodeSetup(setup), leftOut: dropped.length > 0 };
   } catch (error) {
     return { problem: error instanceof ShareError ? error.code : 'broken' };

@@ -35,7 +35,6 @@ type DocEntry = {
 
 const DOCS_PATH = '/content/docs/';
 
-/** Sections in the order the sidebar lists them, after the pages that aren't in one. */
 const sections: Partial<Record<string, Partial<DocTreeNode>>> = {
   marketplace: { order: 10, description: 'Make and submit widgets, setups and packs.' },
   widgets: { order: 11, title: 'Making widgets', description: 'Build a widget without code.' },
@@ -54,21 +53,18 @@ const sections: Partial<Record<string, Partial<DocTreeNode>>> = {
 
 const mueDocs = { shortName: 'Docs', path: '/docs', repository: 'https://github.com/mue/docs' };
 
-/** The docs of @mue/ui, which scripts/generate-content.mjs reads from the package. */
 export const designDocs = {
   shortName: 'Design',
   path: '/docs/design',
   repository: 'https://github.com/mue/ui',
 };
 
-/** The guides of @mue/widget-kit, read from the package the same way. */
 const widgetDocs = {
   shortName: 'Widgets',
   path: '/docs/widgets',
   repository: 'https://github.com/mue/widget-kit',
 };
 
-/** Which project a page documents. */
 export const docsSource = (slug: string[]) =>
   slug[0] === 'design' ? designDocs : slug[0] === 'widgets' ? widgetDocs : mueDocs;
 
@@ -137,21 +133,17 @@ export function flattenTree(tree: DocTreeNode[]): DocTreeNode[] {
   return tree.flatMap((node) => [node, ...flattenTree(node.children ?? [])]);
 }
 
-/** The pages and sections of the docs, as the sidebar shows them. */
 export const docsTree = buildTree();
-
-/** Every page and section in reading order. */
 export const docsNodes = flattenTree(docsTree);
-
-/** Every page in reading order, for the previous and next links. */
 export const docsPages = docsNodes.filter((node) => node.hasPage);
 
-export const findDocsNode = (slug: string[]) =>
-  docsNodes.find((node) => node.slug.join('/') === slug.join('/'));
+export const findDocsNode = (slug: string[]) => {
+  return docsNodes.find((node) => node.slug.join('/') === slug.join('/'));
+};
 
-/** The sections a page is in, outermost first. */
-export const docsAncestors = (slug: string[]) =>
-  slug.slice(0, -1).flatMap((_, index) => findDocsNode(slug.slice(0, index + 1)) ?? []);
+export const docsAncestors = (slug: string[]) => {
+  return slug.slice(0, -1).flatMap((_, index) => findDocsNode(slug.slice(0, index + 1)) ?? []);
+};
 
 export function getDocBySlug(slug: string[]): LoadedDoc | null {
   const doc = docEntries.find((entry) => entry.slug.join('/') === slug.join('/'));

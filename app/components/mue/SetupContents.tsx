@@ -21,15 +21,14 @@ const MOST_SHOWN = 6;
 type SetupContentsProps = {
   setup: Setup;
   names?: PackNames;
-  /** Says whose words the content is, such as "Added by the person who shared it". */
   contentNote?: string;
 };
 
-/** What is in a setup, in words. */
 export function SetupContents({ setup, names = {}, contentNote }: SetupContentsProps) {
   const parts = partsOf(setup.widgets);
   const buttons = parts.filter(({ widget }) => BUTTONS.includes(widget.type));
   const widgets = parts.filter(({ widget }) => !BUTTONS.includes(widget.type));
+
   const looks = looksOf(setup);
   const packs = setup.packs ?? [];
 

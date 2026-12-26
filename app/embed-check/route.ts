@@ -5,17 +5,13 @@ import { refusesFraming } from './frame-policy';
 
 const TIMEOUT = 8000;
 
-const answer = (refused: boolean | null, status = 200) =>
-  Response.json(
+const answer = (refused: boolean | null, status = 200) => {
+  return Response.json(
     { refused },
     { status, headers: { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' } },
   );
+};
 
-/**
- * Tells the extension whether a site lets itself be embedded, which browsers hide from pages.
- * The address comes in the body because request logs keep URLs. Never log or store it.
- * `refused` is null when there is no clear answer, such as a bot check or an error page.
- */
 export async function POST(request: Request) {
   const url = publicUrl(await shortText(request));
 

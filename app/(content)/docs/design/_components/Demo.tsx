@@ -18,8 +18,6 @@ const themes: SegmentedOption<TokenTheme>[] = [
   { value: 'dark', label: 'Dark', icon: <Moon /> },
 ];
 
-// Menus, dialogs and tooltips are added to the end of the page, outside the demo. The site's own
-// ones have a data-slot, so this matches only what a demo opened.
 const FLOATING =
   'body > [data-radix-popper-content-wrapper]:not(:has([data-slot])), body > [data-state]:not([data-slot])';
 
@@ -104,7 +102,6 @@ function ControlRow({ label, children }: { label: string; children: ReactNode })
   );
 }
 
-/** Picks one value of a prop. */
 export function Choice<T extends string>({ label, value, options, onChange }: ChoiceProps<T>) {
   return (
     <ControlRow label={label}>
@@ -125,7 +122,6 @@ type OptionsProps = {
   options: Array<{ label: string; on: boolean; onChange: (on: boolean) => void }>;
 };
 
-/** Turns props that are either on or off. */
 export function Options({ options }: OptionsProps) {
   return (
     <ControlRow label="Options">

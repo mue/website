@@ -9,7 +9,6 @@ import { cn } from '@/app/lib/utils';
 
 import { PhotoStage } from './PhotoStage';
 
-/** Holds a picture's place without asking its site for it. */
 export function PictureHolder({ alt, className }: WidgetImageProps) {
   return (
     <span className={cn(className, 'grid place-items-center')}>
@@ -21,13 +20,11 @@ export function PictureHolder({ alt, className }: WidgetImageProps) {
 type WidgetStageProps = {
   card: Card;
   view: Drawn | null;
-  /** Whether pictures may be asked for. */
   pictures: boolean;
   empty: string;
   className?: string;
 };
 
-/** A custom widget on a photo, the way it sits on a new tab. */
 export function WidgetStage({ card, view, pictures, empty, className }: WidgetStageProps) {
   return (
     <PhotoStage className={cn('grid place-items-center px-5 py-10', className)} eager>

@@ -12,7 +12,6 @@ type LinkFieldProps = {
   onRead: (setup: Setup) => string | undefined;
 };
 
-/** Reads a share link as soon as it is pasted. It never leaves the page. */
 export function LinkField({ label, hint, onRead }: LinkFieldProps) {
   const [text, setText] = useState('');
   const [error, setError] = useState<string>();

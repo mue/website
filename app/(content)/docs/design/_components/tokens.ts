@@ -8,13 +8,13 @@ export type TokenName = keyof typeof uiTokens.light;
 const entries = (theme: TokenTheme) =>
   Object.entries(uiTokens[theme]).map(([name, value]) => [`--${name}`, value]);
 
-/** Every token of one theme, for showing it whatever theme the page is in. */
 export const themeStyle = (theme: TokenTheme): CSSProperties => Object.fromEntries(entries(theme));
 
-export const themeCss = (theme: TokenTheme) =>
-  entries(theme)
+export const themeCss = (theme: TokenTheme) => {
+  return entries(theme)
     .map(([name, value]) => `${name}:${value}`)
     .join(';');
+};
 
 function luminance(hex: string) {
   const [r, g, b] = [1, 3, 5].map((start) => {
@@ -25,7 +25,6 @@ function luminance(hex: string) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-/** WCAG 2 contrast ratio between two #rrggbb colours. */
 export function contrast(first: string, second: string) {
   const [light, dark] = [luminance(first), luminance(second)].sort((a, b) => b - a);
   return (light + 0.05) / (dark + 0.05);

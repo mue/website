@@ -37,9 +37,10 @@ export function ItemActions({
 }: ItemActionsProps) {
   const { toggleFavorite, isFavorite } = useFavoritesContext();
   const { isEmbed, sendMessage } = useEmbed();
-  // Mue shows what these change first, so they aren't added until someone agrees there
+
   const opensInMue = itemType === 'settings' || itemType === 'widget';
   const isItemFavorited = isFavorite(category, itemId);
+
   const [isInstalled, setIsInstalled] = useState(false);
   const [hasSettings, setHasSettings] = useState(false);
 
@@ -64,6 +65,7 @@ export function ItemActions({
     sendMessage('marketplace:item:install', {
       item: itemData || { id: itemId, type: itemType, display_name: displayName, name: itemId },
     });
+
     if (!opensInMue) setIsInstalled(true);
   };
 

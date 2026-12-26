@@ -30,21 +30,22 @@ const THEMES_HELP = `To use a theme, open Discover in Mue and choose Themes. ${
   MUE_8_IS_OUT ? 'Themes need Mue 8.' : 'Themes need Mue 8, which isn’t out yet.'
 }`;
 
-/** Leaves out where the photos are from, which makers write in the description. */
-const tidy = (text: string) =>
-  text
+const tidy = (text: string) => {
+  return text
     .replace(/\\n/g, '\n')
     .replace(/\bsource:.*$/gim, '')
     .replace(/\s+/g, ' ')
     .trim();
+};
 
-const sentence = (text: string) =>
-  text && `${text.charAt(0).toUpperCase()}${text.slice(1)}`.replace(/[^.!?…]$/, '$&.');
+const sentence = (text: string) => {
+  return text && `${text.charAt(0).toUpperCase()}${text.slice(1)}`.replace(/[^.!?…]$/, '$&.');
+};
 
-const capitalised = (text: string) =>
-  text.replace(/[.!?] \p{Ll}/gu, (match) => match.toUpperCase());
+const capitalised = (text: string) => {
+  return text.replace(/[.!?] \p{Ll}/gu, (match) => match.toUpperCase());
+};
 
-/** The list of items has the description only as part of the text to search in. */
 function descriptionIn(item: MarketplaceItemSummary) {
   const { search_text: text = '', display_name: name, author = '', type } = item;
   const start = `${name} `.toLowerCase();
@@ -55,8 +56,9 @@ function descriptionIn(item: MarketplaceItemSummary) {
     : '';
 }
 
-const itemUrl = ({ id, type }: { id: string; type: string }) =>
-  `${SITE_URL}/marketplace/${getItemCategory(type)}/${encodeURIComponent(id)}`;
+const itemUrl = ({ id, type }: { id: string; type: string }) => {
+  return `${SITE_URL}/marketplace/${getItemCategory(type)}/${encodeURIComponent(id)}`;
+};
 
 function itemLine(item: MarketplaceItemSummary) {
   const { keywords = [], in_collections: collections } = item;
@@ -86,13 +88,14 @@ function kindSection(kind: MarketplaceKind, items: MarketplaceItemSummary[]) {
   return [note, lines.join('\n')];
 }
 
-const themeLine = ({ name, author, background, accent, text }: MarketplaceTheme) =>
-  `- ${name}: background ${background}, accent ${accent}${text ? `, text ${text}` : ''}.${author ? ` By ${author}.` : ''}`;
+const themeLine = ({ name, author, background, accent, text }: MarketplaceTheme) => {
+  return `- ${name}: background ${background}, accent ${accent}${text ? `, text ${text}` : ''}.${author ? ` By ${author}.` : ''}`;
+};
 
-const document = (parts: (string | false | undefined)[]) =>
-  `${parts.filter(Boolean).join('\n\n')}\n`;
+const document = (parts: (string | false | undefined)[]) => {
+  return `${parts.filter(Boolean).join('\n\n')}\n`;
+};
 
-/** Everything in the marketplace, short enough to read in one go. */
 export async function marketplaceMarkdown() {
   const [items, collections, themes] = await Promise.all([
     getMarketplaceItems(),
@@ -139,7 +142,6 @@ export async function themesMarkdown() {
 
 const list = (items: string[]) => items.map((item) => `- ${item}`).join('\n');
 
-/** One item, with what is inside it. Null when it is at another address. */
 export async function itemMarkdown(category: string, id: string) {
   const [item, all] = await Promise.all([getMarketplaceItem(id), getMarketplaceItems()]);
 

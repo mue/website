@@ -69,11 +69,10 @@ export function emptyDraft(type: AddonType = 'widget'): Draft {
 const isBlankPhoto = (p: Photo) => !p.photographer.trim() && !p.location.trim() && !p.url.trim();
 const isBlankQuote = (q: Quote) => !q.quote.trim() && !q.author.trim();
 
-/** Tells whether saved answers still belong to a recipe. */
-export const sampleKey = (recipe: Recipe) =>
-  JSON.stringify([recipe.data ?? {}, readOptions(recipe)]);
+export const sampleKey = (recipe: Recipe) => {
+  return JSON.stringify([recipe.data ?? {}, readOptions(recipe)]);
+};
 
-/** The recipe in a draft, when it can be drawn. */
 export function readRecipe(text: string) {
   const { value, mistake, lines } = readJson(text);
   if (mistake) return { recipe: null, mistake, lines, problems: [] };
@@ -92,7 +91,6 @@ const shorten = (value: unknown, most: number): unknown => {
   );
 };
 
-/** Cuts long lists in saved answers until they are small enough for the marketplace. */
 export function trimSample<Sample>(sample: Sample): Sample {
   for (const most of [200, 60, 25, 12, 6, 3]) {
     const small = shorten(sample, most) as Sample;
@@ -216,7 +214,6 @@ export function packText(pack: Record<string, unknown>): string {
 export type Issue = {
   level: 'error' | 'warning';
   path: string;
-  /** The line of the recipe it is on. */
   line?: number;
   message: string;
 };
@@ -247,7 +244,6 @@ function checkWidgetDraft(draft: Draft): Issue[] {
   if (mistake) return [{ level: 'error', path: 'recipe', ...mistake }];
 
   const issues: Issue[] = problems.map(({ level, path, message }) => ({
-    // the marketplace takes no recipe with a part that does nothing
     level: level === 'warning' ? 'error' : level,
     path: under(path),
     message,
@@ -280,69 +276,115 @@ function checkWidgetDraft(draft: Draft): Issue[] {
 
 export function checkPack(draft: Draft): Issue[] {
   const issues: Issue[] = [];
+
   const error = (path: string, message: string) => issues.push({ level: 'error', path, message });
   const warn = (path: string, message: string) => issues.push({ level: 'warning', path, message });
 
-  if (!draft.name.trim()) error('name', 'Give it a name.');
-  if (!draft.description.trim()) error('description', 'Describe what it is in a sentence or two.');
-  if (!draft.author.trim()) error('author', 'Add your name or handle as the author.');
-  if (!draft.version.trim()) error('version', 'Mue won’t sideload a pack without a version.');
-  else if (!/^\d+\.\d+\.\d+$/.test(draft.version.trim()))
+  const name = draft.name.trim();
+  const description = draft.description.trim();
+  const author = draft.author.trim();
+  const version = draft.version.trim();
+  const iconUrl = draft.icon_url.trim();
+  const screenshotUrl = draft.screenshot_url.trim();
+
+  if (!name) {
+    error('name', 'Give it a name.');
+  }
+
+  if (!description) {
+    error('description', 'Describe what it is in a sentence or two.');
+  }
+
+  if (!author) {
+    error('author', 'Add your name or handle as the author.');
+  }
+
+  if (!version) {
+    error('version', 'Mue won’t sideload a pack without a version.');
+  } else if (!/^\d+\.\d+\.\d+$/.test(version)) {
     warn('version', 'Use three numbers, like 1.0.0.');
+  }
 
-  if (draft.type === 'widget') issues.push(...checkWidgetDraft(draft));
-  else if (draft.type === 'photos' && !draft.icon_url.trim())
-    error('icon_url', 'Photo packs need an icon for their listing.');
-  else if (draft.icon_url.trim() && !isHttpUrl(draft.icon_url.trim()))
-    error('icon_url', 'The icon URL has to start with https://.');
-  else if (!draft.icon_url.trim())
+  if (draft.type === 'widget') {
+    issues.push(...checkWidgetDraft(draft));
+  } else if (draft.type === 'photos') {
+    if (!iconUrl) {
+      error('icon_url', 'Photo packs need an icon for their listing.');
+    } else if (!isHttpUrl(iconUrl)) {
+      error('icon_url', 'The icon URL has to start with https://.');
+    }
+  } else if (iconUrl) {
+    if (!isHttpUrl(iconUrl)) {
+      error('icon_url', 'The icon URL has to start with https://.');
+    }
+  } else {
     warn('icon_url', 'Without an icon, the listing shows your initials.');
+  }
 
-  if (draft.screenshot_url.trim() && !isHttpUrl(draft.screenshot_url.trim()))
+  if (screenshotUrl && !isHttpUrl(screenshotUrl)) {
     error('screenshot_url', 'The screenshot URL has to start with https://.');
+  }
 
-  if (draft.keywords.length === 0)
+  if (draft.keywords.length === 0) {
     warn('keywords', 'Add a few keywords: marketplace search matches on them.');
+  }
 
   if (draft.type === 'photos') {
     const photos = draft.photos.filter((p) => !isBlankPhoto(p));
-    if (photos.length === 0) error('photos', 'Add at least one photo.');
+    if (photos.length === 0) {
+      error('photos', 'Add at least one photo.');
+    }
     const seen = new Set<string>();
 
     draft.photos.forEach((p, i) => {
       if (isBlankPhoto(p)) return;
       const url = p.url.trim();
 
-      if (!url) error(`photos.${i}.url`, `Photo ${i + 1} has no image URL.`);
-      else if (!isHttpUrl(url))
+      if (!url) {
+        error(`photos.${i}.url`, `Photo ${i + 1} has no image URL.`);
+      } else if (!isHttpUrl(url)) {
         error(`photos.${i}.url`, `Photo ${i + 1}’s URL has to start with https://.`);
-      else if (seen.has(url)) warn(`photos.${i}.url`, `Photo ${i + 1} is already in the pack.`);
+      } else if (seen.has(url)) {
+        warn(`photos.${i}.url`, `Photo ${i + 1} is already in the pack.`);
+      }
 
       seen.add(url);
 
-      if (!p.photographer.trim())
+      if (!p.photographer.trim()) {
         error(`photos.${i}.photographer`, `Credit the photographer of photo ${i + 1}.`);
-      if (!p.location.trim())
+      }
+
+      if (!p.location.trim()) {
         error(`photos.${i}.location`, `Say where photo ${i + 1} was taken; Mue shows it.`);
+      }
     });
   }
 
   if (draft.type === 'quotes') {
-    if (draft.quotes.filter((q) => !isBlankQuote(q)).length === 0)
+    if (draft.quotes.filter((q) => !isBlankQuote(q)).length === 0) {
       error('quotes', 'Add at least one quote.');
+    }
 
-    if (!draft.language.trim()) warn('language', 'Say which language the quotes are in.');
+    if (!draft.language.trim()) {
+      warn('language', 'Say which language the quotes are in.');
+    }
+
     const seen = new Set<string>();
 
     draft.quotes.forEach((q, i) => {
       if (isBlankQuote(q)) return;
       const text = q.quote.trim();
-      if (!text) error(`quotes.${i}.quote`, `Quote ${i + 1} has no text.`);
-      else if (seen.has(text.toLowerCase()))
+
+      if (!text) {
+        error(`quotes.${i}.quote`, `Quote ${i + 1} has no text.`);
+      } else if (seen.has(text.toLowerCase())) {
         warn(`quotes.${i}.quote`, `Quote ${i + 1} is already in the pack.`);
+      }
 
       seen.add(text.toLowerCase());
-      if (!q.author.trim()) error(`quotes.${i}.author`, `Say who said quote ${i + 1}.`);
+      if (!q.author.trim()) {
+        error(`quotes.${i}.author`, `Say who said quote ${i + 1}.`);
+      }
     });
   }
 

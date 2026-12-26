@@ -20,13 +20,10 @@ type Answers = Record<string, { data?: unknown; error?: string }>;
 const NOWHERE = { language: 'en-GB', timeZone: 'Europe/London' };
 const TYPING = 500;
 
-const sayError = (error: unknown) =>
-  error instanceof LoadError ? error.message : 'The site could not be read.';
+const sayError = (error: unknown) => {
+  return error instanceof LoadError ? error.message : 'The site could not be read.';
+};
 
-/**
- * Draws a recipe from saved answers. It only contacts the sites in the recipe once `live` is on,
- * so opening a page never does.
- */
 export function useRecipePreview(recipe: Recipe, sample: WidgetSample | null, openedAt: number) {
   const [chosen, setChosen] = useState<OptionValues>({});
   const [liveFor, setLiveFor] = useState<string | null>(null);
@@ -35,13 +32,12 @@ export function useRecipePreview(recipe: Recipe, sample: WidgetSample | null, op
 
   const options = useMemo(() => readOptions(recipe, chosen), [recipe, chosen]);
   const sources = JSON.stringify(recipe.data ?? {});
-  // Changing an address stops live data, so half-typed ones are never asked for.
+
   const live = liveFor === sources;
   const needsData = Object.keys(recipe.data ?? {}).length > 0;
   const usesSample = !live && needsData && sample !== null;
   const time = usesSample ? Date.parse(sample.now) : now;
 
-  // The hour decides which address a date gives, so requests stay the same between ticks.
   const hour = Math.floor(time / 3_600_000) * 3_600_000;
 
   const requests = useMemo(
@@ -116,9 +112,7 @@ export function useRecipePreview(recipe: Recipe, sample: WidgetSample | null, op
     loading,
     failed,
     needsData,
-    /** Whether an option now needs answers that weren't saved. */
     needsLive: !live && needsData && (stale.length > 0 || !sample),
-    /** The live answers, once every address has given one. */
     fresh:
       live && !loading && !failed && needsData
         ? { now: new Date(now).toISOString(), data }

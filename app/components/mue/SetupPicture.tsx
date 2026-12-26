@@ -39,21 +39,17 @@ function photoStyleOf({ background = {} }: Look): CSSProperties {
 
   return {
     filter: `blur(${blur / 6}px) brightness(${brightness}%) ${effect}`.trim(),
-    // hides the soft edge a blur leaves
     scale: blur ? 1.06 : undefined,
   };
 }
 
-/** Cards let some of the photo through, like the ones in Mue. */
 const themeStyle = (theme = 'auto') => {
   const tokens = theme === 'dark' || theme === 'light' ? Object.entries(uiTokens[theme]) : [];
-
   return Object.fromEntries(tokens.map(([name, value]) => [`--${name}`, value])) as CSSProperties;
 };
 
 const NARROWEST_LABEL = 150;
 
-/** Names the cards, which otherwise all look the same. */
 function Labels({ setup }: { setup: Setup }) {
   const { width, height, boxes } = sketchSetup(setup);
   const names = boxes.filter(
@@ -86,7 +82,6 @@ function Labels({ setup }: { setup: Setup }) {
 
 type SetupPictureProps = { setup: Setup; label: string; className?: string; eager?: boolean };
 
-/** A drawing of a setup in its own looks: where things are, not what they say. */
 export function SetupPicture({ setup, label, className, eager }: SetupPictureProps) {
   const { look = {} } = setup;
 

@@ -21,7 +21,6 @@ function ask(runtime: Runtime, id: string, message: unknown) {
 
     try {
       runtime.sendMessage(id, message, (reply) => {
-        // reading this stops the browser from logging that Mue isn't there
         void runtime.lastError;
         answer((reply as { ok?: boolean } | undefined)?.ok === true);
       });
@@ -31,10 +30,6 @@ function ask(runtime: Runtime, id: string, message: unknown) {
   });
 }
 
-/**
- * Hands a share code to Mue on this computer. Browsers only allow it when the installed version
- * lists muetab.com under externally_connectable, so false means "copy the link instead".
- */
 export async function openInMue(code: string): Promise<boolean> {
   const { chrome } = window as unknown as { chrome?: { runtime?: Runtime } };
   const runtime = chrome?.runtime;

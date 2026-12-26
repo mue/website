@@ -7,7 +7,6 @@ import { feedLinkIn, parseFeed, type Feed } from './parse-feed';
 const TIMEOUT = 8000;
 const MAX_BYTES = 3_000_000;
 
-// The sources the extension suggests. Only these are cached, so an address someone typed is never kept.
 const SUGGESTED = new Set([
   'https://feeds.bbci.co.uk/news/rss.xml',
   'https://feeds.skynews.com/feeds/rss/home.xml',
@@ -87,10 +86,6 @@ function isPage(text: string) {
   return start >= 0 && /^<(?:!doctype html|html)/i.test(text.slice(start, start + 20));
 }
 
-/**
- * Reads a news feed for the extension, because most feeds can't be read by a page in the browser.
- * The address comes in the body because request logs keep URLs. Never log or store it.
- */
 export async function POST(request: Request) {
   const typed = publicUrl(await shortText(request));
 

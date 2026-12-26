@@ -28,7 +28,6 @@ type ItemLeadProps = {
   search: EmbedSearch;
   formattedCreatedAt: string | null;
   formattedUpdatedAt: string | null;
-  /** Shown at the top in place of the pack's photos or quotes. */
   cover?: React.ReactNode;
   children?: React.ReactNode;
 };
@@ -134,7 +133,6 @@ export function ItemLead({
             className={isEmbed ? 'h-14 w-14 text-lg' : 'h-20 w-20 text-xl sm:h-24 sm:w-24'}
           />
           <div className="min-w-0">
-            {/* Mue shows the name in its own title bar */}
             <h1
               className={
                 isEmbed

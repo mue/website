@@ -9,14 +9,11 @@ export const STAGE_PHOTO = COVER_PHOTOS[3];
 type PhotoStageProps = {
   children: ReactNode;
   className?: string;
-  /** Changes to the photo, such as a blur. */
   photoStyle?: CSSProperties;
-  /** Shown in place of the photo. */
   background?: string;
   eager?: boolean;
 };
 
-/** A new tab's background to show parts of Mue on. */
 export function PhotoStage({
   children,
   className,

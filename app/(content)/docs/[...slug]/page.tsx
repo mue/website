@@ -6,7 +6,6 @@ import { docsNodes } from '@/app/lib/docs';
 
 type DocsPageProps = { params: Promise<{ slug: string[] }> };
 
-/** The design system has its own route in docs/design, for its demos. */
 export function generateStaticParams() {
   return docsNodes.filter(({ slug }) => slug[0] !== 'design').map(({ slug }) => ({ slug }));
 }

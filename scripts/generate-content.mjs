@@ -29,13 +29,11 @@ const uiDir = join(root, 'node_modules', '@mue', 'ui');
 
 const CHANGELOG = 'CHANGELOG.md';
 
-/** Packages whose own docs are pages here, at /docs/<section>. */
 const PACKAGES = [
   { dir: uiDir, section: 'design', includes: () => true, extras: [CHANGELOG] },
   {
     dir: join(root, 'node_modules', '@mue', 'widget-kit'),
     section: 'widgets',
-    // the rest is for people who use the package in code
     includes: (file) => !file.startsWith('docs/developing/'),
     extras: [],
     prepare: addWidgetExamples,
@@ -52,7 +50,6 @@ const HEADING_LINK_CLASSES = {
   article: ['no-underline', 'text-inherit', 'hover:text-foreground'],
 };
 
-/** Folders of content/ whose files are pages with their own route. */
 const ARTICLE_FOLDERS = [
   'alternatives',
   'compare',
@@ -62,7 +59,6 @@ const ARTICLE_FOLDERS = [
   'use-cases',
 ];
 
-/** Lets a wide table scroll by itself on a small screen, with the keyboard too. */
 function scrollableTable(node) {
   const table = { ...node };
 
@@ -192,6 +188,7 @@ const textMask = Buffer.from(`
 
 async function ogCover(file, images) {
   const output = join(ogCoverDir, basename(file, '.md') + '.jpg');
+
   for (const image of new Set(images)) {
     if (typeof image !== 'string' || !image.startsWith('/') || image.startsWith('//')) continue;
 
@@ -208,6 +205,7 @@ async function ogCover(file, images) {
         .composite([{ input: softEdges }])
         .jpeg({ quality: 90 })
         .toFile(output);
+
       return;
     } catch {
       console.warn(`content: no share card cover for ${image}`);
@@ -246,7 +244,6 @@ async function blurPlaceholder(existing, image) {
 
 const publicDirOf = ({ section }) => join(root, 'public', 'docs', section);
 
-// A package's pages in the order its llms.txt lists them, then its extras.
 async function listPages({ dir, includes, extras }) {
   const llms = await readFile(join(dir, 'llms.txt'), 'utf8');
   const order = [...llms.matchAll(/\]\(([^)\s]+\.md)\)/g)].map((match) => match[1]);
@@ -283,6 +280,7 @@ async function renderPage(source, file, order, pages) {
   const { dir, section, prepare = (markdown) => markdown } = source;
   const raw = await readFile(join(dir, file), 'utf8');
   const { data, body } = parseFrontmatter(raw);
+
   const [firstLine] = body.split('\n');
   const heading = firstLine.startsWith('# ') ? firstLine.slice(2) : undefined;
   const content = heading ? body.slice(firstLine.length).trimStart() : body;

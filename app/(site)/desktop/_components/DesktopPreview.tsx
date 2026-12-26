@@ -6,7 +6,6 @@ import { COVER_PHOTOS } from '@/app/lib/cover-photos';
 
 const intervals = ['15m', '30m', '1h', '3h', '6h', '1d'];
 
-// Matches the popup in mue/desktop (src/ui/design/popup/main-page.slint).
 export function DesktopPreview() {
   const photo = COVER_PHOTOS[3];
   const glass =

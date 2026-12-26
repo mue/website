@@ -2,12 +2,9 @@ import type { NextConfig } from 'next';
 import createBundleAnalyzer from '@next/bundle-analyzer';
 import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
 
-// The list Next.js ships with, plus the crawlers of AI assistants. They don't run scripts, and a
-// page that waits for data otherwise sends its title and description after the end of the page.
 const PLAIN_HTML_BOTS =
   /[\w-]-Google|Google-[\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight|GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-User|Claude-SearchBot|PerplexityBot|Perplexity-User|CCBot|Amazonbot|meta-externalagent|meta-externalfetcher|DuckAssistBot|MistralAI-User|YouBot|Bytespider/i;
 
-/** Addresses the site had before, some of them still linked to from elsewhere. */
 const OLD_ADDRESSES = {
   '/about.html': '/about',
   '/features': '/about',
@@ -41,9 +38,6 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ['simple-icons'],
   },
   images: {
-    // optimised by the Cloudflare Images binding (IMAGES in wrangler.jsonc). Marketplace and
-    // editor images can come from any host, so those use `unoptimized` instead of a wildcard here.
-    // Object form, not new URL(): a URL pattern sets search to '' and rejects ?v= cache busters.
     remotePatterns: [{ protocol: 'https', hostname: 'cdn.muetab.com' }],
   },
   async redirects() {
@@ -77,7 +71,6 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        // Do not set X-Frame-Options: the extension embeds /marketplace/*?embed=true in an iframe.
         source: '/:path*',
         headers: [
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
@@ -86,7 +79,6 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // CDN-cache dynamic sitemap without waking the Worker on every crawl.
         source: '/sitemap.xml',
         headers: [
           {
@@ -122,6 +114,4 @@ const withBundleAnalyzer = createBundleAnalyzer({
 });
 
 export default withBundleAnalyzer(nextConfig);
-
-// gives `next dev` access to Cloudflare bindings and request.cf
 initOpenNextCloudflareForDev();

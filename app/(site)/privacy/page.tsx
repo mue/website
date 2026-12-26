@@ -25,7 +25,6 @@ const summary = [
 
 type Feature = readonly [name: string, body: string];
 
-/** What versions 7.1 to 7.6 contact. Version 8 contacts these too, apart from `addedIn8`. */
 const features: Feature[] = [
   [
     'Photos',

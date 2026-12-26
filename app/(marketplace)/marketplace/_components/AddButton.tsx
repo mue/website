@@ -19,9 +19,7 @@ const face =
   'col-start-1 row-start-1 flex items-center justify-center gap-2 transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none';
 
 export function AddButton({ added, onAdd, onRemove, className }: AddButtonProps) {
-  // whether a pack is already added arrives just after the page opens, which should not animate
   const [touched, setTouched] = useState(false);
-  // stays on Added until the pointer leaves, as it is still over the button after a click
   const [fresh, setFresh] = useState(false);
   const still = !touched && 'transition-none';
 

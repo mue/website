@@ -1,4 +1,3 @@
-/** Reads a short request body, giving up as soon as it is longer than `limit` bytes. */
 export async function shortText(request: Request, limit = 4096) {
   const reader = request.body?.getReader();
   const chunks: Uint8Array[] = [];

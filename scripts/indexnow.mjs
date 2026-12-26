@@ -1,7 +1,3 @@
-// Tells Bing and the other search engines that use IndexNow which pages changed.
-// It only sends public addresses. Run it after a deploy:
-//   bun run indexnow /about /guides/new-tab-ideas
-//   bun run indexnow --all
 import { SITE_URL } from '../app/lib/constants/site.ts';
 
 const KEY = '9047b87508c6c639c9dda6cf96257747';

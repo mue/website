@@ -5,7 +5,6 @@ import { SITE_URL } from '../app/lib/constants/site.ts';
 
 const publicDir = join(process.cwd(), 'public');
 
-/** What llms-full.txt has, in this order. The design system and the blog would double its size. */
 const FULL_TEXT = [
   '/docs/',
   '/integrations',
@@ -22,7 +21,6 @@ const pages = new Map();
 const CODE = /(^```[\s\S]*?^```|`[^`\n]*`)/gm;
 const LINK = /\]\((?!https?:|mailto:|#)([^)\s]+)\)/g;
 
-/** Makes the links outside code work wherever the text is pasted. */
 function withFullLinks(markdown, resolve = (href) => href) {
   const full = (_, href) => {
     const path = resolve(href);
@@ -41,7 +39,6 @@ export function asMarkdownPage({ title, heading = title, description, body, reso
     .join('\n\n');
 }
 
-/** Removes the pages of the last run, so one that was renamed doesn't stay. */
 export async function clearMarkdown() {
   const files = await readdir(publicDir, { recursive: true });
 

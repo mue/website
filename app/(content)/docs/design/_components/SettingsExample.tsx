@@ -53,7 +53,6 @@ function Row({
   );
 }
 
-/** A page of settings made only from the package's components. Nothing here is saved. */
 export function SettingsExample() {
   const [settings, setSettings] = useState(defaults);
   const [resetting, setResetting] = useState(false);

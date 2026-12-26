@@ -23,7 +23,6 @@ type WidgetPaneProps = {
 function RecipePane({ widget, onChange }: WidgetPaneProps) {
   const { recipe: found } = useMemo(() => readRecipe(widget.recipe), [widget.recipe]);
 
-  // keeps the last one that worked in view while somebody types
   const [shown, setShown] = useState<Recipe>(found ?? FALLBACK);
   if (found && found !== shown) setShown(found);
 
@@ -91,7 +90,6 @@ function RecipePane({ widget, onChange }: WidgetPaneProps) {
   );
 }
 
-/** What the widget looks like, next to its recipe. */
 export function WidgetPane(props: WidgetPaneProps) {
   const { items } = props.widget;
 

@@ -3,7 +3,6 @@ export type JsonMistake = { line: number; message: string };
 export type ReadJson = {
   value: unknown;
   mistake?: JsonMistake;
-  /** The line each part starts on, by a path such as `view[1].text`. */
   lines: Map<string, number>;
 };
 
@@ -19,10 +18,6 @@ class Mistake extends Error {
   }
 }
 
-/**
- * Reads JSON like JSON.parse, but says what is wrong in plain words and on which line, the same in
- * every browser.
- */
 export function readJson(text: string): ReadJson {
   const lines = new Map<string, number>();
   let at = 0;
@@ -108,7 +103,6 @@ export function readJson(text: string): ReadJson {
       fail(`This should be a ${close}, to match the one on line ${lineAt(opened)}.`);
     }
 
-    // the mistake is at the end of the line before, where the comma belongs
     const before = text.slice(0, at).trimEnd().length;
     return fail('There is a comma missing at the end of this line.', before);
   }
@@ -135,6 +129,7 @@ export function readJson(text: string): ReadJson {
       const start = at;
       const name = readString();
       const inside = path ? `${path}.${name}` : name;
+
       lines.set(inside, lineAt(start));
       skip();
 
@@ -198,7 +193,6 @@ export function readJson(text: string): ReadJson {
   }
 }
 
-/** The line of a part, or of the closest part around it. */
 export function lineOf(lines: Map<string, number>, path: string) {
   let known = path;
 

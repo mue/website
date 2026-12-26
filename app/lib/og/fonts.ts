@@ -1,5 +1,3 @@
-// Lexend Deca (SIL Open Font License), latin subset, from @fontsource/lexend-deca. Inlined so the
-// share-card routes need no fs, which Cloudflare Workers lacks for the marketplace cards made per request.
 const decode = (b64: string) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer;
 
 export const OG_FONTS = [

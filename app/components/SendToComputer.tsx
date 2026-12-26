@@ -11,7 +11,6 @@ const SHARED = {
   url: 'https://muetab.com/download',
 };
 
-/** Opens the phone's own share sheet, so nobody has to give us an address to get the link. */
 export function SendToComputer() {
   const [copied, setCopied] = useState(false);
 

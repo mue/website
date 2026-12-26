@@ -11,7 +11,6 @@ import { Button } from '@/app/components/ui/Button';
 import { markdownUrl } from '@/app/lib/markdown';
 import { cn } from '@/app/lib/utils';
 
-/** Safari only copies what a click asked for, so the text is handed over as a promise. */
 async function copyText(address: string) {
   const text = fetch(address).then(async (response) => {
     if (!response.ok) throw new Error(`${response.status} from ${address}`);
@@ -31,7 +30,6 @@ function download(address: string) {
 
 const newTab = { target: '_blank' } as const;
 
-/** Copies a page as Markdown, or opens it in an AI assistant. */
 export function CopyPage({ path }: { path: string }) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
 

@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 
-// ImageResponse cannot render client components. Keep the line art as plain SVG.
 const paths = {
   document: 'M6 2h8l5 5v15H5V2h1 M14 2v6h5 M9 12h6 M9 16h6',
   folder: 'M2 5a1 1 0 0 1 1-1h6l3 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Z',
@@ -91,7 +90,6 @@ const bar = (width: number, height: number, opacity = 1) => (
   <div style={{ width, height, borderRadius: height / 2, backgroundColor: 'white', opacity }} />
 );
 
-/** A new tab in outline, with a clock, a greeting and two cards. */
 export function PageDrawing() {
   const card = {
     display: 'flex',

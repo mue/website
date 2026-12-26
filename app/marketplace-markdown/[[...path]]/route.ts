@@ -20,7 +20,6 @@ async function pageAt([first, id, ...rest]: string[]) {
   return isMarketplaceKind(first) ? kindMarkdown(first) : null;
 }
 
-/** The marketplace as Markdown. next.config.ts sends /marketplace.md and the like here. */
 export async function GET(_: Request, { params }: Context) {
   const path = ((await params).path ?? []).map(decodeURIComponent);
 

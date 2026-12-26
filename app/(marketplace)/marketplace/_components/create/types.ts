@@ -7,11 +7,8 @@ export type AddonType = 'widget' | 'settings' | 'photos' | 'quotes';
 export type WidgetDraft = {
   icon: string;
   colour: string;
-  /** The recipe as it is typed, which may not be finished. */
   recipe: string;
-  /** Built-in widgets from a share link, in place of a recipe. */
   items: SetupWidget[] | null;
-  /** Saved answers for the preview, and which addresses they belong to. */
   sample: WidgetSample | null;
   sampleFor: string;
 };
