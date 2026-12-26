@@ -28,6 +28,7 @@ import {
 } from '@/app/lib/marketplace';
 import { FavoritesProvider } from '@/app/lib/favorites-context';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
+import { markdownAlternate } from '@/app/lib/markdown';
 
 // marketplace data comes live from api.muetab.com on every request
 export const dynamic = 'force-dynamic';
@@ -84,7 +85,7 @@ export async function generateMetadata({ params }: Pick<PageProps, 'params'>): P
   return {
     title: `${title} | Mue`,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...markdownAlternate(new URL(url).pathname) },
     openGraph: {
       ...OG_DEFAULTS,
       title,

@@ -6,6 +6,7 @@ import { MarketplaceHeader } from '@/app/(marketplace)/marketplace/_components/M
 import { ThemeGrid } from '@/app/(marketplace)/marketplace/_components/ThemeGrid';
 import { BreadcrumbJsonLd } from '@/app/components/JsonLd';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
+import { markdownAlternate } from '@/app/lib/markdown';
 import { isEmbedded, type EmbedSearch } from '@/app/lib/embed';
 import { getMarketplaceThemes } from '@/app/lib/marketplace';
 
@@ -19,7 +20,7 @@ const url = `${SITE_URL}/marketplace/themes`;
 export const metadata: Metadata = {
   title: `${title} | Mue`,
   description,
-  alternates: { canonical: url },
+  alternates: { canonical: url, ...markdownAlternate('/marketplace/themes') },
   openGraph: { ...OG_DEFAULTS, title, description, url },
 };
 

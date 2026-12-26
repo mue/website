@@ -7,16 +7,19 @@ type Handler = { fetch: (request: Request, env: Env, context: unknown) => Promis
 const wantsMarkdown = ({ method, headers }: Request) =>
   (method === 'GET' || method === 'HEAD') && headers.get('Accept')?.includes('text/markdown');
 
-/** The Markdown that scripts/markdown-pages.mjs wrote for a page, if it has any. */
-async function markdownOf(request: Request, env: Env) {
+/** A page as Markdown: a file from scripts/markdown-pages.mjs, or made on request for the marketplace. */
+async function markdownOf(request: Request, env: Env, context: unknown) {
   const { origin, pathname } = new URL(request.url);
   const path = pathname.replace(/\/+$/, '');
   if (!path) return null;
 
-  const file = await env.ASSETS.fetch(
-    new Request(`${origin}${path}.md`, { method: request.method }),
-  );
-  if (!file.ok) return null;
+  const wanted = new Request(`${origin}${path}.md`, { method: request.method });
+  const file = path.startsWith('/marketplace')
+    ? await (site as Handler).fetch(wanted, env, context)
+    : await env.ASSETS.fetch(wanted);
+
+  const isMarkdown = file.headers.get('Content-Type')?.startsWith('text/markdown');
+  if (!file.ok || !isMarkdown) return null;
 
   return new Response(file.body, {
     headers: {
@@ -30,7 +33,7 @@ async function markdownOf(request: Request, env: Env) {
 
 export default {
   async fetch(request, env, context) {
-    const markdown = wantsMarkdown(request) && (await markdownOf(request, env));
+    const markdown = wantsMarkdown(request) && (await markdownOf(request, env, context));
     return markdown || (site as Handler).fetch(request, env, context);
   },
 } satisfies Handler;

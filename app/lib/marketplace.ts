@@ -53,6 +53,9 @@ export type MarketplaceItemSummary = {
   api_enabled?: boolean;
   keywords?: string[];
   kind?: 'custom' | 'ready';
+  /** Name, description, author, type and file name in lower case, for searching. */
+  search_text?: string;
+  requires_api_key?: boolean;
 };
 
 export type MarketplaceCollectionDetail = MarketplaceCollection & {

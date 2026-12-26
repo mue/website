@@ -11,6 +11,7 @@ import { BlogCover } from '@/app/(content)/blog/_components/BlogCover';
 import { buttonVariants } from '@/app/components/ui/Button';
 import Logo from '@/app/components/Logo';
 
+import { BROWSER_STORE_URLS } from '@/app/lib/constants/browser-links';
 import { useEmbed } from '@/app/lib/embed-context';
 import type { BlogPost, BlogPostPreview } from '@/app/lib/blog';
 import { cn } from '@/app/lib/utils';
@@ -49,7 +50,7 @@ export function BlogPostView({ post, allPosts }: { post: BlogPost; allPosts: Blo
 
             <div className="flex shrink-0 flex-wrap gap-3">
               <a
-                href="https://chromewebstore.google.com/detail/mue/jfaidnnckeinloipodbgfjjmipgjnllo"
+                href={BROWSER_STORE_URLS.chrome}
                 target="_blank"
                 rel="noreferrer"
                 className={buttonVariants()}

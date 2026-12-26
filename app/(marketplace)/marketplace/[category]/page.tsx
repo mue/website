@@ -16,6 +16,7 @@ import {
   MARKETPLACE_KINDS,
 } from '@/app/lib/marketplace';
 import { MUE_8_IS_OUT, OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
+import { markdownAlternate } from '@/app/lib/markdown';
 import { FavoritesProvider } from '@/app/lib/favorites-context';
 import { isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
 
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: Pick<PageProps, 'params'>): P
   return {
     title: `${title} | Mue`,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...markdownAlternate(`/marketplace/${category}`) },
     openGraph: { ...OG_DEFAULTS, title, description, url },
   };
 }

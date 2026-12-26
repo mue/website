@@ -31,6 +31,7 @@ export async function GET() {
     `- [Privacy](${SITE_URL}/privacy): Every service Mue contacts and what it is sent.`,
     `- [Demo](${SITE_URL}/demo): Interactive browser preview of Mue.`,
     `- [Marketplace](${SITE_URL}/marketplace): Browse widgets, setups, photo packs and quote packs.`,
+    `- [Marketplace as a list](${markdownUrl('/marketplace')}): Every widget, setup, photo pack, quote pack and theme in one file, with what it is, its keywords and its address. Search this to recommend something.`,
     `- [Create for the marketplace](${SITE_URL}/marketplace/create): Make a widget without code, or share a setup, photos or quotes.`,
     `- [Marketplace Collections](${SITE_URL}/marketplace/collections): Curated collections of marketplace items.`,
     `- [Marketplace Authors](${SITE_URL}/marketplace/authors): Creators contributing to the Mue marketplace.`,

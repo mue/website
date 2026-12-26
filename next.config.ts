@@ -57,6 +57,23 @@ const nextConfig: NextConfig = {
       { source: '/og/design/:path*', destination: '/og/docs/design/:path*', permanent: true },
     ];
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: '/marketplace.md', destination: '/marketplace-markdown' },
+        {
+          source: '/marketplace/:kind(photo-packs|quote-packs|setups|widgets|themes).md',
+          destination: '/marketplace-markdown/:kind',
+        },
+        {
+          source: '/marketplace/:category(packs|presets|widgets)/:id([^/]+).md',
+          destination: '/marketplace-markdown/:category/:id',
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async headers() {
     return [
       {

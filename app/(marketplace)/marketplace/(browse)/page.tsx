@@ -6,6 +6,7 @@ import { MarketplaceExplorer } from '@/app/(marketplace)/marketplace/_components
 import { MarketplaceLoadingSkeleton } from '@/app/(marketplace)/marketplace/_components/MarketplaceLoadingSkeleton';
 
 import { COLLECTION_WIDTH, sizedPhoto } from '@/app/lib/image-size';
+import { markdownAlternate } from '@/app/lib/markdown';
 import { isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
 import { getMarketplaceCollections, getMarketplaceItems } from '@/app/lib/marketplace';
 
@@ -66,7 +67,7 @@ const DESCRIPTION =
   'Free photo packs, quote packs, setups and widgets for the Mue new tab page, made by the community. Look inside each one before you add it.';
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/marketplace' },
+  alternates: { canonical: '/marketplace', ...markdownAlternate('/marketplace') },
   title: 'New tab wallpapers, quotes and widgets – Mue marketplace',
   description: DESCRIPTION,
 };
