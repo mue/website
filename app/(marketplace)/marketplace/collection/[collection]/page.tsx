@@ -11,7 +11,7 @@ import { PackGrid } from '@/app/(marketplace)/marketplace/_components/PackGrid';
 
 import { shownPhoto } from '@/app/lib/image-size';
 import { getMarketplaceCollection, isMissing } from '@/app/lib/marketplace';
-import { FavoritesProvider } from '@/app/lib/favorites-context';
+import { SavedProvider } from '@/app/lib/saved-context';
 import { embedUrl, isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 
@@ -71,7 +71,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
   const hasItems = items.length > 0;
 
   return (
-    <FavoritesProvider>
+    <SavedProvider>
       <div
         className={`animate-page-in mx-auto flex min-h-screen w-full max-w-7xl flex-col ${
           isEmbed ? 'gap-6 px-4 py-6' : 'gap-12 px-6 pt-4 pb-24 sm:pt-8 lg:px-8'
@@ -176,6 +176,6 @@ export default async function CollectionPage({ params, searchParams }: PageProps
           </p>
         )}
       </div>
-    </FavoritesProvider>
+    </SavedProvider>
   );
 }

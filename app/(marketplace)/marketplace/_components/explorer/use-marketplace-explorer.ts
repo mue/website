@@ -4,7 +4,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { getMarketplaceTypeLabel } from '@/app/lib/marketplace';
 import type { MarketplaceCollection, MarketplaceItemSummary } from '@/app/lib/marketplace';
 
-import { useFavoritesContext } from '@/app/lib/favorites-context';
+import { useSavedContext } from '@/app/lib/saved-context';
 import { EMBED_PARAMS } from '@/app/lib/embed';
 import { useEmbed } from '@/app/lib/embed-context';
 
@@ -52,7 +52,7 @@ export function useMarketplaceExplorer(
   );
   const pathname = usePathname();
 
-  const { favorites, isFavorite, loaded: favoritesLoaded } = useFavoritesContext();
+  const { saved, isSaved, loaded: savedLoaded } = useSavedContext();
   const { isEmbed, sendMessage, config } = useEmbed();
 
   const randomSeed = useMemo(() => {
@@ -109,7 +109,7 @@ export function useMarketplaceExplorer(
     return 'recommended';
   });
 
-  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+  const [showSavedOnly, setShowSavedOnly] = useState(false);
   const [paging, setPaging] = useState(() => ({
     key: null as string | null,
     page: Math.max(1, parseInt(search.page ?? '1', 10) || 1),
@@ -168,13 +168,13 @@ export function useMarketplaceExplorer(
     });
   }, [collectionFilter, items, query, typeFilter]);
 
-  const favoriteItems = useMemo(
-    () => matchingItems.filter((item) => isFavorite(item.type, item.name)),
-    [matchingItems, isFavorite],
+  const savedItems = useMemo(
+    () => matchingItems.filter((item) => isSaved(item.type, item.name)),
+    [matchingItems, isSaved],
   );
 
   const filteredItems = useMemo(() => {
-    return (showFavoritesOnly ? favoriteItems : matchingItems).toSorted((a, b) => {
+    return (showSavedOnly ? savedItems : matchingItems).toSorted((a, b) => {
       switch (sortBy) {
         case 'trending': {
           const aScore = (a.views || 0) * 0.3 + (a.downloads || 0) * 0.7;
@@ -202,7 +202,7 @@ export function useMarketplaceExplorer(
           return stableHash(a.name, randomSeed) - stableHash(b.name, randomSeed);
       }
     });
-  }, [matchingItems, favoriteItems, sortBy, randomSeed, showFavoritesOnly]);
+  }, [matchingItems, savedItems, sortBy, randomSeed, showSavedOnly]);
 
   useEffect(() => {
     if (isEmbed && query) {
@@ -210,7 +210,7 @@ export function useMarketplaceExplorer(
     }
   }, [query, filteredItems.length, isEmbed, sendMessage]);
 
-  const viewKey = [query, typeFilter, collectionFilter, sortBy, showFavoritesOnly].join('|');
+  const viewKey = [query, typeFilter, collectionFilter, sortBy, showSavedOnly].join('|');
   const [firstKey] = useState(viewKey);
 
   const totalPages = Math.max(1, Math.ceil(filteredItems.length / PAGE_SIZE));
@@ -228,7 +228,7 @@ export function useMarketplaceExplorer(
     if (!isEmbed) setTypeFilter('all');
     setCollectionFilter(null);
     setSortBy('recommended');
-    setShowFavoritesOnly(false);
+    setShowSavedOnly(false);
   };
 
   useEffect(() => {
@@ -277,7 +277,7 @@ export function useMarketplaceExplorer(
     query ||
     (!isEmbed && typeFilter !== 'all') ||
     collectionFilter ||
-    showFavoritesOnly
+    showSavedOnly
   );
 
   return {
@@ -290,11 +290,11 @@ export function useMarketplaceExplorer(
     collectionFilterLabel,
     sortBy,
     setSortBy,
-    showFavoritesOnly,
-    setShowFavoritesOnly,
+    showSavedOnly,
+    setShowSavedOnly,
     filteredItems,
     matchingCount: matchingItems.length,
-    matchingFavoritesCount: favoriteItems.length,
+    matchingSavedCount: savedItems.length,
     visibleItems,
     page,
     totalPages,
@@ -302,8 +302,8 @@ export function useMarketplaceExplorer(
     typeCounts,
     isSearching,
     hasActiveFilters,
-    favoritesCount: favorites.filter(({ type }) => type !== 'themes').length,
-    favoritesLoaded,
+    savedCount: saved.filter(({ type }) => type !== 'themes').length,
+    savedLoaded,
     isEmbed,
     resetFilters,
   };

@@ -18,7 +18,7 @@ You don't have to go looking. Each kind is where you already choose it in Mue's 
 | Photo packs | **Background**, then the photo packs page |
 | Quote packs | The settings of your quote widget         |
 
-**Discover** has everything in one place, with collections and favourites. What you add is in your **Library**.
+**Discover** has everything in one place, with collections and what you saved for later. What you add is in your **Library**.
 
 ## Staying up to date
 

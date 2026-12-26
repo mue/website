@@ -3,14 +3,15 @@
 import { useState, type CSSProperties } from 'react';
 import { packActionStyles, PackCard, packTitleStyles } from '@mue/ui/pack-card';
 import { Segmented } from '@mue/ui/segmented';
-import { Check, Heart, Plus } from 'lucide-react';
+import { Check, Bookmark, Plus } from 'lucide-react';
 
+import { Tooltip } from '@/app/components/ui/Tooltip';
 import { useEmbed } from '@/app/lib/embed-context';
-import { FavoritesProvider, useFavoritesContext } from '@/app/lib/favorites-context';
+import { SavedProvider, useSavedContext } from '@/app/lib/saved-context';
 import type { MarketplaceTheme } from '@/app/lib/marketplace';
 import { cn } from '@/app/lib/utils';
 
-import { FavouriteButton } from './FavouriteButton';
+import { SaveButton } from './SaveButton';
 import { gridStyles } from './PackGrid';
 import { SearchField } from './SearchField';
 
@@ -91,45 +92,49 @@ function ThemeCard({ theme }: { theme: MarketplaceTheme }) {
       }
       byline={theme.author && `by ${theme.author}`}
       caption="Theme"
-      mark={<FavouriteButton type="themes" name={theme.name} label={theme.name} />}
+      mark={<SaveButton type="themes" name={theme.name} label={theme.name} />}
       action={
         usable &&
         (chosen ? (
-          <span
-            role="img"
-            aria-label="In use"
-            className={cn(packActionStyles, 'cursor-default text-brand-ink')}
-          >
-            <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
-          </span>
+          <Tooltip content="In use">
+            <span
+              role="img"
+              aria-label="In use"
+              className={cn(packActionStyles, 'cursor-default text-brand-ink')}
+            >
+              <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
+            </span>
+          </Tooltip>
         ) : (
-          <button
-            type="button"
-            aria-label={`Use: ${theme.name}`}
-            onClick={use}
-            className={packActionStyles}
-          >
-            <Plus className="h-3.5 w-3.5" />
-          </button>
+          <Tooltip content="Use this theme">
+            <button
+              type="button"
+              aria-label={`Use: ${theme.name}`}
+              onClick={use}
+              className={packActionStyles}
+            >
+              <Plus className="h-3.5 w-3.5" />
+            </button>
+          </Tooltip>
         ))
       }
     />
   );
 }
 
-type Show = 'all' | 'dark' | 'light' | 'favourites';
+type Show = 'all' | 'dark' | 'light' | 'saved';
 
 export function ThemeGrid({ themes }: { themes: MarketplaceTheme[] }) {
   return (
-    <FavoritesProvider>
+    <SavedProvider>
       <Themes themes={themes} />
-    </FavoritesProvider>
+    </SavedProvider>
   );
 }
 
 function Themes({ themes }: { themes: MarketplaceTheme[] }) {
   const { isEmbed } = useEmbed();
-  const { isFavorite } = useFavoritesContext();
+  const { isSaved } = useSavedContext();
 
   const [query, setQuery] = useState('');
   const [show, setShow] = useState<Show>('all');
@@ -142,21 +147,19 @@ function Themes({ themes }: { themes: MarketplaceTheme[] }) {
   const dark = found.filter(({ background }) => isDark(background));
   const light = found.filter(({ background }) => !isDark(background));
   const all = [...dark, ...light];
-  const favourites = all.filter(({ name }) => isFavorite('themes', name));
-  const shown = { all, dark, light, favourites }[show];
+  const saved = all.filter(({ name }) => isSaved('themes', name));
+  const shown = { all, dark, light, saved }[show];
 
   const options = [
     { value: 'all', label: 'All', count: all.length },
     { value: 'dark', label: 'Dark', count: dark.length },
     { value: 'light', label: 'Light', count: light.length },
     {
-      value: 'favourites',
-      label: 'Favourites',
-      count: favourites.length,
+      value: 'saved',
+      label: 'Saved',
+      count: saved.length,
       icon: (
-        <Heart
-          className={cn('max-sm:hidden', show === 'favourites' && 'fill-current text-brand')}
-        />
+        <Bookmark className={cn('max-sm:hidden', show === 'saved' && 'fill-current text-brand')} />
       ),
     },
   ];
@@ -207,8 +210,8 @@ function Themes({ themes }: { themes: MarketplaceTheme[] }) {
         <p className="py-16 text-center text-sm text-muted-foreground">
           {themes.length === 0
             ? 'Themes couldn’t be loaded.'
-            : show === 'favourites' && !wanted
-              ? 'Press the heart on any theme to keep it here.'
+            : show === 'saved' && !wanted
+              ? 'Press the bookmark on any theme to keep it here.'
               : `Nothing matches “${query.trim()}”.`}
         </p>
       )}

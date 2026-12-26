@@ -14,7 +14,7 @@ import {
   slugifyAuthor,
   deslugifyAuthor,
 } from '@/app/lib/marketplace';
-import { FavoritesProvider } from '@/app/lib/favorites-context';
+import { SavedProvider } from '@/app/lib/saved-context';
 import { embedUrl, isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 
@@ -72,7 +72,7 @@ export default async function AuthorPage({ params, searchParams }: PageProps) {
   const types = [...new Set(items.map((i) => getMarketplaceTypeLabel(i.type)))];
 
   return (
-    <FavoritesProvider>
+    <SavedProvider>
       <div
         className={`animate-page-in mx-auto flex min-h-screen w-full max-w-7xl flex-col ${
           isEmbed ? 'gap-6 px-4 py-6' : 'gap-12 px-6 pt-4 pb-24 sm:pt-8 lg:px-8'
@@ -119,6 +119,6 @@ export default async function AuthorPage({ params, searchParams }: PageProps) {
 
         <PackGrid items={items} hideAuthor />
       </div>
-    </FavoritesProvider>
+    </SavedProvider>
   );
 }

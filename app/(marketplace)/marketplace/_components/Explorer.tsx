@@ -4,11 +4,11 @@ import { nudgeStyles } from '@mue/ui/motion-styles';
 import { useRef } from 'react';
 import Link from 'next/link';
 import { Segmented } from '@mue/ui/segmented';
-import { ArrowRight, FunnelX, Heart, Plus, Search, X } from 'lucide-react';
+import { ArrowRight, FunnelX, Bookmark, Plus, Search, X } from 'lucide-react';
 
 import type { MarketplaceCollection, MarketplaceItemSummary } from '@/app/lib/marketplace';
 import { getMarketplaceTypeLabel, MARKETPLACE_KINDS } from '@/app/lib/marketplace';
-import { FavoritesProvider } from '@/app/lib/favorites-context';
+import { SavedProvider } from '@/app/lib/saved-context';
 import { useEmbed } from '@/app/lib/embed-context';
 import { cn } from '@/app/lib/utils';
 import { Button } from '@/app/components/ui/Button';
@@ -38,9 +38,9 @@ type MarketplaceExplorerProps = {
 
 export function MarketplaceExplorer(props: MarketplaceExplorerProps) {
   return (
-    <FavoritesProvider>
+    <SavedProvider>
       <MarketplaceExplorerContent {...props} />
-    </FavoritesProvider>
+    </SavedProvider>
   );
 }
 
@@ -139,8 +139,8 @@ function MarketplaceExplorerContent({
                 <Search className="h-6 w-6 text-muted-foreground" aria-hidden />
                 <h3 className="mt-4 text-lg font-semibold text-foreground">Nothing found</h3>
                 <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-                  {x.showFavoritesOnly && !x.isSearching
-                    ? 'Press the heart on anything to keep it here.'
+                  {x.showSavedOnly && !x.isSearching
+                    ? 'Press the bookmark on anything to keep it here.'
                     : x.isSearching
                       ? `Nothing matches “${x.query.trim()}”. Try another name or an author.`
                       : 'Nothing matches these filters.'}
@@ -222,24 +222,18 @@ function Toolbar({ x }: { x: Explorer }) {
           <>
             <Segmented
               label="Show"
-              value={x.showFavoritesOnly ? 'favourites' : 'all'}
-              onChange={(value) => x.setShowFavoritesOnly(value === 'favourites')}
+              value={x.showSavedOnly ? 'saved' : 'all'}
+              onChange={(value) => x.setShowSavedOnly(value === 'saved')}
               options={[
                 { value: 'all', label: <CountedLabel label="All" count={x.matchingCount} /> },
                 {
-                  value: 'favourites',
+                  value: 'saved',
                   label: (
-                    <CountedLabel
-                      label="Favourites"
-                      count={x.favoritesLoaded ? x.matchingFavoritesCount : 0}
-                    />
+                    <CountedLabel label="Saved" count={x.savedLoaded ? x.matchingSavedCount : 0} />
                   ),
                   icon: (
-                    <Heart
-                      className={cn(
-                        'max-sm:hidden',
-                        x.showFavoritesOnly && 'fill-current text-brand',
-                      )}
+                    <Bookmark
+                      className={cn('max-sm:hidden', x.showSavedOnly && 'fill-current text-brand')}
                     />
                   ),
                 },
@@ -257,32 +251,32 @@ function Toolbar({ x }: { x: Explorer }) {
             {tabs.map((t) => (
               <TabButton
                 key={t.type}
-                active={!x.showFavoritesOnly && x.typeFilter === t.type}
+                active={!x.showSavedOnly && x.typeFilter === t.type}
                 onClick={() => {
-                  x.setShowFavoritesOnly(false);
+                  x.setShowSavedOnly(false);
                   x.setTypeFilter(t.type);
                 }}
               >
                 {t.label}
-                <CountBadge active={!x.showFavoritesOnly && x.typeFilter === t.type}>
+                <CountBadge active={!x.showSavedOnly && x.typeFilter === t.type}>
                   {t.count}
                 </CountBadge>
               </TabButton>
             ))}
 
             <TabButton
-              active={x.showFavoritesOnly}
+              active={x.showSavedOnly}
               onClick={() => {
-                if (!x.showFavoritesOnly) x.setTypeFilter('all');
-                x.setShowFavoritesOnly(!x.showFavoritesOnly);
+                if (!x.showSavedOnly) x.setTypeFilter('all');
+                x.setShowSavedOnly(!x.showSavedOnly);
               }}
             >
-              <Heart
-                className={cn('h-3.5 w-3.5', x.showFavoritesOnly && 'fill-current text-brand')}
+              <Bookmark
+                className={cn('h-3.5 w-3.5', x.showSavedOnly && 'fill-current text-brand')}
               />
-              Favourites
-              {x.favoritesLoaded && x.favoritesCount > 0 && (
-                <CountBadge active={x.showFavoritesOnly}>{x.favoritesCount}</CountBadge>
+              Saved
+              {x.savedLoaded && x.savedCount > 0 && (
+                <CountBadge active={x.showSavedOnly}>{x.savedCount}</CountBadge>
               )}
             </TabButton>
 

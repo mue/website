@@ -26,7 +26,7 @@ import {
   marketplaceKindPath,
   normalizeTypeForFilter,
 } from '@/app/lib/marketplace';
-import { FavoritesProvider } from '@/app/lib/favorites-context';
+import { SavedProvider } from '@/app/lib/saved-context';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 import { markdownAlternate } from '@/app/lib/markdown';
 
@@ -148,7 +148,7 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
   ) : undefined;
 
   return (
-    <FavoritesProvider>
+    <SavedProvider>
       <div
         className={`animate-page-in mx-auto flex min-h-screen w-full max-w-7xl flex-col ${
           isEmbed ? 'gap-6 px-4 py-6' : 'gap-10 px-6 pt-2 pb-24 sm:pt-6 lg:px-8'
@@ -245,6 +245,6 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
           </aside>
         )}
       </div>
-    </FavoritesProvider>
+    </SavedProvider>
   );
 }

@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 
 import Link from 'next/link';
-import { Eye, Flag, Heart, Settings, Share2 } from 'lucide-react';
+import { Eye, Flag, Bookmark, Settings, Share2 } from 'lucide-react';
 
 import Logo from '@/app/components/Logo';
 import { Button } from '@/app/components/ui/Button';
@@ -11,7 +11,7 @@ import { Tooltip, TooltipProvider } from '@/app/components/ui/Tooltip';
 import { AddButton } from '@/app/(marketplace)/marketplace/_components/AddButton';
 import { ShareModal } from '@/app/(marketplace)/marketplace/_components/ShareModal';
 
-import { useFavoritesContext } from '@/app/lib/favorites-context';
+import { useSavedContext } from '@/app/lib/saved-context';
 import { EMBED_PARAMS } from '@/app/lib/embed';
 import { useEmbed } from '@/app/lib/embed-context';
 import { cn } from '@/app/lib/utils';
@@ -35,11 +35,11 @@ export function ItemActions({
   itemData,
   isPreview,
 }: ItemActionsProps) {
-  const { toggleFavorite, isFavorite } = useFavoritesContext();
+  const { toggleSaved, isSaved } = useSavedContext();
   const { isEmbed, sendMessage } = useEmbed();
 
   const opensInMue = itemType === 'settings' || itemType === 'widget';
-  const isItemFavorited = isFavorite(category, itemId);
+  const isItemSaved = isSaved(category, itemId);
 
   const [isInstalled, setIsInstalled] = useState(false);
   const [hasSettings, setHasSettings] = useState(false);
@@ -146,16 +146,16 @@ export function ItemActions({
           </Tooltip>
         )}
 
-        <Tooltip content={isItemFavorited ? 'Favorited' : 'Add to Favorites'}>
+        <Tooltip content={isItemSaved ? 'Remove from saved' : 'Save for later'}>
           <Button
             variant="outline"
             size="icon-lg"
-            onClick={() => toggleFavorite(category, itemId)}
-            aria-pressed={isItemFavorited}
-            aria-label={isItemFavorited ? 'Favorited' : 'Add to Favorites'}
-            className={cn(isItemFavorited && 'bg-brand/10 ring-brand/50 hover:bg-brand/15')}
+            onClick={() => toggleSaved(category, itemId)}
+            aria-pressed={isItemSaved}
+            aria-label="Save for later"
+            className={cn(isItemSaved && 'bg-brand/10 ring-brand/50 hover:bg-brand/15')}
           >
-            <Heart className={cn('h-4 w-4', isItemFavorited && 'fill-brand text-brand')} />
+            <Bookmark className={cn('h-4 w-4', isItemSaved && 'fill-brand text-brand')} />
           </Button>
         </Tooltip>
 

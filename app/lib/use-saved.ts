@@ -4,13 +4,13 @@ import { useState, useEffect, useCallback } from 'react';
 
 import { useEmbed } from './embed-context';
 
-type FavoriteItem = {
+type SavedItem = {
   type: string;
   name: string;
 };
 
-export function useFavorites() {
-  const [favorites, setFavorites] = useState<FavoriteItem[]>([]);
+export function useSaved() {
+  const [saved, setSaved] = useState<SavedItem[]>([]);
   const [loaded, setLoaded] = useState(false);
   const { isEmbed, sendMessage } = useEmbed();
 
@@ -18,7 +18,7 @@ export function useFavorites() {
     try {
       const stored = window.localStorage.getItem('mkt_favorites');
       if (stored) {
-        setFavorites(JSON.parse(stored));
+        setSaved(JSON.parse(stored));
       }
     } catch {
       // ignore errors
@@ -26,10 +26,10 @@ export function useFavorites() {
     setLoaded(true);
   }, []);
 
-  const toggleFavorite = (type: string, name: string) => {
-    setFavorites((prev) => {
+  const toggleSaved = (type: string, name: string) => {
+    setSaved((prev) => {
       const exists = prev.some((f) => f.type === type && f.name === name);
-      const newFavorites = exists
+      const newSaved = exists
         ? prev.filter((f) => !(f.type === type && f.name === name))
         : [...prev, { type, name }];
 
@@ -43,26 +43,26 @@ export function useFavorites() {
       }
 
       try {
-        window.localStorage.setItem('mkt_favorites', JSON.stringify(newFavorites));
+        window.localStorage.setItem('mkt_favorites', JSON.stringify(newSaved));
       } catch {
         // ignore errors
       }
 
-      return newFavorites;
+      return newSaved;
     });
   };
 
-  const isFavorite = useCallback(
+  const isSaved = useCallback(
     (type: string, name: string) => {
-      return favorites.some((f) => f.type === type && f.name === name);
+      return saved.some((f) => f.type === type && f.name === name);
     },
-    [favorites],
+    [saved],
   );
 
   return {
-    favorites,
-    toggleFavorite,
-    isFavorite,
+    saved,
+    toggleSaved,
+    isSaved,
     loaded,
   };
 }

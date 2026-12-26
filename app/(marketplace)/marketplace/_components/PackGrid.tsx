@@ -7,6 +7,7 @@ import { createPortal } from 'react-dom';
 import { packActionStyles, PackCard as UIPackCard, packTitleStyles } from '@mue/ui/pack-card';
 import { Check, Plus } from 'lucide-react';
 
+import { Tooltip } from '@/app/components/ui/Tooltip';
 import { cn } from '@/app/lib/utils';
 import {
   describePackContents,
@@ -17,7 +18,7 @@ import {
 } from '@/app/lib/marketplace';
 import { useEmbed } from '@/app/lib/embed-context';
 
-import { FavouriteButton } from './FavouriteButton';
+import { SaveButton } from './SaveButton';
 import { ItemSkeleton } from './MarketplaceLoadingSkeleton';
 import { PackImage } from './PackSwatch';
 
@@ -83,29 +84,33 @@ function AddToLibrary({ item, library }: { item: MarketplaceItemSummary; library
 
   if (library.has(item.id) || library.has(item.name)) {
     return (
-      <span
-        role="img"
-        aria-label="In your Library"
-        className={cn(packActionStyles, 'cursor-default text-brand-ink')}
-      >
-        <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
-      </span>
+      <Tooltip content="In your Library">
+        <span
+          role="img"
+          aria-label="In your Library"
+          className={cn(packActionStyles, 'cursor-default text-brand-ink')}
+        >
+          <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
+        </span>
+      </Tooltip>
     );
   }
 
   return (
-    <button
-      type="button"
-      aria-label={`Add: ${item.display_name}`}
-      onClick={() =>
-        sendMessage('marketplace:item:install', {
-          item: { id: item.id, name: item.name, display_name: item.display_name },
-        })
-      }
-      className={packActionStyles}
-    >
-      <Plus className="h-3.5 w-3.5" />
-    </button>
+    <Tooltip content="Add to Library">
+      <button
+        type="button"
+        aria-label={`Add: ${item.display_name}`}
+        onClick={() =>
+          sendMessage('marketplace:item:install', {
+            item: { id: item.id, name: item.name, display_name: item.display_name },
+          })
+        }
+        className={packActionStyles}
+      >
+        <Plus className="h-3.5 w-3.5" />
+      </button>
+    </Tooltip>
   );
 }
 
@@ -147,7 +152,7 @@ function PackCard({ item, hideAuthor }: { item: MarketplaceItemSummary; hideAuth
       caption={[getMarketplaceTypeNoun(item.type), describePackContents(item)]
         .filter(Boolean)
         .join(' · ')}
-      mark={<FavouriteButton type={item.type} name={item.name} label={item.display_name} />}
+      mark={<SaveButton type={item.type} name={item.name} label={item.display_name} />}
       action={library && !isPreview && <AddToLibrary item={item} library={library} />}
     />
   );

@@ -17,7 +17,7 @@ import {
 } from '@/app/lib/marketplace';
 import { MUE_8_IS_OUT, OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 import { markdownAlternate } from '@/app/lib/markdown';
-import { FavoritesProvider } from '@/app/lib/favorites-context';
+import { SavedProvider } from '@/app/lib/saved-context';
 import { isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
 
 export const dynamic = 'force-dynamic';
@@ -60,7 +60,7 @@ export default async function MarketplaceKindPage({ params, searchParams }: Page
   const others = Object.entries(MARKETPLACE_KINDS).filter(([kind]) => kind !== category);
 
   return (
-    <FavoritesProvider>
+    <SavedProvider>
       <div
         className={`animate-page-in mx-auto flex min-h-screen w-full max-w-7xl flex-col ${
           isEmbed ? 'gap-6 px-4 py-6' : 'gap-10 px-6 pt-4 pb-24 sm:pt-8 lg:px-8'
@@ -138,6 +138,6 @@ export default async function MarketplaceKindPage({ params, searchParams }: Page
           </nav>
         )}
       </div>
-    </FavoritesProvider>
+    </SavedProvider>
   );
 }
