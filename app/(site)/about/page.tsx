@@ -188,10 +188,14 @@ export default function AboutPage() {
 
       <section aria-labelledby="timeline" className="mt-24 sm:mt-32">
         <h2 id="timeline" className="font-display text-[2.25rem] sm:text-5xl">
-          How we got here
+          Watch a new tab grow up
         </h2>
+        <p className="mt-5 max-w-xl text-lg text-pretty text-muted-foreground">
+          The same page, from 2017 to today. The oldest two are the original files, opened again in
+          a browser of 2026.
+        </p>
 
-        <div className="mt-12 sm:mt-16">
+        <div className="mt-14 lg:mt-0">
           <Timeline />
         </div>
       </section>

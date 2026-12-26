@@ -8,7 +8,7 @@ import Link from 'next/link';
 
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
-import Logo from '@/app/components/Logo';
+import { BrowserFrame } from '@/app/(site)/_components/BrowserFrame';
 import { Button } from '@/app/components/ui/Button';
 import { FadeImage } from '@/app/components/ui/FadeImage';
 import type { ShowcaseItem } from '@/app/lib/showcase';
@@ -45,20 +45,8 @@ export function InAction({ setups }: { setups: ShowcaseItem[] }) {
           </Button>
         </div>
 
-        <figure className="mt-12 overflow-hidden rounded-xl bg-[#1b1b1b] shadow-[0_40px_80px_-32px_rgb(0_0_0/80%)]">
-          <div aria-hidden="true" className="flex h-10 items-end gap-3 px-3">
-            <span className="flex gap-1.5 self-center pr-2">
-              {[0, 1, 2].map((dot) => (
-                <span key={dot} className="h-2.5 w-2.5 rounded-full bg-white/15" />
-              ))}
-            </span>
-            <span className="flex h-8 w-48 items-center gap-2 rounded-t-lg bg-[#2a2a2a] px-3 text-xs text-white/80">
-              <Logo className="h-3.5 w-3.5 shrink-0" />
-              New Tab
-            </span>
-          </div>
-
-          <div className="relative aspect-[19/10] bg-black">
+        <figure>
+          <BrowserFrame className="mt-12 shadow-[0_40px_80px_-32px_rgb(0_0_0/80%)]">
             {setups.map((s, i) => (
               <Image
                 key={s.id}
@@ -95,7 +83,7 @@ export function InAction({ setups }: { setups: ShowcaseItem[] }) {
                 <ChevronRight className="h-6 w-6" aria-hidden="true" />
               </button>
             </div>
-          </div>
+          </BrowserFrame>
         </figure>
 
         <div
