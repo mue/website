@@ -60,7 +60,7 @@ export function Questions() {
           id="questions"
           className="font-display text-center text-[2.5rem] text-balance sm:text-6xl"
         >
-          Good questions
+          Common questions
         </h2>
 
         <div className="mt-12 flex flex-col gap-3 sm:mt-16">
