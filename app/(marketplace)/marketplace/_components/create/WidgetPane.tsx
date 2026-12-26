@@ -78,7 +78,6 @@ function RecipePane({ widget, onChange }: WidgetPaneProps) {
               loading={preview.loading}
               failed={preview.failed}
               needsLive={needsLive}
-              savedOn={sample?.now}
               onStart={preview.goLive}
             />
           )}

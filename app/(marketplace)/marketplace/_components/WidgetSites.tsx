@@ -43,10 +43,8 @@ export function WidgetSites({ recipe }: { recipe: Recipe }) {
           </ul>
 
           <p className="mt-4 max-w-2xl text-sm text-muted-foreground">
-            Your browser asks {sites.length === 1 ? 'this site' : 'these sites'} directly, and only
-            after you add the widget. {sites.length === 1 ? 'It sees' : 'They see'} what any site
-            you visit does, such as your IP address, and the options you pick. Nothing goes through
-            Mue.
+            Once you add the widget, {sites.length === 1 ? 'this site' : 'these sites'} can see your
+            IP address and the options you pick.
           </p>
         </>
       )}

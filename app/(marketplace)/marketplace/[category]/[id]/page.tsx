@@ -29,14 +29,6 @@ import {
 import { FavoritesProvider } from '@/app/lib/favorites-context';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 
-const PROVIDER_NAMES: Record<string, string> = {
-  mue: 'MUE',
-  unsplash: 'Unsplash',
-  pexels: 'Pexels',
-  pixabay: 'Pixabay',
-  flickr: 'Flickr',
-};
-
 // marketplace data comes live from api.muetab.com on every request
 export const dynamic = 'force-dynamic';
 
@@ -125,10 +117,6 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
       })
     : null;
 
-  const providerName = data.api_provider
-    ? (PROVIDER_NAMES[data.api_provider] ?? data.api_provider)
-    : undefined;
-
   const isPhotoPack = data.type === 'photo_packs' || data.type === 'photos';
   const isQuotePack = data.type === 'quote_packs' || data.type === 'quotes';
   const setup = data.setup ?? (data.items && { v: 1, widgets: data.items });
@@ -212,7 +200,6 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
           search={search}
           formattedCreatedAt={formattedCreatedAt}
           formattedUpdatedAt={formattedUpdatedAt}
-          providerName={providerName}
           cover={cover}
         >
           <ItemContents
@@ -220,7 +207,6 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
             isPhotoPack={isPhotoPack}
             isQuotePack={isQuotePack}
             names={names}
-            providerName={providerName}
           />
         </ItemLead>
 

@@ -28,7 +28,6 @@ type ItemLeadProps = {
   search: EmbedSearch;
   formattedCreatedAt: string | null;
   formattedUpdatedAt: string | null;
-  providerName?: string;
   /** Shown at the top in place of the pack's photos or quotes. */
   cover?: React.ReactNode;
   children?: React.ReactNode;
@@ -69,7 +68,6 @@ export function ItemLead({
   search,
   formattedCreatedAt,
   formattedUpdatedAt,
-  providerName,
   cover,
   children,
 }: ItemLeadProps) {
@@ -149,6 +147,7 @@ export function ItemLead({
             <p className="mt-2 flex embed:mt-0 flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
               {data.author && (
                 <>
+                  <span className="-me-1">By</span>
                   <Link
                     href={
                       embedUrl(`/marketplace/author/${slugifyAuthor(data.author)}`, search) as any
@@ -243,16 +242,13 @@ export function ItemLead({
               <div className="mt-5 space-y-2 rounded-xl bg-muted embed:mt-0 embed:mb-5 px-4 py-3 text-sm text-muted-foreground">
                 <p className="flex gap-2.5">
                   <Wifi className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-                  <span>
-                    This pack dynamically fetches fresh photos from {providerName ?? 'its provider'}{' '}
-                    API. An internet connection is required. Photos are cached for offline use.
-                  </span>
+                  <span>An internet connection is required to use this pack</span>
                 </p>
 
                 {data.requires_api_key && (
                   <p className="flex gap-2.5">
                     <Key className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-                    <span>Needs an API key once you&apos;ve added it.</span>
+                    <span>API key required</span>
                   </p>
                 )}
               </div>

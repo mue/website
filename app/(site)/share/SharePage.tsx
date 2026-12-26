@@ -225,7 +225,7 @@ function SharedSetup({
           <p>
             {isWidget
               ? 'Mue adds this next to what you already have.'
-              : 'Mue shows you what will change before you use it. Your notes, todos, name and location stay as they are, and you can go back.'}
+              : 'Your notes, todos, name and location won’t change.'}
           </p>
           <p>
             Everything here is inside the link itself. It is read in your browser and never sent to

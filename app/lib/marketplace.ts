@@ -148,8 +148,7 @@ export function describePackContents(item: {
   item_count?: number;
   api_enabled?: boolean;
 }): string {
-  if (item.api_enabled) return 'Live feed';
-  if (item.type === 'preset_settings') return '';
+  if (item.api_enabled || item.type === 'preset_settings') return '';
   const n = item.item_count ?? 0;
 
   if (item.type === 'photo_packs' || item.type === 'photos') {

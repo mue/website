@@ -12,7 +12,6 @@ type ItemContentsProps = {
   isPhotoPack: boolean;
   isQuotePack: boolean;
   names: PackNames;
-  providerName?: string;
 };
 
 function SectionHeading({ title, count, noun }: { title: string; count: number; noun: string }) {
@@ -26,13 +25,7 @@ function SectionHeading({ title, count, noun }: { title: string; count: number; 
   );
 }
 
-export function ItemContents({
-  data,
-  isPhotoPack,
-  isQuotePack,
-  names,
-  providerName,
-}: ItemContentsProps) {
+export function ItemContents({ data, isPhotoPack, isQuotePack, names }: ItemContentsProps) {
   if (isPhotoPack) {
     if (data.photos && data.photos.length > 0) {
       return (
@@ -42,19 +35,7 @@ export function ItemContents({
       );
     }
 
-    if (data.api_enabled) {
-      return (
-        <section>
-          <h2 className="border-b border-border pb-4 embed:pb-3 text-2xl font-bold embed:text-[17px] text-foreground">
-            Photos
-          </h2>
-          <p className="mt-6 max-w-xl text-sm text-muted-foreground">
-            Photos are fetched live from the {providerName ?? 'provider'} API and are not previewed
-            here.
-          </p>
-        </section>
-      );
-    }
+    if (data.api_enabled) return null;
 
     return <NoContentEmptyState />;
   }
@@ -83,7 +64,7 @@ export function ItemContents({
       <SetupContents setup={setup} names={names} />
       <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
         {data.setup
-          ? 'Mue shows you what will change before you use it. Your notes, todos, name and location stay as they are, and you can go back.'
+          ? 'Your notes, todos, name and location won’t change.'
           : 'Everything can be changed after you add it.'}
       </p>
     </section>
