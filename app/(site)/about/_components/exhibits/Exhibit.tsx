@@ -436,8 +436,10 @@ const ERAS: Record<ExhibitId, (props: EraProps) => ReactNode> = {
   'mue-8': MueEight,
 };
 
-export function Exhibit({ id, turn }: { id: ExhibitId; turn: number }) {
-  const now = useNow();
+type ExhibitProps = { id: ExhibitId; turn: number; running: boolean };
+
+export function Exhibit({ id, turn, running }: ExhibitProps) {
+  const now = useNow(running);
 
   const Era = ERAS[id];
   const photo = photoOf(id, turn);

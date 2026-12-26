@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 
 import { nudgeStyles } from '@mue/ui/motion-styles';
@@ -15,11 +14,18 @@ import { type ExhibitId, type Milestone, timeline } from '../timeline';
 
 import { PHOTOS, photoOf } from './exhibits/archive';
 import { Exhibit } from './exhibits/Exhibit';
+import { GLOWS } from './exhibits/glows';
 
 const MIDDLE_OF_SCREEN = '-50% 0px -50% 0px';
 
 type Turns = Partial<Record<ExhibitId, number>>;
-type ScreenProps = { milestone: Milestone; turn: number; onNewTab: () => void; className?: string };
+type ScreenProps = {
+  milestone: Milestone;
+  turn: number;
+  running: boolean;
+  onNewTab: () => void;
+  className?: string;
+};
 
 function useCurrentMilestone() {
   const list = useRef<HTMLOListElement>(null);
@@ -50,7 +56,7 @@ function frameOf({ tab, icon }: Milestone) {
   return { tab };
 }
 
-function Screen({ milestone, turn, onNewTab, className }: ScreenProps) {
+function Screen({ milestone, turn, running, onNewTab, className }: ScreenProps) {
   const { id, hint } = milestone;
   const changes = PHOTOS[id].length > 1 || id === 'blobbit';
 
@@ -61,7 +67,7 @@ function Screen({ milestone, turn, onNewTab, className }: ScreenProps) {
         onNewTab={changes ? onNewTab : undefined}
         className="shadow-[0_0_0_1px_rgb(255_255_255/0.12),0_40px_100px_-30px_rgb(0_0_0/0.9)]"
       >
-        <Exhibit key={id} id={id} turn={turn} />
+        <Exhibit key={id} id={id} turn={turn} running={running} />
       </BrowserFrame>
 
       <p className="mt-4 flex min-h-6 items-center gap-2 text-sm text-white/75">
@@ -82,28 +88,17 @@ function Backdrop({ current, turns }: { current: number; turns: Turns }) {
       <div className="sticky top-0 h-svh overflow-hidden">
         {timeline.map(({ id }, index) => {
           const photo = photoOf(id, turns[id] ?? 0);
-          const near = Math.abs(index - current) < 2;
 
           return (
             <div
               key={id}
               className={cn(
-                'absolute inset-0 transition-opacity duration-1000',
+                'absolute inset-0 bg-cover bg-center transition-opacity duration-700',
                 index === current ? 'opacity-55' : 'opacity-0',
                 !photo && 'bg-white/50',
               )}
-            >
-              {photo && near && (
-                <Image
-                  src={photo.src}
-                  alt=""
-                  fill
-                  sizes="10vw"
-                  loading="eager"
-                  className="scale-125 object-cover blur-3xl saturate-150"
-                />
-              )}
-            </div>
+              style={photo ? { backgroundImage: `url(${GLOWS[photo.src]})` } : undefined}
+            />
           );
         })}
       </div>
@@ -152,6 +147,7 @@ export function Timeline() {
   const screenOf = (milestone: Milestone) => ({
     milestone,
     turn: turns[milestone.id] ?? 0,
+    running: milestone === timeline[current],
     onNewTab: () => setTurns({ ...turns, [milestone.id]: (turns[milestone.id] ?? 0) + 1 }),
   });
 
