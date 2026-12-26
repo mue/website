@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 const OPENING = { hours: 10, minutes: 41, seconds: 0 };
 
-export function useNow(running: boolean) {
+export function useNow() {
   const [now, setNow] = useState(OPENING);
 
   useEffect(() => {
@@ -12,13 +12,13 @@ export function useNow(running: boolean) {
     };
 
     const first = setTimeout(read);
-    const timer = running ? setInterval(read, 1000) : undefined;
+    const timer = setInterval(read, 1000);
 
     return () => {
       clearTimeout(first);
       clearInterval(timer);
     };
-  }, [running]);
+  }, []);
 
   return now;
 }

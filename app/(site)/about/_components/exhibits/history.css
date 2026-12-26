@@ -11,3 +11,10 @@
   font-display: swap;
   src: url('/history/roboto-400.woff2') format('woff2');
 }
+
+/* Touch only: a mouse wheel moves too little at a time and would be pulled back forever. */
+@media (pointer: coarse) and (max-width: 63.99rem) and (min-height: 40rem) {
+  html:has([data-snaps]) {
+    scroll-snap-type: y proximity;
+  }
+}

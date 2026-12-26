@@ -16,16 +16,12 @@ import { PHOTOS, photoOf } from './exhibits/archive';
 import { Exhibit } from './exhibits/Exhibit';
 import { GLOWS } from './exhibits/glows';
 
-const MIDDLE_OF_SCREEN = '-50% 0px -50% 0px';
+const WHERE_TEXT_IS_READ = { phone: '-65% 0px -35% 0px', wide: '-50% 0px -50% 0px' };
+const HEADER = 64;
+const FAR_BELOW = 100_000;
 
 type Turns = Partial<Record<ExhibitId, number>>;
-type ScreenProps = {
-  milestone: Milestone;
-  turn: number;
-  running: boolean;
-  onNewTab: () => void;
-  className?: string;
-};
+type ScreenProps = { milestone: Milestone; turn: number; onNewTab: () => void };
 
 function useCurrentMilestone() {
   const list = useRef<HTMLOListElement>(null);
@@ -33,13 +29,14 @@ function useCurrentMilestone() {
 
   useEffect(() => {
     const items = [...(list.current?.children ?? [])];
+    const wide = window.matchMedia('(min-width: 64rem)').matches;
 
     const observer = new IntersectionObserver(
       (entries) => {
         const reached = entries.find((entry) => entry.isIntersecting);
         if (reached) setCurrent(items.indexOf(reached.target));
       },
-      { rootMargin: MIDDLE_OF_SCREEN },
+      { rootMargin: WHERE_TEXT_IS_READ[wide ? 'wide' : 'phone'] },
     );
 
     items.forEach((item) => observer.observe(item));
@@ -49,6 +46,23 @@ function useCurrentMilestone() {
   return { list, current };
 }
 
+function usePinned() {
+  const start = useRef<HTMLDivElement>(null);
+  const [pinned, setPinned] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([{ isIntersecting }]) => setPinned(!isIntersecting),
+      { rootMargin: `-${HEADER}px 0px ${FAR_BELOW}px 0px` },
+    );
+
+    observer.observe(start.current!);
+    return () => observer.disconnect();
+  }, []);
+
+  return { start, pinned };
+}
+
 function frameOf({ tab, icon }: Milestone) {
   if (icon === 'none') return { tab, icon: null };
   if (icon === 'house') return { tab, icon: <House className="size-3.5 fill-current" /> };
@@ -56,21 +70,21 @@ function frameOf({ tab, icon }: Milestone) {
   return { tab };
 }
 
-function Screen({ milestone, turn, running, onNewTab, className }: ScreenProps) {
+function Screen({ milestone, turn, onNewTab }: ScreenProps) {
   const { id, hint } = milestone;
   const changes = PHOTOS[id].length > 1 || id === 'blobbit';
 
   return (
-    <div className={className}>
+    <div>
       <BrowserFrame
         {...frameOf(milestone)}
         onNewTab={changes ? onNewTab : undefined}
         className="shadow-[0_0_0_1px_rgb(255_255_255/0.12),0_40px_100px_-30px_rgb(0_0_0/0.9)]"
       >
-        <Exhibit key={id} id={id} turn={turn} running={running} />
+        <Exhibit key={id} id={id} turn={turn} />
       </BrowserFrame>
 
-      <p className="mt-4 flex min-h-6 items-center gap-2 text-sm text-white/75">
+      <p className="mt-3 flex min-h-5 items-center gap-2 text-[0.8125rem] text-white/75 lg:mt-4 lg:min-h-6 lg:text-sm">
         {hint && (
           <>
             <MousePointerClick className="size-4 shrink-0 text-brand" aria-hidden="true" />
@@ -82,25 +96,47 @@ function Screen({ milestone, turn, running, onNewTab, className }: ScreenProps) 
   );
 }
 
-function Backdrop({ current, turns }: { current: number; turns: Turns }) {
+type GlowProps = { current: number; turns: Turns };
+
+function Glow({ current, turns }: GlowProps) {
+  return timeline.map(({ id }, index) => {
+    const photo = photoOf(id, turns[id] ?? 0);
+
+    return (
+      <div
+        key={id}
+        className={cn(
+          'absolute inset-0 bg-cover bg-center transition-opacity duration-700',
+          index === current ? 'opacity-55' : 'opacity-0',
+          !photo && 'bg-white/50',
+        )}
+        style={photo ? { backgroundImage: `url(${GLOWS[photo.src]})` } : undefined}
+      />
+    );
+  });
+}
+
+function Backdrop(props: GlowProps) {
   return (
     <div aria-hidden="true" className="absolute inset-0 -z-10">
-      <div className="sticky top-0 h-svh overflow-hidden">
-        {timeline.map(({ id }, index) => {
-          const photo = photoOf(id, turns[id] ?? 0);
+      <div className="sticky top-0 h-lvh overflow-hidden">
+        <Glow {...props} />
+      </div>
+    </div>
+  );
+}
 
-          return (
-            <div
-              key={id}
-              className={cn(
-                'absolute inset-0 bg-cover bg-center transition-opacity duration-700',
-                index === current ? 'opacity-55' : 'opacity-0',
-                !photo && 'bg-white/50',
-              )}
-              style={photo ? { backgroundImage: `url(${GLOWS[photo.src]})` } : undefined}
-            />
-          );
-        })}
+function PhoneCurtain({ shown, ...props }: GlowProps & { shown: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        !shown && 'invisible',
+        'absolute inset-x-0 top-0 -bottom-5 -z-10 overflow-hidden mask-[linear-gradient(black_calc(100%-1.25rem),transparent)] lg:hidden',
+      )}
+    >
+      <div className="absolute inset-x-0 -top-16 h-lvh bg-black">
+        <Glow {...props} />
       </div>
     </div>
   );
@@ -108,7 +144,7 @@ function Backdrop({ current, turns }: { current: number; turns: Turns }) {
 
 function Years({ current }: { current: number }) {
   return (
-    <nav aria-label="Jump to a version" className="mt-5">
+    <nav aria-label="Jump to a version" className="mt-1 lg:mt-5">
       <ol className="grid auto-cols-fr grid-flow-col gap-1.5">
         {timeline.map(({ id, year, title }, index) => (
           <li key={id}>
@@ -126,7 +162,7 @@ function Years({ current }: { current: number }) {
               />
               <span
                 className={cn(
-                  'mt-2 block min-h-4 transition-colors group-hover:text-white',
+                  'mt-2 hidden min-h-4 transition-colors group-hover:text-white lg:block',
                   index === current ? 'text-white' : 'text-white/60',
                 )}
               >
@@ -142,14 +178,12 @@ function Years({ current }: { current: number }) {
 
 export function Timeline() {
   const { list, current } = useCurrentMilestone();
+  const { start, pinned } = usePinned();
   const [turns, setTurns] = useState<Turns>({});
 
-  const screenOf = (milestone: Milestone) => ({
-    milestone,
-    turn: turns[milestone.id] ?? 0,
-    running: milestone === timeline[current],
-    onNewTab: () => setTurns({ ...turns, [milestone.id]: (turns[milestone.id] ?? 0) + 1 }),
-  });
+  const shown = timeline[current];
+
+  const openNewTab = () => setTurns({ ...turns, [shown.id]: (turns[shown.id] ?? 0) + 1 });
 
   return (
     <section
@@ -168,53 +202,55 @@ export function Timeline() {
         </p>
       </header>
 
-      <div className="mx-auto w-full max-w-[96rem] px-6 pt-20 pb-24 lg:grid lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:gap-16 lg:px-12 lg:pt-0 lg:pb-0 xl:gap-20">
-        <ol ref={list} className="flex flex-col gap-24 lg:gap-0 lg:py-[7.5svh]">
-          {timeline.map((milestone, index) => {
-            const { id, year, when, title, text, post } = milestone;
+      <div className="mx-auto w-full max-w-[96rem] px-6 pt-14 lg:grid lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:gap-16 lg:px-12 lg:pt-0 xl:gap-20">
+        <div ref={start} className="h-px lg:hidden" />
 
-            return (
-              <li
-                key={id}
-                id={id}
-                className={cn(
-                  'scroll-mt-24 transition-opacity duration-500 lg:flex lg:min-h-[85svh] lg:scroll-mt-[7.5svh] lg:flex-col lg:justify-center',
-                  index !== current && 'lg:opacity-30 lg:focus-within:opacity-100',
-                )}
-              >
-                <p className="font-display text-7xl lg:text-8xl">{year}</p>
-                <p className="mt-4 text-sm font-medium text-white/70">{when}</p>
+        <div className="sticky top-16 z-10 -mx-6 px-6 pt-3 lg:top-0 lg:order-last lg:mx-0 lg:flex lg:h-svh lg:flex-col lg:justify-center lg:self-start lg:px-0 lg:pt-16">
+          <PhoneCurtain shown={pinned} current={current} turns={turns} />
 
-                <h3 className="mt-6 text-2xl font-semibold">{title}</h3>
-                <p className="mt-3 text-pretty text-white/80">{text}</p>
-
-                {post && (
-                  <Link
-                    href={post as any}
-                    className="group mt-4 inline-flex items-center gap-1.5 self-start text-[0.9375rem] font-medium underline-offset-4 hover:underline"
-                  >
-                    Read the post
-                    <ArrowRight
-                      className={cn('size-4 text-brand', nudgeStyles.forward)}
-                      aria-hidden="true"
-                    />
-                  </Link>
-                )}
-
-                <Screen {...screenOf(milestone)} className="mt-6 lg:hidden" />
-              </li>
-            );
-          })}
-        </ol>
-
-        <div className="hidden lg:block">
-          <div className="sticky top-0 flex h-svh flex-col justify-center pt-16">
-            <div className="mx-auto w-full max-w-[calc((100svh-15rem)*1.9)]">
-              <Screen {...screenOf(timeline[current])} />
-              <Years current={current} />
-            </div>
+          <div className="mx-auto w-full max-w-md lg:max-w-[calc((100svh-15rem)*1.9)]">
+            <Screen milestone={shown} turn={turns[shown.id] ?? 0} onNewTab={openNewTab} />
+            <Years current={current} />
           </div>
         </div>
+
+        <ol ref={list} data-snaps className="mx-auto max-w-md lg:max-w-none lg:py-[7.5svh]">
+          {timeline.map(({ id, year, when, title, text, post }, index) => (
+            <li
+              key={id}
+              id={id}
+              className={cn(
+                'relative min-h-[max(17rem,calc(100svh-21.5rem))] scroll-mt-[21.5rem] pt-5 pb-4 transition-opacity duration-500 lg:flex lg:min-h-[85svh] lg:scroll-mt-[7.5svh] lg:flex-col lg:justify-center lg:py-0',
+                index !== current && 'opacity-30 focus-within:opacity-100',
+              )}
+            >
+              <span className="absolute top-0 h-px w-px snap-start scroll-mt-[21.5rem]" />
+
+              <div className="flex items-baseline gap-3 lg:block">
+                <p className="font-display text-5xl lg:text-8xl">{year}</p>
+                <p className="text-sm font-medium text-white/70 lg:mt-4">{when}</p>
+              </div>
+
+              <h3 className="mt-3 text-xl font-semibold lg:mt-6 lg:text-2xl">{title}</h3>
+              <p className="mt-2 text-[0.9375rem] text-pretty text-white/80 lg:mt-3 lg:text-base">
+                {text}
+              </p>
+
+              {post && (
+                <Link
+                  href={post as any}
+                  className="group mt-3 inline-flex items-center gap-1.5 self-start text-[0.9375rem] font-medium underline-offset-4 hover:underline lg:mt-4"
+                >
+                  Read the post
+                  <ArrowRight
+                    className={cn('size-4 text-brand', nudgeStyles.forward)}
+                    aria-hidden="true"
+                  />
+                </Link>
+              )}
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
