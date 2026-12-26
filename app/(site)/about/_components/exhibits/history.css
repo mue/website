@@ -1,0 +1,13 @@
+@font-face {
+  font-family: 'Roboto 2018';
+  font-weight: 300;
+  font-display: swap;
+  src: url('/history/roboto-300.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Roboto 2018';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/history/roboto-400.woff2') format('woff2');
+}
