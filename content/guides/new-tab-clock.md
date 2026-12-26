@@ -17,7 +17,7 @@ Chrome's own new tab page has no clock, but an extension can add one. This is ho
 
 ## Choose how it looks
 
-There are four kinds of clock.
+There are {{four => five}} kinds of clock.
 
 **Digital** shows hours and minutes. You can choose 12 or 24 hours, add seconds, and keep or drop the zero in front of 9:41.
 
@@ -35,9 +35,15 @@ There are four kinds of clock.
 
 ![Mue's new tab page showing 42% of the day passed, over a photo of a castle in Dublin, Ireland](/guides/clock-percentage.webp)
 
+<!-- since mue 8 -->
+
+**World clock** shows several cities at once, each with a name of your choice.
+
+<!-- end -->
+
 ## Make it bigger, or move it
 
-You can change the size of the clock on its own, and the order of everything in the middle of the page. You can also turn off the greeting, quote and search box if you only want the time.
+{{You can change the size of the clock on its own, and the order of everything in the middle of the page. => Right-click the clock to edit it on the page. Drag it anywhere, or pull a corner to resize it.}} You can also turn off the greeting, quote and search box if you only want the time.
 
 ## Show the date as well
 
@@ -45,7 +51,7 @@ Turn on **Date** in the settings. It can be long, such as 17 June 2026, or short
 
 ## Show the time somewhere else
 
-Mue follows your computer's clock. To use another place, open **Advanced** in the settings and choose a time zone. Version 7.6 shows one clock at a time. Several world clocks are coming in Mue 8, which isn't out yet.
+Mue follows your computer's clock. {{To use another place, open **Advanced** in the settings and choose a time zone. Version 7.6 shows one clock at a time. Several world clocks are coming in Mue 8, which isn't out yet. => To use another place, choose a time zone in the clock's settings. To see several places, add the world clock.}}
 
 ## Does it work offline?
 

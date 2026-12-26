@@ -18,6 +18,8 @@ const OLD_ADDRESSES = {
   '/terms': '/license',
   '/faq': '/docs/faq',
   '/changelog': '/blog/changelog',
+  '/documentation': '/docs',
+  '/templates': '/marketplace/setups',
   '/marketplace/collection/n_sfw.com': '/marketplace/photo-packs',
   '/marketplace/packs': '/marketplace',
   '/marketplace/photo_packs': '/marketplace/photo-packs',

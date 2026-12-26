@@ -15,7 +15,8 @@ import sharp from 'sharp';
 import { visit } from 'unist-util-visit';
 import { parse as parseYaml } from 'yaml';
 
-import { SITE_URL } from '../app/lib/constants/site.ts';
+import { MUE_8_IS_OUT, SITE_URL } from '../app/lib/constants/site.ts';
+import { forMueVersion } from './mue-8-text.mjs';
 import { addWidgetExamples } from './widget-examples.tsx';
 import { COVER_PHOTOS } from '../app/lib/cover-photos.ts';
 import { showcaseItems } from '../app/lib/showcase.ts';
@@ -51,7 +52,14 @@ const HEADING_LINK_CLASSES = {
 };
 
 /** Folders of content/ whose files are pages with their own route. */
-const ARTICLE_FOLDERS = ['compare', 'guides'];
+const ARTICLE_FOLDERS = [
+  'alternatives',
+  'compare',
+  'guides',
+  'integrations',
+  'pricing',
+  'use-cases',
+];
 
 /** Lets a wide table scroll by itself on a small screen, with the keyboard too. */
 function scrollableTable(node) {
@@ -362,7 +370,8 @@ const entries = await Promise.all(
     const folder = key.split('/')[2];
     const kind = ARTICLE_FOLDERS.includes(folder) ? 'article' : folder === 'docs' ? 'docs' : 'blog';
 
-    const { data, body } = parseFrontmatter(await readFile(file, 'utf8'));
+    const raw = forMueVersion(await readFile(file, 'utf8'), MUE_8_IS_OUT, key);
+    const { data, body } = parseFrontmatter(raw);
     const { html, toc, images } = await renderMarkdown(body, kind);
 
     if (kind === 'blog') {

@@ -10,7 +10,7 @@ A browser extension that replaces your new tab page with a photo, the time, a qu
 
 ## Is Mue free?
 
-Yes, completely. There is no paid version, no trial and no advertising in the extension. The [code is public](https://github.com/mue/mue) under the BSD 3-Clause licence.
+Yes, completely. There is [no paid version](https://muetab.com/pricing), no trial and no advertising in the extension. The [code is public](https://github.com/mue/mue) under the BSD 3-Clause licence.
 
 ## Do I need an account?
 
@@ -26,7 +26,7 @@ Yes. Turn off everything you don't want, down to a single clock or only the phot
 
 ## What are the alternatives to Mue?
 
-Momentum, Bonjourr and TablissNG are the closest. We [compare them](https://muetab.com/compare), including where they are better.
+Momentum, Bonjourr and TablissNG are the closest. We [compare them](https://muetab.com/compare), including where they are better, and list [more alternatives](https://muetab.com/alternatives).
 
 ## Which browsers does Mue work in?
 
@@ -38,15 +38,15 @@ No. The extension has no analytics, and we can't see your settings, notes or tas
 
 ## Where are my settings kept?
 
-In your browser, on your computer. If you remove Mue or clear your browser's data, they go too. To keep a copy, open **Advanced** in Mue's settings and choose **Export**.
+In your browser, on your computer. If you remove Mue or clear your browser's data, they go too. To keep a copy, open **{{Advanced => General}}** in Mue's settings and choose **Export**.
 
 ## Can I move my settings to another computer?
 
-Yes. Export them on the first computer and import the file on the second. Version 7.6 doesn't sync by itself.
+Yes. {{Export them on the first computer and import the file on the second. Version 7.6 doesn't sync by itself. => Turn on **Sync settings** on both, and your browser copies them between computers where you are signed in to it. For a different browser, export them on the first computer and import the file on the second.}}
 
 ## Does Mue work offline?
 
-Yes. It comes with a set of photos and quotes for when there is no connection. You can also turn on **Offline mode** under Advanced to use only those, even when you are online.
+Yes. It comes with a set of photos and quotes for when there is no connection. You can also turn on **Offline mode** under {{Advanced => General}} to use only those, even when you are online.
 
 ## Why does Chrome show a bar at the bottom of the page?
 

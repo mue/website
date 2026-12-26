@@ -1,6 +1,12 @@
 import { contentFiles } from '@/app/lib/content.generated';
 
-export type ArticleSection = 'compare' | 'guides';
+export type ArticleSection =
+  | 'alternatives'
+  | 'compare'
+  | 'guides'
+  | 'integrations'
+  | 'pricing'
+  | 'use-cases';
 
 export type Article = {
   section: ArticleSection;
@@ -22,13 +28,19 @@ export type Article = {
 const INDEX = 'index';
 
 export const ARTICLE_SECTIONS: Record<ArticleSection, { label: string }> = {
+  alternatives: { label: 'Alternatives' },
   compare: { label: 'Compare' },
   guides: { label: 'Guides' },
+  integrations: { label: 'Integrations' },
+  pricing: { label: 'Pricing' },
+  'use-cases': { label: 'Use cases' },
 };
+
+const isSection = (name: string): name is ArticleSection => name in ARTICLE_SECTIONS;
 
 const articles: Article[] = Object.entries(contentFiles).flatMap(([file, entry]) => {
   const [, , section, name] = file.split('/');
-  if (section !== 'compare' && section !== 'guides') return [];
+  if (!isSection(section)) return [];
 
   const data = entry.data as Omit<Article, 'section' | 'slug' | 'path' | 'html' | 'toc'>;
   const slug = name.replace(/\.md$/, '');

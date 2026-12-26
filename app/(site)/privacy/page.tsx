@@ -25,7 +25,7 @@ const summary = [
 
 type Feature = readonly [name: string, body: string];
 
-/** What versions 7.1 to 7.6, the ones in the stores, contact. */
+/** What versions 7.1 to 7.6 contact. Version 8 contacts these too, apart from `addedIn8`. */
 const features: Feature[] = [
   [
     'Photos',
@@ -69,7 +69,11 @@ const features: Feature[] = [
   ],
 ];
 
-const comingIn8: Feature[] = [
+const addedIn8: Feature[] = [
+  [
+    'Sync',
+    'Off until you turn it on. Your browser then keeps a copy of your settings, notes, tasks and links, and copies it to other computers where you are signed in to it. The maker of your browser runs this, and we can’t see any of it.',
+  ],
   [
     'Pictures on Imgur',
     'Pictures from the marketplace and photo packs that are on Imgur load through DuckDuckGo, because Imgur blocks some countries. DuckDuckGo sees that request instead of Imgur.',
@@ -138,7 +142,7 @@ export default function PrivacyPage() {
       current="/privacy"
       title="Privacy policy"
       intro="Mue has no accounts, no advertising and no analytics in the extension. Your settings stay in your browser. Some features need to ask a service for something, and this page lists every one."
-      meta="Last updated: 24 December 2026"
+      meta="Last updated: 26 December 2026"
     >
       <ul className="grid gap-4 sm:grid-cols-3">
         {summary.map(([title, body]) => (
@@ -153,8 +157,11 @@ export default function PrivacyPage() {
 
       <LegalSection title="What the extension contacts">
         <p>
-          This is what the versions in the browser stores do today. Any service that is contacted
-          sees what every website you visit does, such as your IP address and browser.
+          {MUE_8_IS_OUT
+            ? 'This is what every version since 7.1 does. What version 8 changed is below.'
+            : 'This is what the versions in the browser stores do today.'}{' '}
+          Any service that is contacted sees what every website you visit does, such as your IP
+          address and browser.
         </p>
         <FeatureList items={features} />
       </LegalSection>
@@ -178,15 +185,14 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
-      {!MUE_8_IS_OUT && (
-        <LegalSection title="What changes in Mue 8">
-          <p>
-            Version 8 isn’t in the browser stores yet. If you try it early, these features contact
-            other services too.
-          </p>
-          <FeatureList items={comingIn8} />
-        </LegalSection>
-      )}
+      <LegalSection title={MUE_8_IS_OUT ? 'What version 8 changed' : 'What changes in Mue 8'}>
+        <p>
+          {MUE_8_IS_OUT
+            ? 'From version 8, these features contact other services too.'
+            : 'Version 8 isn’t in the browser stores yet. If you try it early, these features contact other services too.'}
+        </p>
+        <FeatureList items={addedIn8} />
+      </LegalSection>
 
       <LegalSection title="This website">
         <FeatureList items={website} />

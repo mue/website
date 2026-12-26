@@ -30,8 +30,21 @@ bun run dev                # http://localhost:3000
 bun run build              # production build
 bun run lint               # oxlint
 bun run format             # oxfmt (format:check to only check)
+bun run stores             # what the browser stores say about Mue and the extensions we compare it with
 bun run indexnow <paths>   # tells Bing which pages changed, once they are live (--all for every page)
 ```
+
+## When Mue 8 is out
+
+Pages in `content/` hold the text for before and after Mue 8 side by side, explained in `scripts/mue-8-text.mjs`. When it is in the Chrome, Edge and Firefox stores:
+
+1. Set `MUE_8_IS_OUT` to `true` in `app/lib/constants/site.ts`.
+2. Run `bun run stores`, then `bun run content`. It stops at each fact marked `TODO`, such as the month of the update, until you fill it in.
+3. Check the other numbers in `content/compare` and `content/alternatives` against the stores, and change `checked` on the pages you checked.
+4. Read the guides against the new version and replace the screenshots in `public/guides`. The about page also says which version its screenshots show.
+5. Build, look at the pages, push, and run `bun run indexnow --all`.
+
+Once it has settled, remove the old text and the markers.
 
 ## Help and contributing
 

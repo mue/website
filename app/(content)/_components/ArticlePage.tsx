@@ -17,7 +17,12 @@ import {
   BreadcrumbSeparator,
 } from '@/app/components/ui/Breadcrumb';
 
-import { ARTICLE_SECTIONS, articlesIn, type Article } from '@/app/lib/articles';
+import {
+  ARTICLE_SECTIONS,
+  articlesIn,
+  type Article,
+  type ArticleSection,
+} from '@/app/lib/articles';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 import { formatDate } from '@/app/lib/utils';
 
@@ -26,6 +31,9 @@ import './prose.css';
 const REPORT_URL =
   'https://github.com/mue/website/issues/new?title=' +
   encodeURIComponent('Mistake on a comparison page');
+
+/** Sections that make claims about other people's products. */
+const NAMES_OTHERS: ArticleSection[] = ['alternatives', 'compare'];
 
 export function articleMetadata({ title, description, path }: Article): Metadata {
   return {
@@ -95,7 +103,7 @@ export function ArticlePage({ article }: { article: Article }) {
         <div className="min-w-0">
           <BlogProse html={html} className="docs-prose article-prose" />
 
-          {section === 'compare' && (
+          {NAMES_OTHERS.includes(section) && (
             <aside className="mt-12 rounded-xl bg-muted/60 p-6 text-[0.9375rem] text-muted-foreground">
               <h2 className="font-semibold text-foreground">Is something wrong?</h2>
               <p className="mt-1">
