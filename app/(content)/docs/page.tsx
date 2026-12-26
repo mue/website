@@ -34,7 +34,7 @@ const startHere = [
   {
     title: 'Guides to your new tab',
     description: 'Change your new tab page, and get ideas for how it can look.',
-    href: '/guides',
+    href: '/blog/tag/tutorial',
   },
   {
     title: 'FAQ',

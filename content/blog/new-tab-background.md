@@ -1,10 +1,10 @@
 ---
-title: Change the background of your new tab
-heading: How to change your new tab background
-description: Use your own photo, a different picture every day or a plain colour on new tabs in Chrome, Edge and Firefox. With the browser's own settings, or with a free extension.
-checked: 2026-12-24
-date: 2026-12-24
+title: How to change your new tab background
+date: '2026-12-24'
+description: "Use your own photo, a different picture every day or a plain colour on new tabs in Chrome, Edge and Firefox. With the browser's own settings, or with a free extension."
 image: /guides/clock-stacked.webp
+tags:
+  - tutorial
 ---
 
 If you want one picture that stays the same, your browser can probably do it already. For a photo that changes, a video or a slideshow of your own pictures, use an extension.
@@ -30,8 +30,6 @@ There you can choose what to show:
 - **Photo packs.** Sets of photos on one subject, made by the community. [Look through them](/marketplace/photo-packs) first, then add one under **Background** in Mue’s settings.
 - **Your own pictures and videos.** Add several, and Mue chooses between them.
 - **A colour or gradient**, picked by you or at random.
-
-![Mue's new tab page over a photo of a river in Dovedale, UK](/guides/clock-stacked.webp)
 
 ## Make the text easier to read
 

@@ -5,15 +5,7 @@ import { SITE_URL } from '../app/lib/constants/site.ts';
 
 const publicDir = join(process.cwd(), 'public');
 
-const FULL_TEXT = [
-  '/docs/',
-  '/integrations',
-  '/use-cases',
-  '/pricing',
-  '/compare',
-  '/alternatives',
-  '/guides',
-];
+const FULL_TEXT = ['/docs/', '/compare'];
 const NOT_IN_FULL_TEXT = '/docs/design/';
 
 const pages = new Map();

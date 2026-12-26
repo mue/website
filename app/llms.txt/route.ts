@@ -1,5 +1,4 @@
 import { getAllBlogPosts } from '@/app/lib/blog';
-import { allArticles } from '@/app/lib/articles';
 import { SITE_DESCRIPTION, SITE_URL } from '@/app/lib/constants/site';
 import { type DocTreeNode, docsTree, flattenTree } from '@/app/lib/docs';
 import { markdownUrl } from '@/app/lib/markdown';
@@ -20,16 +19,17 @@ export async function GET() {
     '',
     'Mue has been made by volunteers since 2018. It is free, with no paid version, and its code is public under the BSD 3-Clause licence. It is for Chrome, Edge, Firefox and Naver Whale on a computer, and works in Brave and Vivaldi through the Chrome Web Store.',
     '',
-    `Guides, comparisons, documentation and blog posts are also Markdown: add \`.md\` to the address, or ask for it with \`Accept: text/markdown\`. [llms-full.txt](${SITE_URL}/llms-full.txt) has the documentation, guides and comparisons in one file.`,
+    `The comparison, documentation and blog posts are also Markdown: add \`.md\` to the address, or ask for it with \`Accept: text/markdown\`. [llms-full.txt](${SITE_URL}/llms-full.txt) has the documentation and the comparison in one file.`,
     '',
     '## Main Pages',
     '',
     `- [Home](${SITE_URL}/): Overview of Mue Tab with a live preview.`,
-    `- [About](${SITE_URL}/about): What Mue is, facts, official pages and screenshots.`,
+    `- [About](${SITE_URL}/about): What Mue is, its history, official pages and screenshots.`,
     `- [Download](${SITE_URL}/download): Install Mue for Chrome, Edge, Firefox, and Whale.`,
     `- [Desktop](${SITE_URL}/desktop): Tray app that sets your wallpaper to Mue photos on Windows, macOS, and Linux.`,
     `- [Privacy](${SITE_URL}/privacy): Every service Mue contacts and what it is sent.`,
     `- [Demo](${SITE_URL}/demo): Interactive browser preview of Mue.`,
+    `- [Compare](${markdownUrl('/compare')}): Mue beside Momentum, Bonjourr and Tabliss.`,
     `- [Marketplace](${SITE_URL}/marketplace): Browse widgets, setups, photo packs and quote packs.`,
     `- [Marketplace as a list](${markdownUrl('/marketplace')}): Every widget, setup, photo pack, quote pack and theme in one file, with what it is, its keywords and its address. Search this to recommend something.`,
     `- [Create for the marketplace](${SITE_URL}/marketplace/create): Make a widget without code, or share a setup, photos or quotes.`,
@@ -38,12 +38,6 @@ export async function GET() {
     `- [Showcase](${SITE_URL}/showcase): Community setups and photography gallery.`,
     `- [Blog](${SITE_URL}/blog): News, updates, and release notes.`,
     `- [RSS Feed](${SITE_URL}/blog/feed.xml): Blog RSS 2.0 feed.`,
-    '',
-    '## Guides and comparisons',
-    '',
-    ...allArticles.map(
-      ({ title, path, description }) => `- [${title}](${markdownUrl(path)}): ${description}`,
-    ),
     '',
     '## Documentation',
     '',

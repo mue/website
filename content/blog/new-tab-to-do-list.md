@@ -1,15 +1,13 @@
 ---
-title: Put a to-do list on your new tab page
-heading: A to-do list on every new tab
-description: Keep a simple to-do list and notes on your new tab in Chrome, Edge or Firefox. Free, saved in your own browser and with no account. Plus when another app suits you better.
-checked: 2026-12-24
-date: 2026-12-24
+title: A to-do list on every new tab
+date: '2026-12-24'
+description: 'Keep a simple to-do list and notes on your new tab in Chrome, Edge or Firefox. Free, saved in your own browser and with no account. Plus when another app suits you better.'
 image: /guides/to-do-list.webp
+tags:
+  - tutorial
 ---
 
 You see your new tab page many times a day, which makes it a good place for a short list. This is how to add one with Mue, which is free and needs no account.
-
-![Mue's new tab page with a to-do list open in the corner, with one of three tasks ticked off](/guides/to-do-list.webp)
 
 ## Add the list
 
@@ -38,7 +36,7 @@ In your browser, on your computer. We never see it. That also means:
 
 {{Mue has one simple list, => Mue's lists are simple,}} without due dates or reminders. You will be happier with another app if you need:
 
-- **Your tasks from Todoist, Asana, Trello or Microsoft To Do.** Momentum connects to them in its paid plan. We [compared it with Mue](/compare/momentum).
+- **Your tasks from Todoist, Asana, Trello or Microsoft To Do.** Momentum connects to them in its paid plan. We [compared it with Mue](/compare).
 - **Reminders or a list on your phone.** Use a to-do app, and add a quick link to it on your new tab.
 
 <!-- before mue 8 -->

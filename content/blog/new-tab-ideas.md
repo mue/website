@@ -1,10 +1,10 @@
 ---
-title: Aesthetic and minimalist new tab page ideas
-heading: Ideas for a new tab you like looking at
-description: Six real new tab pages, from one clock on a lake to an anime scene, and how to make each one for free. No account needed. Works in Chrome, Edge and Firefox.
-checked: 2026-12-24
-date: 2026-12-24
-image: /guides/idea-alex.webp
+title: Ideas for a new tab you like looking at
+date: '2026-12-24'
+description: 'Six real new tab pages, from one clock on a lake to an anime scene, and how to make each one for free. No account needed. Works in Chrome, Edge and Firefox.'
+image: /guides/idea-rand.webp
+tags:
+  - tutorial
 ---
 
 These are pages that people who use Mue made for themselves and shared on our Discord. Each one shows an idea you can copy in a few minutes. Some were made in older versions, so small details look different today.
@@ -83,4 +83,4 @@ Whatever you choose, check three things:
 
 The [showcase](/showcase) has all of the setups people have sent us, and the [photographers](/showcase?view=photography) behind Mue's own photos. If you make one you are proud of, share it on [Discord](https://discord.gg/zv8C9F8) and we may add it.
 
-If you want a style that Mue doesn't do well, [Bonjourr](/compare/bonjourr) is a good choice for a very quiet page.
+If you want a style that Mue doesn't do well, [Bonjourr](/compare) is a good choice for a very quiet page.

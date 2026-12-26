@@ -1,51 +1,53 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 
+import { nudgeStyles } from '@mue/ui/motion-styles';
+import { ArrowRight, Plus } from 'lucide-react';
+
+import { Button } from '@/app/components/ui/Button';
+
+import { cn } from '@/app/lib/utils';
+
 const link = 'font-medium text-foreground underline underline-offset-4';
 
 const questions: [question: string, answer: ReactNode][] = [
   [
-    'What is Mue?',
-    <>
-      A browser extension that replaces your new tab page. Instead of a search box and shortcuts,
-      you see a photo, the time, a quote and the widgets you choose.{' '}
-      <Link href="/about" className={link}>
-        More about Mue
-      </Link>
-    </>,
-  ],
-  [
-    'Is it free?',
+    'Is it really free?',
     'Yes, all of it. There is no paid version, no trial and no advertising in the extension.',
   ],
-  ['Do I need an account?', 'No. Mue has no accounts. Your settings stay in your browser.'],
   [
-    'Can I make it minimalist?',
-    <>
-      Yes. Turn off everything but the clock, or keep only the photo.{' '}
-      <Link href="/guides/new-tab-ideas" className={link}>
-        See ideas for minimalist and aesthetic pages
-      </Link>
-    </>,
+    'Do I need an account?',
+    'No. Mue has no accounts. Your settings, notes and tasks stay in your browser.',
   ],
   [
-    'Can I try it without installing anything?',
+    'Can I try it before I install it?',
     <>
-      Yes, the{' '}
+      Yes. The{' '}
       <Link href="/demo" className={link}>
         demo
       </Link>{' '}
-      is the real thing and runs in a normal tab.
+      is the real thing, running in a normal tab.
+    </>,
+  ],
+  [
+    'Can I make it minimalist?',
+    <>
+      Yes. Turn off everything but the clock, or keep only the photo. Here are{' '}
+      <Link href={'/blog/new-tab-ideas' as any} className={link}>
+        six setups to copy
+      </Link>
+      .
     </>,
   ],
   [
     'How is it different from Momentum or Bonjourr?',
     <>
-      Mue is free where Momentum charges, and has photo and quote packs made by other people. Both
-      of the others do some things better.{' '}
+      Mue is free where Momentum charges, and has photo and quote packs made by other people. See
+      them{' '}
       <Link href="/compare" className={link}>
-        Compare them
+        side by side
       </Link>
+      .
     </>,
   ],
 ];
@@ -53,19 +55,44 @@ const questions: [question: string, answer: ReactNode][] = [
 export function Questions() {
   return (
     <section aria-labelledby="questions" className="border-t border-border py-24 sm:py-32">
-      <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 lg:grid-cols-[1fr_2fr] lg:px-12">
-        <h2 id="questions" className="font-display text-[2.25rem] text-balance sm:text-5xl">
+      <div className="mx-auto w-full max-w-3xl px-6">
+        <h2
+          id="questions"
+          className="font-display text-center text-[2.5rem] text-balance sm:text-6xl"
+        >
           Good questions
         </h2>
 
-        <dl className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
-          {questions.map(([question, answer]) => (
-            <div key={question}>
-              <dt className="text-lg font-semibold">{question}</dt>
-              <dd className="mt-2 text-muted-foreground">{answer}</dd>
-            </div>
+        <div className="mt-12 flex flex-col gap-3 sm:mt-16">
+          {questions.map(([question, answer], index) => (
+            <details
+              key={question}
+              name="questions"
+              open={index === 0}
+              className="group rounded-xl bg-card shadow-[0_0_0_1px_var(--border)]"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-xl px-5 py-5 text-lg font-semibold transition-colors hover:bg-muted/60 sm:px-7 [&::-webkit-details-marker]:hidden">
+                {question}
+                <Plus
+                  className="size-5 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
+              </summary>
+
+              <p className="px-5 pb-6 text-pretty text-muted-foreground sm:px-7 sm:pr-16">
+                {answer}
+              </p>
+            </details>
           ))}
-        </dl>
+        </div>
+
+        <div className="mt-10 flex justify-center">
+          <Button variant="outline" asChild>
+            <Link href={'/docs/faq' as any}>
+              More questions <ArrowRight className={cn('h-4 w-4', nudgeStyles.forward)} />
+            </Link>
+          </Button>
+        </div>
       </div>
     </section>
   );

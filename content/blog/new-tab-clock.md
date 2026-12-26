@@ -1,10 +1,10 @@
 ---
-title: Put a clock on your new tab page
-heading: A clock on every new tab
-description: Show the time in every new tab in Chrome, Edge or Firefox, for free. Choose a digital, analogue or stacked clock, 12 or 24 hours, and another time zone if you need it.
-checked: 2026-12-24
-date: 2026-12-24
+title: A clock on every new tab
+date: '2026-12-24'
+description: 'Show the time in every new tab in Chrome, Edge or Firefox, for free. Choose a digital, analogue or stacked clock, 12 or 24 hours, and another time zone if you need it.'
 image: /guides/clock-analogue.webp
+tags:
+  - tutorial
 ---
 
 Chrome's own new tab page has no clock, but an extension can add one. This is how to do it with Mue, which is free and needs no account.
@@ -60,4 +60,4 @@ Yes. The clock needs no internet connection. Mue also comes with some photos and
 ## Other ways to do it
 
 - **Firefox** has [started adding widgets](https://blog.nightly.mozilla.org/2026/06/15/giving-you-more-control-these-weeks-in-firefox-issue-204/) to its own new tab page, so look there first if you use it.
-- **Bonjourr** is another free extension with a good clock, including world clocks. We [compared it with Mue](/compare/bonjourr).
+- **Bonjourr** is another free extension with a good clock, including world clocks. We [compared it with Mue](/compare).

@@ -19,6 +19,7 @@ import { MUE_8_IS_OUT, SITE_URL } from '../app/lib/constants/site.ts';
 import { asMarkdownPage, clearMarkdown, writeFullText, writeMarkdown } from './markdown-pages.mjs';
 import { forMueVersion } from './mue-8-text.mjs';
 import { addWidgetExamples } from './widget-examples.tsx';
+import { compareAsMarkdown } from '../app/lib/compare.ts';
 import { COVER_PHOTOS } from '../app/lib/cover-photos.ts';
 import { showcaseItems } from '../app/lib/showcase.ts';
 
@@ -47,35 +48,7 @@ const ogCoverDir = join(root, '.og-cache', 'blog');
 const HEADING_LINK_CLASSES = {
   blog: ['no-underline'],
   docs: ['no-underline', 'font-medium', 'text-inherit', 'hover:text-foreground'],
-  article: ['no-underline', 'text-inherit', 'hover:text-foreground'],
 };
-
-const ARTICLE_FOLDERS = [
-  'alternatives',
-  'compare',
-  'guides',
-  'integrations',
-  'pricing',
-  'use-cases',
-];
-
-function scrollableTable(node) {
-  const table = { ...node };
-
-  Object.assign(node, {
-    tagName: 'div',
-    properties: { className: ['article-table'], role: 'region', ariaLabel: 'Table', tabIndex: 0 },
-    children: [table],
-  });
-}
-
-async function describeImage(node) {
-  const src = String(node.properties.src);
-  if (!src.startsWith('/')) return;
-
-  const { width, height } = await sharp(join(root, 'public', src)).metadata();
-  Object.assign(node.properties, { width, height, loading: 'lazy', decoding: 'async' });
-}
 
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -135,20 +108,6 @@ async function renderMarkdown(markdown, kind, resolveLink) {
           depth: Number(node.tagName[1]),
         });
       });
-    })
-    .use(() => async (tree) => {
-      if (kind !== 'article') return;
-
-      const tables = [];
-      const pictures = [];
-
-      visit(tree, 'element', (node) => {
-        if (node.tagName === 'table') tables.push(node);
-        if (node.tagName === 'img') pictures.push(node);
-      });
-
-      tables.forEach(scrollableTable);
-      await Promise.all(pictures.map(describeImage));
     })
     .use(rehypeStringify, { allowDangerousHtml: true })
     .process(markdown);
@@ -372,7 +331,7 @@ const entries = await Promise.all(
   files.map(async (file) => {
     const key = '/' + relative(root, file).split(sep).join('/');
     const folder = key.split('/')[2];
-    const kind = ARTICLE_FOLDERS.includes(folder) ? 'article' : folder === 'docs' ? 'docs' : 'blog';
+    const kind = folder === 'docs' ? 'docs' : 'blog';
 
     const raw = forMueVersion(await readFile(file, 'utf8'), MUE_8_IS_OUT, key);
     const { data, body } = parseFrontmatter(raw);
@@ -412,6 +371,7 @@ await writeFile(
     `export const contentFiles: Record<string, ContentEntry> = {\n${[...entries, ...packageEntries].join('\n')}\n};\n`,
 );
 
+await writeMarkdown('/compare', compareAsMarkdown());
 await writeFullText();
 
 console.log(`content: rendered ${files.length + packageEntries.length} files`);

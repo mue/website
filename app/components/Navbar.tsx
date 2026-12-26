@@ -98,6 +98,11 @@ export default function Navbar() {
       isActive: pathname.startsWith('/blog'),
     },
     {
+      href: '/about',
+      label: 'About',
+      isActive: pathname.startsWith('/about'),
+    },
+    {
       href: '/contact',
       label: 'Contact',
       isActive: pathname.startsWith('/contact'),

@@ -268,7 +268,7 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
           <p className="mt-5 text-sm text-muted-foreground">
             Not sure how to replace your new tab page, or using another browser? Read{' '}
             <Link
-              href="/guides/change-new-tab-page"
+              href="/blog/change-new-tab-page"
               className="font-medium text-foreground underline-offset-4 hover:underline"
             >
               how to change your new tab page

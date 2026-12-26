@@ -8,7 +8,7 @@ import {
   MARKETPLACE_KINDS,
   slugifyAuthor,
 } from '@/app/lib/marketplace';
-import { allArticles } from '@/app/lib/articles';
+import { COMPARE_CHECKED } from '@/app/lib/compare';
 import { docsPages } from '@/app/lib/docs';
 import { SITE_URL } from '@/app/lib/constants/site';
 
@@ -17,7 +17,6 @@ const staticRoutes = [
   '/blog',
   '/blog/changelog',
   '/docs',
-  '/guides',
   '/marketplace',
   ...Object.keys(MARKETPLACE_KINDS).map((kind) => `/marketplace/${kind}`),
   '/marketplace/themes',
@@ -61,11 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticRoutes.map((path) => ({
       url: `${SITE_URL}${path}`,
     })),
-    ...allArticles.map(({ path, checked, image }) => ({
-      url: `${SITE_URL}${path}`,
-      lastModified: checked,
-      ...(image ? { images: [absolute(image)] } : {}),
-    })),
+    { url: `${SITE_URL}/compare`, lastModified: COMPARE_CHECKED },
     ...posts.map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,
       lastModified: post.frontmatter.dateModified ?? post.frontmatter.date,

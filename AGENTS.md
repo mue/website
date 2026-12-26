@@ -18,4 +18,4 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Mue 8
 
-Until Mue 8 is out, anything in `content/` that it changes is written twice, with the markers in `scripts/mue-8-text.mjs`. Do the same for new text, and follow "When Mue 8 is out" in `README.md` on the day. Facts about other extensions come from their own pages, never from memory: `bun run stores` prints most of them.
+Until Mue 8 is out, anything in `content/` that it changes is written twice, with the markers in `scripts/mue-8-text.mjs`. The comparison is a table in `app/lib/compare.ts`, which uses `mue8(before, since)`. Do the same for new text, and follow "When Mue 8 is out" in `README.md` on the day. Facts about other extensions come from their own pages, never from memory: `bun run stores` prints most of them.

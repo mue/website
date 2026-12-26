@@ -2,7 +2,7 @@ import { COVER_PHOTOS } from '@/app/lib/cover-photos';
 import { OG_CONTENT_TYPE, OG_SIZE, ogCard } from '@/app/lib/og/card';
 import { localImage } from '@/app/lib/og/local';
 
-export const alt = 'What is Mue?';
+export const alt = 'About Mue';
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
@@ -12,8 +12,8 @@ export default async function Image() {
 
   return ogCard({
     label: 'About',
-    title: 'What is Mue?',
-    description: 'A free, open-source new tab extension.',
+    title: 'A better new tab, made by volunteers.',
+    description: 'Our story since 2017.',
     path: '/about',
     image: artwork && { ...artwork, photographer: photo.photographer },
   });

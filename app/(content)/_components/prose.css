@@ -85,25 +85,3 @@
     @apply border-b border-border px-3 py-3 align-top text-foreground/80;
   }
 }
-
-@layer components {
-  .article-prose h2 {
-    @apply mt-12 scroll-mt-24 text-2xl font-bold text-foreground sm:text-[1.75rem];
-  }
-
-  .article-prose img {
-    @apply mt-6 h-auto w-full rounded-xl;
-  }
-
-  .article-table {
-    @apply mt-6 overflow-x-auto;
-  }
-
-  .article-table table {
-    @apply mt-0 min-w-[36rem];
-  }
-
-  .article-table td:first-child {
-    @apply font-medium text-foreground;
-  }
-}

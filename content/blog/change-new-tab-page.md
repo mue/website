@@ -1,10 +1,10 @@
 ---
-title: How to change your new tab page in any browser
-heading: How to change your new tab page
-description: Steps for Chrome, Edge, Firefox, Brave, Vivaldi, Opera and Safari. What you can change without an extension, how to use one, and how to go back to the original.
-checked: 2026-12-24
-date: 2026-12-24
+title: How to change your new tab page
+date: '2026-12-24'
+description: 'Steps for Chrome, Edge, Firefox, Brave, Vivaldi, Opera and Safari. What you can change without an extension, how to use one, and how to go back to the original.'
 image: /guides/clock-digital.webp
+tags:
+  - tutorial
 ---
 
 Every browser lets you change a little of its new tab page. To replace it with something else, you need an extension. Both are quick, and both are easy to undo.

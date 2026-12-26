@@ -68,7 +68,7 @@ export function InAction({ setups }: { setups: ShowcaseItem[] }) {
                 fill
                 sizes="(min-width: 72rem) 72rem, 100vw"
                 loading={i === 0 ? 'eager' : 'lazy'}
-                className={`object-contain transition-[opacity,filter,scale] duration-700 ease-out-expo motion-reduce:transition-none ${
+                className={`object-cover transition-[opacity,filter,scale] duration-700 ease-out-expo motion-reduce:transition-none ${
                   i === index ? 'scale-100 opacity-100 blur-none' : 'scale-[1.02] opacity-0 blur-sm'
                 }`}
               />

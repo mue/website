@@ -1,10 +1,21 @@
-import { articleCard } from '@/app/lib/og/article';
-import { OG_CONTENT_TYPE, OG_SIZE } from '@/app/lib/og/card';
+import { COMPARE_HEADING } from '@/app/lib/compare';
+import { COVER_PHOTOS } from '@/app/lib/cover-photos';
+import { OG_CONTENT_TYPE, OG_SIZE, ogCard } from '@/app/lib/og/card';
+import { localImage } from '@/app/lib/og/local';
 
-export const alt = 'Which new tab extension suits you?';
+export const alt = COMPARE_HEADING;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
-export default function Image() {
-  return articleCard('compare', alt, '/compare');
+export default async function Image() {
+  const photo = COVER_PHOTOS[3];
+  const artwork = await localImage(photo.src);
+
+  return ogCard({
+    label: 'Compare',
+    title: COMPARE_HEADING,
+    description: 'Next to Momentum, Bonjourr and Tabliss.',
+    path: '/compare',
+    image: artwork && { ...artwork, photographer: photo.photographer },
+  });
 }

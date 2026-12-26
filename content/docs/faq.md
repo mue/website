@@ -10,7 +10,7 @@ A browser extension that replaces your new tab page with a photo, the time, a qu
 
 ## Is Mue free?
 
-Yes, completely. There is [no paid version](https://muetab.com/pricing), no trial and no advertising in the extension. The [code is public](https://github.com/mue/mue) under the BSD 3-Clause licence.
+Yes, completely. There is no paid version, no trial and no advertising in the extension. The [code is public](https://github.com/mue/mue) under the BSD 3-Clause licence.
 
 ## Do I need an account?
 
@@ -22,15 +22,15 @@ Yes. The [demo](https://muetab.com/demo) runs in a normal tab on a computer.
 
 ## Can Mue look minimalist?
 
-Yes. Turn off everything you don't want, down to a single clock or only the photo. There are [ideas with pictures](https://muetab.com/guides/new-tab-ideas).
+Yes. Turn off everything you don't want, down to a single clock or only the photo. There are [ideas with pictures](https://muetab.com/blog/new-tab-ideas).
 
 ## What are the alternatives to Mue?
 
-Momentum, Bonjourr and TablissNG are the closest. We [compare them](https://muetab.com/compare), including where they are better, and list [more alternatives](https://muetab.com/alternatives).
+Momentum, Bonjourr and TablissNG are the closest. We [compare them](https://muetab.com/compare), including where they are better.
 
 ## Which browsers does Mue work in?
 
-Chrome, Edge, Firefox and Naver Whale, on a computer. Brave and Vivaldi can use it from the Chrome Web Store. Opera doesn't let extensions replace its start page, and Mue isn't available for Safari or phones today. See [how to change your new tab page](https://muetab.com/guides/change-new-tab-page) for the steps in each browser.
+Chrome, Edge, Firefox and Naver Whale, on a computer. Brave and Vivaldi can use it from the Chrome Web Store. Opera doesn't let extensions replace its start page, and Mue isn't available for Safari or phones today. See [how to change your new tab page](https://muetab.com/blog/change-new-tab-page) for the steps in each browser.
 
 ## Does Mue track me?
 

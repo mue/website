@@ -4,8 +4,9 @@ import { useState } from 'react';
 
 import { Menu, type MenuItem } from '@mue/ui/menu';
 import { popStyles } from '@mue/ui/motion-styles';
-import { Check, ChevronDown, Copy, Download, FileText, MessageCircle } from 'lucide-react';
+import { Check, ChevronDown, Copy, Download, FileText } from 'lucide-react';
 
+import { ChatGPTIcon, ClaudeIcon } from '@/app/components/BrandIcons';
 import { Button } from '@/app/components/ui/Button';
 
 import { markdownUrl } from '@/app/lib/markdown';
@@ -55,13 +56,13 @@ export function CopyPage({ path }: { path: string }) {
     'separator',
     {
       label: 'Open in ChatGPT',
-      icon: <MessageCircle />,
+      icon: <ChatGPTIcon />,
       href: `https://chatgpt.com/?hints=search&q=${question}`,
       ...newTab,
     },
     {
       label: 'Open in Claude',
-      icon: <MessageCircle />,
+      icon: <ClaudeIcon />,
       href: `https://claude.ai/new?q=${question}`,
       ...newTab,
     },

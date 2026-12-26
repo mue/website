@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 
-import { ArrowRight, Check, Download, X } from 'lucide-react';
+import { ArrowRight, Check, Download, LayoutGrid, Palette, Ruler, Type, X } from 'lucide-react';
 
 import { ColorSwatch } from '@/app/(site)/branding/_components/ColorSwatch';
 import { LegalContact } from '@/app/(site)/_components/legal/LegalPage';
@@ -39,6 +39,33 @@ const donts = [
   'Distort, rotate, or alter the logo in any way',
   'Use the logo on busy or conflicting backgrounds',
   'Recreate or modify the logo yourself',
+];
+
+const designPages = [
+  {
+    title: 'Colour',
+    description: 'Every colour, in light and dark.',
+    href: '/docs/design/foundations/colour',
+    Icon: Palette,
+  },
+  {
+    title: 'Type',
+    description: 'Text sizes and weights.',
+    href: '/docs/design/foundations/type',
+    Icon: Type,
+  },
+  {
+    title: 'Size and shape',
+    description: 'Heights, corners and spacing.',
+    href: '/docs/design/foundations/size-and-shape',
+    Icon: Ruler,
+  },
+  {
+    title: 'Components',
+    description: 'Buttons, menus, dialogs and more.',
+    href: '/docs/design',
+    Icon: LayoutGrid,
+  },
 ];
 
 function BrandSection({
@@ -77,9 +104,9 @@ export default function BrandingPage() {
         </h1>
         <p className="mt-6 max-w-2xl text-pretty text-lg text-muted-foreground">
           Logos, colours, and usage guidelines for representing Mue consistently across all
-          contexts. For facts and screenshots, see{' '}
+          contexts. For our story and screenshots, see{' '}
           <Link href="/about" className="font-medium text-foreground underline underline-offset-4">
-            what is Mue
+            about Mue
           </Link>
           .
         </p>
@@ -234,12 +261,33 @@ export default function BrandingPage() {
           title="Design system"
           intro="The components, sizes and colours used in the extension, on this site and in the photo library."
         >
-          <Button variant="outline" asChild>
-            <Link href="/docs/design">
-              Open the design system
-              <ArrowRight className={cn(nudgeStyles.forward)} />
-            </Link>
-          </Button>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {designPages.map(({ title, description, href, Icon }) => (
+              <li key={href}>
+                <Link
+                  href={href as any}
+                  className="group flex h-full items-start gap-4 rounded-xl bg-muted/60 p-6 transition-colors hover:bg-muted"
+                >
+                  <Icon className="mt-1 size-5 shrink-0 text-brand-ink" aria-hidden="true" />
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center justify-between gap-3 text-lg font-semibold">
+                      {title}
+                      <ArrowRight
+                        className={cn(
+                          'size-4 text-muted-foreground group-hover:text-foreground',
+                          nudgeStyles.forward,
+                        )}
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <span className="mt-1 block text-[0.9375rem] text-muted-foreground">
+                      {description}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </BrandSection>
 
         <LegalContact>

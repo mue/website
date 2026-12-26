@@ -36,7 +36,7 @@ bun run indexnow <paths>   # tells Bing which pages changed, once they are live 
 
 ## Markdown for AI assistants
 
-`scripts/markdown-pages.mjs` writes every page in `content/` and the packages' docs as Markdown too, at the page's address with `.md` after it. `/llms.txt` lists them and `/llms-full.txt` has the docs, guides and comparisons in one file. The marketplace changes without a build, so `app/lib/marketplace-markdown.ts` writes its pages when they are asked for, and `/marketplace.md` lists everything in it. `worker.ts` sends the Markdown to anyone who asks for a page with `Accept: text/markdown`, which `bun run preview` shows but `bun run dev` doesn't.
+`scripts/markdown-pages.mjs` writes every page in `content/` and the packages' docs as Markdown too, at the page's address with `.md` after it. `/llms.txt` lists them and `/llms-full.txt` has the docs and the comparison in one file. The marketplace changes without a build, so `app/lib/marketplace-markdown.ts` writes its pages when they are asked for, and `/marketplace.md` lists everything in it. `worker.ts` sends the Markdown to anyone who asks for a page with `Accept: text/markdown`, which `bun run preview` shows but `bun run dev` doesn't.
 
 ## When Mue 8 is out
 
@@ -44,8 +44,8 @@ Pages in `content/` hold the text for before and after Mue 8 side by side, expla
 
 1. Set `MUE_8_IS_OUT` to `true` in `app/lib/constants/site.ts`.
 2. Run `bun run stores`, then `bun run content`. It stops at each fact marked `TODO`, such as the month of the update, until you fill it in.
-3. Check the other numbers in `content/compare` and `content/alternatives` against the stores, and change `checked` on the pages you checked.
-4. Read the guides against the new version and replace the screenshots in `public/guides`. The about page also says which version its screenshots show.
+3. Fill in the facts it asks for in `app/lib/compare.ts`, check its other numbers against the stores and change `COMPARE_CHECKED`.
+4. Read the tutorials in `content/blog` against the new version and replace the screenshots in `public/guides`. The about page also says which version its screenshots show.
 5. Build, look at the pages, push, and run `bun run indexnow --all`.
 
 Once it has settled, remove the old text and the markers.
