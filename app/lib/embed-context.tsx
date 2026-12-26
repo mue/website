@@ -11,6 +11,7 @@ import {
 } from 'react';
 import type { Route } from 'next';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { showFont, type EmbedFont } from '@/app/lib/embed-font';
 import { embedUrl, type EmbedSearch } from '@/app/lib/embed';
 import { ScrollToTop } from '@/app/components/ScrollToTop';
 import Navbar from '@/app/components/Navbar';
@@ -28,6 +29,7 @@ type EmbedContextType = {
 type EmbedConfig = {
   palette?: { background: string; accent: string; text: string } | null;
   colours?: Record<string, unknown> | null;
+  font?: EmbedFont | null;
   theme?: 'light' | 'dark' | 'system';
   filters?: { type?: string; collection?: string };
   viewMode?: 'grid' | 'list';
@@ -124,6 +126,7 @@ export function EmbedProvider({ children }: { children: ReactNode }) {
       if (type === 'marketplace:config') {
         setConfig(payload);
         showTheme(payload.colours);
+        showFont(payload.font);
         if (payload.theme) {
           window.dispatchEvent(
             new CustomEvent('embed-theme-change', { detail: { theme: payload.theme } }),
