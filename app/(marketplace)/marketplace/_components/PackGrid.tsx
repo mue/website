@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import Link, { useLinkStatus } from 'next/link';
 import { createPortal } from 'react-dom';
 import { packActionStyles, PackCard as UIPackCard, packTitleStyles } from '@mue/ui/pack-card';
-import { Check, Heart, Plus } from 'lucide-react';
+import { Check, Plus } from 'lucide-react';
 
 import { cn } from '@/app/lib/utils';
 import {
@@ -16,8 +16,8 @@ import {
   type MarketplaceItemSummary,
 } from '@/app/lib/marketplace';
 import { useEmbed } from '@/app/lib/embed-context';
-import { useFavoritesContext } from '@/app/lib/favorites-context';
 
+import { FavouriteButton } from './FavouriteButton';
 import { ItemSkeleton } from './MarketplaceLoadingSkeleton';
 import { PackImage } from './PackSwatch';
 
@@ -28,20 +28,19 @@ type PackGridProps = {
   className?: string;
 };
 
+export const gridStyles = (isEmbed: boolean) =>
+  cn(
+    'grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3',
+    isEmbed ? 'md:grid-cols-4' : 'lg:grid-cols-4 lg:gap-5',
+  );
+
 export function PackGrid({ items, hideAuthor = false, empty, className }: PackGridProps) {
   const { isEmbed } = useEmbed();
 
   if (items.length === 0 && empty) return <>{empty}</>;
 
   return (
-    <ul
-      role="list"
-      className={cn(
-        'grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3',
-        isEmbed ? 'md:grid-cols-4' : 'lg:grid-cols-4 lg:gap-5',
-        className,
-      )}
-    >
+    <ul role="list" className={cn(gridStyles(isEmbed), className)}>
       {items.map((item) => (
         <li key={item.id}>
           <PackCard item={item} hideAuthor={hideAuthor} />
@@ -90,7 +89,7 @@ function AddToLibrary({ item, library }: { item: MarketplaceItemSummary; library
         aria-label="In your Library"
         className={cn(packActionStyles, 'cursor-default text-brand-ink')}
       >
-        <Check className="h-4 w-4" strokeWidth={2.5} />
+        <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
       </span>
     );
   }
@@ -106,16 +105,14 @@ function AddToLibrary({ item, library }: { item: MarketplaceItemSummary; library
       }
       className={packActionStyles}
     >
-      <Plus className="h-4 w-4" />
+      <Plus className="h-3.5 w-3.5" />
     </button>
   );
 }
 
 function PackCard({ item, hideAuthor }: { item: MarketplaceItemSummary; hideAuthor: boolean }) {
   const { buildEmbedUrl, isPreview, library } = useEmbed();
-  const { toggleFavorite, isFavorite } = useFavoritesContext();
 
-  const favourite = isFavorite(item.type, item.name);
   const href = buildEmbedUrl(
     `/marketplace/${getItemCategory(item.type)}/${encodeURIComponent(item.id)}`,
   );
@@ -151,27 +148,7 @@ function PackCard({ item, hideAuthor }: { item: MarketplaceItemSummary; hideAuth
       caption={[getMarketplaceTypeNoun(item.type), describePackContents(item)]
         .filter(Boolean)
         .join(' · ')}
-      mark={
-        <button
-          type="button"
-          onClick={() => toggleFavorite(item.type, item.name)}
-          aria-pressed={favourite}
-          aria-label={
-            favourite
-              ? `Remove ${item.display_name} from favourites`
-              : `Add ${item.display_name} to favourites`
-          }
-          className={cn(
-            packActionStyles,
-            favourite && 'text-brand',
-            !library &&
-              !favourite &&
-              'focus-visible:opacity-100 md:opacity-0 md:group-focus-within/card:opacity-100 md:group-hover/card:opacity-100',
-          )}
-        >
-          <Heart className={cn('h-4 w-4', favourite && 'fill-current')} />
-        </button>
-      }
+      mark={<FavouriteButton type={item.type} name={item.name} label={item.display_name} />}
       action={library && !isPreview && <AddToLibrary item={item} library={library} />}
     />
   );

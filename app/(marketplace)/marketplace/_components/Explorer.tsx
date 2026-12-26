@@ -418,7 +418,7 @@ function CollectionTile({
       />
       <span
         aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(to_right,rgba(10,10,10,0.78),rgba(10,10,10,0.35)_60%,rgba(10,10,10,0.1))]"
+        className="absolute inset-0 bg-[linear-gradient(to_right,rgba(10,10,10,0.9),rgba(10,10,10,0.6)_60%,rgba(10,10,10,0.45))]"
       />
 
       <span className="relative flex w-full items-end justify-between gap-3 p-4 text-white">

@@ -110,7 +110,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
             )}
             <span
               aria-hidden
-              className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,10,10,0.88),rgba(10,10,10,0.35)_50%,rgba(10,10,10,0.05))]"
+              className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,10,10,0.9),rgba(10,10,10,0.7)_55%,rgba(10,10,10,0.45))]"
             />
             <div
               className={`relative mt-auto max-w-3xl text-white ${isEmbed ? 'p-5' : 'p-6 sm:p-10'}`}

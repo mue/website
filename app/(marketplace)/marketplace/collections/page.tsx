@@ -111,7 +111,7 @@ export default async function CollectionsPage({ searchParams }: PageProps) {
                 />
                 <span
                   aria-hidden
-                  className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,10,10,0.88),rgba(10,10,10,0.35)_55%,transparent)]"
+                  className="absolute inset-0 bg-[linear-gradient(to_top,rgba(10,10,10,0.9),rgba(10,10,10,0.6)_55%,rgba(10,10,10,0.45))]"
                 />
 
                 <span className="relative mt-auto block w-full p-5 text-white">

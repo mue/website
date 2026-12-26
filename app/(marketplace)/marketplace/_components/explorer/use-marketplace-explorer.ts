@@ -304,7 +304,7 @@ export function useMarketplaceExplorer(
     typeCounts,
     isSearching,
     hasActiveFilters,
-    favoritesCount: favorites.length,
+    favoritesCount: favorites.filter(({ type }) => type !== 'themes').length,
     favoritesLoaded,
     isEmbed,
     resetFilters,
