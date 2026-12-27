@@ -2,10 +2,10 @@ import { MUE_8_IS_OUT } from '@/app/lib/constants/site';
 
 export const COMPARE_CHECKED = '2026-12-26';
 
-export const COMPARE_TITLE = 'Mue compared with Momentum, Bonjourr and Tabliss';
+export const COMPARE_TITLE = 'Mue vs the competition';
 export const COMPARE_HEADING = 'How Mue compares';
 export const COMPARE_DESCRIPTION =
-  'Mue next to Momentum, Bonjourr and Tabliss: what each one costs, what it can do and how often it is updated.';
+  'A comparison of Mue with Momentum, Bonjourr and Tabliss, some of the most popular new tab extensions.';
 
 export type Answer = boolean | string;
 
@@ -50,7 +50,6 @@ export const COMPARE_GROUPS: CompareGroup[] = [
         answers: [mue8('In Mue 8', true), 'With an account', true, true],
       },
       { label: 'Calendar', answers: [false, true, false, false] },
-      { label: 'Site blocker', answers: [false, 'Plus only', false, false] },
     ],
   },
   {
@@ -92,12 +91,8 @@ export const BEST_FOR = [
   },
 ] as const;
 
-export const ALSO_GOOD = [
-  { name: 'Renewed Tab', href: 'https://renewedtab.com/' },
-  { name: 'Anori', href: 'https://anori.app/' },
-] as const;
-
 export const COMPARE_SOURCES = [
+  { name: 'Chrome Web Store', href: 'https://chromewebstore.google.com/' },
   { name: 'Momentum’s plans', href: 'https://momentumdash.com/plus' },
   { name: 'Bonjourr’s documentation', href: 'https://bonjourr.fr/docs/' },
   { name: 'Tabliss’s code', href: 'https://github.com/joelshepherd/tabliss' },
@@ -120,16 +115,16 @@ export function compareAsMarkdown() {
   ];
 
   const reasons = BEST_FOR.map(({ name, reason }) => `- **${name}:** ${reason}`);
-  const links = [...ALSO_GOOD, ...COMPARE_SOURCES].map(({ name, href }) => `- [${name}](${href})`);
+  const links = COMPARE_SOURCES.map(({ name, href }) => `- [${name}](${href})`);
 
   return [
     `# ${COMPARE_TITLE}`,
     `> ${COMPARE_DESCRIPTION}`,
     `We make Mue. Facts checked on ${COMPARE_CHECKED}. The last group is from the Chrome Web Store.`,
     table.join('\n'),
-    '## Which one suits you',
+    '## Which one should you pick?',
     reasons.join('\n'),
-    '## Others, and where the facts come from',
+    '## Sources',
     links.join('\n'),
   ].join('\n\n');
 }

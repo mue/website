@@ -155,7 +155,7 @@ export function QuotesPlate({ quote }: { quote: Promise<HomeQuote> }) {
       ]}
       link={
         <Button variant="outline" asChild>
-          <Link href={'/marketplace/quote-packs' as any}>
+          <Link href={'/marketplace?type=quote_packs' as any}>
             Browse quote packs <ArrowUpRight className={cn('h-4 w-4', nudgeStyles.out)} />
           </Link>
         </Button>

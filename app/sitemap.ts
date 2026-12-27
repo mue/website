@@ -5,7 +5,6 @@ import {
   getItemCategory,
   getMarketplaceCollections,
   getMarketplaceItems,
-  MARKETPLACE_KINDS,
   slugifyAuthor,
 } from '@/app/lib/marketplace';
 import { COMPARE_CHECKED } from '@/app/lib/compare';
@@ -18,7 +17,6 @@ const staticRoutes = [
   '/blog/changelog',
   '/docs',
   '/marketplace',
-  ...Object.keys(MARKETPLACE_KINDS).map((kind) => `/marketplace/${kind}`),
   '/marketplace/themes',
   '/marketplace/collections',
   '/marketplace/authors',

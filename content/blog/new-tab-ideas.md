@@ -39,7 +39,7 @@ By Kağan Can Şit. A dark picture with hardly any colour, with the hours above 
 
 By Vincente. A wide view with thin letters, which looks lighter than bold ones.
 
-1. Keep the photos Mue comes with and choose landscapes, or add a [photo pack](/marketplace/photo-packs).
+1. Keep the photos Mue comes with and choose landscapes, or add a [photo pack](/marketplace?type=photo_packs).
 2. Under **Appearance**, choose a light font weight.
 3. Turn on **Weather** for a small note in the corner.
 

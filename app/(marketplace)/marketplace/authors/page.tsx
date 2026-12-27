@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     'Everyone who has made a photo pack, quote pack, setup or widget for the Mue new tab page.',
   openGraph: {
     ...OG_DEFAULTS,
-    title: 'Authors – Marketplace',
+    title: 'Authors - Marketplace',
     description:
       'Everyone who has made a photo pack, quote pack, setup or widget for the Mue new tab page.',
     url: `${SITE_URL}/marketplace/authors`,

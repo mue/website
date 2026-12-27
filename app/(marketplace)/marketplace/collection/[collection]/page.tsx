@@ -47,12 +47,12 @@ export async function generateMetadata({ params }: Pick<PageProps, 'params'>): P
   const url = `${SITE_URL}/marketplace/collection/${encodeURIComponent(data.name)}`;
 
   return {
-    title: `${data.display_name} – New tab photo and quote packs | Mue`,
+    title: `${data.display_name} | Mue Marketplace`,
     description,
     alternates: { canonical: url },
     openGraph: {
       ...OG_DEFAULTS,
-      title: `${data.display_name} – New tab photo and quote packs`,
+      title: `${data.display_name} | Mue Marketplace`,
       description,
       url,
     },

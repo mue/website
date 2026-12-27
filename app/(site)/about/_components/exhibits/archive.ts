@@ -55,10 +55,10 @@ const SUNSET = {
   photographer: 'Alex Sparkes',
 };
 
-export const PHOTOS: Record<ExhibitId, (Photo | null)[]> = {
+export const PHOTOS: Record<ExhibitId, Photo[]> = {
   'velon-times': [{ src: '/history/velon-times.webp' }],
   blobbit: [from2018('stars')],
-  first: [from2018('fuji'), from2018('butterfly'), from2018('volcano'), null, from2018('leaves')],
+  first: [from2018('fuji'), from2018('butterfly'), from2018('volcano'), from2018('leaves')],
   'version-1': ['lake', 'dunes', 'waterfall', 'stars', 'autumn'].map(from2018),
   'version-2': [DUBLIN, CHESHIRE, LAKES],
   'version-3': [CHESHIRE, LAKES, DUBLIN],

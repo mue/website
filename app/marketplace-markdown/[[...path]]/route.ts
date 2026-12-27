@@ -1,11 +1,6 @@
 import { SITE_URL } from '@/app/lib/constants/site';
-import { isMarketplaceKind, isMissing } from '@/app/lib/marketplace';
-import {
-  itemMarkdown,
-  kindMarkdown,
-  marketplaceMarkdown,
-  themesMarkdown,
-} from '@/app/lib/marketplace-markdown';
+import { isMissing } from '@/app/lib/marketplace';
+import { itemMarkdown, marketplaceMarkdown, themesMarkdown } from '@/app/lib/marketplace-markdown';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,7 +12,7 @@ async function pageAt([first, id, ...rest]: string[]) {
   if (id) return itemMarkdown(first, id);
   if (first === 'themes') return themesMarkdown();
 
-  return isMarketplaceKind(first) ? kindMarkdown(first) : null;
+  return null;
 }
 
 export async function GET(_: Request, { params }: Context) {

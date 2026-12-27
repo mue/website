@@ -38,6 +38,7 @@ export type MarketplaceItemSummary = {
   id: string;
   name: string;
   display_name: string;
+  icon?: string;
   icon_url?: string;
   colour?: string;
   author?: string;
@@ -347,47 +348,8 @@ export async function getMarketplaceCollection(name: string): Promise<Marketplac
   }
 }
 
-export const MARKETPLACE_KINDS = {
-  'photo-packs': {
-    type: 'photo_packs',
-    title: 'New tab wallpapers and photo packs',
-    description:
-      'Free photo packs for your new tab page: landscapes, cities, animals, cars and more. Add one to Mue and every new tab shows a different photo.',
-    intro:
-      'Each pack is a set of photos for the background of your new tab. Add as many as you like, and Mue shows a different one as you browse.',
-  },
-  'quote-packs': {
-    type: 'quote_packs',
-    title: 'New tab quote packs',
-    description:
-      'Free quote packs for your new tab page, from motivational and philosophical to films and games, in several languages. Read every quote before you add it.',
-    intro:
-      'Pick what Mue quotes to you on a new tab. Every pack lists all of its quotes, so you can read them before you add it.',
-  },
-  setups: {
-    type: 'preset_settings',
-    title: 'New tab setups',
-    description:
-      'Ready-made looks for the Mue new tab page: background, fonts and layout set up for you. See what is in each one before you use it.',
-    intro: 'A setup changes the look and layout of your new tab in one go.',
-  },
-  widgets: {
-    type: 'widgets',
-    title: 'New tab widgets',
-    description:
-      'Free widgets made for the Mue new tab page, such as exchange rates, tube status, sunrise times and tech news. Made without code, and each one lists the sites it contacts.',
-    intro: 'Extra widgets to add to your new tab. Each one lists the sites it contacts.',
-  },
-} as const;
-
-export type MarketplaceKind = keyof typeof MARKETPLACE_KINDS;
-
-export const isMarketplaceKind = (value: string): value is MarketplaceKind =>
-  Object.hasOwn(MARKETPLACE_KINDS, value);
-
-export function marketplaceKindPath(type: string) {
+export function marketplaceFilterPath(type: string) {
   const wanted = normalizeTypeForFilter(type);
-  const kind = Object.entries(MARKETPLACE_KINDS).find(([, { type }]) => type === wanted)?.[0];
 
-  return kind ? `/marketplace/${kind}` : '/marketplace';
+  return wanted ? `/marketplace?type=${encodeURIComponent(wanted)}` : '/marketplace';
 }

@@ -23,7 +23,7 @@ const lexendDeca = Lexend_Deca({
 const HEAD_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');var d=(t==='light'||t==='dark')?t:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.classList.toggle('dark',d==='dark')}catch(e){}try{if(new URLSearchParams(location.search).get('embed')==='true')document.documentElement.classList.add('embed')}catch(e){}})();`;
 const ANALYTICS_SCRIPT = `if(location.pathname.replace(/\\/$/,'')!=='/share'){var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token":"9afb1f4a6f99424590b9f96620879e2a"}');document.body.appendChild(s)}`;
 
-const TITLE = 'Mue: free, open-source new tab extension';
+const TITLE = 'Free new tab extension for Chrome, Edge and Firefox';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

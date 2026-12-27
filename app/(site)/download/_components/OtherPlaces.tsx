@@ -17,7 +17,7 @@ const places: {
   {
     name: 'Mue Desktop',
     Icon: Monitor,
-    body: 'A small tray app that sets your wallpaper to a new Mue photo every so often. For Windows, macOS and Linux.',
+    body: 'A tray app to set your wallpaper to Mue photos. Available on Windows, macOS and Linux.',
     action: 'See Mue Desktop',
     href: '/desktop',
   },
@@ -31,13 +31,7 @@ const places: {
   {
     name: 'Mue Legacy',
     Icon: History,
-    body: (
-      <>
-        A web page for retro PCs, from Internet Explorer 11 back to the Windows 98 era. Set{' '}
-        <span className="font-medium text-foreground">http://legacy.muetab.com</span> as your
-        homepage.
-      </>
-    ),
+    body: 'A custom version of Mue for older browsers, such as Internet Explorer 11 and earlier.',
     action: 'Open Mue Legacy',
     href: LEGACY_URL,
   },

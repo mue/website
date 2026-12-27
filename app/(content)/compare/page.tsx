@@ -10,7 +10,6 @@ import { BreadcrumbJsonLd } from '@/app/components/JsonLd';
 import { Button } from '@/app/components/ui/Button';
 
 import {
-  ALSO_GOOD,
   BEST_FOR,
   COMPARE_CHECKED,
   COMPARE_DESCRIPTION,
@@ -47,7 +46,7 @@ function OutLink({ href, children }: { href: string; children: ReactNode }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="font-medium text-foreground underline underline-offset-4"
+      className="font-medium text-foreground underline decoration-foreground/35 underline-offset-4 transition-colors hover:text-brand-ink hover:decoration-brand"
     >
       {children}
     </a>
@@ -95,11 +94,13 @@ export default function ComparePage() {
         ]}
       />
 
-      <header className="mx-auto max-w-2xl text-center">
-        <h1 className="font-display text-[2.75rem] text-balance sm:text-6xl lg:text-7xl">
+      <header className="mx-auto max-w-4xl text-center">
+        <h1 className="font-display text-4xl text-balance sm:text-5xl lg:text-6xl">
           {COMPARE_HEADING}
         </h1>
-        <p className="mt-6 text-lg text-pretty text-muted-foreground">{COMPARE_DESCRIPTION}</p>
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-pretty text-muted-foreground">
+          {COMPARE_DESCRIPTION}
+        </p>
 
         <div className="mt-8 flex flex-wrap justify-center gap-2">
           <Button size="lg" asChild>
@@ -117,7 +118,7 @@ export default function ComparePage() {
 
       <section aria-labelledby="suits-you" className="mt-24">
         <h2 id="suits-you" className="font-display text-3xl sm:text-4xl">
-          Which one suits you?
+          Which one should you pick?
         </h2>
 
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -127,26 +128,39 @@ export default function ComparePage() {
             </li>
           ))}
         </ul>
-
-        <p className="mt-6 text-muted-foreground">
-          <OutLink href={ALSO_GOOD[0].href}>{ALSO_GOOD[0].name}</OutLink> and{' '}
-          <OutLink href={ALSO_GOOD[1].href}>{ALSO_GOOD[1].name}</OutLink> are good too, if you want
-          a dashboard full of widgets.
-        </p>
       </section>
 
-      <p className="mt-16 border-t border-border pt-6 text-sm text-pretty text-muted-foreground">
-        We make Mue, and have no connection to the others. Checked on{' '}
-        <time dateTime={COMPARE_CHECKED}>{formatDate(COMPARE_CHECKED)}</time> in the Chrome Web
-        Store,{' '}
-        {COMPARE_SOURCES.map(({ name, href }, index) => (
-          <span key={href}>
-            {index > 0 && (index === COMPARE_SOURCES.length - 1 ? ' and ' : ', ')}
-            <OutLink href={href}>{name}</OutLink>
-          </span>
-        ))}
-        . Is something wrong? <OutLink href={REPORT_URL}>Tell us</OutLink>.
-      </p>
+      <footer className="mt-16 flex flex-col gap-4 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+        <div className="space-y-1.5">
+          <p className="text-pretty">
+            We make Mue and have no connection to the other extensions. Last checked{' '}
+            <time dateTime={COMPARE_CHECKED}>{formatDate(COMPARE_CHECKED)}</time>.
+          </p>
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>Sources:</span>
+            {COMPARE_SOURCES.map(({ name, href }, index) => (
+              <span key={href} className="inline-flex items-center gap-2">
+                {index > 0 && (
+                  <span aria-hidden="true" className="text-muted-foreground/40">
+                    ·
+                  </span>
+                )}
+                <OutLink href={href}>{name}</OutLink>
+              </span>
+            ))}
+          </p>
+        </div>
+
+        <a
+          href={REPORT_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="group inline-flex shrink-0 items-center gap-1.5 font-medium text-foreground transition-colors hover:text-brand-ink"
+        >
+          Spot a mistake? Tell us
+          <ArrowUpRight className={cn('size-4', nudgeStyles.out)} aria-hidden="true" />
+        </a>
+      </footer>
     </div>
   );
 }

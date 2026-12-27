@@ -6,7 +6,6 @@ import { ArrowLeft } from 'lucide-react';
 
 import { BlogCover } from '@/app/(content)/blog/_components/BlogCover';
 import { BlogContentLightbox } from '@/app/(content)/blog/_components/BlogContentLightbox';
-import { CopyPage } from '@/app/(content)/_components/CopyPage';
 import { BlogProse } from '@/app/(content)/_components/BlogProse';
 
 import type { BlogPost } from '@/app/lib/blog';
@@ -102,12 +101,6 @@ export function BlogArticle({
             </>
           )}
         </div>
-
-        {!isEmbed && (
-          <div className="mt-6">
-            <CopyPage path={`/blog/${post.slug}`} />
-          </div>
-        )}
       </header>
 
       <div className="mx-auto mt-10 max-w-3xl px-6 sm:mt-12">

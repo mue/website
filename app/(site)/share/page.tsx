@@ -6,7 +6,7 @@ import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 import { getMarketplaceItems } from '@/app/lib/marketplace';
 
 const TITLE = 'A Mue setup, shared with you';
-const DESCRIPTION = 'See what’s in it, then add it to your new tab.';
+const DESCRIPTION = 'See what’s in it and add it to your new tab.';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,7 +25,7 @@ const loadNames = async () => {
 
 export default async function Page() {
   return (
-    <RequiresJs message="Share links open in your browser, so this page needs JavaScript. Turn it on and reload the page.">
+    <RequiresJs message="This page requires JavaScript.">
       <SharePage names={await loadNames()} />
     </RequiresJs>
   );

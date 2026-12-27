@@ -11,7 +11,7 @@ import { DESKTOP_REPO_URL } from '@/app/lib/constants/apps';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/desktop' },
-  title: 'Mue Desktop: a new wallpaper as often as you like | Mue',
+  title: 'Desktop Application | Mue',
   description:
     'A free, open-source tray app for Windows, macOS and Linux that sets your wallpaper to a new Mue photo every so often.',
 };
@@ -50,14 +50,14 @@ export default function Page() {
               Mue for your desktop
             </h1>
             <p className="mt-6 max-w-lg text-lg text-muted-foreground">
-              A small tray app that sets your wallpaper to a new Mue photo every so often. Free and
+              A tray app to set your wallpaper to Mue photos. Free and
               open source, for Windows, macOS and Linux.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button size="lg" asChild>
                 <a href={`${DESKTOP_REPO_URL}/releases/latest`} target="_blank" rel="noreferrer">
                   <Download className="h-5 w-5" aria-hidden="true" />
-                  Download Mue Desktop
+                  Download
                 </a>
               </Button>
               <Button variant="outline" size="lg" asChild>
@@ -109,16 +109,7 @@ export default function Page() {
             >
               AppIndicator extension
             </a>{' '}
-            to see the tray icon. Mue Desktop has mostly been tested on Windows 11 so far.{' '}
-            <a
-              href={`${DESKTOP_REPO_URL}/issues`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline"
-            >
-              Report a problem
-              <ArrowUpRight className={cn('h-3.5 w-3.5', nudgeStyles.out)} aria-hidden="true" />
-            </a>
+            to see the tray icon.
           </p>
         </div>
       </section>

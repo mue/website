@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 
-import { getMarketplaceTypeLabel, marketplaceKindPath } from '@/app/lib/marketplace';
+import { getMarketplaceTypeLabel, marketplaceFilterPath } from '@/app/lib/marketplace';
 
 type BreadcrumbProps =
   | {
@@ -22,10 +22,6 @@ type BreadcrumbProps =
     }
   | {
       type: 'authors';
-    }
-  | {
-      type: 'category';
-      categoryType: string;
     }
   | {
       type: 'create';
@@ -50,7 +46,7 @@ function crumbsFor(props: BreadcrumbProps): Crumb[] {
         root,
         {
           label: getMarketplaceTypeLabel(props.itemType),
-          href: marketplaceKindPath(props.itemType),
+          href: marketplaceFilterPath(props.itemType),
         },
         { label: props.itemName },
       ];
@@ -62,8 +58,6 @@ function crumbsFor(props: BreadcrumbProps): Crumb[] {
         { label: 'Authors', href: '/marketplace/authors' },
         { label: props.authorName },
       ];
-    case 'category':
-      return [root, { label: getMarketplaceTypeLabel(props.categoryType) }];
     case 'create':
       return [root, { label: 'Create Item' }];
   }

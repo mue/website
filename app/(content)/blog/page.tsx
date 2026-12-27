@@ -9,7 +9,7 @@ const DESCRIPTION =
 
 export const metadata: Metadata = {
   alternates: { canonical: '/blog' },
-  title: 'Mue Blog: releases and news about the new tab extension',
+  title: 'News and updates | Mue Blog',
   description: DESCRIPTION,
 };
 

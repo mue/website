@@ -122,8 +122,8 @@ export default function Navbar() {
   );
 
   return (
-    <nav className="flex h-16 w-full items-center gap-6">
-      <div className="flex flex-1 items-center">
+    <nav className="flex h-16 w-full items-center justify-between gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-12 xl:gap-36">
+      <div className="flex shrink-0 items-center lg:justify-self-end">
         <Link
           href="/"
           className="group flex shrink-0 cursor-pointer items-center gap-2.5"
@@ -213,7 +213,7 @@ export default function Navbar() {
         </NavigationMenu>
       </div>
 
-      <div className="flex flex-1 items-center justify-end gap-2">
+      <div className="flex shrink-0 items-center justify-end gap-2 lg:justify-start lg:justify-self-start">
         <Button className="hidden lg:inline-flex" asChild>
           <Link href="/download">
             <Download className="h-4 w-4" /> Download

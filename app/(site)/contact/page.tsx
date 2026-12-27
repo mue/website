@@ -3,7 +3,7 @@ import { cn } from '@/app/lib/utils';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, Mail, Search } from 'lucide-react';
 
 import { DiscordIcon, GitHubIcon, XIcon } from '@/app/components/BrandIcons';
 import { Button } from '@/app/components/ui/Button';
@@ -111,34 +111,78 @@ export default function ContactPage() {
         </aside>
       </div>
 
-      <section aria-labelledby="before-heading" className="mt-24">
-        <h2 id="before-heading" className="font-display text-3xl sm:text-4xl">
-          Before reaching out
-        </h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 sm:gap-8">
-          <p className="text-muted-foreground">
-            Check the{' '}
+      <section
+        aria-labelledby="before-heading"
+        className="mt-20 grid gap-8 border-t border-border pt-12 sm:mt-24 sm:pt-14 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16"
+      >
+        <div>
+          <h2 id="before-heading" className="font-display text-3xl sm:text-4xl">
+            Before reaching out
+          </h2>
+          <p className="mt-4 text-pretty text-muted-foreground">
+            You might find what you need right away without waiting for a reply.
+          </p>
+        </div>
+
+        <ul className="grid gap-4 sm:grid-cols-2">
+          <li>
             <Link
               href="/docs"
-              className="font-medium text-brand-ink underline decoration-brand/40 hover:decoration-brand"
+              className="group flex h-full flex-col rounded-xl bg-muted/50 p-6 transition-colors hover:bg-muted"
             >
-              documentation
-            </Link>{' '}
-            for answers to common questions.
-          </p>
-          <p className="text-muted-foreground">
-            Search{' '}
+              <div className="flex items-start justify-between gap-4">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-background text-muted-foreground ring-1 ring-border/70 transition-colors group-hover:text-brand-ink">
+                  <BookOpen className="size-5" aria-hidden="true" />
+                </span>
+                <ArrowRight
+                  className={cn(
+                    'mt-1 size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-brand-ink',
+                    nudgeStyles.forward,
+                  )}
+                  aria-hidden="true"
+                />
+              </div>
+
+              <h3 className="mt-5 font-semibold text-foreground">Read the documentation</h3>
+              <p className="mt-1.5 text-sm text-muted-foreground">
+                Check our guides and answers to the most common questions about Mue.
+              </p>
+
+              <span className="font-caption mt-auto pt-5 text-sm text-brand-ink">Browse docs</span>
+            </Link>
+          </li>
+
+          <li>
             <a
               href="https://github.com/mue/mue/issues"
               target="_blank"
               rel="noreferrer"
-              className="font-medium text-brand-ink underline decoration-brand/40 hover:decoration-brand"
+              className="group flex h-full flex-col rounded-xl bg-muted/50 p-6 transition-colors hover:bg-muted"
             >
-              GitHub Issues
-            </a>{' '}
-            to see if your problem has been reported.
-          </p>
-        </div>
+              <div className="flex items-start justify-between gap-4">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-background text-muted-foreground ring-1 ring-border/70 transition-colors group-hover:text-brand-ink">
+                  <Search className="size-5" aria-hidden="true" />
+                </span>
+                <ArrowUpRight
+                  className={cn(
+                    'mt-1 size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-brand-ink',
+                    nudgeStyles.out,
+                  )}
+                  aria-hidden="true"
+                />
+              </div>
+
+              <h3 className="mt-5 font-semibold text-foreground">Search GitHub Issues</h3>
+              <p className="mt-1.5 text-sm text-muted-foreground">
+                See if your bug or feature request has already been reported or discussed.
+              </p>
+
+              <span className="font-caption mt-auto pt-5 text-sm text-brand-ink">
+                Search open issues
+              </span>
+            </a>
+          </li>
+        </ul>
       </section>
     </div>
   );

@@ -23,7 +23,7 @@ import {
   getMarketplaceTypeNoun,
   getWidgetSample,
   isMissing,
-  marketplaceKindPath,
+  marketplaceFilterPath,
   normalizeTypeForFilter,
 } from '@/app/lib/marketplace';
 import { SavedProvider } from '@/app/lib/saved-context';
@@ -172,7 +172,7 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
             {
               position: 3,
               name: label,
-              item: `${SITE_URL}${marketplaceKindPath(type)}`,
+              item: `${SITE_URL}${marketplaceFilterPath(type)}`,
             },
             {
               position: 4,

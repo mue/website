@@ -64,11 +64,11 @@ async function load(withWidgets: boolean) {
 }
 
 const DESCRIPTION =
-  'Free photo packs, quote packs, setups and widgets for the Mue new tab page, made by the community. Look inside each one before you add it.';
+  'Free photo packs, quote packs, setups and widgets for the Mue new tab page, made by the community.';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/marketplace', ...markdownAlternate('/marketplace') },
-  title: 'New tab wallpapers, quotes and widgets – Mue marketplace',
+  title: 'Photos, quotes and widgets | Mue Marketplace',
   description: DESCRIPTION,
 };
 export default async function MarketplacePage({ searchParams }: PageProps) {

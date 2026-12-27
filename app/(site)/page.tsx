@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
-  title: 'Mue: free new tab extension for Chrome, Edge and Firefox',
+  title: 'Mue | Free new tab extension for Chrome, Edge and Firefox',
 };
 
 function shuffled<T>(items: readonly T[]): T[] {

@@ -43,7 +43,7 @@ export function BrowserFrame({
             type="button"
             onClick={onNewTab}
             aria-label="Open a new tab"
-            className="-ml-1.5 grid size-8 place-items-center self-center rounded-full bg-brand text-ink transition-[scale,background-color] hover:bg-white active:scale-90"
+            className="mb-0.5 -ml-1.5 grid size-7 place-items-center rounded-full bg-brand text-ink transition-[scale,background-color] hover:bg-white active:scale-90"
           >
             <Plus className="size-4" strokeWidth={2.75} aria-hidden="true" />
           </button>

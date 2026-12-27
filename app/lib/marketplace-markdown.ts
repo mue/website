@@ -11,11 +11,9 @@ import {
   getMarketplaceThemes,
   getMarketplaceTypeLabel,
   getMarketplaceTypeNoun,
-  MARKETPLACE_KINDS,
-  marketplaceKindPath,
+  marketplaceFilterPath,
   normalizeTypeForFilter,
   type MarketplaceItemSummary,
-  type MarketplaceKind,
   type MarketplaceTheme,
 } from '@/app/lib/marketplace';
 import { looksOf, partsOf, widgetTitle } from '@/app/lib/setup-words';
@@ -76,9 +74,28 @@ function itemLine(item: MarketplaceItemSummary) {
   return `- [${item.display_name}](${itemUrl(item)}): ${facts.filter(Boolean).join(' ')}`;
 }
 
-function kindSection(kind: MarketplaceKind, items: MarketplaceItemSummary[]) {
-  const { type, intro } = MARKETPLACE_KINDS[kind];
+const SECTIONS = [
+  {
+    type: 'photo_packs',
+    intro:
+      'Each pack is a set of photos for the background of your new tab. Add as many as you like, and Mue shows a different one as you browse.',
+  },
+  {
+    type: 'quote_packs',
+    intro:
+      'Pick what Mue quotes to you on a new tab. Every pack lists all of its quotes, so you can read them before you add it.',
+  },
+  {
+    type: 'preset_settings',
+    intro: 'A setup changes the look and layout of your new tab in one go.',
+  },
+  {
+    type: 'widgets',
+    intro: 'Extra widgets to add to your new tab. Each one lists the sites it contacts.',
+  },
+] as const;
 
+function typeSection(type: string, intro: string, items: MarketplaceItemSummary[]) {
   const lines = items
     .filter((item) => item.type === type)
     .sort((a, b) => a.display_name.localeCompare(b.display_name))
@@ -103,15 +120,13 @@ export async function marketplaceMarkdown() {
     getMarketplaceThemes().catch(() => []),
   ]);
 
-  const kinds = Object.keys(MARKETPLACE_KINDS) as MarketplaceKind[];
-
   return document([
     '# Mue marketplace',
     '> Everything people can add to Mue, a free new tab page for Chrome, Edge, Firefox and Whale. All of it is free.',
     `${HOW_TO_ADD} The links go to the page of each item. Add \`.md\` to one to read what is in it, such as every quote in a pack.`,
-    ...kinds.flatMap((kind) => [
-      `## ${getMarketplaceTypeLabel(MARKETPLACE_KINDS[kind].type)}`,
-      ...kindSection(kind, items),
+    ...SECTIONS.flatMap(({ type, intro }) => [
+      `## ${getMarketplaceTypeLabel(type)}`,
+      ...typeSection(type, intro, items),
     ]),
     themes.length > 0 && '## Themes',
     themes.length > 0 && THEMES_HELP,
@@ -124,15 +139,6 @@ export async function marketplaceMarkdown() {
       })
       .join('\n'),
   ]);
-}
-
-export async function kindMarkdown(kind: MarketplaceKind) {
-  const items = await getMarketplaceItems();
-  const { title } = MARKETPLACE_KINDS[kind];
-
-  const canAdd = kind !== 'widgets' || MUE_8_IS_OUT;
-
-  return document([`# ${title}`, canAdd && HOW_TO_ADD, ...kindSection(kind, items)]);
 }
 
 export async function themesMarkdown() {
@@ -169,7 +175,7 @@ export async function itemMarkdown(category: string, id: string) {
     ['Keywords', item.keywords?.join(', ')],
     ['Updated', item.updated_at?.slice(0, 10)],
     ['Page', itemUrl({ id, type })],
-    ['More like this', `${SITE_URL}${marketplaceKindPath(type)}`],
+    ['More like this', `${SITE_URL}${marketplaceFilterPath(type)}`],
   ];
 
   const places = [...new Set(photos.flatMap(({ location }) => location?.trim() || []))];

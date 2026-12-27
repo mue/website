@@ -13,11 +13,11 @@ const link = 'font-medium text-foreground underline underline-offset-4';
 const questions: [question: string, answer: ReactNode][] = [
   [
     'Is it really free?',
-    'Yes, all of it. There is no paid version, no trial and no advertising in the extension.',
+    'Yes, Mue is completely free to use. It also contains no advertising, tracking or paid features.',
   ],
   [
     'Do I need an account?',
-    'No. Mue has no accounts. Your settings, notes and tasks stay in your browser.',
+    'No. Your settings, notes and tasks stay in your browser.',
   ],
   [
     'Can I try it before I install it?',
@@ -26,13 +26,13 @@ const questions: [question: string, answer: ReactNode][] = [
       <Link href="/demo" className={link}>
         demo
       </Link>{' '}
-      is the real thing, running in a normal tab.
+      allows you to try Mue in your browser without installing it.
     </>,
   ],
   [
     'Can I make it minimalist?',
     <>
-      Yes. Turn off everything but the clock, or keep only the photo. Here are{' '}
+      Yes. For example, you can turn off everything but the clock, or keep only the photo. Here are{' '}
       <Link href={'/blog/new-tab-ideas' as any} className={link}>
         six setups to copy
       </Link>
@@ -42,7 +42,7 @@ const questions: [question: string, answer: ReactNode][] = [
   [
     'How is it different from Momentum or Bonjourr?',
     <>
-      Mue is free where Momentum charges, and has photo and quote packs made by other people. See
+      Unlike Momentum, Mue is completely free to use. It is also actively maintained. See
       them{' '}
       <Link href="/compare" className={link}>
         side by side
@@ -89,7 +89,7 @@ export function Questions() {
         <div className="mt-10 flex justify-center">
           <Button variant="outline" asChild>
             <Link href={'/docs/faq' as any}>
-              More questions <ArrowRight className={cn('h-4 w-4', nudgeStyles.forward)} />
+              Read full FAQ <ArrowRight className={cn('h-4 w-4', nudgeStyles.forward)} />
             </Link>
           </Button>
         </div>

@@ -17,8 +17,7 @@ export function DemoPage() {
         <div className="max-w-2xl">
           <h1 className="font-display text-[2.75rem] text-balance sm:text-6xl">Try Mue</h1>
           <p className="mt-4 text-base text-pretty text-muted-foreground sm:text-lg">
-            The real thing, running right here. Open the settings in the top right corner to make it
-            yours.
+            The full experience. Open the settings menu to customise.
           </p>
         </div>
 

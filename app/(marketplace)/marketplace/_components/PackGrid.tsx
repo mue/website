@@ -20,7 +20,7 @@ import { useEmbed } from '@/app/lib/embed-context';
 
 import { SaveButton } from './SaveButton';
 import { ItemSkeleton } from './MarketplaceLoadingSkeleton';
-import { PackImage } from './PackSwatch';
+import { packArt } from './PackSwatch';
 
 type PackGridProps = {
   items: MarketplaceItemSummary[];
@@ -123,10 +123,12 @@ function PackCard({ item, hideAuthor }: { item: MarketplaceItemSummary; hideAuth
 
   return (
     <UIPackCard
-      name={item.display_name}
-      src={item.icon_url}
-      image={PackImage}
-      colour={item.colour}
+      {...packArt({
+        name: item.display_name,
+        icon: item.icon,
+        iconUrl: item.icon_url,
+        colour: item.colour,
+      })}
       title={
         <h3 className="m-0 font-[inherit]">
           <Link href={href as any} className={packTitleStyles}>

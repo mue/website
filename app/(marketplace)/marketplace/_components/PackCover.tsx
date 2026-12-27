@@ -16,6 +16,7 @@ function tintedField(colour?: string) {
 
 type PackCoverProps = {
   name: string;
+  icon?: string;
   iconUrl?: string;
   colour?: string;
   detail: MarketplaceItemDetail | null;
@@ -26,6 +27,7 @@ type PackCoverProps = {
 
 export function PackCover({
   name,
+  icon,
   iconUrl,
   colour,
   detail,
@@ -127,7 +129,13 @@ export function PackCover({
         className={cn('flex items-center gap-6 px-7 text-white', className)}
         style={tintedField(colour)}
       >
-        <PackSwatch name={name} iconUrl={iconUrl} colour={colour} className="h-16 w-16 text-xl" />
+        <PackSwatch
+          name={name}
+          icon={icon}
+          iconUrl={iconUrl}
+          colour={colour}
+          className="h-16 w-16 text-xl"
+        />
         <dl className="min-w-0 flex-1 space-y-1.5 font-mono text-xs">
           {rows.map(([k, v]) => (
             <div key={k} className="flex justify-between gap-3">
@@ -144,6 +152,7 @@ export function PackCover({
     <div className={cn('grid place-items-center', className)} style={tintedField(colour)}>
       <PackSwatch
         name={name}
+        icon={icon}
         iconUrl={iconUrl}
         colour={colour}
         className={large ? 'h-28 w-28 text-3xl' : 'h-20 w-20 text-2xl'}

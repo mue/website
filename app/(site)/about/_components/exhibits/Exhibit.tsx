@@ -48,11 +48,11 @@ function VelonTimes() {
 function BlobbIt() {
   return (
     <>
-      <div className="absolute inset-0 grid animate-[page-out_1ms_3s_forwards] place-items-center">
-        <div className="size-[9.5em] animate-[spin_2s_linear_infinite] rounded-full border-[1em] border-[#f3f3f3] border-t-[#e67e22]" />
+      <div className="absolute inset-0 grid animate-[page-out_1ms_1s_forwards] place-items-center">
+        <div className="size-[9.5em] animate-[spin_1.5s_linear_infinite] rounded-full border-[1em] border-[#f3f3f3] border-t-[#e67e22]" />
       </div>
 
-      <div className="absolute inset-x-0 top-0 flex animate-[fade-up_1s_3s_both] justify-center">
+      <div className="absolute inset-x-0 top-0 flex animate-[fade-up_0.6s_1s_both] justify-center">
         <Image
           src="/history/forecast.webp"
           alt="A weather forecast for London"

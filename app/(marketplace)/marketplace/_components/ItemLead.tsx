@@ -5,7 +5,7 @@ import { Key, Wifi } from 'lucide-react';
 import {
   describePackContents,
   getMarketplaceTypeNoun,
-  marketplaceKindPath,
+  marketplaceFilterPath,
   normalizeTypeForFilter,
   slugifyAuthor,
   type MarketplaceItemDetail,
@@ -128,6 +128,7 @@ export function ItemLead({
         <div className="flex min-w-0 items-center gap-5">
           <PackSwatch
             name={data.display_name}
+            icon={data.icon}
             iconUrl={data.icon_url}
             colour={data.colour}
             className={isEmbed ? 'h-14 w-14 text-lg' : 'h-20 w-20 text-xl sm:h-24 sm:w-24'}
@@ -163,7 +164,7 @@ export function ItemLead({
                 <span>{getMarketplaceTypeNoun(type)}</span>
               ) : (
                 <Link
-                  href={marketplaceKindPath(type) as any}
+                  href={marketplaceFilterPath(type) as any}
                   className="hover:text-foreground hover:underline"
                 >
                   {getMarketplaceTypeNoun(type)}
@@ -196,6 +197,7 @@ export function ItemLead({
         <div className="overflow-hidden rounded-2xl ring-1 ring-border">
           <PackCover
             name={data.display_name}
+            icon={data.icon}
             iconUrl={data.icon_url}
             colour={data.colour}
             detail={data}

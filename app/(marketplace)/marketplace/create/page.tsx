@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <RequiresJs message="This page runs in your browser, so it needs JavaScript. Turn it on and reload the page.">
+    <RequiresJs message="This page requires JavaScript.">
       <CreateAddonPage />
     </RequiresJs>
   );

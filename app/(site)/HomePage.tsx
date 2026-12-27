@@ -98,8 +98,7 @@ export function HomePage({
               Features that make a difference.
             </h2>
             <p className="mt-5 text-lg text-muted-foreground">
-              A clock, weather, quick links, notes and a to-do list, on top of a photo worth looking
-              at.
+              With widgets such as a clock, weather and quotes, 
             </p>
           </header>
 

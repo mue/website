@@ -197,12 +197,11 @@ export function Timeline() {
           Watch a new tab grow up
         </h2>
         <p className="mt-6 text-lg text-pretty text-white/75">
-          These aren’t screenshots. We dug out the old code, photos and quotes, and rebuilt each
-          version so it works right here, at your time of day.
+          Try out the milestones of Mue’s development, from its first version to today.
         </p>
       </header>
 
-      <div className="mx-auto w-full max-w-[96rem] px-6 pt-14 lg:grid lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:gap-16 lg:px-12 lg:pt-0 xl:gap-20">
+      <div className="mx-auto w-full max-w-[96rem] px-6 pt-8 lg:-mt-16 lg:grid lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:gap-16 lg:px-12 lg:pt-0 xl:gap-20">
         <div ref={start} className="h-px lg:hidden" />
 
         <div className="sticky top-16 z-10 -mx-6 px-6 pt-3 lg:top-0 lg:order-last lg:mx-0 lg:flex lg:h-svh lg:flex-col lg:justify-center lg:self-start lg:px-0 lg:pt-16">
@@ -214,27 +213,32 @@ export function Timeline() {
           </div>
         </div>
 
-        <ol ref={list} data-snaps className="mx-auto max-w-md lg:max-w-none lg:py-[7.5svh]">
+        <ol ref={list} data-snaps className="mx-auto max-w-md lg:max-w-none lg:pb-[7.5svh]">
           {timeline.map(({ id, year, when, title, text, post }, index) => (
             <li
               key={id}
               id={id}
               className={cn(
-                'relative min-h-[max(17rem,calc(100svh-21.5rem))] scroll-mt-[21.5rem] pt-5 pb-4 transition-opacity duration-500 lg:flex lg:min-h-[85svh] lg:scroll-mt-[7.5svh] lg:flex-col lg:justify-center lg:py-0',
+                'relative min-h-[max(17rem,calc(100svh-21.5rem))] scroll-mt-[21.5rem] pt-5 pb-4 transition-opacity duration-500 lg:flex lg:scroll-mt-[7.5svh] lg:flex-col lg:justify-center lg:py-0',
+                index === 0 ? 'lg:min-h-[65svh]' : 'lg:min-h-[85svh]',
                 index !== current && 'opacity-30 focus-within:opacity-100',
               )}
             >
               <span className="absolute top-0 h-px w-px snap-start scroll-mt-[21.5rem]" />
 
-              <div className="flex items-baseline gap-3 lg:block">
-                <p className="font-display text-5xl lg:text-8xl">{year}</p>
-                <p className="text-sm font-medium text-white/70 lg:mt-4">{when}</p>
+              <div>
+                <p className="font-caption text-base font-medium text-white/70 lg:text-lg">
+                  {when}
+                </p>
+                <p className="font-display tabular mt-1 text-6xl lg:mt-2 lg:text-8xl">{year}</p>
               </div>
 
-              <h3 className="mt-3 text-xl font-semibold lg:mt-6 lg:text-2xl">{title}</h3>
-              <p className="mt-2 text-[0.9375rem] text-pretty text-white/80 lg:mt-3 lg:text-base">
-                {text}
-              </p>
+              <div className="mt-4 border-t border-white/15 pt-4 lg:mt-6 lg:pt-6">
+                <h3 className="text-xl font-semibold lg:text-2xl">{title}</h3>
+                <p className="mt-2 text-[0.9375rem] text-pretty text-white/80 lg:mt-3 lg:text-base">
+                  {text}
+                </p>
+              </div>
 
               {post && (
                 <Link

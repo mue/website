@@ -29,13 +29,17 @@ const OLD_ADDRESSES = {
   '/guides/new-tab-clock': '/blog/new-tab-clock',
   '/guides/new-tab-ideas': '/blog/new-tab-ideas',
   '/guides/new-tab-to-do-list': '/blog/new-tab-to-do-list',
-  '/templates': '/marketplace/setups',
-  '/marketplace/collection/n_sfw.com': '/marketplace/photo-packs',
+  '/templates': '/marketplace?type=preset_settings',
+  '/marketplace/collection/n_sfw.com': '/marketplace?type=photo_packs',
   '/marketplace/packs': '/marketplace',
-  '/marketplace/photo_packs': '/marketplace/photo-packs',
-  '/marketplace/quote_packs': '/marketplace/quote-packs',
-  '/marketplace/presets': '/marketplace/setups',
-  '/marketplace/preset_settings': '/marketplace/setups',
+  '/marketplace/photo-packs': '/marketplace?type=photo_packs',
+  '/marketplace/photo_packs': '/marketplace?type=photo_packs',
+  '/marketplace/quote-packs': '/marketplace?type=quote_packs',
+  '/marketplace/quote_packs': '/marketplace?type=quote_packs',
+  '/marketplace/setups': '/marketplace?type=preset_settings',
+  '/marketplace/presets': '/marketplace?type=preset_settings',
+  '/marketplace/preset_settings': '/marketplace?type=preset_settings',
+  '/marketplace/widgets': '/marketplace?type=widgets',
   '/marketplace/author': '/marketplace/authors',
   '/marketplace/collection': '/marketplace/collections',
 };
@@ -68,10 +72,7 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         { source: '/marketplace.md', destination: '/marketplace-markdown' },
-        {
-          source: '/marketplace/:kind(photo-packs|quote-packs|setups|widgets|themes).md',
-          destination: '/marketplace-markdown/:kind',
-        },
+        { source: '/marketplace/themes.md', destination: '/marketplace-markdown/themes' },
         {
           source: '/marketplace/:category(packs|presets|widgets)/:id([^/]+).md',
           destination: '/marketplace-markdown/:category/:id',

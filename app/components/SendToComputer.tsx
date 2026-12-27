@@ -7,7 +7,7 @@ import { Check, Share } from 'lucide-react';
 import { Button } from '@/app/components/ui/Button';
 
 const SHARED = {
-  title: 'Mue: a new tab page for your computer',
+  title: 'Mue | A free, open-source new tab page',
   url: 'https://muetab.com/download',
 };
 
