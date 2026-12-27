@@ -24,6 +24,10 @@ type BreadcrumbProps =
       type: 'authors';
     }
   | {
+      type: 'category';
+      categoryType: string;
+    }
+  | {
       type: 'create';
     };
 
@@ -58,6 +62,8 @@ function crumbsFor(props: BreadcrumbProps): Crumb[] {
         { label: 'Authors', href: '/marketplace/authors' },
         { label: props.authorName },
       ];
+    case 'category':
+      return [root, { label: getMarketplaceTypeLabel(props.categoryType) }];
     case 'create':
       return [root, { label: 'Create Item' }];
   }

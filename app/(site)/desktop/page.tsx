@@ -1,8 +1,6 @@
-import { nudgeStyles } from '@mue/ui/motion-styles';
-import { cn } from '@/app/lib/utils';
 import type { Metadata } from 'next';
 
-import { ArrowUpRight, Download } from 'lucide-react';
+import { Download } from 'lucide-react';
 
 import { DesktopPreview } from '@/app/(site)/desktop/_components/DesktopPreview';
 import { GitHubIcon } from '@/app/components/BrandIcons';
@@ -50,8 +48,8 @@ export default function Page() {
               Mue for your desktop
             </h1>
             <p className="mt-6 max-w-lg text-lg text-muted-foreground">
-              A tray app to set your wallpaper to Mue photos. Free and
-              open source, for Windows, macOS and Linux.
+              A tray app to set your wallpaper to Mue photos. Free and open source, for Windows,
+              macOS and Linux.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button size="lg" asChild>
