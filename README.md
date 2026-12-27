@@ -1,8 +1,8 @@
-![Everything Mue, in one place. The muetab.com home page in front of its documentation](.github/banner.webp)
+![Mue banner](.github/banner.webp)
 
 <h1 align="center">Mue Website</h1>
 
-<p align="center">Mue’s landing pages, documentation, blog and marketplace, at muetab.com.</p>
+<p align="center">Mue’s landing pages, documentation, blog and marketplace</p>
 
 <p align="center">
   <a href="https://muetab.com">Website</a> ·
@@ -11,27 +11,26 @@
   <a href="https://discord.gg/zv8C9F8">Discord</a>
 </p>
 
-This is where people find out about [Mue](https://github.com/mue/mue), install it, learn how it works and browse the marketplace. Its marketplace pages also show inside the extension, under Discover.
 
 ## What’s here
 
 - **Landing pages**: what Mue is and where to get it
-- **Documentation**: guides, the API reference and the design system
-- **Marketplace**: browse widgets, setups, photo packs and quote packs, or make your own
+- **Documentation**: guides, API reference and the design system
+- **Marketplace**: browse widgets, setups, photo packs and quote packs, with an item creator
 - **Blog**: news and updates
 
 ## Development
 
-You need [Bun](https://bun.sh).
+Requirements: [Bun](https://bun.sh)
 
 ```bash
 bun install
 bun run dev                # http://localhost:3000
-bun run build              # production build
-bun run lint               # oxlint
-bun run format             # oxfmt (format:check to only check)
+bun run build
+bun run lint
+bun run format             # (use format:check to only check)
 bun run stores             # what the browser stores say about Mue and the extensions we compare it with
-bun run indexnow <paths>   # tells Bing which pages changed, once they are live (--all for every page)
+bun run indexnow <paths>   # updates Bing which pages changed, once they are live (--all for every page)
 ```
 
 ## Markdown for AI assistants
@@ -58,4 +57,4 @@ Pull requests are welcome. Read the [contributing guidelines](https://github.com
 
 ## License
 
-[BSD-3-Clause](LICENSE) © The Mue Authors
+[BSD-3-Clause](LICENSE)
