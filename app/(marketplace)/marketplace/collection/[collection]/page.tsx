@@ -1,3 +1,4 @@
+import { Say } from '@/app/lib/words/Say';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -134,13 +135,15 @@ export default async function CollectionPage({ params, searchParams }: PageProps
 
               <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/75">
                 <span className="tabular">
-                  {hasItems
-                    ? `${items.length} ${items.length === 1 ? 'item' : 'items'}`
-                    : 'Nothing here yet'}
+                  {hasItems ? (
+                    <Say id="discover.counts.items" values={{ count: items.length }} />
+                  ) : (
+                    <Say id="discover.collections.empty" />
+                  )}
                 </span>
                 {data.news && (
                   <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-medium text-white">
-                    Latest update
+                    <Say id="discover.collections.updated" />
                   </span>
                 )}
                 {data.news_link && (
@@ -148,7 +151,7 @@ export default async function CollectionPage({ params, searchParams }: PageProps
                     href={data.news_link as any}
                     className="font-medium text-white underline underline-offset-4 hover:text-white/80"
                   >
-                    Read announcement
+                    <Say id="discover.collections.announcement" />
                   </Link>
                 )}
               </p>

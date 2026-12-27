@@ -1,5 +1,7 @@
 'use client';
 
+import { Say } from '@/app/lib/words/Say';
+import { useWords } from '@/app/lib/words/use-words';
 import { nudgeStyles } from '@mue/ui/motion-styles';
 import { useRef } from 'react';
 import Link from 'next/link';
@@ -7,7 +9,6 @@ import { Segmented } from '@mue/ui/segmented';
 import { ArrowRight, FunnelX, Bookmark, Plus, Search, X } from 'lucide-react';
 
 import type { MarketplaceCollection, MarketplaceItemSummary } from '@/app/lib/marketplace';
-import { getMarketplaceTypeLabel } from '@/app/lib/marketplace';
 import { SavedProvider } from '@/app/lib/saved-context';
 import { useEmbed } from '@/app/lib/embed-context';
 import { cn } from '@/app/lib/utils';
@@ -51,6 +52,7 @@ function MarketplaceExplorerContent({
 }: MarketplaceExplorerProps) {
   const x = useMarketplaceExplorer(items, collections);
   const { buildEmbedUrl } = useEmbed();
+  const { say } = useWords();
 
   const authorCount = new Set(items.map((i) => i.author).filter(Boolean)).size;
   const gridTop = useRef<HTMLDivElement>(null);
@@ -99,14 +101,14 @@ function MarketplaceExplorerContent({
         <section aria-labelledby="featured-collections">
           <div className="mb-3 flex items-baseline justify-between gap-4">
             <h2 id="featured-collections" className={sectionTitle}>
-              Featured collections
+              {say('discover.collections.featured')}
             </h2>
             <Link
               href={buildEmbedUrl('/marketplace/collections') as any}
               className="group shrink-0 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
-              See all
-              <span className="sr-only"> collections</span>
+              {say('discover.collections.see_all')}
+              <span className="sr-only"> {say('categories.collections')}</span>
               <ArrowRight
                 aria-hidden
                 className={cn('ml-1.5 inline h-3.5 w-3.5', nudgeStyles.forward)}
@@ -137,19 +139,21 @@ function MarketplaceExplorerContent({
             empty={
               <div className="flex flex-col items-center rounded-xl border border-dashed border-border px-6 py-16 text-center">
                 <Search className="h-6 w-6 text-muted-foreground" aria-hidden />
-                <h3 className="mt-4 text-lg font-semibold text-foreground">Nothing found</h3>
+                <h3 className="mt-4 text-lg font-semibold text-foreground">
+                  {say('discover.search.nothing_found')}
+                </h3>
                 <p className="mt-2 max-w-sm text-sm text-muted-foreground">
                   {x.showSavedOnly && !x.isSearching
-                    ? 'Press the bookmark on anything to keep it here.'
+                    ? say('discover.search.nothing_saved')
                     : x.isSearching
-                      ? `Nothing matches “${x.query.trim()}”. Try another name or an author.`
-                      : 'Nothing matches these filters.'}
+                      ? say('discover.search.no_matches', { query: x.query.trim() })
+                      : say('discover.search.none')}
                 </p>
 
                 {x.hasActiveFilters && (
                   <Button variant="outline" onClick={x.resetFilters} className="mt-6">
                     <FunnelX className="h-4 w-4" />
-                    Clear filters
+                    {say('discover.search.clear_filters')}
                   </Button>
                 )}
               </div>
@@ -160,7 +164,7 @@ function MarketplaceExplorerContent({
             <div className="mt-10 flex flex-col items-center gap-3">
               <Pagination page={x.page} totalPages={x.totalPages} onChange={goToPage} />
               <span className="plate-caption tabular">
-                {(x.page - 1) * PAGE_SIZE + 1}–{(x.page - 1) * PAGE_SIZE + x.visibleItems.length} of{' '}
+                {(x.page - 1) * PAGE_SIZE + 1}–{(x.page - 1) * PAGE_SIZE + x.visibleItems.length} /{' '}
                 {x.filteredItems.length}
               </span>
             </div>
@@ -174,24 +178,26 @@ function MarketplaceExplorerContent({
 type Explorer = ReturnType<typeof useMarketplaceExplorer>;
 
 function Toolbar({ x }: { x: Explorer }) {
+  const { say, categoryOf } = useWords();
   const total = x.typeCounts.reduce((n, t) => n + t.count, 0);
   const tabs = [
-    { type: 'all', label: 'All', count: total },
+    { type: 'all', label: say('discover.show.options.all'), count: total },
     ...x.typeCounts.map((t) => ({
       type: t.type,
-      label: getMarketplaceTypeLabel(t.type),
+      label: categoryOf(t.type),
       count: t.count,
     })),
   ];
-  const sortLabel = SORT_OPTIONS.find((o) => o.value === x.sortBy)?.label ?? 'Recommended';
+  const sort = SORT_OPTIONS.find((o) => o.value === x.sortBy) ?? SORT_OPTIONS[0];
+  const sortLabel = say(sort.label);
 
   return (
     <div className={x.isEmbed ? 'flex flex-wrap items-center gap-2' : 'border-b border-border'}>
       <SearchField
         value={x.query}
         onChange={x.setQuery}
-        placeholder={x.isEmbed ? 'Search packs or authors' : 'Search by name, author or keyword'}
-        label="Search the marketplace"
+        placeholder={x.isEmbed ? say('library.search') : 'Search by name, author or keyword'}
+        label={say('discover.search.label')}
         className={x.isEmbed ? 'min-w-0 flex-1 basis-60' : undefined}
       />
 
@@ -199,15 +205,26 @@ function Toolbar({ x }: { x: Explorer }) {
         {x.isEmbed ? (
           <>
             <Segmented
-              label="Show"
+              label={say('discover.show.title')}
               value={x.showSavedOnly ? 'saved' : 'all'}
               onChange={(value) => x.setShowSavedOnly(value === 'saved')}
               options={[
-                { value: 'all', label: <CountedLabel label="All" count={x.matchingCount} /> },
+                {
+                  value: 'all',
+                  label: (
+                    <CountedLabel
+                      label={say('discover.show.options.all')}
+                      count={x.matchingCount}
+                    />
+                  ),
+                },
                 {
                   value: 'saved',
                   label: (
-                    <CountedLabel label="Saved" count={x.savedLoaded ? x.matchingSavedCount : 0} />
+                    <CountedLabel
+                      label={say('discover.show.options.saved')}
+                      count={x.savedLoaded ? x.matchingSavedCount : 0}
+                    />
                   ),
                   icon: (
                     <Bookmark
@@ -252,7 +269,7 @@ function Toolbar({ x }: { x: Explorer }) {
               <Bookmark
                 className={cn('h-3.5 w-3.5', x.showSavedOnly && 'fill-current text-brand')}
               />
-              Saved
+              {say('discover.show.options.saved')}
               {x.savedLoaded && x.savedCount > 0 && (
                 <CountBadge active={x.showSavedOnly}>{x.savedCount}</CountBadge>
               )}
@@ -264,7 +281,7 @@ function Toolbar({ x }: { x: Explorer }) {
 
         <Select value={x.sortBy} onValueChange={x.setSortBy}>
           <SelectTrigger
-            aria-label={`Sort: ${sortLabel}`}
+            aria-label={`${say('library.sort.title')}: ${sortLabel}`}
             className={cn(
               'shrink-0 gap-1.5 font-medium',
               !x.isEmbed &&
@@ -277,7 +294,7 @@ function Toolbar({ x }: { x: Explorer }) {
           <SelectContent align="end">
             {SORT_OPTIONS.map((o) => (
               <SelectItem key={o.value} value={o.value}>
-                {o.label}
+                {say(o.label)}
               </SelectItem>
             ))}
           </SelectContent>
@@ -299,15 +316,16 @@ function CountedLabel({ label, count }: { label: string; count: number }) {
 function ItemCount({ x, className }: { x: Explorer; className?: string }) {
   return (
     <p className={cn('text-sm text-muted-foreground tabular', className)} aria-live="polite">
-      <strong className="font-semibold text-foreground">{x.filteredItems.length}</strong>{' '}
-      {x.filteredItems.length === 1 ? 'item' : 'items'}
-      {x.isSearching && <> matching “{x.query.trim()}”</>}
+      <Say id="discover.counts.items" values={{ count: x.filteredItems.length }} />
+      {!x.isEmbed && x.isSearching && <> matching “{x.query.trim()}”</>}
       {!x.isEmbed && x.collectionFilterLabel && <> in {x.collectionFilterLabel}</>}
     </p>
   );
 }
 
 function CollectionChip({ x }: { x: Explorer }) {
+  const { say } = useWords();
+
   if (!x.collectionFilterLabel) return null;
 
   return (
@@ -317,7 +335,7 @@ function CollectionChip({ x }: { x: Explorer }) {
         type="button"
         onClick={() => x.setCollectionFilter(null)}
         className="grid h-6 w-6 place-items-center rounded-full text-muted-foreground hover:bg-background hover:text-foreground"
-        aria-label={`Stop filtering by ${x.collectionFilterLabel}`}
+        aria-label={say('discover.search.stop_filtering', { name: x.collectionFilterLabel })}
       >
         <X className="h-3.5 w-3.5" />
       </button>
@@ -373,6 +391,7 @@ function CollectionTile({
   items: MarketplaceItemSummary[];
 }) {
   const { buildEmbedUrl } = useEmbed();
+  const { say } = useWords();
   const count = items.filter((i) => i.in_collections.includes(collection.name)).length;
 
   return (
@@ -396,7 +415,7 @@ function CollectionTile({
           <span className="block truncate text-sm font-semibold">{collection.display_name}</span>
           {count > 0 && (
             <span className="text-xs text-white/75 tabular">
-              {count} {count === 1 ? 'item' : 'items'}
+              {say('discover.counts.items', { count })}
             </span>
           )}
         </span>

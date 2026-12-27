@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+import { Say } from '@/app/lib/words/Say';
 import Link from 'next/link';
 
 import type { LucideIcon } from 'lucide-react';
@@ -7,8 +9,8 @@ import { Button } from '@/app/components/ui/Button';
 
 type EmptyStateProps = {
   icon?: LucideIcon;
-  title: string;
-  description: string;
+  title: ReactNode;
+  description: ReactNode;
   action?: {
     label: string;
     href: string;
@@ -58,8 +60,8 @@ export function NoCollectionItemsEmptyState() {
   return (
     <MarketplaceEmptyState
       icon={Library}
-      title="No items in this collection yet"
-      description="This collection doesn't currently have any items. Check back later or explore other collections."
+      title={<Say id="discover.collections.empty" />}
+      description={<Say id="discover.collections.empty_description" />}
       action={{
         label: 'Browse Collections',
         href: '/marketplace#collections',
@@ -76,8 +78,8 @@ export function NoContentEmptyState() {
   return (
     <MarketplaceEmptyState
       icon={Sparkles}
-      title="No content available yet"
-      description="This item doesn't have any content to display at the moment. Check back later for updates."
+      title={<Say id="discover.item.empty" />}
+      description={<Say id="discover.item.empty_description" />}
     />
   );
 }

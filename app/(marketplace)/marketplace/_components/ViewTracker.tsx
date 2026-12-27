@@ -1,5 +1,6 @@
 'use client';
 
+import { useWords } from '@/app/lib/words/use-words';
 import { useEffect, useState } from 'react';
 
 import { Skeleton } from '@/app/components/ui/Skeleton';
@@ -30,6 +31,7 @@ export function ViewTracker({
   const [hasTracked, setHasTracked] = useState(false);
 
   const { isEmbed, sendMessage } = useEmbed();
+  const { say } = useWords();
 
   useEffect(() => {
     if (hasTracked) return;
@@ -60,19 +62,28 @@ export function ViewTracker({
   }, [itemId, hasTracked, isEmbed, sendMessage, itemType, itemDisplayName]);
 
   if (isLoading) {
-    return ['Views', 'Downloads'].map((label) => (
-      <DetailRow
-        key={label}
-        label={label}
-        value={<Skeleton className="my-0.5 h-4 w-10 rounded" />}
-      />
-    ));
+    return [say('discover.item.details.views'), say('discover.item.details.downloads')].map(
+      (label) => (
+        <DetailRow
+          key={label}
+          label={label}
+          value={<Skeleton className="my-0.5 h-4 w-10 rounded" />}
+        />
+      ),
+    );
   }
 
   return (
     <>
-      {views !== null && <DetailRow label="Views" value={views.toLocaleString()} />}
-      {downloads !== null && <DetailRow label="Downloads" value={downloads.toLocaleString()} />}
+      {views !== null && (
+        <DetailRow label={say('discover.item.details.views')} value={views.toLocaleString()} />
+      )}
+      {downloads !== null && (
+        <DetailRow
+          label={say('discover.item.details.downloads')}
+          value={downloads.toLocaleString()}
+        />
+      )}
     </>
   );
 }

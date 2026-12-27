@@ -1,5 +1,6 @@
 'use client';
 
+import { useWords } from '@/app/lib/words/use-words';
 import { packActionStyles } from '@mue/ui/pack-card';
 import { Bookmark } from 'lucide-react';
 
@@ -13,15 +14,16 @@ type SaveButtonProps = { type: string; name: string; label: string };
 export function SaveButton({ type, name, label }: SaveButtonProps) {
   const { library } = useEmbed();
   const { toggleSaved, isSaved } = useSavedContext();
+  const { say } = useWords();
   const saved = isSaved(type, name);
 
   return (
-    <Tooltip content={saved ? 'Remove from saved' : 'Save for later'}>
+    <Tooltip content={say(saved ? 'discover.card.unsave' : 'discover.card.save')}>
       <button
         type="button"
         onClick={() => toggleSaved(type, name)}
         aria-pressed={saved}
-        aria-label={`Save for later: ${label}`}
+        aria-label={say('discover.card.save_named', { name: label })}
         className={cn(
           packActionStyles,
           saved && 'text-brand',

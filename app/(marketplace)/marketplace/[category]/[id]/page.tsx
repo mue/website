@@ -1,3 +1,4 @@
+import { Say } from '@/app/lib/words/Say';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -188,6 +189,7 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
           <MarketplaceBreadcrumb type="item" itemType={data.type!} itemName={data.display_name} />
         )}
         <BreadcrumbTracker
+          item={{ type: data.type, name: data.name, display_name: data.display_name }}
           breadcrumbs={[
             { label: 'Marketplace', href: '/marketplace' },
             {
@@ -219,7 +221,7 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
           <section className="mt-12 rounded-3xl bg-muted p-5 sm:p-8 lg:p-10 embed:mt-2 embed:rounded-none embed:bg-transparent embed:p-0">
             <div className="mb-6 sm:mb-8 embed:mb-3">
               <h2 className="font-display text-3xl text-foreground sm:text-4xl embed:font-sans embed:text-[17px] embed:font-semibold">
-                You might also like
+                <Say id="discover.item.related" />
               </h2>
               <p className="mt-2 text-sm text-muted-foreground embed:hidden">
                 {type === 'widgets'

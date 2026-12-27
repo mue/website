@@ -1,5 +1,6 @@
 'use client';
 
+import { useWords } from '@/app/lib/words/use-words';
 import { useState } from 'react';
 
 import { Check, Copy, Share2 } from 'lucide-react';
@@ -33,6 +34,7 @@ export function ShareModal({
   tooltip,
   isEmbed = false,
 }: ShareModalProps) {
+  const { say } = useWords();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -122,9 +124,9 @@ export function ShareModal({
 
       <DialogContent className={isEmbed ? 'top-[10%] translate-y-0' : ''}>
         <DialogHeader className="text-left">
-          <DialogTitle>Share this item</DialogTitle>
+          <DialogTitle>{say('discover.share.title')}</DialogTitle>
           <DialogDescription className="line-clamp-2">
-            Share with others via social media or copy the link.
+            {say('discover.share.description')}
           </DialogDescription>
         </DialogHeader>
 
@@ -149,19 +151,21 @@ export function ShareModal({
               {copied ? (
                 <>
                   <Check className="h-4 w-4" />
-                  Copied
+                  {say('discover.share.copied')}
                 </>
               ) : (
                 <>
                   <Copy className="h-4 w-4" />
-                  Copy
+                  {say('discover.share.copy')}
                 </>
               )}
             </Button>
           </div>
 
           <div className="space-y-2">
-            <p className="text-xs font-medium text-muted-foreground">Share on social media</p>
+            <p className="text-xs font-medium text-muted-foreground">
+              {say('discover.share.social')}
+            </p>
 
             <div className="grid grid-cols-3 gap-2">
               <Button

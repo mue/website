@@ -1,5 +1,6 @@
 'use client';
 
+import { useWords } from '@/app/lib/words/use-words';
 import { useState, type CSSProperties } from 'react';
 import { packActionStyles, PackCard, packTitleStyles } from '@mue/ui/pack-card';
 import { Segmented } from '@mue/ui/segmented';
@@ -69,6 +70,7 @@ function ThemeCard({ theme }: { theme: MarketplaceTheme }) {
   const { isEmbed, isPreview, config, sendMessage } = useEmbed();
 
   const chosen = Boolean(config.palette) && idOf(config.palette!) === idOf(theme);
+  const { say } = useWords();
   const usable = isEmbed && !isPreview;
 
   const use = () => sendMessage('marketplace:theme:apply', { theme });
@@ -90,26 +92,26 @@ function ThemeCard({ theme }: { theme: MarketplaceTheme }) {
           )}
         </h3>
       }
-      byline={theme.author && `by ${theme.author}`}
-      caption="Theme"
+      byline={theme.author && say('by', { author: theme.author })}
+      caption={say('discover.themes.type')}
       mark={<SaveButton type="themes" name={theme.name} label={theme.name} />}
       action={
         usable &&
         (chosen ? (
-          <Tooltip content="In use">
+          <Tooltip content={say('discover.themes.in_use')}>
             <span
               role="img"
-              aria-label="In use"
+              aria-label={say('discover.themes.in_use')}
               className={cn(packActionStyles, 'cursor-default text-brand-ink')}
             >
               <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
             </span>
           </Tooltip>
         ) : (
-          <Tooltip content="Use this theme">
+          <Tooltip content={say('discover.themes.use')}>
             <button
               type="button"
-              aria-label={`Use: ${theme.name}`}
+              aria-label={say('discover.themes.use_named', { name: theme.name })}
               onClick={use}
               className={packActionStyles}
             >
@@ -135,6 +137,7 @@ export function ThemeGrid({ themes }: { themes: MarketplaceTheme[] }) {
 function Themes({ themes }: { themes: MarketplaceTheme[] }) {
   const { isEmbed } = useEmbed();
   const { isSaved } = useSavedContext();
+  const { say } = useWords();
 
   const [query, setQuery] = useState('');
   const [show, setShow] = useState<Show>('all');
@@ -151,12 +154,12 @@ function Themes({ themes }: { themes: MarketplaceTheme[] }) {
   const shown = { all, dark, light, saved }[show];
 
   const options = [
-    { value: 'all', label: 'All', count: all.length },
-    { value: 'dark', label: 'Dark', count: dark.length },
-    { value: 'light', label: 'Light', count: light.length },
+    { value: 'all', label: say('discover.show.options.all'), count: all.length },
+    { value: 'dark', label: say('discover.themes.dark'), count: dark.length },
+    { value: 'light', label: say('discover.themes.light'), count: light.length },
     {
       value: 'saved',
-      label: 'Saved',
+      label: say('discover.show.options.saved'),
       count: saved.length,
       icon: (
         <Bookmark className={cn('max-sm:hidden', show === 'saved' && 'fill-current text-brand')} />
@@ -171,13 +174,13 @@ function Themes({ themes }: { themes: MarketplaceTheme[] }) {
           inline
           value={query}
           onChange={setQuery}
-          placeholder="Search themes"
-          label="Search themes"
+          placeholder={say('discover.themes.search')}
+          label={say('discover.themes.search')}
           className="min-w-0 flex-1 basis-60"
         />
 
         <Segmented
-          label="Show"
+          label={say('discover.show.title')}
           value={show}
           onChange={(value) => setShow(value as Show)}
           options={options.map(({ label, count, ...option }) => ({
@@ -195,7 +198,7 @@ function Themes({ themes }: { themes: MarketplaceTheme[] }) {
       </div>
 
       <p className="sr-only" aria-live="polite">
-        {shown.length} {shown.length === 1 ? 'theme' : 'themes'}
+        {say('discover.counts.themes', { count: shown.length })}
       </p>
 
       {shown.length > 0 ? (
@@ -209,10 +212,10 @@ function Themes({ themes }: { themes: MarketplaceTheme[] }) {
       ) : (
         <p className="py-16 text-center text-sm text-muted-foreground">
           {themes.length === 0
-            ? 'Themes couldn’t be loaded.'
+            ? say('discover.themes.failed')
             : show === 'saved' && !wanted
-              ? 'Press the bookmark on any theme to keep it here.'
-              : `Nothing matches “${query.trim()}”.`}
+              ? say('discover.themes.nothing_saved')
+              : say('discover.themes.no_matches', { query: query.trim() })}
         </p>
       )}
     </div>

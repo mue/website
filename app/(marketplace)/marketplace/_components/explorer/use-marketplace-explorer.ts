@@ -1,3 +1,4 @@
+import { nameOf } from '@/app/lib/words/words';
 import { useMemo, useState, useEffect } from 'react';
 
 import { usePathname, useSearchParams } from 'next/navigation';
@@ -19,11 +20,11 @@ const SORT_MIGRATION: Record<string, string> = {
 };
 
 export const SORT_OPTIONS = [
-  { value: 'recommended', label: 'Recommended' },
-  { value: 'trending', label: 'Trending' },
-  { value: 'most-downloaded', label: 'Most downloaded' },
-  { value: 'most-viewed', label: 'Most viewed' },
-  { value: 'hidden-gems', label: 'Hidden gems' },
+  { value: 'recommended', label: 'discover.sort.options.recommended' },
+  { value: 'trending', label: 'discover.sort.options.trending' },
+  { value: 'most-downloaded', label: 'discover.sort.options.most_downloaded' },
+  { value: 'most-viewed', label: 'discover.sort.options.most_viewed' },
+  { value: 'hidden-gems', label: 'discover.sort.options.hidden_gems' },
 ] as const;
 
 function migrateSort(sort: string | null): string | null {
@@ -53,7 +54,7 @@ export function useMarketplaceExplorer(
   const pathname = usePathname();
 
   const { saved, isSaved, loaded: savedLoaded } = useSavedContext();
-  const { isEmbed, sendMessage, config } = useEmbed();
+  const { isEmbed, sendMessage, config, words } = useEmbed();
 
   const randomSeed = useMemo(() => {
     const currentHour = Math.floor(Date.now() / (1000 * 60 * 60));
@@ -162,11 +163,17 @@ export function useMarketplaceExplorer(
       if (!matchesType || !matchesCollection) return false;
       if (!normalizedQuery) return true;
 
-      return [item.display_name, item.name, item.author, ...(item.keywords ?? [])]
+      return [
+        item.display_name,
+        nameOf(words, item),
+        item.name,
+        item.author,
+        ...(item.keywords ?? []),
+      ]
         .filter(Boolean)
         .some((value) => value!.toLowerCase().includes(normalizedQuery));
     });
-  }, [collectionFilter, items, query, typeFilter]);
+  }, [collectionFilter, items, query, typeFilter, words]);
 
   const savedItems = useMemo(
     () => matchingItems.filter((item) => isSaved(item.type, item.name)),

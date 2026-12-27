@@ -1,6 +1,15 @@
+import { Say } from '@/app/lib/words/Say';
 import { Database, Image as ImageIcon, WifiOff } from 'lucide-react';
 
 import { imageSitesOf, sitesOf, type Recipe } from '@mue/widget-kit/recipe';
+
+function kindOf(data: boolean, pictures: boolean) {
+  if (data && pictures) {
+    return 'both';
+  }
+
+  return pictures ? 'pictures' : 'data';
+}
 
 export function WidgetSites({ recipe }: { recipe: Recipe }) {
   const pictures = imageSitesOf(recipe);
@@ -10,13 +19,13 @@ export function WidgetSites({ recipe }: { recipe: Recipe }) {
   return (
     <section>
       <h2 className="mb-6 border-b border-border pb-4 text-2xl font-bold embed:mb-4 embed:pb-3 embed:text-[17px] text-foreground">
-        Sites it contacts
+        <Say id="discover.item.sites.title" />
       </h2>
 
       {sites.length === 0 ? (
         <p className="flex gap-2.5 text-muted-foreground">
           <WifiOff aria-hidden className="mt-1 size-4 shrink-0" />
-          None. It works without the internet.
+          <Say id="discover.item.sites.none" />
         </p>
       ) : (
         <>
@@ -32,9 +41,7 @@ export function WidgetSites({ recipe }: { recipe: Recipe }) {
                     {site}
                   </span>
                   <span className="text-muted-foreground">
-                    {[data.includes(site) && 'Data', isPicture && 'Pictures']
-                      .filter(Boolean)
-                      .join(' and ')}
+                    <Say id={`discover.item.sites.${kindOf(data.includes(site), isPicture)}`} />
                   </span>
                 </li>
               );
@@ -42,8 +49,7 @@ export function WidgetSites({ recipe }: { recipe: Recipe }) {
           </ul>
 
           <p className="mt-4 max-w-2xl text-sm text-muted-foreground">
-            Once you add the widget, {sites.length === 1 ? 'this site' : 'these sites'} can see your
-            IP address and the options you pick.
+            <Say id="discover.item.sites.note" values={{ count: sites.length }} />
           </p>
         </>
       )}

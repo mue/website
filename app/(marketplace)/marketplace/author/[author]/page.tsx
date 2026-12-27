@@ -1,3 +1,4 @@
+import { CategoriesOf, Say } from '@/app/lib/words/Say';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Info } from 'lucide-react';
@@ -9,7 +10,6 @@ import { PackGrid } from '@/app/(marketplace)/marketplace/_components/PackGrid';
 
 import {
   getMarketplaceItems,
-  getMarketplaceTypeLabel,
   getInitials,
   slugifyAuthor,
   deslugifyAuthor,
@@ -69,8 +69,6 @@ export default async function AuthorPage({ params, searchParams }: PageProps) {
   const { items, authorName } = await load(await params, showsWidgets(search));
   const isEmbed = isEmbedded(search);
 
-  const types = [...new Set(items.map((i) => getMarketplaceTypeLabel(i.type)))];
-
   return (
     <SavedProvider>
       <div
@@ -103,7 +101,8 @@ export default async function AuthorPage({ params, searchParams }: PageProps) {
             title={authorName}
             description={
               <span className="tabular">
-                {items.length} {items.length === 1 ? 'item' : 'items'} · {types.join(', ')}
+                <Say id="discover.counts.items" values={{ count: items.length }} /> ·{' '}
+                <CategoriesOf types={items.map(({ type }) => type)} separator=", " />
               </span>
             }
           />
@@ -111,8 +110,7 @@ export default async function AuthorPage({ params, searchParams }: PageProps) {
           <p className="flex w-fit max-w-full items-start gap-2.5 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
             <Info aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
-              Items are matched by author name, so something from another person with the same name
-              may turn up here.
+              <Say id="discover.authors.note" />
             </span>
           </p>
         </div>

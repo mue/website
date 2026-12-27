@@ -1,5 +1,6 @@
 'use client';
 
+import { useWords } from '@/app/lib/words/use-words';
 import { Search, X } from 'lucide-react';
 
 import { cn } from '@/app/lib/utils';
@@ -21,6 +22,8 @@ export function SearchField({
   inline = false,
   className,
 }: SearchFieldProps) {
+  const { say } = useWords();
+
   return (
     <div className={cn('relative', className)}>
       <Search
@@ -51,7 +54,7 @@ export function SearchField({
             'absolute top-1/2 right-3 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-background hover:text-foreground embed:right-1 embed:h-7 embed:w-7',
             inline && 'right-1 h-7 w-7',
           )}
-          aria-label="Clear search"
+          aria-label={say('discover.search.clear')}
         >
           <X className="h-4 w-4" />
         </button>

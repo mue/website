@@ -1,5 +1,6 @@
 'use client';
 
+import { useWords } from '@/app/lib/words/use-words';
 import { useState, useEffect } from 'react';
 
 import Link from 'next/link';
@@ -37,6 +38,8 @@ export function ItemActions({
 }: ItemActionsProps) {
   const { toggleSaved, isSaved } = useSavedContext();
   const { isEmbed, sendMessage } = useEmbed();
+
+  const { say } = useWords();
 
   const opensInMue = itemType === 'settings' || itemType === 'widget';
   const isItemSaved = isSaved(category, itemId);
@@ -98,12 +101,16 @@ export function ItemActions({
         {isEmbed ? (
           isPreview ? (
             <div className="flex h-11 items-center rounded-lg bg-muted px-4 text-sm text-muted-foreground">
-              You can add this once Mue is set up
+              {say('discover.item.after_setup')}
             </div>
           ) : opensInMue && !isInstalled ? (
             <Button size="lg" onClick={handleInstall} className={primary}>
               <Eye className="h-4 w-4" />
-              {itemType === 'widget' ? 'Preview widget' : 'Preview setup'}
+              {say(
+                itemType === 'widget'
+                  ? 'discover.item.preview_widget'
+                  : 'discover.item.preview_setup',
+              )}
             </Button>
           ) : (
             <AddButton
@@ -134,25 +141,25 @@ export function ItemActions({
         )}
 
         {isInstalled && hasSettings && !isPreview && (
-          <Tooltip content="Settings">
+          <Tooltip content={say('discover.item.settings')}>
             <Button
               variant="outline"
               size="icon-lg"
               onClick={() => sendMessage('marketplace:item:settings', { id: itemId })}
-              aria-label="Settings"
+              aria-label={say('discover.item.settings')}
             >
               <Settings className="h-4 w-4" />
             </Button>
           </Tooltip>
         )}
 
-        <Tooltip content={isItemSaved ? 'Remove from saved' : 'Save for later'}>
+        <Tooltip content={say(isItemSaved ? 'discover.card.unsave' : 'discover.card.save')}>
           <Button
             variant="outline"
             size="icon-lg"
             onClick={() => toggleSaved(category, itemId)}
             aria-pressed={isItemSaved}
-            aria-label="Save for later"
+            aria-label={say('discover.card.save')}
             className={cn(isItemSaved && 'bg-brand/10 ring-brand/50 hover:bg-brand/15')}
           >
             <Bookmark className={cn('h-4 w-4', isItemSaved && 'fill-brand text-brand')} />
@@ -164,16 +171,21 @@ export function ItemActions({
           title={`${displayName} - Mue Marketplace`}
           description={description || `Check out ${displayName} on Mue Marketplace`}
           isEmbed={isEmbed}
-          tooltip="Share"
+          tooltip={say('discover.share.tooltip')}
           trigger={
-            <Button variant="outline" size="icon-lg" aria-label="Share">
+            <Button variant="outline" size="icon-lg" aria-label={say('discover.share.tooltip')}>
               <Share2 className="h-4 w-4" />
             </Button>
           }
         />
 
-        <Tooltip content="Report">
-          <Button variant="outline" size="icon-lg" onClick={handleReport} aria-label="Report">
+        <Tooltip content={say('discover.item.report')}>
+          <Button
+            variant="outline"
+            size="icon-lg"
+            onClick={handleReport}
+            aria-label={say('discover.item.report')}
+          >
             <Flag className="h-4 w-4" />
           </Button>
         </Tooltip>

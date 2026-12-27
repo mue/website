@@ -1,5 +1,6 @@
 'use client';
 
+import { useWords } from '@/app/lib/words/use-words';
 import { useState } from 'react';
 
 import { X } from 'lucide-react';
@@ -21,6 +22,7 @@ const face =
 export function AddButton({ added, onAdd, onRemove, className }: AddButtonProps) {
   const [touched, setTouched] = useState(false);
   const [fresh, setFresh] = useState(false);
+  const { say } = useWords();
   const still = !touched && 'transition-none';
 
   const press = () => {
@@ -39,7 +41,7 @@ export function AddButton({ added, onAdd, onRemove, className }: AddButtonProps)
       onPointerEnter={() => setTouched(true)}
       onPointerLeave={() => setFresh(false)}
       onBlur={() => setFresh(false)}
-      aria-label={added ? 'Added. Remove from Mue' : 'Add to Mue'}
+      aria-label={say(added ? 'discover.item.remove_named' : 'discover.item.add')}
       className={cn(
         'group/add grid min-w-36 overflow-hidden transition-[background-color,color,box-shadow,scale] duration-300 active:scale-[0.97] motion-reduce:transition-none',
         still,
@@ -53,7 +55,7 @@ export function AddButton({ added, onAdd, onRemove, className }: AddButtonProps)
           aria-hidden
           className="rounded-full ring-2 ring-white/90 transition-[scale] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/add:scale-115 motion-reduce:transition-none"
         />
-        Add to Mue
+        {say('discover.item.add')}
       </span>
 
       <span
@@ -81,7 +83,7 @@ export function AddButton({ added, onAdd, onRemove, className }: AddButtonProps)
             )}
           />
         </svg>
-        Added
+        {say('discover.item.added')}
       </span>
 
       <span
@@ -95,7 +97,7 @@ export function AddButton({ added, onAdd, onRemove, className }: AddButtonProps)
         )}
       >
         <X className="size-4" />
-        Remove
+        {say('discover.item.remove')}
       </span>
     </Button>
   );

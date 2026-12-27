@@ -13,6 +13,7 @@ import type { Route } from 'next';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { showFont, type EmbedFont } from '@/app/lib/embed-font';
 import { embedUrl, type EmbedSearch } from '@/app/lib/embed';
+import type { Words } from '@/app/lib/words/words';
 import { ScrollToTop } from '@/app/components/ScrollToTop';
 import Navbar from '@/app/components/Navbar';
 import Footer from '@/app/components/Footer';
@@ -23,6 +24,7 @@ type EmbedContextType = {
   sendMessage: (type: string, payload: unknown) => void;
   config: EmbedConfig;
   library: Set<string> | null;
+  words: Words | null;
   buildEmbedUrl: (path: string) => string;
 };
 
@@ -94,6 +96,7 @@ export function EmbedProvider({ children }: { children: ReactNode }) {
   const themeParam = searchParams.get('theme') as 'light' | 'dark' | 'system' | null;
   const [config, setConfig] = useState<EmbedConfig>({});
   const [library, setLibrary] = useState<Set<string> | null>(null);
+  const [words, setWords] = useState<Words | null>(null);
   const previousPathRef = useRef(pathname);
 
   const buildEmbedUrl = (path: string) => {
@@ -134,6 +137,8 @@ export function EmbedProvider({ children }: { children: ReactNode }) {
         }
       } else if (type === 'marketplace:library' && Array.isArray(payload?.installed)) {
         setLibrary(new Set(payload.installed));
+      } else if (type === 'marketplace:words' && typeof payload?.language === 'string') {
+        setWords(payload);
       } else if (type === 'marketplace:navigate' && payload?.path) {
         const current = Object.fromEntries(new URLSearchParams(search)) as EmbedSearch;
         router.push(embedUrl(payload.path, current) as Route);
@@ -158,7 +163,7 @@ export function EmbedProvider({ children }: { children: ReactNode }) {
 
   return (
     <EmbedContext.Provider
-      value={{ isEmbed, isPreview, sendMessage, config, library, buildEmbedUrl }}
+      value={{ isEmbed, isPreview, sendMessage, config, library, words, buildEmbedUrl }}
     >
       <Suspense fallback={null}>
         <SearchParamsSync onChange={setSearch} />

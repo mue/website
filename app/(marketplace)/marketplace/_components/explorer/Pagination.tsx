@@ -1,5 +1,6 @@
 'use client';
 
+import { useWords } from '@/app/lib/words/use-words';
 import { glideStyles, useCarryingGlide } from '@mue/ui/motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -14,6 +15,8 @@ type PaginationProps = {
 export function Pagination({ page, totalPages, onChange }: PaginationProps) {
   const glide = useCarryingGlide({ item: 'button[data-page]', colour: 'var(--background)' });
 
+  const { say } = useWords();
+
   if (totalPages <= 1) return null;
 
   const pages: Array<number | 'gap'> = [];
@@ -26,13 +29,16 @@ export function Pagination({ page, totalPages, onChange }: PaginationProps) {
     'grid h-(--size-control) min-w-(--size-control) place-items-center rounded-(--radius-control) px-3 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40';
 
   return (
-    <nav aria-label="Pages" className="relative isolate flex items-center justify-center gap-1">
+    <nav
+      aria-label={say('discover.pages.title')}
+      className="relative isolate flex items-center justify-center gap-1"
+    >
       <button
         type="button"
         onClick={() => onChange(page - 1)}
         disabled={page === 1}
         className={cn(step, 'text-foreground hover:bg-muted')}
-        aria-label="Previous page"
+        aria-label={say('discover.pages.previous')}
       >
         <ChevronLeft className="h-4 w-4" />
       </button>
@@ -75,7 +81,7 @@ export function Pagination({ page, totalPages, onChange }: PaginationProps) {
         onClick={() => onChange(page + 1)}
         disabled={page === totalPages}
         className={cn(step, 'text-foreground hover:bg-muted')}
-        aria-label="Next page"
+        aria-label={say('discover.pages.next')}
       >
         <ChevronRight className="h-4 w-4" />
       </button>
