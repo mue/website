@@ -31,6 +31,7 @@ const footerLinks = {
     { name: 'Blog', href: '/blog' },
     { name: 'Contribute Addon', href: '/marketplace/create' },
     { name: 'Contact', href: '/contact' },
+    { name: 'Donate', href: '/donate' },
   ],
   Legal: [
     { name: 'Privacy', href: '/privacy' },

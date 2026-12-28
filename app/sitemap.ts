@@ -28,6 +28,7 @@ const staticRoutes = [
   '/demo',
   '/branding',
   '/contact',
+  '/donate',
   '/privacy',
   '/license',
   '/dmca',

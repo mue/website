@@ -1,10 +1,14 @@
 import type { ReactElement, SVGProps } from 'react';
 import {
+  siAlipay,
+  siBitcoin,
   siClaude,
   siDiscord,
+  siEthereum,
   siFacebook,
   siFirefoxbrowser,
   siGithub,
+  siGithubsponsors,
   siGooglechrome,
   siNaver,
   siReddit,
@@ -46,6 +50,10 @@ export const ChromeIcon = brandIcon('Chrome', siGooglechrome.path);
 export const NaverIcon = brandIcon('Naver', siNaver.path);
 export const RedditIcon = brandIcon('Reddit', siReddit.path);
 export const XIcon = brandIcon('X', siX.path);
+export const GitHubSponsorsIcon = brandIcon('GitHub Sponsors', siGithubsponsors.path);
+export const BitcoinIcon = brandIcon('Bitcoin', siBitcoin.path);
+export const AlipayIcon = brandIcon('Alipay', siAlipay.path);
+export const EthereumIcon = brandIcon('Ethereum', siEthereum.path);
 
 // Simple Icons no longer carries OpenAI's mark either, so this is from its version 13 (CC0).
 export const ChatGPTIcon = brandIcon(

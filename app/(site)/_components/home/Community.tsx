@@ -2,7 +2,7 @@ import { nudgeStyles } from '@mue/ui/motion-styles';
 import { cn } from '@/app/lib/utils';
 import Link from 'next/link';
 
-import { ArrowRight, ArrowUpRight, CircleDot, Languages } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CircleDot, Heart, Languages } from 'lucide-react';
 
 import { DiscordIcon, GitHubIcon } from '@/app/components/BrandIcons';
 import { Button } from '@/app/components/ui/Button';
@@ -57,11 +57,19 @@ export function Community() {
           Developed in the open with a community of users from around the world.
         </p>
 
-        <Button variant="outline" className="mt-8" asChild>
-          <Link href="/about">
-            Read our story <ArrowRight className={cn('h-4 w-4', nudgeStyles.forward)} />
-          </Link>
-        </Button>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button variant="outline" asChild>
+            <Link href="/about">
+              Read our story <ArrowRight className={cn('h-4 w-4', nudgeStyles.forward)} />
+            </Link>
+          </Button>
+          <Button variant="outline" asChild>
+            <Link href="/donate">
+              <Heart className="h-4 w-4" aria-hidden="true" />
+              Donate
+            </Link>
+          </Button>
+        </div>
 
         <div className="mt-14 grid gap-4 lg:mt-16 lg:grid-cols-12">
           <div className="flex flex-col rounded-xl bg-brand p-7 text-ink sm:p-9 lg:col-span-5">
