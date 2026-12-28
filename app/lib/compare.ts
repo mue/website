@@ -1,6 +1,4 @@
-import { MUE_8_IS_OUT } from '@/app/lib/constants/site';
-
-export const COMPARE_CHECKED = '2026-12-26';
+export const COMPARE_CHECKED = '2026-12-28';
 
 export const COMPARE_TITLE = 'Mue vs the competition';
 export const COMPARE_HEADING = 'How Mue compares';
@@ -13,13 +11,6 @@ type CompareGroup = {
   title: string;
   rows: { label: string; answers: [mue: Answer, ...others: Answer[]] }[];
 };
-
-function mue8(before: Answer, since?: Answer): Answer {
-  if (!MUE_8_IS_OUT) return before;
-  if (since === undefined) throw new Error(`compare: "${before}" still needs a fact about Mue 8`);
-
-  return since;
-}
 
 export const PRODUCTS = ['Mue', 'Momentum', 'Bonjourr', 'Tabliss'] as const;
 
@@ -43,11 +34,11 @@ export const COMPARE_GROUPS: CompareGroup[] = [
       },
       { label: 'Notes', answers: [true, 'Plus only', true, true] },
       { label: 'To-do list', answers: [true, true, 'Inside notes', true] },
-      { label: 'World clocks', answers: [mue8('In Mue 8', true), 'Plus only', true, true] },
-      { label: 'Pomodoro timer', answers: [mue8('In Mue 8', true), 'Plus only', true, false] },
+      { label: 'World clocks', answers: [true, 'Plus only', true, true] },
+      { label: 'Pomodoro timer', answers: [true, 'Plus only', true, false] },
       {
         label: 'Sync between computers',
-        answers: [mue8('In Mue 8', true), 'With an account', true, true],
+        answers: [true, 'With an account', true, true],
       },
       { label: 'Calendar', answers: [false, true, false, false] },
     ],
@@ -55,14 +46,14 @@ export const COMPARE_GROUPS: CompareGroup[] = [
   {
     title: 'In the Chrome Web Store',
     rows: [
-      { label: 'Users', answers: ['3,000', '2 million', '300,000', '100,000'] },
+      { label: 'Users', answers: ['3,000', '2 million', '300,000', '90,000'] },
       {
         label: 'Rating',
-        answers: ['4.5 from 25', '4.2 from 13,700', '4.9 from 25,100', '4.6 from 393'],
+        answers: ['4.5 from 25', '4.2 from 13,700', '4.9 from 25,200', '4.6 from 393'],
       },
       {
         label: 'Last update',
-        answers: [mue8('January 2026'), 'December 2026', 'July 2026', 'April 2022'],
+        answers: ['January 2026', 'December 2026', 'July 2026', 'April 2022'],
       },
     ],
   },
