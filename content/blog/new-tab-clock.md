@@ -13,7 +13,7 @@ Chrome's own new tab page has no clock, but an extension can add one. This is ho
 
 1. [Add Mue](/download) to Chrome, Edge, Firefox or Whale.
 2. Open a new tab. If your browser asks, keep the change.
-3. The clock is there from the start, over a photo. To change it, choose the settings button in the top right corner, then **Time**.
+3. The clock is there from the start, over a photo. To change it, choose the settings button in the top right corner, then **Widgets** and **Time**.
 
 ## Choose how it looks
 
@@ -29,11 +29,11 @@ There are {{four => five}} kinds of clock.
 
 **Vertical** puts the hours above the minutes, and each can have its own colour.
 
-![Mue's new tab page with hours stacked above minutes over a photo of a river in Dovedale, UK](/guides/clock-stacked.webp)
+![Mue's new tab page with hours stacked above minutes over a photo of a canal in Skipton, UK](/guides/clock-stacked.webp)
 
 **Percentage complete** shows how much of the day has passed.
 
-![Mue's new tab page showing 42% of the day passed, over a photo of a castle in Dublin, Ireland](/guides/clock-percentage.webp)
+![Mue's new tab page showing 42% of the day passed, over a photo of a castle in Rhuddlan, UK](/guides/clock-percentage.webp)
 
 <!-- since mue 8 -->
 

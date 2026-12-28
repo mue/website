@@ -17,8 +17,8 @@ You need [Mue](/download), which is free and has no account. You can also try mo
 
 By Alex. A big clock and a short greeting, and nothing else in the way.
 
-1. In the settings, turn off **Quote** and **Search**.
-2. Under **Time**, make the clock larger.
+1. Right-click the quote and choose **Delete**, then do the same to the search box.
+2. Right-click the clock to edit it, then pull a corner to make it larger.
 3. Under **Greeting**, add your name if you like.
 
 The photo does most of the work. Look for one with a calm area in the middle, such as water or sky.
@@ -40,7 +40,7 @@ By Kağan Can Şit. A dark picture with hardly any colour, with the hours above 
 By Vincente. A wide view with thin letters, which looks lighter than bold ones.
 
 1. Keep the photos Mue comes with and choose landscapes, or add a [photo pack](/marketplace?type=photo_packs).
-2. Under **Appearance**, choose a light font weight.
+2. Under **Appearance**, set the weight of the widget font to **Light**.
 3. Turn on **Weather** for a small note in the corner.
 
 ## Anime or a favourite game
@@ -62,14 +62,14 @@ Use pictures you made, bought or are allowed to use. That matters most if you sh
 By Rand. One colour everywhere, and letters that suit the picture.
 
 1. Add your picture under **Background**.
-2. Under **Appearance**, turn on **Import from Google Fonts** and type the name of a font from [Google Fonts](https://fonts.google.com). Handwritten and old-style ones change the mood most.
+2. Under **Appearance**, pick a typeface for your widgets under **Fonts**. Handwritten and old-style ones change the mood most.
 3. Make the clock a little larger if the letters are thin.
 
 ## Blurred, so nothing distracts
 
 ![A softly blurred lake with the time, a greeting, links and the weather](/guides/idea-david.webp)
 
-This one is by David. Blur turns any photo into soft colour. Use **Adjust blur** under **Effects** and stop when you no longer look at the details.
+This one is by David. Blur turns any photo into soft colour. Use **Blur** under **Effects** in **Background** and stop when you no longer look at the details.
 
 ## Make the text easy to read
 

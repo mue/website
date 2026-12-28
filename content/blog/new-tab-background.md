@@ -41,4 +41,4 @@ Open the photo's details in the bottom left corner and choose the star to keep t
 
 ## Is it slow, or does it use a lot of data?
 
-The photos are loaded from the internet, so they use some data each time. Under Background you can choose a smaller size, or turn on **Offline mode** under Advanced to use only the photos that come with Mue. Your own pictures are kept in your browser and aren't uploaded.
+The photos are loaded from the internet, so they use some data each time. To use none, turn on **Offline mode** under General, and Mue only uses the photos that come with it. Your own pictures are kept in your browser and aren't uploaded.
