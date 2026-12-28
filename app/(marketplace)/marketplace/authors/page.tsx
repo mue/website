@@ -1,3 +1,4 @@
+import { CategoriesOf, Say } from '@/app/lib/words/Say';
 import { nudgeStyles } from '@mue/ui/motion-styles';
 import { cn } from '@/app/lib/utils';
 import type { Metadata } from 'next';
@@ -8,12 +9,7 @@ import { MarketplaceBreadcrumb } from '@/app/(marketplace)/marketplace/_componen
 import { BreadcrumbTracker } from '@/app/(marketplace)/marketplace/_components/BreadcrumbTracker';
 import { MarketplaceHeader } from '@/app/(marketplace)/marketplace/_components/MarketplaceHeader';
 
-import {
-  getInitials,
-  getMarketplaceItems,
-  getMarketplaceTypeLabel,
-  slugifyAuthor,
-} from '@/app/lib/marketplace';
+import { getInitials, getMarketplaceItems, slugifyAuthor } from '@/app/lib/marketplace';
 import { embedUrl, isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 
@@ -86,12 +82,9 @@ export default async function AuthorsPage({ searchParams }: PageProps) {
 
         <MarketplaceHeader
           compact={isEmbed}
-          title="All Authors"
+          title={<Say id="discover.authors.title" />}
           description={
-            <>
-              Browse {sortedAuthors.length} talented creator
-              {sortedAuthors.length !== 1 ? 's' : ''} in the marketplace.
-            </>
+            <Say id="discover.authors.description" values={{ count: sortedAuthors.length }} />
           }
         />
       </div>
@@ -118,7 +111,7 @@ export default async function AuthorsPage({ searchParams }: PageProps) {
                     {author.name}
                   </span>
                   <span className="block text-sm text-muted-foreground tabular">
-                    {author.itemCount} {author.itemCount === 1 ? 'item' : 'items'}
+                    <Say id="discover.counts.items" values={{ count: author.itemCount }} />
                   </span>
                 </span>
               </span>
@@ -130,7 +123,7 @@ export default async function AuthorsPage({ searchParams }: PageProps) {
                       key={type}
                       className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground"
                     >
-                      {getMarketplaceTypeLabel(type)}
+                      <CategoriesOf types={[type]} separator="" />
                     </span>
                   ))}
                 </span>

@@ -1,5 +1,7 @@
 'use client';
 
+import { Say } from '@/app/lib/words/Say';
+import { useWords } from '@/app/lib/words/use-words';
 import type { ReactNode } from 'react';
 
 import Link, { useLinkStatus } from 'next/link';
@@ -9,13 +11,7 @@ import { Check, Plus } from 'lucide-react';
 
 import { Tooltip } from '@/app/components/ui/Tooltip';
 import { cn } from '@/app/lib/utils';
-import {
-  describePackContents,
-  getItemCategory,
-  getMarketplaceTypeNoun,
-  slugifyAuthor,
-  type MarketplaceItemSummary,
-} from '@/app/lib/marketplace';
+import { getItemCategory, slugifyAuthor, type MarketplaceItemSummary } from '@/app/lib/marketplace';
 import { useEmbed } from '@/app/lib/embed-context';
 
 import { SaveButton } from './SaveButton';
@@ -81,13 +77,14 @@ function OpeningVeil() {
 
 function AddToLibrary({ item, library }: { item: MarketplaceItemSummary; library: Set<string> }) {
   const { sendMessage } = useEmbed();
+  const { say, nameOf } = useWords();
 
   if (library.has(item.id) || library.has(item.name)) {
     return (
-      <Tooltip content="In your Library">
+      <Tooltip content={say('discover.card.added')}>
         <span
           role="img"
-          aria-label="In your Library"
+          aria-label={say('discover.card.added')}
           className={cn(packActionStyles, 'cursor-default text-brand-ink')}
         >
           <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
@@ -97,10 +94,10 @@ function AddToLibrary({ item, library }: { item: MarketplaceItemSummary; library
   }
 
   return (
-    <Tooltip content="Add to Library">
+    <Tooltip content={say('discover.card.add')}>
       <button
         type="button"
-        aria-label={`Add: ${item.display_name}`}
+        aria-label={say('discover.card.add_named', { name: nameOf(item) })}
         onClick={() =>
           sendMessage('marketplace:item:install', {
             item: { id: item.id, name: item.name, display_name: item.display_name },
@@ -116,6 +113,9 @@ function AddToLibrary({ item, library }: { item: MarketplaceItemSummary; library
 
 function PackCard({ item, hideAuthor }: { item: MarketplaceItemSummary; hideAuthor: boolean }) {
   const { buildEmbedUrl, isPreview, library } = useEmbed();
+  const { nameOf, typeOf, contentsOf } = useWords();
+
+  const name = nameOf(item);
 
   const href = buildEmbedUrl(
     `/marketplace/${getItemCategory(item.type)}/${encodeURIComponent(item.id)}`,
@@ -124,7 +124,7 @@ function PackCard({ item, hideAuthor }: { item: MarketplaceItemSummary; hideAuth
   return (
     <UIPackCard
       {...packArt({
-        name: item.display_name,
+        name,
         icon: item.icon,
         iconUrl: item.icon_url,
         colour: item.colour,
@@ -132,7 +132,7 @@ function PackCard({ item, hideAuthor }: { item: MarketplaceItemSummary; hideAuth
       title={
         <h3 className="m-0 font-[inherit]">
           <Link href={href as any} className={packTitleStyles}>
-            {item.display_name}
+            {name}
             <OpeningVeil />
           </Link>
         </h3>
@@ -140,21 +140,23 @@ function PackCard({ item, hideAuthor }: { item: MarketplaceItemSummary; hideAuth
       byline={
         !hideAuthor &&
         item.author && (
-          <>
-            by{' '}
-            <Link
-              href={buildEmbedUrl(`/marketplace/author/${slugifyAuthor(item.author)}`) as any}
-              className="relative z-1 hover:text-foreground hover:underline"
-            >
-              {item.author}
-            </Link>
-          </>
+          <Say
+            id="by"
+            values={{
+              author: (
+                <Link
+                  href={buildEmbedUrl(`/marketplace/author/${slugifyAuthor(item.author)}`) as any}
+                  className="relative z-1 hover:text-foreground hover:underline"
+                >
+                  {item.author}
+                </Link>
+              ),
+            }}
+          />
         )
       }
-      caption={[getMarketplaceTypeNoun(item.type), describePackContents(item)]
-        .filter(Boolean)
-        .join(' · ')}
-      mark={<SaveButton type={item.type} name={item.name} label={item.display_name} />}
+      caption={[typeOf(item.type), contentsOf(item)].filter(Boolean).join(' · ')}
+      mark={<SaveButton type={item.type} name={item.name} label={name} />}
       action={library && !isPreview && <AddToLibrary item={item} library={library} />}
     />
   );

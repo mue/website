@@ -1,5 +1,6 @@
 'use client';
 
+import { useWords } from '@/app/lib/words/use-words';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { FadeImage } from '@/app/components/ui/FadeImage';
 
@@ -34,6 +35,7 @@ const PAGE_SIZE = 12;
 
 export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
   const { isEmbed, sendMessage } = useEmbed();
+  const { say } = useWords();
   const top = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(1);
   const first = (page - 1) * PAGE_SIZE;
@@ -161,26 +163,32 @@ export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
   return (
     <div ref={top} className="scroll-mt-24 embed:scroll-mt-4">
       <div className="mb-6 flex embed:mb-4 embed:pb-3 items-center justify-between gap-4 border-b border-border pb-4">
-        <h2 className="text-2xl font-bold embed:text-[17px] text-foreground">Photos</h2>
+        <h2 className="text-2xl font-bold embed:text-[17px] text-foreground">
+          {say('discover.item.details.photos')}
+        </h2>
         <div className="flex items-center gap-3">
           <span className="plate-caption tabular">
-            {photos.length} {photos.length === 1 ? 'photo' : 'photos'}
+            {say('discover.counts.photos', { count: photos.length })}
           </span>
 
           <TooltipProvider delayDuration={300}>
-            <div role="group" aria-label="Photo view" className="flex rounded-lg bg-muted p-0.5">
+            <div
+              role="group"
+              aria-label={say('discover.item.photo_view')}
+              className="flex rounded-lg bg-muted p-0.5"
+            >
               {(
                 [
-                  ['grid', LayoutGrid, 'Grid'],
-                  ['carousel', Layers, 'Carousel'],
+                  ['grid', LayoutGrid, say('discover.item.grid_view')],
+                  ['carousel', Layers, say('discover.item.carousel_view')],
                 ] as const
               ).map(([mode, Icon, label]) => (
-                <Tooltip key={mode} content={`${label} view`}>
+                <Tooltip key={mode} content={label}>
                   <button
                     type="button"
                     onClick={() => setViewMode(mode)}
                     aria-pressed={viewMode === mode}
-                    aria-label={`${label} view`}
+                    aria-label={label}
                     className={`grid h-8 w-8 place-items-center rounded-md transition-colors ${
                       viewMode === mode
                         ? 'bg-background text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.2)]'

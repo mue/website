@@ -37,6 +37,10 @@ bun run indexnow <paths>   # updates Bing which pages changed, once they are liv
 
 `scripts/markdown-pages.mjs` writes every page in `content/` and the packages' docs as Markdown too, at the page's address with `.md` after it. `/llms.txt` lists them and `/llms-full.txt` has the docs and the comparison in one file. The marketplace changes without a build, so `app/lib/marketplace-markdown.ts` writes its pages when they are asked for, and `/marketplace.md` lists everything in it. `worker.ts` sends the Markdown to anyone who asks for a page with `Accept: text/markdown`, which `bun run preview` shows but `bun run dev` doesn't.
 
+## Words in Discover
+
+The marketplace is also Discover in Mue, in a frame. Mue sends its translations there, so write words people see in the frame with `<Say id>` or `useWords()` from `app/lib/words`. The English is in `english.ts`, and again under `marketplace` in Mue's `en-GB.json`, which is what gets translated: change both. Outside Mue everything is in English.
+
 ## When Mue 8 is out
 
 Pages in `content/` hold the text for before and after Mue 8 side by side, explained in `scripts/mue-8-text.mjs`. When it is in the Chrome, Edge and Firefox stores:

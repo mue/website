@@ -1,3 +1,4 @@
+import { CategoriesOf, Say } from '@/app/lib/words/Say';
 import { nudgeStyles } from '@mue/ui/motion-styles';
 import { cn } from '@/app/lib/utils';
 import type { Metadata } from 'next';
@@ -9,11 +10,7 @@ import { BreadcrumbTracker } from '@/app/(marketplace)/marketplace/_components/B
 import { MarketplaceHeader } from '@/app/(marketplace)/marketplace/_components/MarketplaceHeader';
 import { CollectionImage } from '@/app/(marketplace)/marketplace/_components/CollectionImage';
 
-import {
-  getMarketplaceCollections,
-  getMarketplaceItems,
-  getMarketplaceTypeLabel,
-} from '@/app/lib/marketplace';
+import { getMarketplaceCollections, getMarketplaceItems } from '@/app/lib/marketplace';
 import { embedUrl, isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 
@@ -70,11 +67,13 @@ export default async function CollectionsPage({ searchParams }: PageProps) {
     return embedUrl(`/marketplace/collection/${encodeURIComponent(name)}`, search) as any;
   };
 
-  const meta = (c: (typeof sortedCollections)[number]) =>
-    [
-      `${c.itemCount} ${c.itemCount === 1 ? 'item' : 'items'}`,
-      ...c.contentTypes.map(getMarketplaceTypeLabel),
-    ].join(' · ');
+  const meta = (c: (typeof sortedCollections)[number]) => (
+    <>
+      <Say id="discover.counts.items" values={{ count: c.itemCount }} />
+      {c.contentTypes.length > 0 && ' · '}
+      <CategoriesOf types={c.contentTypes} separator=" · " />
+    </>
+  );
 
   return (
     <div
@@ -90,8 +89,13 @@ export default async function CollectionsPage({ searchParams }: PageProps) {
 
         <MarketplaceHeader
           compact={isEmbed}
-          title="All Collections"
-          description={`Browse ${sortedCollections.length} curated collections of marketplace items.`}
+          title={<Say id="discover.collections.title" />}
+          description={
+            <Say
+              id="discover.collections.description"
+              values={{ count: sortedCollections.length }}
+            />
+          }
         />
       </div>
 

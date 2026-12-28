@@ -1,3 +1,4 @@
+import { Say } from '@/app/lib/words/Say';
 import { SetupContents } from '@/app/components/mue/SetupContents';
 import { WidgetSites } from '@/app/(marketplace)/marketplace/_components/WidgetSites';
 import { QuotesTable } from '@/app/(marketplace)/marketplace/_components/QuotesTable';
@@ -14,12 +15,14 @@ type ItemContentsProps = {
   names: PackNames;
 };
 
-function SectionHeading({ title, count, noun }: { title: string; count: number; noun: string }) {
+function QuotesHeading({ count }: { count: number }) {
   return (
     <div className="mb-6 embed:mb-4 flex items-baseline justify-between gap-4 border-b border-border pb-4 embed:pb-3">
-      <h2 className="text-2xl font-bold embed:text-[17px] text-foreground">{title}</h2>
+      <h2 className="text-2xl font-bold embed:text-[17px] text-foreground">
+        <Say id="discover.item.details.quotes" />
+      </h2>
       <span className="plate-caption tabular">
-        {count} {count === 1 ? noun : `${noun}s`}
+        <Say id="discover.counts.quotes" values={{ count }} />
       </span>
     </div>
   );
@@ -45,7 +48,7 @@ export function ItemContents({ data, isPhotoPack, isQuotePack, names }: ItemCont
 
     return (
       <section>
-        <SectionHeading title="Quotes" count={data.quotes.length} noun="quote" />
+        <QuotesHeading count={data.quotes.length} />
         <QuotesTable quotes={data.quotes} />
       </section>
     );
@@ -59,13 +62,11 @@ export function ItemContents({ data, isPhotoPack, isQuotePack, names }: ItemCont
   return (
     <section>
       <h2 className="mb-6 embed:mb-4 border-b border-border pb-4 embed:pb-3 text-2xl font-bold embed:text-[17px] text-foreground">
-        What’s inside
+        <Say id="discover.item.contents" />
       </h2>
       <SetupContents setup={setup} names={names} />
       <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
-        {data.setup
-          ? 'Your notes, todos, name and location won’t change.'
-          : 'Everything can be changed after you add it.'}
+        <Say id={data.setup ? 'discover.item.setup_note' : 'discover.item.widget_note'} />
       </p>
     </section>
   );

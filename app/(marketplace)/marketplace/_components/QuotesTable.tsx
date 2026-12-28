@@ -1,5 +1,6 @@
 'use client';
 
+import { useWords } from '@/app/lib/words/use-words';
 import { useState } from 'react';
 
 import { ChevronDown, ChevronUp } from 'lucide-react';
@@ -19,6 +20,8 @@ const INITIAL_DISPLAY_COUNT = 25;
 
 export function QuotesTable({ quotes }: QuotesTableProps) {
   const [showAll, setShowAll] = useState(false);
+
+  const { say } = useWords();
 
   const displayedQuotes = showAll ? quotes : quotes.slice(0, INITIAL_DISPLAY_COUNT);
   const hasMore = quotes.length > INITIAL_DISPLAY_COUNT;
@@ -49,12 +52,12 @@ export function QuotesTable({ quotes }: QuotesTableProps) {
             {showAll ? (
               <>
                 <ChevronUp className="h-4 w-4" />
-                Show Less
+                {say('discover.item.show_less')}
               </>
             ) : (
               <>
                 <ChevronDown className="h-4 w-4" />
-                Show All ({quotes.length - INITIAL_DISPLAY_COUNT} more)
+                {say('discover.item.show_more', { count: quotes.length - INITIAL_DISPLAY_COUNT })}
               </>
             )}
           </Button>

@@ -1,10 +1,10 @@
+import type { WordKey } from '@/app/lib/words/english';
+import { ContentsOf, DateOf, ItemName, Say, TypeOf } from '@/app/lib/words/Say';
 import type React from 'react';
 import Link from 'next/link';
 import { Key, Wifi } from 'lucide-react';
 
 import {
-  describePackContents,
-  getMarketplaceTypeNoun,
   marketplaceFilterPath,
   normalizeTypeForFilter,
   slugifyAuthor,
@@ -76,10 +76,10 @@ export function ItemLead({
   const count =
     data.photos?.length ?? data.quotes?.length ?? (data.item_count as number | undefined);
 
-  const contents =
+  const counted =
     count !== undefined && !data.items
-      ? describePackContents({ type, item_count: count, api_enabled: data.api_enabled })
-      : '';
+      ? { type, item_count: count, api_enabled: data.api_enabled }
+      : null;
 
   const language = data.language
     ? (() => {
@@ -91,36 +91,49 @@ export function ItemLead({
       })()
     : null;
 
-  const stats: Array<[string, string]> = [];
-  const facts: Array<[string, string]> = [];
+  const hasContents =
+    counted !== null && !counted.api_enabled && ['photo_packs', 'quote_packs'].includes(type);
+
+  const stats: Array<[WordKey, string]> = [];
+  const facts: Array<[WordKey, React.ReactNode]> = [];
   const distinct = (values: Array<string | undefined | null>) => {
     return new Set(values.filter(Boolean)).size;
   };
 
   if (data.photos && data.photos.length > 0) {
-    stats.push(['Photos', String(data.photos.length)]);
+    stats.push(['discover.item.details.photos', String(data.photos.length)]);
     const photographers = distinct(data.photos.map((p) => p.photographer));
-    if (photographers) stats.push(['Photographers', String(photographers)]);
+    if (photographers) stats.push(['discover.item.details.photographers', String(photographers)]);
 
     const locations = distinct(data.photos.map((p) => p.location));
-    if (locations) stats.push(['Locations', String(locations)]);
+    if (locations) stats.push(['discover.item.details.locations', String(locations)]);
   }
 
   if (data.quotes && data.quotes.length > 0) {
-    stats.push(['Quotes', String(data.quotes.length)]);
+    stats.push(['discover.item.details.quotes', String(data.quotes.length)]);
     const authors = distinct(data.quotes.map((q) => q.author));
-    if (authors) stats.push(['Quote authors', String(authors)]);
+    if (authors) stats.push(['discover.item.details.quote_authors', String(authors)]);
 
     stats.push([
-      'Avg. characters',
+      'discover.item.details.average_length',
       String(Math.round(data.quotes.reduce((n, q) => n + q.quote.length, 0) / data.quotes.length)),
     ]);
   }
 
-  if (data.version) facts.push(['Version', data.version]);
-  if (language) facts.push(['Language', language]);
-  if (formattedCreatedAt) facts.push(['Created', formattedCreatedAt]);
-  if (formattedUpdatedAt) facts.push(['Updated', formattedUpdatedAt]);
+  if (data.version) facts.push(['discover.item.details.version', data.version]);
+  if (language) facts.push(['discover.item.details.language', language]);
+  if (formattedCreatedAt) {
+    facts.push([
+      'discover.item.details.created',
+      <DateOf key="created" value={data.created_at!} fallback={formattedCreatedAt} />,
+    ]);
+  }
+  if (formattedUpdatedAt) {
+    facts.push([
+      'discover.item.details.updated',
+      <DateOf key="updated" value={data.updated_at!} fallback={formattedUpdatedAt} />,
+    ]);
+  }
 
   return (
     <div className="flex flex-col gap-10 embed:gap-6">
@@ -141,41 +154,56 @@ export function ItemLead({
                   : 'font-display text-balance text-[2.25rem] text-foreground sm:text-5xl'
               }
             >
-              {data.display_name}
+              <ItemName item={data} />
             </h1>
             <p className="mt-2 flex embed:mt-0 flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
               {data.author && (
                 <>
-                  <span className="-me-1">By</span>
-                  <Link
-                    href={
-                      embedUrl(`/marketplace/author/${slugifyAuthor(data.author)}`, search) as any
-                    }
-                    className="font-medium text-foreground hover:text-brand-ink hover:underline"
-                  >
-                    {data.author}
-                  </Link>
+                  <span className="first-letter:uppercase">
+                    <Say
+                      id="by"
+                      values={{
+                        author: (
+                          <Link
+                            href={
+                              embedUrl(
+                                `/marketplace/author/${slugifyAuthor(data.author)}`,
+                                search,
+                              ) as any
+                            }
+                            className="font-medium text-foreground hover:text-brand-ink hover:underline"
+                          >
+                            {data.author}
+                          </Link>
+                        ),
+                      }}
+                    />
+                  </span>
                   <span aria-hidden className="text-muted-foreground/50">
                     ·
                   </span>
                 </>
               )}
               {isEmbed ? (
-                <span>{getMarketplaceTypeNoun(type)}</span>
+                <span>
+                  <TypeOf type={type} />
+                </span>
               ) : (
                 <Link
                   href={marketplaceFilterPath(type) as any}
                   className="hover:text-foreground hover:underline"
                 >
-                  {getMarketplaceTypeNoun(type)}
+                  <TypeOf type={type} />
                 </Link>
               )}
-              {contents && (
+              {hasContents && (
                 <>
                   <span aria-hidden className="text-muted-foreground/50">
                     ·
                   </span>
-                  <span className="tabular">{contents}</span>
+                  <span className="tabular">
+                    <ContentsOf item={counted} />
+                  </span>
                 </>
               )}
             </p>
@@ -242,13 +270,17 @@ export function ItemLead({
               <div className="mt-5 space-y-2 rounded-xl bg-muted embed:mt-0 embed:mb-5 px-4 py-3 text-sm text-muted-foreground">
                 <p className="flex gap-2.5">
                   <Wifi className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-                  <span>An internet connection is required to use this pack</span>
+                  <span>
+                    <Say id="discover.item.needs_internet" />
+                  </span>
                 </p>
 
                 {data.requires_api_key && (
                   <p className="flex gap-2.5">
                     <Key className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-                    <span>API key required</span>
+                    <span>
+                      <Say id="discover.item.needs_key" />
+                    </span>
                   </p>
                 )}
               </div>
@@ -258,7 +290,9 @@ export function ItemLead({
               {data.description ? (
                 <Description text={data.description} />
               ) : (
-                <p className="text-muted-foreground">No description available for this item.</p>
+                <p className="text-muted-foreground">
+                  <Say id="discover.item.no_description" />
+                </p>
               )}
             </div>
           </section>
@@ -267,10 +301,12 @@ export function ItemLead({
         </div>
 
         <aside className="lg:sticky lg:top-6">
-          <h2 className="text-lg font-bold text-foreground embed:text-[15px]">Details</h2>
+          <h2 className="text-lg font-bold text-foreground embed:text-[15px]">
+            <Say id="discover.item.details.title" />
+          </h2>
           <dl className="mt-3 divide-y divide-border rounded-xl px-4 text-sm ring-1 ring-border">
             {stats.map(([label, value]) => (
-              <DetailRow key={label} label={label} value={value} />
+              <DetailRow key={label} label={<Say id={label} />} value={value} />
             ))}
 
             <ViewTracker
@@ -281,13 +317,15 @@ export function ItemLead({
             />
 
             {facts.map(([label, value]) => (
-              <DetailRow key={label} label={label} value={value} />
+              <DetailRow key={label} label={<Say id={label} />} value={value} />
             ))}
           </dl>
 
           {data.in_collections && data.in_collections.length > 0 && (
             <div className="mt-6">
-              <h2 className="text-lg font-bold text-foreground embed:text-[15px]">Collections</h2>
+              <h2 className="text-lg font-bold text-foreground embed:text-[15px]">
+                <Say id="categories.collections" />
+              </h2>
               <ul role="list" className="mt-3 flex flex-wrap gap-2">
                 {data.in_collections.map((collection) => (
                   <li key={collection.name}>
