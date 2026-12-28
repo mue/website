@@ -14,7 +14,13 @@ import { MarketplaceItemJsonLd, BreadcrumbJsonLd } from '@/app/components/JsonLd
 import { SetupPicture } from '@/app/components/mue/SetupPicture';
 import { WidgetShowcase } from '@/app/(marketplace)/marketplace/_components/WidgetShowcase';
 
-import { embedUrl, isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
+import {
+  embedUrl,
+  isEmbedded,
+  showsHeading,
+  showsWidgets,
+  type EmbedSearch,
+} from '@/app/lib/embed';
 import {
   describeItem,
   getItemCategory,
@@ -125,6 +131,8 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
 
   const isPhotoPack = data.type === 'photo_packs' || data.type === 'photos';
   const isQuotePack = data.type === 'quote_packs' || data.type === 'quotes';
+  const headed = showsHeading(search);
+  const countedAbove = headed && (isPhotoPack || isQuotePack) && !data.api_enabled;
   const setup = data.setup ?? (data.items && { v: 1, widgets: data.items });
   const label = getMarketplaceTypeLabel(type);
 
@@ -189,6 +197,7 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
           <MarketplaceBreadcrumb type="item" itemType={data.type!} itemName={data.display_name} />
         )}
         <BreadcrumbTracker
+          headed={headed}
           item={{ type: data.type, name: data.name, display_name: data.display_name }}
           breadcrumbs={[
             { label: 'Marketplace', href: '/marketplace' },
@@ -214,6 +223,7 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
             isPhotoPack={isPhotoPack}
             isQuotePack={isQuotePack}
             names={names}
+            showCount={!countedAbove}
           />
         </ItemLead>
 

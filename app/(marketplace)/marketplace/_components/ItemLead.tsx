@@ -11,7 +11,7 @@ import {
   type MarketplaceItemDetail,
 } from '@/app/lib/marketplace';
 
-import { embedUrl, isEmbedded, type EmbedSearch } from '@/app/lib/embed';
+import { embedUrl, isEmbedded, showsHeading, type EmbedSearch } from '@/app/lib/embed';
 
 import { MUE_8_IS_OUT } from '@/app/lib/constants/site';
 
@@ -71,6 +71,7 @@ export function ItemLead({
   children,
 }: ItemLeadProps) {
   const isEmbed = isEmbedded(search);
+  const headed = showsHeading(search);
   const type = normalizeTypeForFilter(data.type ?? '');
 
   const count =
@@ -100,8 +101,13 @@ export function ItemLead({
     return new Set(values.filter(Boolean)).size;
   };
 
+  const countedAbove = headed && hasContents;
+
   if (data.photos && data.photos.length > 0) {
-    stats.push(['discover.item.details.photos', String(data.photos.length)]);
+    if (!countedAbove) {
+      stats.push(['discover.item.details.photos', String(data.photos.length)]);
+    }
+
     const photographers = distinct(data.photos.map((p) => p.photographer));
     if (photographers) stats.push(['discover.item.details.photographers', String(photographers)]);
 
@@ -110,7 +116,10 @@ export function ItemLead({
   }
 
   if (data.quotes && data.quotes.length > 0) {
-    stats.push(['discover.item.details.quotes', String(data.quotes.length)]);
+    if (!countedAbove) {
+      stats.push(['discover.item.details.quotes', String(data.quotes.length)]);
+    }
+
     const authors = distinct(data.quotes.map((q) => q.author));
     if (authors) stats.push(['discover.item.details.quote_authors', String(authors)]);
 
@@ -135,28 +144,66 @@ export function ItemLead({
     ]);
   }
 
+  const description = data.description ? <Description text={data.description} /> : null;
+
+  const requirements = data.api_enabled && (
+    <div className="mt-5 space-y-2 rounded-xl bg-muted embed:mt-0 embed:mb-5 px-4 py-3 text-sm text-muted-foreground">
+      <p className="flex gap-2.5">
+        <Wifi className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+        <span>
+          <Say id="discover.item.needs_internet" />
+        </span>
+      </p>
+
+      {data.requires_api_key && (
+        <p className="flex gap-2.5">
+          <Key className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          <span>
+            <Say id="discover.item.needs_key" />
+          </span>
+        </p>
+      )}
+    </div>
+  );
+
   return (
     <div className="flex flex-col gap-10 embed:gap-6">
-      <header className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <header
+        className={
+          headed
+            ? 'flex flex-col gap-4'
+            : 'flex flex-col gap-6 md:flex-row md:items-center md:justify-between'
+        }
+      >
         <div className="flex min-w-0 items-center gap-5">
           <PackSwatch
             name={data.display_name}
             icon={data.icon}
             iconUrl={data.icon_url}
             colour={data.colour}
-            className={isEmbed ? 'h-14 w-14 text-lg' : 'h-20 w-20 text-xl sm:h-24 sm:w-24'}
+            className={
+              headed
+                ? 'h-16 w-16 text-lg'
+                : isEmbed
+                  ? 'h-14 w-14 text-lg'
+                  : 'h-20 w-20 text-xl sm:h-24 sm:w-24'
+            }
           />
           <div className="min-w-0">
             <h1
               className={
-                isEmbed
-                  ? 'sr-only'
-                  : 'font-display text-balance text-[2.25rem] text-foreground sm:text-5xl'
+                headed
+                  ? 'text-[26px] leading-tight font-semibold wrap-anywhere text-foreground'
+                  : isEmbed
+                    ? 'sr-only'
+                    : 'font-display text-balance text-[2.25rem] text-foreground sm:text-5xl'
               }
             >
               <ItemName item={data} />
             </h1>
-            <p className="mt-2 flex embed:mt-0 flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+            <p
+              className={`flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground ${headed ? 'mt-1' : 'mt-2 embed:mt-0'}`}
+            >
               {data.author && (
                 <>
                   <span className="first-letter:uppercase">
@@ -210,6 +257,8 @@ export function ItemLead({
           </div>
         </div>
 
+        {headed && description && <div className="max-w-3xl">{description}</div>}
+
         <ItemActions
           itemId={id}
           displayName={data.display_name}
@@ -235,67 +284,55 @@ export function ItemLead({
         </div>
       )}
 
+      {headed && cover}
+
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16 embed:gap-8 embed:md:grid-cols-[minmax(0,1fr)_15rem]">
         <div className="min-w-0 space-y-12 embed:space-y-8">
-          {cover}
+          {headed ? (
+            requirements
+          ) : (
+            <>
+              {cover}
 
-          <section>
-            <h2 className="text-2xl font-bold text-foreground embed:sr-only">Overview</h2>
-            {type === 'widgets' && !isEmbed && (
-              <p className="mt-5 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
-                {MUE_8_IS_OUT ? (
-                  <>
-                    Widgets need Mue 8. Open <strong>Discover</strong> in Mue and search for{' '}
-                    {data.display_name} to add it.
-                  </>
-                ) : (
-                  <>Widgets need Mue 8, which isn’t out yet.</>
-                )}
-              </p>
-            )}
-            {type !== 'widgets' && !isEmbed && (
-              <p className="mt-5 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
-                To use this,{' '}
-                <Link
-                  href="/download"
-                  className="font-medium text-foreground underline underline-offset-4"
-                >
-                  add Mue to your browser
-                </Link>
-                , open <strong>Discover</strong> in its settings and search for {data.display_name}.
-                It’s free.
-              </p>
-            )}
-            {data.api_enabled && (
-              <div className="mt-5 space-y-2 rounded-xl bg-muted embed:mt-0 embed:mb-5 px-4 py-3 text-sm text-muted-foreground">
-                <p className="flex gap-2.5">
-                  <Wifi className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-                  <span>
-                    <Say id="discover.item.needs_internet" />
-                  </span>
-                </p>
-
-                {data.requires_api_key && (
-                  <p className="flex gap-2.5">
-                    <Key className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-                    <span>
-                      <Say id="discover.item.needs_key" />
-                    </span>
+              <section>
+                <h2 className="text-2xl font-bold text-foreground embed:sr-only">Overview</h2>
+                {type === 'widgets' && !isEmbed && (
+                  <p className="mt-5 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
+                    {MUE_8_IS_OUT ? (
+                      <>
+                        Widgets need Mue 8. Open <strong>Discover</strong> in Mue and search for{' '}
+                        {data.display_name} to add it.
+                      </>
+                    ) : (
+                      <>Widgets need Mue 8, which isn’t out yet.</>
+                    )}
                   </p>
                 )}
-              </div>
-            )}
+                {type !== 'widgets' && !isEmbed && (
+                  <p className="mt-5 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
+                    To use this,{' '}
+                    <Link
+                      href="/download"
+                      className="font-medium text-foreground underline underline-offset-4"
+                    >
+                      add Mue to your browser
+                    </Link>
+                    , open <strong>Discover</strong> in its settings and search for{' '}
+                    {data.display_name}. It’s free.
+                  </p>
+                )}
+                {requirements}
 
-            <div className="mt-5 max-w-3xl embed:mt-0">
-              {data.description ? (
-                <Description text={data.description} />
-              ) : (
-                <p className="text-muted-foreground">
-                  <Say id="discover.item.no_description" />
-                </p>
-              )}
-            </div>
-          </section>
+                <div className="mt-5 max-w-3xl embed:mt-0">
+                  {description ?? (
+                    <p className="text-muted-foreground">
+                      <Say id="discover.item.no_description" />
+                    </p>
+                  )}
+                </div>
+              </section>
+            </>
+          )}
 
           {children}
         </div>

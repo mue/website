@@ -29,11 +29,12 @@ type Photo = {
 type PhotoGalleryProps = {
   photos: Photo[];
   itemName: string;
+  showCount: boolean;
 };
 
 const PAGE_SIZE = 12;
 
-export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
+export function PhotoGallery({ photos, itemName, showCount }: PhotoGalleryProps) {
   const { isEmbed, sendMessage } = useEmbed();
   const { say } = useWords();
   const top = useRef<HTMLDivElement>(null);
@@ -167,9 +168,11 @@ export function PhotoGallery({ photos, itemName }: PhotoGalleryProps) {
           {say('discover.item.details.photos')}
         </h2>
         <div className="flex items-center gap-3">
-          <span className="plate-caption tabular">
-            {say('discover.counts.photos', { count: photos.length })}
-          </span>
+          {showCount && (
+            <span className="plate-caption tabular">
+              {say('discover.counts.photos', { count: photos.length })}
+            </span>
+          )}
 
           <TooltipProvider delayDuration={300}>
             <div

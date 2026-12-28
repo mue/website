@@ -13,9 +13,10 @@ export type BreadcrumbItem = {
 interface BreadcrumbTrackerProps {
   breadcrumbs: BreadcrumbItem[];
   item?: { type?: string; name: string; display_name: string };
+  headed?: boolean;
 }
 
-export function BreadcrumbTracker({ breadcrumbs, item }: BreadcrumbTrackerProps) {
+export function BreadcrumbTracker({ breadcrumbs, item, headed }: BreadcrumbTrackerProps) {
   const { isEmbed, sendMessage, words } = useEmbed();
 
   useEffect(() => {
@@ -28,9 +29,10 @@ export function BreadcrumbTracker({ breadcrumbs, item }: BreadcrumbTrackerProps)
 
       sendMessage('marketplace:breadcrumbs', {
         breadcrumbs: enhancedBreadcrumbs,
+        headed,
       });
     }
-  }, [isEmbed, sendMessage, breadcrumbs, item, words]);
+  }, [isEmbed, sendMessage, breadcrumbs, item, headed, words]);
 
   return null;
 }

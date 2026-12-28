@@ -13,27 +13,36 @@ type ItemContentsProps = {
   isPhotoPack: boolean;
   isQuotePack: boolean;
   names: PackNames;
+  showCount: boolean;
 };
 
-function QuotesHeading({ count }: { count: number }) {
+function QuotesHeading({ count, showCount }: { count: number; showCount: boolean }) {
   return (
     <div className="mb-6 embed:mb-4 flex items-baseline justify-between gap-4 border-b border-border pb-4 embed:pb-3">
       <h2 className="text-2xl font-bold embed:text-[17px] text-foreground">
         <Say id="discover.item.details.quotes" />
       </h2>
-      <span className="plate-caption tabular">
-        <Say id="discover.counts.quotes" values={{ count }} />
-      </span>
+      {showCount && (
+        <span className="plate-caption tabular">
+          <Say id="discover.counts.quotes" values={{ count }} />
+        </span>
+      )}
     </div>
   );
 }
 
-export function ItemContents({ data, isPhotoPack, isQuotePack, names }: ItemContentsProps) {
+export function ItemContents({
+  data,
+  isPhotoPack,
+  isQuotePack,
+  names,
+  showCount,
+}: ItemContentsProps) {
   if (isPhotoPack) {
     if (data.photos && data.photos.length > 0) {
       return (
         <section>
-          <PhotoGallery photos={data.photos} itemName={data.display_name} />
+          <PhotoGallery photos={data.photos} itemName={data.display_name} showCount={showCount} />
         </section>
       );
     }
@@ -48,7 +57,7 @@ export function ItemContents({ data, isPhotoPack, isQuotePack, names }: ItemCont
 
     return (
       <section>
-        <QuotesHeading count={data.quotes.length} />
+        <QuotesHeading count={data.quotes.length} showCount={showCount} />
         <QuotesTable quotes={data.quotes} />
       </section>
     );
