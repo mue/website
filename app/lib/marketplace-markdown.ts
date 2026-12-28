@@ -1,6 +1,6 @@
 import { sitesOf } from '@mue/widget-kit/recipe';
 
-import { MUE_8_IS_OUT, SITE_URL } from '@/app/lib/constants/site';
+import { SITE_URL } from '@/app/lib/constants/site';
 import {
   describePackContents,
   formatCollectionName,
@@ -18,15 +18,9 @@ import {
 } from '@/app/lib/marketplace';
 import { looksOf, partsOf, widgetTitle } from '@/app/lib/setup-words';
 
-const WIDGETS_NEED_MUE_8 = MUE_8_IS_OUT
-  ? 'Widgets need Mue 8.'
-  : 'Widgets need Mue 8, which isn’t out yet, so nobody can add them today.';
-
 const HOW_TO_ADD = `To add something, [get Mue](${SITE_URL}/download), open Discover in its settings and search for the name.`;
 
-const THEMES_HELP = `To use a theme, open Discover in Mue and choose Themes. ${
-  MUE_8_IS_OUT ? 'Themes need Mue 8.' : 'Themes need Mue 8, which isn’t out yet.'
-}`;
+const THEMES_HELP = `To use a theme, open Discover in Mue and choose Themes. Themes require Mue 8.`;
 
 const tidy = (text: string) => {
   return text
@@ -101,7 +95,7 @@ function typeSection(type: string, intro: string, items: MarketplaceItemSummary[
     .sort((a, b) => a.display_name.localeCompare(b.display_name))
     .map(itemLine);
 
-  const note = type === 'widgets' ? `${intro} ${WIDGETS_NEED_MUE_8}` : intro;
+  const note = type === 'widgets' ? `${intro} Widgets require Mue 8.` : intro;
   return [note, lines.join('\n')];
 }
 
@@ -190,8 +184,8 @@ export async function itemMarkdown(category: string, id: string) {
     `# ${item.display_name}`,
     item.description && `> ${sentence(tidy(item.description))}`,
     list(facts.flatMap(([name, value]) => (value ? `${name}: ${value}` : []))),
-    type === 'widgets' && WIDGETS_NEED_MUE_8,
-    (type !== 'widgets' || MUE_8_IS_OUT) && HOW_TO_ADD,
+    type === 'widgets' && 'Widgets require Mue 8.',
+    (type !== 'widgets') && 'How to add it to Mue',
     places.length > 0 && `## Places\n\n${list(places)}`,
     photographers.length > 0 && `## Photographers\n\n${list(photographers)}`,
     quotes.length > 0 &&

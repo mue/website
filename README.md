@@ -41,18 +41,6 @@ bun run indexnow <paths>   # updates Bing which pages changed, once they are liv
 
 The marketplace is also Discover in Mue, in a frame. Mue sends its translations there, so write words people see in the frame with `<Say id>` or `useWords()` from `app/lib/words`. The English is in `english.ts`, and again under `marketplace` in Mue's `en-GB.json`, which is what gets translated: change both. Outside Mue everything is in English.
 
-## When Mue 8 is out
-
-Pages in `content/` hold the text for before and after Mue 8 side by side, explained in `scripts/mue-8-text.mjs`. When it is in the Chrome, Edge and Firefox stores:
-
-1. Set `MUE_8_IS_OUT` to `true` in `app/lib/constants/site.ts`.
-2. Run `bun run stores`, then `bun run content`. It stops at each fact marked `TODO`, such as the month of the update, until you fill it in.
-3. Fill in the facts it asks for in `app/lib/compare.ts`, check its other numbers against the stores and change `COMPARE_CHECKED`.
-4. Read the tutorials in `content/blog` against the new version and replace the screenshots in `public/guides`. The about page also says which version its screenshots show.
-5. Build, look at the pages, push, and run `bun run indexnow --all`.
-
-Once it has settled, remove the old text and the markers.
-
 ## Help and contributing
 
 Ask questions and share ideas on [Discord](https://discord.gg/zv8C9F8). Found a bug? [Open an issue](https://github.com/mue/website/issues). For a security problem, follow our [security policy](https://github.com/mue/.github/blob/main/SECURITY.md) instead.

@@ -8,8 +8,6 @@ import {
   LegalSection,
 } from '@/app/(site)/_components/legal/LegalPage';
 
-import { MUE_8_IS_OUT } from '@/app/lib/constants/site';
-
 export const metadata: Metadata = {
   alternates: { canonical: '/privacy' },
   title: 'Privacy Policy | Mue',
@@ -156,9 +154,6 @@ export default function PrivacyPage() {
 
       <LegalSection title="What the extension contacts">
         <p>
-          {MUE_8_IS_OUT
-            ? 'This is what every version since 7.1 does. What version 8 changed is below.'
-            : 'This is what the versions in the browser stores do today.'}{' '}
           Any service that is contacted sees what every website you visit does, such as your IP
           address and browser.
         </p>
@@ -182,15 +177,6 @@ export default function PrivacyPage() {
           two things still load if you use them: icons of quick links, unless you give a link its
           own icon, and a font from Google Fonts.
         </p>
-      </LegalSection>
-
-      <LegalSection title={MUE_8_IS_OUT ? 'What version 8 changed' : 'What changes in Mue 8'}>
-        <p>
-          {MUE_8_IS_OUT
-            ? 'From version 8, these features contact other services too.'
-            : 'Version 8 isn’t in the browser stores yet. If you try it early, these features contact other services too.'}
-        </p>
-        <FeatureList items={addedIn8} />
       </LegalSection>
 
       <LegalSection title="This website">

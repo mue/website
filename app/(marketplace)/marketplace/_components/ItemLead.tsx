@@ -13,8 +13,6 @@ import {
 
 import { embedUrl, isEmbedded, showsHeading, type EmbedSearch } from '@/app/lib/embed';
 
-import { MUE_8_IS_OUT } from '@/app/lib/constants/site';
-
 import { DetailRow } from './DetailRow';
 import { ItemActions } from './ItemActions';
 import { PackCover } from './PackCover';
@@ -298,14 +296,8 @@ export function ItemLead({
                 <h2 className="text-2xl font-bold text-foreground embed:sr-only">Overview</h2>
                 {type === 'widgets' && !isEmbed && (
                   <p className="mt-5 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
-                    {MUE_8_IS_OUT ? (
-                      <>
-                        Widgets need Mue 8. Open <strong>Discover</strong> in Mue and search for{' '}
-                        {data.display_name} to add it.
-                      </>
-                    ) : (
-                      <>Widgets need Mue 8, which isn’t out yet.</>
-                    )}
+                    Widgets require Mue 8. Open <strong>Discover</strong> in Mue and search for{' '}
+                    {data.display_name} to add it.
                   </p>
                 )}
                 {type !== 'widgets' && !isEmbed && (

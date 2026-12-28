@@ -1,5 +1,3 @@
-import { MUE_8_IS_OUT } from '@/app/lib/constants/site';
-
 export type ExhibitId =
   | 'velon-times'
   | 'blobbit'
@@ -99,8 +97,8 @@ export const timeline: Milestone[] = [
   },
   {
     id: 'mue-8',
-    year: MUE_8_IS_OUT ? 'Now' : 'Next',
-    when: MUE_8_IS_OUT ? 'Today' : 'Coming soon',
+    year: '2026',
+    when: 'December',
     title: 'Mue 8',
     text: 'Put widgets anywhere, keep your settings in sync, and add widgets and whole setups made by other people. It has come a long way from one quote.',
   },
