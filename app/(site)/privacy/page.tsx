@@ -172,11 +172,16 @@ export default function PrivacyPage() {
 
       <LegalSection title="Offline mode">
         <p>
-          Turn on Offline mode under Advanced and Mue stops asking for photos, quotes, weather, news
+          Turn on Offline mode under General and Mue stops asking for photos, quotes, weather, news
           and the marketplace. It uses the photos and quotes that come with it instead. In version 7
           two things still load if you use them: icons of quick links, unless you give a link its
           own icon, and a font from Google Fonts.
         </p>
+      </LegalSection>
+
+      <LegalSection title="What version 8 changed">
+        <p>From version 8, these features contact other services too.</p>
+        <FeatureList items={addedIn8} />
       </LegalSection>
 
       <LegalSection title="This website">
