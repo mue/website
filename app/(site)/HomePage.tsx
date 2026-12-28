@@ -98,7 +98,7 @@ export function HomePage({
               Features that make a difference.
             </h2>
             <p className="mt-5 text-lg text-muted-foreground">
-              With widgets such as a clock, weather and quotes, 
+              With widgets such as a clock, weather and quotes,
             </p>
           </header>
 

@@ -15,10 +15,7 @@ const questions: [question: string, answer: ReactNode][] = [
     'Is it really free?',
     'Yes, Mue is completely free to use. It also contains no advertising, tracking or paid features.',
   ],
-  [
-    'Do I need an account?',
-    'No. Your settings, notes and tasks stay in your browser.',
-  ],
+  ['Do I need an account?', 'No. Your settings, notes and tasks stay in your browser.'],
   [
     'Can I try it before I install it?',
     <>
@@ -42,8 +39,7 @@ const questions: [question: string, answer: ReactNode][] = [
   [
     'How is it different from Momentum or Bonjourr?',
     <>
-      Unlike Momentum, Mue is completely free to use. It is also actively maintained. See
-      them{' '}
+      Unlike Momentum, Mue is completely free to use. It is also actively maintained. See them{' '}
       <Link href="/compare" className={link}>
         side by side
       </Link>

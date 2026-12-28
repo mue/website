@@ -11,7 +11,6 @@
   <a href="https://discord.gg/zv8C9F8">Discord</a>
 </p>
 
-
 ## What’s here
 
 - **Landing pages**: what Mue is and where to get it

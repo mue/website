@@ -185,7 +185,7 @@ export async function itemMarkdown(category: string, id: string) {
     item.description && `> ${sentence(tidy(item.description))}`,
     list(facts.flatMap(([name, value]) => (value ? `${name}: ${value}` : []))),
     type === 'widgets' && 'Widgets require Mue 8.',
-    (type !== 'widgets') && 'How to add it to Mue',
+    type !== 'widgets' && 'How to add it to Mue',
     places.length > 0 && `## Places\n\n${list(places)}`,
     photographers.length > 0 && `## Photographers\n\n${list(photographers)}`,
     quotes.length > 0 &&

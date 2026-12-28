@@ -5,7 +5,9 @@ type Env = { ASSETS: { fetch: (request: Request) => Promise<Response> } };
 type Handler = { fetch: (request: Request, env: Env, context: unknown) => Promise<Response> };
 
 const wantsMarkdown = ({ method, headers }: Request) => {
-  return (method === 'GET' || method === 'HEAD') && headers.get('Accept')?.includes('text/markdown');
+  return (
+    (method === 'GET' || method === 'HEAD') && headers.get('Accept')?.includes('text/markdown')
+  );
 };
 
 async function markdownOf(request: Request, env: Env, context: unknown) {
