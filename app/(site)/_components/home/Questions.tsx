@@ -65,7 +65,7 @@ export function Questions() {
               key={question}
               name="questions"
               open={index === 0}
-              className="group rounded-xl bg-card shadow-[0_0_0_1px_var(--border)]"
+              className="group rounded-xl bg-card shadow-[0_0_0_1px_var(--border)] [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:opacity-0 details-content:transition-[height,opacity,content-visibility] details-content:transition-discrete details-content:duration-300 details-content:ease-out-expo motion-reduce:details-content:transition-none open:details-content:h-auto open:details-content:opacity-100"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-xl px-5 py-5 text-lg font-semibold transition-colors hover:bg-muted/60 sm:px-7 [&::-webkit-details-marker]:hidden">
                 {question}
