@@ -7,6 +7,7 @@ import { cn } from '@/app/lib/utils';
 
 import { fieldId } from './Field';
 import { REVEAL_EVENT, isUnder, type Issue } from './pack';
+import { useI18n } from '@/app/lib/i18n/client';
 
 type RecipeEditorProps = {
   value: string;
@@ -17,6 +18,7 @@ type RecipeEditorProps = {
 const MOST_SHOWN = 5;
 
 export function RecipeEditor({ value, issues, onChange }: RecipeEditorProps) {
+  const { t } = useI18n();
   const input = useRef<HTMLTextAreaElement>(null);
   const count = value.split('\n').length;
   const marked = new Set(issues.map(({ line }) => line));
@@ -71,7 +73,7 @@ export function RecipeEditor({ value, issues, onChange }: RecipeEditorProps) {
           <textarea
             ref={input}
             id={fieldId('recipe')}
-            aria-label="Recipe"
+            aria-label={t('create.recipe.label')}
             aria-invalid={issues.length > 0 || undefined}
             aria-describedby="recipe-check"
             value={value}
@@ -94,7 +96,7 @@ export function RecipeEditor({ value, issues, onChange }: RecipeEditorProps) {
         {issues.length === 0 ? (
           <p className="flex items-center gap-2 text-muted-foreground">
             <CheckCircle2 aria-hidden className="size-4 shrink-0 text-brand-ink" />
-            Mue can read this.
+            {t('create.recipe.readable')}
           </p>
         ) : (
           <ul role="list" className="flex flex-col gap-2">
@@ -108,7 +110,7 @@ export function RecipeEditor({ value, issues, onChange }: RecipeEditorProps) {
                       onClick={() => goTo(line)}
                       className="mr-1.5 font-semibold underline underline-offset-4 hover:text-brand-ink"
                     >
-                      Line {line}
+                      {t('create.recipe.line', { number: line })}
                     </button>
                   )}
                   {message}
@@ -118,7 +120,7 @@ export function RecipeEditor({ value, issues, onChange }: RecipeEditorProps) {
 
             {issues.length > MOST_SHOWN && (
               <li className="pl-6 text-muted-foreground">
-                And {issues.length - MOST_SHOWN} more after these.
+                {t('create.recipe.more', { count: issues.length - MOST_SHOWN })}
               </li>
             )}
           </ul>

@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 
 import { DEFAULT_LOCALE, directionOf, isLocale } from '@/app/lib/i18n/locales';
 import { I18nProvider } from '@/app/lib/i18n/client';
+import { translator } from '@/app/lib/i18n/translate';
 
 type Loaded = { locale: string; messages?: Record<string, unknown> };
 
@@ -21,6 +22,7 @@ export function AddressLanguage({ children, ...english }: Loaded & { children: R
     import(`@/messages/${prefix}.json`).then(({ default: messages }) => {
       document.documentElement.lang = prefix;
       document.documentElement.dir = directionOf(prefix);
+      document.title = translator(prefix, messages)('errors.not_found.meta_title');
       setLoaded({ locale: prefix, messages });
     });
   }, [prefix]);

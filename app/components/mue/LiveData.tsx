@@ -3,6 +3,8 @@
 import { LoaderCircle, Radio } from 'lucide-react';
 
 import { Button } from '@/app/components/ui/Button';
+import { listed } from '@/app/lib/i18n/translate';
+import { useI18n } from '@/app/lib/i18n/client';
 
 type LiveDataProps = {
   sites: string[];
@@ -13,10 +15,8 @@ type LiveDataProps = {
   onStart: () => void;
 };
 
-const inWords = (sites: string[]) =>
-  sites.length > 1 ? `${sites.slice(0, -1).join(', ')} and ${sites.at(-1)}` : sites[0];
-
 export function LiveData({ sites, live, loading, failed, needsLive, onStart }: LiveDataProps) {
+  const { t } = useI18n();
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
       <p aria-live="polite" className="min-w-0 flex-1 basis-60 text-sm text-muted-foreground">
@@ -24,21 +24,21 @@ export function LiveData({ sites, live, loading, failed, needsLive, onStart }: L
           <span className="text-destructive">{failed}</span>
         ) : live ? (
           loading ? (
-            'Loading live data…'
+            t('widget_preview.loading')
           ) : (
-            `Live from ${inWords(sites)}.`
+            t('widget_preview.live', { sites: listed(t, sites) })
           )
         ) : needsLive ? (
-          'This needs live data to show.'
+          t('widget_preview.needs_live')
         ) : (
-          'Showing a saved example.'
+          t('widget_preview.saved')
         )}
       </p>
 
       {(!live || failed) && (
         <Button variant="outline" size="sm" onClick={onStart}>
           <Radio />
-          {failed ? 'Try again' : 'Show live data'}
+          {t(failed ? 'widget_preview.retry' : 'widget_preview.show')}
         </Button>
       )}
 

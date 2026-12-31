@@ -5,6 +5,7 @@ import { Input } from '@mue/ui/input';
 import { Segmented } from '@mue/ui/segmented';
 import { Select } from '@mue/ui/select';
 import type { OptionPlace, OptionValue, OptionValues, RecipeOption } from '@mue/widget-kit/recipe';
+import { useI18n } from '@/app/lib/i18n/client';
 
 type OptionFieldsProps = {
   options: RecipeOption[];
@@ -27,6 +28,7 @@ function OptionControl({
   value: OptionValue;
   onChange: (value: OptionValue) => void;
 }) {
+  const { t } = useI18n();
   switch (option.type) {
     case 'choice':
       return (
@@ -44,8 +46,8 @@ function OptionControl({
           value={value ? 'on' : 'off'}
           onChange={(next) => onChange(next === 'on')}
           options={[
-            { value: 'on', label: 'On' },
-            { value: 'off', label: 'Off' },
+            { value: 'on', label: t('widget_preview.on') },
+            { value: 'off', label: t('widget_preview.off') },
           ]}
         />
       );
@@ -68,16 +70,14 @@ function OptionControl({
 }
 
 export function OptionFields({ options, values, onChange }: OptionFieldsProps) {
+  const { t } = useI18n();
   return (
     <div className="grid gap-5 sm:grid-cols-2">
       {options.map((option) => (
         <Field
           key={option.key}
           label={option.label}
-          hint={
-            option.hint ??
-            (option.type === 'place' ? 'You can search for any town or city in Mue.' : undefined)
-          }
+          hint={option.hint ?? (option.type === 'place' ? t('widget_preview.place') : undefined)}
         >
           <OptionControl
             option={option}

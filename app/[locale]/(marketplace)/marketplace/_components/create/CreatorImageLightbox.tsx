@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
 import { shownPhoto } from '@/app/lib/image-size';
+import { useI18n } from '@/app/lib/i18n/client';
 
 export type CreatorLightboxImage = {
   src: string;
@@ -25,6 +26,7 @@ export function CreatorImageLightbox({
   onIndexChange,
   onClose,
 }: CreatorImageLightboxProps) {
+  const { t } = useI18n();
   const [visible, setVisible] = useState(false);
   const openTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -79,7 +81,7 @@ export function CreatorImageLightbox({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Image lightbox"
+      aria-label={t('market.lightbox.title')}
       className={`fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-2 transition-opacity duration-250 sm:p-4 ${
         visible ? 'opacity-100' : 'opacity-0'
       }`}
@@ -89,7 +91,7 @@ export function CreatorImageLightbox({
         type="button"
         onClick={close}
         className="absolute top-2 right-2 z-10 rounded-full bg-black/50 p-2 text-white transition hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white sm:top-4 sm:right-4"
-        aria-label="Close lightbox"
+        aria-label={t('market.lightbox.close')}
       >
         <X className="size-5 sm:size-6" />
       </button>
@@ -103,7 +105,7 @@ export function CreatorImageLightbox({
               previous();
             }}
             className="absolute left-2 z-10 rounded-full bg-black/50 p-2 text-white transition hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white sm:left-4"
-            aria-label="Previous image"
+            aria-label={t('market.lightbox.previous')}
           >
             <ChevronLeft className="size-5 sm:size-6" />
           </button>
@@ -114,7 +116,7 @@ export function CreatorImageLightbox({
               next();
             }}
             className="absolute right-2 z-10 rounded-full bg-black/50 p-2 text-white transition hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white sm:right-4"
-            aria-label="Next image"
+            aria-label={t('market.lightbox.next')}
           >
             <ChevronRight className="size-5 sm:size-6" />
           </button>

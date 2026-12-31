@@ -1,3 +1,4 @@
+import { inEnglish, type Translate } from '@/app/lib/i18n/translate';
 export type JsonMistake = { line: number; message: string };
 
 export type ReadJson = {
@@ -18,7 +19,7 @@ class Mistake extends Error {
   }
 }
 
-export function readJson(text: string): ReadJson {
+export function readJson(text: string, t: Translate = inEnglish): ReadJson {
   const lines = new Map<string, number>();
   let at = 0;
 
@@ -38,7 +39,7 @@ export function readJson(text: string): ReadJson {
 
     while (text[at] !== '"') {
       if (at >= text.length || text[at] === '\n') {
-        fail('This text has no closing quote ".', start);
+        fail(t('create.json.no_closing_quote'), start);
       }
 
       at += text[at] === '\\' ? 2 : 1;
@@ -49,7 +50,7 @@ export function readJson(text: string): ReadJson {
     try {
       return JSON.parse(text.slice(start, at)) as string;
     } catch {
-      return fail('This text has a \\ that shouldn’t be here. Write \\\\ for a single one.', start);
+      return fail(t('create.json.backslash'), start);
     }
   }
 
@@ -67,14 +68,14 @@ export function readJson(text: string): ReadJson {
     }
 
     if (CURLY.test(word) || word.startsWith("'")) {
-      return fail('Use straight double quotes, like "this".');
+      return fail(t('create.json.straight_quotes'));
     }
 
     if (word.startsWith('//') || word.startsWith('/*')) {
-      return fail('Notes aren’t allowed in this kind of file.');
+      return fail(t('create.json.notes'));
     }
 
-    return fail(`Put quotes around this if it is text: "${word}".`);
+    return fail(t('create.json.needs_quotes', { word }));
   }
 
   function next(close: '}' | ']', opened: number) {
@@ -90,21 +91,21 @@ export function readJson(text: string): ReadJson {
       at += 1;
       skip();
 
-      if (text[at] === close) fail('Take out this comma. Nothing comes after it.', comma);
+      if (text[at] === close) fail(t('create.json.extra_comma'), comma);
       return true;
     }
 
     if (at >= text.length) {
       const open = close === '}' ? '{' : '[';
-      fail(`This ${open} is never closed. Add a ${close}.`, opened);
+      fail(t('create.json.never_closed', { open, close }), opened);
     }
 
     if (text[at] === '}' || text[at] === ']') {
-      fail(`This should be a ${close}, to match the one on line ${lineAt(opened)}.`);
+      fail(t('create.json.mismatch', { close, line: lineAt(opened) }));
     }
 
     const before = text.slice(0, at).trimEnd().length;
-    return fail('There is a comma missing at the end of this line.', before);
+    return fail(t('create.json.missing_comma'), before);
   }
 
   function readObject(path: string, depth: number) {
@@ -122,8 +123,9 @@ export function readJson(text: string): ReadJson {
       skip();
 
       if (text[at] !== '"') {
-        if (at >= text.length) fail('This { is never closed. Add a }.', opened);
-        fail('A name in straight double quotes should be here, like "text".');
+        if (at >= text.length)
+          fail(t('create.json.never_closed', { open: '{', close: '}' }), opened);
+        fail(t('create.json.name_expected'));
       }
 
       const start = at;
@@ -133,7 +135,7 @@ export function readJson(text: string): ReadJson {
       lines.set(inside, lineAt(start));
       skip();
 
-      if (text[at] !== ':') fail(`There is a : missing after "${name}".`);
+      if (text[at] !== ':') fail(t('create.json.missing_colon', { name }));
       at += 1;
 
       Object.defineProperty(value, name, {
@@ -171,12 +173,13 @@ export function readJson(text: string): ReadJson {
   function readValue(path: string, depth: number): unknown {
     skip();
 
-    if (depth > DEEPEST) return fail('There are too many brackets inside each other.');
-    if (at >= text.length) return fail('Something is missing at the end.');
+    if (depth > DEEPEST) return fail(t('create.json.too_deep'));
+    if (at >= text.length) return fail(t('create.json.missing_end'));
     if (text[at] === '{') return readObject(path, depth);
     if (text[at] === '[') return readList(path, depth);
     if (text[at] === '"') return readString();
-    if (/[,:}\]]/.test(text[at])) return fail(`Something is missing before this ${text[at]}`);
+    if (/[,:}\]]/.test(text[at]))
+      return fail(t('create.json.missing_before', { character: text[at]! }));
 
     return readWord();
   }
@@ -184,7 +187,7 @@ export function readJson(text: string): ReadJson {
   try {
     const value = readValue('', 0);
     skip();
-    if (at < text.length) fail('This is left over after the last bracket.');
+    if (at < text.length) fail(t('create.json.left_over'));
 
     return { value, lines };
   } catch (error) {

@@ -10,6 +10,7 @@ import {
 import { COMPARE_CHECKED } from '@/app/lib/compare';
 import { docsPages } from '@/app/lib/docs';
 import { SITE_URL } from '@/app/lib/constants/site';
+import { languagesOf, LOCALES, localizedPath } from '@/app/lib/i18n/locales';
 
 const staticRoutes = [
   '/',
@@ -55,7 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
   ];
 
-  return [
+  const entries: MetadataRoute.Sitemap = [
     ...staticRoutes.map((path) => ({
       url: `${SITE_URL}${path}`,
     })),
@@ -79,4 +80,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}${doc.href}`,
     })),
   ];
+
+  return entries.flatMap(inEveryLanguage);
+}
+
+function inEveryLanguage(entry: MetadataRoute.Sitemap[number]) {
+  const path = entry.url.slice(SITE_URL.length) || '/';
+  const languages = languagesOf(path);
+
+  if (!languages) return [entry];
+
+  const alternates = {
+    languages: Object.fromEntries(
+      Object.entries(languages).map(([language, there]) => [language, `${SITE_URL}${there}`]),
+    ),
+  };
+
+  return LOCALES.map((locale) => ({
+    ...entry,
+    url: `${SITE_URL}${localizedPath(path, locale)}`,
+    alternates,
+  }));
 }

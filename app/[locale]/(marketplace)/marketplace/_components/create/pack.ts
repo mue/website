@@ -5,20 +5,14 @@ import { readItems, readSetup } from '@mue/widget-kit/setup';
 import { lineOf, readJson } from './read-json';
 import { recipeText } from './recipe-text';
 import type { AddonType, Draft, Photo, Quote, WidgetDraft } from './types';
+import { inEnglish, type Translate } from '@/app/lib/i18n/translate';
 
-export const TYPE_FOLDERS: Record<AddonType, string> = {
+export const TYPE_FOLDERS = {
   widget: 'widgets',
   photos: 'photo_packs',
   quotes: 'quote_packs',
   settings: 'preset_settings',
-};
-
-export const TYPE_NOUNS: Record<AddonType, string> = {
-  widget: 'Widget',
-  photos: 'Photo pack',
-  quotes: 'Quote pack',
-  settings: 'Setup',
-};
+} as const satisfies Record<AddonType, string>;
 
 export const isUnder = (path: string, prefix: string) => {
   return path === prefix || path.startsWith(`${prefix}.`) || path.startsWith(`${prefix}[`);
@@ -73,8 +67,8 @@ export const sampleKey = (recipe: Recipe) => {
   return JSON.stringify([recipe.data ?? {}, readOptions(recipe)]);
 };
 
-export function readRecipe(text: string) {
-  const { value, mistake, lines } = readJson(text);
+export function readRecipe(text: string, t: Translate = inEnglish) {
+  const { value, mistake, lines } = readJson(text, t);
   if (mistake) return { recipe: null, mistake, lines, problems: [] };
 
   return { ...checkRecipe(value), lines, mistake: undefined };
@@ -229,7 +223,7 @@ const isHttpUrl = (url: string) => {
 const under = (path: string) =>
   path ? (path.startsWith('[') ? `recipe${path}` : `recipe.${path}`) : 'recipe';
 
-function checkWidgetDraft(draft: Draft): Issue[] {
+function checkWidgetDraft(draft: Draft, t: Translate): Issue[] {
   const { items, recipe: text, sample, sampleFor } = draft.widget;
 
   if (items) {
@@ -240,7 +234,7 @@ function checkWidgetDraft(draft: Draft): Issue[] {
       .map(({ message }) => ({ level: 'error', path: 'items', message }));
   }
 
-  const { recipe, mistake, problems, lines } = readRecipe(text);
+  const { recipe, mistake, problems, lines } = readRecipe(text, t);
   if (mistake) return [{ level: 'error', path: 'recipe', ...mistake }];
 
   const issues: Issue[] = problems.map(({ level, path, message }) => ({
@@ -258,7 +252,7 @@ function checkWidgetDraft(draft: Draft): Issue[] {
     issues.push({
       level: 'error',
       path: under(`data.${name}`),
-      message: 'Give each option in this address a default, so the widget works straight away.',
+      message: t('create.issues.option_default'),
       line: lineOf(lines, `data.${name}`),
     });
   });
@@ -267,14 +261,14 @@ function checkWidgetDraft(draft: Draft): Issue[] {
     issues.push({
       level: 'error',
       path: 'sample',
-      message: 'Press Show live data once, so the marketplace has an example to show.',
+      message: t('create.issues.live_data'),
     });
   }
 
   return issues;
 }
 
-export function checkPack(draft: Draft): Issue[] {
+export function checkPack(draft: Draft, t: Translate = inEnglish): Issue[] {
   const issues: Issue[] = [];
 
   const error = (path: string, message: string) => issues.push({ level: 'error', path, message });
@@ -288,51 +282,51 @@ export function checkPack(draft: Draft): Issue[] {
   const screenshotUrl = draft.screenshot_url.trim();
 
   if (!name) {
-    error('name', 'Give it a name.');
+    error('name', t('create.issues.name'));
   }
 
   if (!description) {
-    error('description', 'Describe what it is in a sentence or two.');
+    error('description', t('create.issues.description'));
   }
 
   if (!author) {
-    error('author', 'Add your name or handle as the author.');
+    error('author', t('create.issues.author'));
   }
 
   if (!version) {
-    error('version', 'Mue won’t sideload a pack without a version.');
+    error('version', t('create.issues.version'));
   } else if (!/^\d+\.\d+\.\d+$/.test(version)) {
-    warn('version', 'Use three numbers, like 1.0.0.');
+    warn('version', t('create.issues.version_format'));
   }
 
   if (draft.type === 'widget') {
-    issues.push(...checkWidgetDraft(draft));
+    issues.push(...checkWidgetDraft(draft, t));
   } else if (draft.type === 'photos') {
     if (!iconUrl) {
-      error('icon_url', 'Photo packs need an icon for their listing.');
+      error('icon_url', t('create.issues.icon_needed'));
     } else if (!isHttpUrl(iconUrl)) {
-      error('icon_url', 'The icon URL has to start with https://.');
+      error('icon_url', t('create.issues.icon_url'));
     }
   } else if (iconUrl) {
     if (!isHttpUrl(iconUrl)) {
-      error('icon_url', 'The icon URL has to start with https://.');
+      error('icon_url', t('create.issues.icon_url'));
     }
   } else {
-    warn('icon_url', 'Without an icon, the listing shows your initials.');
+    warn('icon_url', t('create.issues.icon_missing'));
   }
 
   if (screenshotUrl && !isHttpUrl(screenshotUrl)) {
-    error('screenshot_url', 'The screenshot URL has to start with https://.');
+    error('screenshot_url', t('create.issues.screenshot_url'));
   }
 
   if (draft.keywords.length === 0) {
-    warn('keywords', 'Add a few keywords: marketplace search matches on them.');
+    warn('keywords', t('create.issues.keywords'));
   }
 
   if (draft.type === 'photos') {
     const photos = draft.photos.filter((p) => !isBlankPhoto(p));
     if (photos.length === 0) {
-      error('photos', 'Add at least one photo.');
+      error('photos', t('create.issues.photos'));
     }
     const seen = new Set<string>();
 
@@ -341,32 +335,32 @@ export function checkPack(draft: Draft): Issue[] {
       const url = p.url.trim();
 
       if (!url) {
-        error(`photos.${i}.url`, `Photo ${i + 1} has no image URL.`);
+        error(`photos.${i}.url`, t('create.issues.photo_no_url', { number: i + 1 }));
       } else if (!isHttpUrl(url)) {
-        error(`photos.${i}.url`, `Photo ${i + 1}’s URL has to start with https://.`);
+        error(`photos.${i}.url`, t('create.issues.photo_url', { number: i + 1 }));
       } else if (seen.has(url)) {
-        warn(`photos.${i}.url`, `Photo ${i + 1} is already in the pack.`);
+        warn(`photos.${i}.url`, t('create.issues.photo_twice', { number: i + 1 }));
       }
 
       seen.add(url);
 
       if (!p.photographer.trim()) {
-        error(`photos.${i}.photographer`, `Credit the photographer of photo ${i + 1}.`);
+        error(`photos.${i}.photographer`, t('create.issues.photographer', { number: i + 1 }));
       }
 
       if (!p.location.trim()) {
-        error(`photos.${i}.location`, `Say where photo ${i + 1} was taken; Mue shows it.`);
+        error(`photos.${i}.location`, t('create.issues.location', { number: i + 1 }));
       }
     });
   }
 
   if (draft.type === 'quotes') {
     if (draft.quotes.filter((q) => !isBlankQuote(q)).length === 0) {
-      error('quotes', 'Add at least one quote.');
+      error('quotes', t('create.issues.quotes'));
     }
 
     if (!draft.language.trim()) {
-      warn('language', 'Say which language the quotes are in.');
+      warn('language', t('create.issues.language'));
     }
 
     const seen = new Set<string>();
@@ -376,20 +370,20 @@ export function checkPack(draft: Draft): Issue[] {
       const text = q.quote.trim();
 
       if (!text) {
-        error(`quotes.${i}.quote`, `Quote ${i + 1} has no text.`);
+        error(`quotes.${i}.quote`, t('create.issues.quote_empty', { number: i + 1 }));
       } else if (seen.has(text.toLowerCase())) {
-        warn(`quotes.${i}.quote`, `Quote ${i + 1} is already in the pack.`);
+        warn(`quotes.${i}.quote`, t('create.issues.quote_twice', { number: i + 1 }));
       }
 
       seen.add(text.toLowerCase());
       if (!q.author.trim()) {
-        error(`quotes.${i}.author`, `Say who said quote ${i + 1}.`);
+        error(`quotes.${i}.author`, t('create.issues.quote_author', { number: i + 1 }));
       }
     });
   }
 
   if (draft.type === 'settings') {
-    if (!draft.setup) error('setup', 'Paste your share link from Mue.');
+    if (!draft.setup) error('setup', t('create.issues.setup'));
   }
 
   return issues;

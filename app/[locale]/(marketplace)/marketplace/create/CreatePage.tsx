@@ -39,7 +39,7 @@ import { WidgetPane } from '@/app/[locale]/(marketplace)/marketplace/_components
 import { WidgetSection } from '@/app/[locale]/(marketplace)/marketplace/_components/create/WidgetSection';
 import {
   REVEAL_EVENT,
-  TYPE_NOUNS,
+  TYPE_FOLDERS,
   buildPack,
   checkPack,
   emptyDraft,
@@ -55,14 +55,15 @@ import type {
   WidgetDraft,
 } from '@/app/[locale]/(marketplace)/marketplace/_components/create/types';
 import { cn } from '@/app/lib/utils';
+import { useI18n } from '@/app/lib/i18n/client';
 
 const STORAGE_KEY = 'mue-creator-draft';
 
-const TYPES: Array<{ type: AddonType; icon: typeof ImageIcon; hint: string }> = [
-  { type: 'widget', icon: LayoutGrid, hint: 'No code needed' },
-  { type: 'settings', icon: SlidersHorizontal, hint: 'Looks and layout' },
-  { type: 'photos', icon: ImageIcon, hint: 'Backgrounds, credited' },
-  { type: 'quotes', icon: QuoteIcon, hint: 'Lines, attributed' },
+const TYPES: Array<{ type: AddonType; icon: typeof ImageIcon }> = [
+  { type: 'widget', icon: LayoutGrid },
+  { type: 'settings', icon: SlidersHorizontal },
+  { type: 'photos', icon: ImageIcon },
+  { type: 'quotes', icon: QuoteIcon },
 ];
 
 function loadDraft(): Draft | null {
@@ -84,6 +85,7 @@ function saveFile(text: string, name: string) {
 }
 
 export function CreateAddonPage() {
+  const { t } = useI18n();
   const glide = useGlide();
   const [draft, setDraft] = useState<Draft>(() => emptyDraft());
   const [loaded, setLoaded] = useState(false);
@@ -123,7 +125,7 @@ export function CreateAddonPage() {
   const pack = useMemo(() => buildPack(draft), [draft]);
   const lines = useMemo(() => packLines(pack), [pack]);
   const text = useMemo(() => `${lines.map((l) => l.text).join('\n')}\n`, [lines]);
-  const issues = useMemo(() => checkPack(draft), [draft]);
+  const issues = useMemo(() => checkPack(draft, t), [draft, t]);
 
   const context = useMemo(
     () => ({
@@ -185,9 +187,7 @@ export function CreateAddonPage() {
       setShowAll(false);
       setSubmitted(null);
     } catch {
-      setFileError(
-        `${file.name} isn’t something from the marketplace. To share your setup, choose Setup and paste your share link.`,
-      );
+      setFileError(t('create.page.file_error', { file: file.name }));
     }
   };
 
@@ -225,29 +225,26 @@ export function CreateAddonPage() {
         <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={pickFile}>
             <FileUp />
-            Open file
+            {t('create.page.open_file')}
           </Button>
 
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <Button variant="ghost" size="sm" disabled={!loaded}>
                 <RotateCcw />
-                Start over
+                {t('create.page.start_over')}
               </Button>
             </AlertDialogTrigger>
 
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>Start again?</AlertDialogTitle>
-                <AlertDialogDescription>
-                  This clears the draft saved in this browser. Download the file first if you want
-                  to keep it.
-                </AlertDialogDescription>
+                <AlertDialogTitle>{t('create.page.start_again')}</AlertDialogTitle>
+                <AlertDialogDescription>{t('create.page.clears')}</AlertDialogDescription>
               </AlertDialogHeader>
 
               <AlertDialogFooter>
-                <AlertDialogCancel>Keep editing</AlertDialogCancel>
-                <AlertDialogAction onClick={startOver}>Clear draft</AlertDialogAction>
+                <AlertDialogCancel>{t('create.page.keep')}</AlertDialogCancel>
+                <AlertDialogAction onClick={startOver}>{t('create.page.clear')}</AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
@@ -255,11 +252,8 @@ export function CreateAddonPage() {
       </div>
 
       <header className="mt-8 flex flex-col gap-3 embed:mt-4">
-        <h1 className="font-display text-[2.25rem] sm:text-5xl">Make something for Mue</h1>
-        <p className="max-w-[60ch] text-muted-foreground">
-          Make a widget, setup, photo pack or quote pack for the marketplace. Your draft saves in
-          this browser as you go.
-        </p>
+        <h1 className="font-display text-[2.25rem] sm:text-5xl">{t('create.page.title')}</h1>
+        <p className="max-w-[60ch] text-muted-foreground">{t('create.page.description')}</p>
       </header>
 
       {fileError && (
@@ -273,10 +267,10 @@ export function CreateAddonPage() {
 
       <div
         role="radiogroup"
-        aria-label="What to make"
+        aria-label={t('create.page.choose')}
         className="isolate mt-8 grid grid-cols-2 gap-1 sm:grid-cols-4 self-start rounded-xl bg-secondary p-1 ring-1 ring-border max-sm:self-stretch"
       >
-        {TYPES.map(({ type, icon: Icon, hint }) => {
+        {TYPES.map(({ type, icon: Icon }) => {
           const on = draft.type === type;
 
           return (
@@ -306,8 +300,12 @@ export function CreateAddonPage() {
 
               <Icon className={cn('size-4 shrink-0', on && 'text-brand-ink')} aria-hidden />
               <span className="flex min-w-0 flex-col">
-                <span className="truncate text-sm font-semibold">{TYPE_NOUNS[type]}</span>
-                <span className="truncate text-xs text-muted-foreground max-sm:hidden">{hint}</span>
+                <span className="truncate text-sm font-semibold">
+                  {t(`marketplace.types.${TYPE_FOLDERS[type]}`)}
+                </span>
+                <span className="truncate text-xs text-muted-foreground max-sm:hidden">
+                  {t(`create.types.${type}`)}
+                </span>
               </span>
             </button>
           );

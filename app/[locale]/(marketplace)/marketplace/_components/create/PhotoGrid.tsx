@@ -30,6 +30,7 @@ import { Field, IssueText, Section, useCreator, useFieldEvents } from './Field';
 import { CreatorImageLightbox } from './CreatorImageLightbox';
 import { REVEAL_EVENT, uid } from './pack';
 import type { Photo } from './types';
+import { useI18n } from '@/app/lib/i18n/client';
 
 type PhotoGridProps = {
   photos: Photo[];
@@ -56,6 +57,7 @@ function PhotoCell({
   onSelect: () => void;
   onOpen: () => void;
 }) {
+  const { t } = useI18n();
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: photo.id,
   });
@@ -64,6 +66,11 @@ function PhotoCell({
   const hasError = issues.some((i) => i.level === 'error');
   const url = photo.url.trim();
   const broken = failedUrl === url;
+
+  const label = t(photo.location ? 'create.photos.label_at' : 'create.photos.label', {
+    number: index + 1,
+    location: photo.location,
+  });
 
   return (
     <li
@@ -79,9 +86,9 @@ function PhotoCell({
           onSelect();
           onOpen();
         }}
-        title="Open photo preview"
+        title={t('create.photos.open')}
         aria-pressed={selected}
-        aria-label={`Photo ${index + 1}${photo.location ? `, ${photo.location}` : ''}${hasError ? ', needs attention' : ''}`}
+        aria-label={hasError ? t('create.photos.attention', { label }) : label}
         className={cn(
           'group relative block aspect-[16/10] w-full touch-none overflow-hidden rounded-lg bg-muted ring-1 ring-border transition-[box-shadow,transform] duration-200 ease-out-expo',
           'hover:ring-foreground/30',
@@ -132,6 +139,7 @@ function PhotoInspector({
   onMove: (to: number) => void;
   onRemove: () => void;
 }) {
+  const { t } = useI18n();
   const url = useFieldEvents(`photos.${index}.url`);
   const photographer = useFieldEvents(`photos.${index}.photographer`);
   const location = useFieldEvents(`photos.${index}.location`);
@@ -140,8 +148,9 @@ function PhotoInspector({
     <div className="flex flex-col gap-4 rounded-xl bg-card p-4 ring-1 ring-border">
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-sm font-semibold">
-          Photo <span className="tabular">{index + 1}</span>
-          <span className="font-normal text-muted-foreground"> of {count}</span>
+          <span className="tabular">
+            {t('create.photos.heading', { number: index + 1, total: count })}
+          </span>
         </h3>
         <div className="flex items-center gap-1">
           <Button
@@ -150,7 +159,7 @@ function PhotoInspector({
             className="size-8"
             onClick={() => onMove(index - 1)}
             disabled={index === 0}
-            aria-label="Move earlier"
+            aria-label={t('create.photos.earlier')}
           >
             <ArrowLeft />
           </Button>
@@ -160,7 +169,7 @@ function PhotoInspector({
             className="size-8"
             onClick={() => onMove(index + 1)}
             disabled={index === count - 1}
-            aria-label="Move later"
+            aria-label={t('create.photos.later')}
           >
             <ArrowRight />
           </Button>
@@ -171,12 +180,16 @@ function PhotoInspector({
             className="text-destructive hover:text-destructive"
           >
             <Trash2 />
-            Remove
+            {t('create.photos.remove')}
           </Button>
         </div>
       </div>
 
-      <Field path={`photos.${index}.url`} label="Image URL" hint="Landscape, 1920 px wide or more.">
+      <Field
+        path={`photos.${index}.url`}
+        label={t('create.photos.url')}
+        hint={t('create.photos.url_hint')}
+      >
         <Input
           {...url}
           type="url"
@@ -187,7 +200,7 @@ function PhotoInspector({
       </Field>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field path={`photos.${index}.photographer`} label="Photographer">
+        <Field path={`photos.${index}.photographer`} label={t('create.photos.photographer')}>
           <Input
             {...photographer}
             value={photo.photographer}
@@ -195,12 +208,12 @@ function PhotoInspector({
             autoComplete="off"
           />
         </Field>
-        <Field path={`photos.${index}.location`} label="Location">
+        <Field path={`photos.${index}.location`} label={t('create.photos.location')}>
           <Input
             {...location}
             value={photo.location}
             onChange={(e) => onUpdate({ location: e.target.value })}
-            placeholder="Lofoten, Norway"
+            placeholder={t('create.photos.location_example')}
             autoComplete="off"
           />
         </Field>
@@ -210,6 +223,7 @@ function PhotoInspector({
 }
 
 export function PhotoGrid({ photos, onChange }: PhotoGridProps) {
+  const { t } = useI18n();
   const [selectedId, setSelectedId] = useState<string | null>(photos[0]?.id ?? null);
 
   const [pasting, setPasting] = useState(photos.length === 0);
@@ -222,7 +236,7 @@ export function PhotoGrid({ photos, onChange }: PhotoGridProps) {
     .filter((photo) => photo.url.trim())
     .map((photo) => ({
       src: photo.url.trim(),
-      alt: photo.location.trim() || photo.photographer.trim() || 'Pack photo',
+      alt: photo.location.trim() || photo.photographer.trim() || t('create.photos.alt'),
     }));
 
   const sensors = useSensors(
@@ -274,16 +288,20 @@ export function PhotoGrid({ photos, onChange }: PhotoGridProps) {
 
   return (
     <Section
-      title={photos.length ? `Photos (${photos.length})` : 'Photos'}
+      title={
+        photos.length
+          ? t('create.photos.title_counted', { count: photos.length })
+          : t('create.photos.title')
+      }
       aside={
         photos.length > 0 && (
           <div className="flex gap-2">
             <Button variant="outline" size="sm" onClick={() => setPasting((p) => !p)}>
-              {pasting ? 'Cancel' : 'Paste URLs'}
+              {t(pasting ? 'create.photos.cancel' : 'create.photos.paste')}
             </Button>
             <Button variant="outline" size="sm" onClick={addOne}>
               <Plus />
-              Add photo
+              {t('create.photos.add')}
             </Button>
           </div>
         )
@@ -294,9 +312,7 @@ export function PhotoGrid({ photos, onChange }: PhotoGridProps) {
       {pasting && (
         <div className="flex flex-col gap-3">
           <label htmlFor="paste-photo-urls" className="text-sm text-muted-foreground">
-            {photos.length === 0
-              ? 'Paste the image URLs for your pack, one a line. You’ll credit each photo after.'
-              : 'Paste more image URLs, one a line.'}
+            {t(photos.length === 0 ? 'create.photos.paste_first' : 'create.photos.paste_more')}
           </label>
           <Textarea
             id="paste-photo-urls"
@@ -311,11 +327,13 @@ export function PhotoGrid({ photos, onChange }: PhotoGridProps) {
           />
           <div className="flex flex-wrap items-center gap-2">
             <Button size="sm" onClick={addPasted} disabled={!pastedUrls.length}>
-              {pastedUrls.length > 1 ? `Add ${pastedUrls.length} photos` : 'Add photo'}
+              {pastedUrls.length > 1
+                ? t('create.photos.add_many', { count: pastedUrls.length })
+                : t('create.photos.add')}
             </Button>
             {photos.length === 0 && (
               <Button size="sm" variant="ghost" onClick={addOne}>
-                Add one at a time instead
+                {t('create.photos.one_at_a_time')}
               </Button>
             )}
           </div>
@@ -327,7 +345,7 @@ export function PhotoGrid({ photos, onChange }: PhotoGridProps) {
           <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
             <SortableContext items={photos.map((p) => p.id)} strategy={rectSortingStrategy}>
               <ul
-                aria-label="Photos in the pack. Drag to reorder."
+                aria-label={t('create.photos.list')}
                 className="grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-5"
               >
                 {photos.map((photo, i) => (
@@ -370,7 +388,7 @@ export function PhotoGrid({ photos, onChange }: PhotoGridProps) {
               }}
             />
           ) : (
-            <p className="text-sm text-muted-foreground">Pick a photo to credit it.</p>
+            <p className="text-sm text-muted-foreground">{t('create.photos.pick')}</p>
           )}
         </>
       )}

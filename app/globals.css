@@ -439,3 +439,8 @@ html.embed [data-site-chrome] {
     animation-delay: 0s !important;
   }
 }
+
+/* Arrows point the way the page reads */
+[dir='rtl'] :is(.lucide-arrow-left, .lucide-arrow-right) {
+  scale: -1 1;
+}

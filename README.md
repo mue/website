@@ -36,9 +36,21 @@ bun run indexnow <paths>   # updates Bing which pages changed, once they are liv
 
 `scripts/markdown-pages.mjs` writes every page in `content/` and the packages' docs as Markdown too, at the page's address with `.md` after it. `/llms.txt` lists them and `/llms-full.txt` has the docs and the comparison in one file. The marketplace changes without a build, so `app/lib/marketplace-markdown.ts` writes its pages when they are asked for, and `/marketplace.md` lists everything in it. `worker.ts` sends the Markdown to anyone who asks for a page with `Accept: text/markdown`, which `bun run preview` shows but `bun run dev` doesn't.
 
+## Languages
+
+The main pages are translated. Docs, the blog and the legal pages are only in English, and so are the Markdown pages, link card pictures and structured data about Mue.
+
+Words go in `messages/en-GB.json`, in the same shape as Mue's locale files: nested keys, `{name}` placeholders, and `_one` / `_other` keys for plurals. Use `getI18n()` from `app/lib/i18n/server` in server components, `useI18n()` from `app/lib/i18n/client` in client ones, and `<T id>` for a sentence with a link in it. Unknown keys fail the typecheck. Import links from `@/app/components/Link`, which keeps the language someone is reading in.
+
+Translations come from Weblate, which writes `messages/<locale>.json` with the same codes as Mue. A language exists once it has a file: it gets its own addresses (`/de-DE/about`), a place in the footer's language picker, `hreflang` links and sitemap entries after the next build. English keeps the addresses without a prefix, and anything a translation is missing is in English. Right-to-left languages are listed in `app/lib/i18n/locales.ts`.
+
+The Weblate component still needs creating: file mask `messages/*.json`, template `messages/en-GB.json`.
+
+The pages are under `app/[locale]`, and `next.config.ts` rewrites addresses without a prefix to English, so there is no middleware.
+
 ## Words in Discover
 
-The marketplace is also Discover in Mue, in a frame. Mue sends its translations there, so write words people see in the frame with `<Say id>` or `useWords()` from `app/lib/words`. The English is in `english.ts`, and again under `marketplace` in Mue's `en-GB.json`, which is what gets translated: change both. Outside Mue everything is in English.
+The marketplace is also Discover in Mue, in a frame. Mue sends its translations there, so write words people see in the frame with `<Say id>` or `useWords()` from `app/lib/words`. The English is under `marketplace` in `messages/en-GB.json`, and again under `marketplace` in Mue's `en-GB.json`, which is what Mue translates: change both. Outside Mue the same keys are translated here.
 
 ## Help and contributing
 

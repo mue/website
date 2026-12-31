@@ -6,6 +6,7 @@ import { SetupPicture } from '@/app/components/mue/SetupPicture';
 import { IssueText, Section, fieldId } from './Field';
 import { LinkField } from './LinkField';
 import type { Draft } from './types';
+import { useI18n } from '@/app/lib/i18n/client';
 
 type SetupSectionProps = {
   draft: Draft;
@@ -13,16 +14,17 @@ type SetupSectionProps = {
 };
 
 export function SetupSection({ draft, onChange }: SetupSectionProps) {
+  const { t } = useI18n();
   const { setup } = draft;
 
   return (
-    <Section title="Setup">
+    <Section title={t('create.setup.title')}>
       <div id={fieldId('setup')} className="flex flex-col gap-3">
         <LinkField
-          label={setup ? 'Paste another share link' : 'Paste your share link'}
-          hint="In Mue 8, right-click your new tab and choose Share my setup. Your name, notes, todos and location are never in it."
+          label={t(setup ? 'create.setup.another' : 'create.setup.link')}
+          hint={t('create.setup.hint')}
           onRead={(next) => {
-            if (!next.widgets && !next.look) return 'This link changes nothing in Mue.';
+            if (!next.widgets && !next.look) return t('create.setup.nothing');
 
             const { name, ...rest } = next;
             onChange({ setup: rest, ...(name && !draft.name.trim() && { name }) });
@@ -35,13 +37,10 @@ export function SetupSection({ draft, onChange }: SetupSectionProps) {
         <>
           <SetupPicture
             setup={setup}
-            label="Where everything goes in your setup"
+            label={t('create.setup.where')}
             className="overflow-hidden rounded-xl ring-1 ring-border"
           />
-          <SetupContents
-            setup={setup}
-            contentNote="Yours, and everyone who uses the setup will get it. To leave it out, untick it in Mue and share again."
-          />
+          <SetupContents setup={setup} contentNote={t('create.setup.note')} />
         </>
       )}
     </Section>

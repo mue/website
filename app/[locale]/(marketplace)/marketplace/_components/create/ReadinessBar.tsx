@@ -7,6 +7,8 @@ import { Button } from '@/app/components/ui/Button';
 import { cn } from '@/app/lib/utils';
 
 import type { Issue } from './pack';
+import { T } from '@/app/lib/i18n/client';
+import { useI18n } from '@/app/lib/i18n/client';
 
 type ReadinessBarProps = {
   issues: Issue[];
@@ -17,8 +19,6 @@ type ReadinessBarProps = {
   onDismissSubmitted: () => void;
 };
 
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-
 export function ReadinessBar({
   issues,
   onShowNext,
@@ -27,6 +27,7 @@ export function ReadinessBar({
   submitted,
   onDismissSubmitted,
 }: ReadinessBarProps) {
+  const { t } = useI18n();
   const errors = issues.filter((i) => i.level === 'error').length;
   const warnings = issues.length - errors;
 
@@ -39,25 +40,17 @@ export function ReadinessBar({
         >
           <GitHubIcon className="mt-0.5 size-4 shrink-0" />
           <p className="flex-1 text-pretty text-muted-foreground">
-            {submitted === 'prefilled' ? (
-              <>
-                GitHub has opened in a new tab with your pack filled in. Sign in, commit the file
-                (GitHub forks the marketplace for you), then open the pull request.
-              </>
-            ) : (
-              <>
-                Your pack is too big to fill in for you, so it’s been downloaded. Drag it into the
-                GitHub tab, commit it, then open the pull request.
-              </>
-            )}{' '}
-            The Mue team reviews each submission before it’s listed.
+            {submitted === 'prefilled'
+              ? t('create.readiness.github_prefilled')
+              : t('create.readiness.github_upload')}{' '}
+            {t('create.readiness.review')}
           </p>
           <Button
             variant="ghost"
             size="icon"
             className="-mt-1 -mr-1 size-7 shrink-0"
             onClick={onDismissSubmitted}
-            aria-label="Dismiss"
+            aria-label={t('create.readiness.dismiss')}
           >
             <X />
           </Button>
@@ -76,16 +69,24 @@ export function ReadinessBar({
           <p className="text-sm">
             {errors > 0 ? (
               <>
-                <span className="font-semibold">{plural(errors, 'fix', 'fixes')}</span>
-                <span className="text-muted-foreground"> before submitting</span>
+                <T
+                  id="create.readiness.before"
+                  values={{
+                    fixes: (
+                      <span className="font-semibold">
+                        {t('create.readiness.fixes', { count: errors })}
+                      </span>
+                    ),
+                  }}
+                />
               </>
             ) : (
               <>
-                <span className="font-semibold">Ready to submit</span>
+                <span className="font-semibold">{t('create.readiness.ready')}</span>
                 {warnings > 0 && (
                   <span className="text-muted-foreground">
                     {' '}
-                    · {plural(warnings, 'suggestion', 'suggestions')}
+                    · {t('create.readiness.suggestions', { count: warnings })}
                   </span>
                 )}
               </>
@@ -93,7 +94,9 @@ export function ReadinessBar({
           </p>
           {issues.length > 0 && (
             <Button variant="link" size="sm" className="h-7 px-1.5" onClick={onShowNext}>
-              Show {errors > 0 ? 'next' : warnings === 1 ? 'it' : 'next'}
+              {errors === 0 && warnings === 1
+                ? t('create.readiness.show_it')
+                : t('create.readiness.show_next')}
             </Button>
           )}
         </div>
@@ -103,8 +106,8 @@ export function ReadinessBar({
             variant="outline"
             size="icon"
             onClick={onDownload}
-            aria-label="Download pack file"
-            title="Download pack file"
+            aria-label={t('create.readiness.download')}
+            title={t('create.readiness.download')}
           >
             <Download />
           </Button>
@@ -114,7 +117,7 @@ export function ReadinessBar({
             className={cn(errors > 0 && 'disabled:opacity-40')}
           >
             <GitHubIcon className="size-4" />
-            Submit on GitHub
+            {t('create.readiness.submit')}
           </Button>
         </div>
       </div>

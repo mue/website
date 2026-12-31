@@ -6,6 +6,7 @@ import { AlertCircle, TriangleAlert } from 'lucide-react';
 import { cn } from '@/app/lib/utils';
 
 import type { Issue } from './pack';
+import { T } from '@/app/lib/i18n/client';
 
 type CreatorContextValue = {
   issueAt: (path: string) => Issue | undefined;
@@ -78,7 +79,11 @@ export function Field({ path, label, optional, hint, className, children }: Fiel
     <div className={cn('flex min-w-0 flex-col gap-1.5', className)}>
       <label htmlFor={fieldId(path)} className="flex items-baseline gap-2 text-sm font-medium">
         {label}
-        {optional && <span className="text-xs font-normal text-muted-foreground">Optional</span>}
+        {optional && (
+          <span className="text-xs font-normal text-muted-foreground">
+            <T id="create.field.optional" />
+          </span>
+        )}
       </label>
 
       {children}

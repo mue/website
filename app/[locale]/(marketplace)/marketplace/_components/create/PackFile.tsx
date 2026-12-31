@@ -9,8 +9,9 @@ import type { MarketplaceItemDetail } from '@/app/lib/marketplace';
 import { cn } from '@/app/lib/utils';
 
 import { CreatorImageLightbox } from './CreatorImageLightbox';
-import { TYPE_FOLDERS, TYPE_NOUNS, isUnder, packFileName, type FileLine, type Issue } from './pack';
+import { TYPE_FOLDERS, isUnder, packFileName, type FileLine, type Issue } from './pack';
 import type { Draft } from './types';
+import { useI18n } from '@/app/lib/i18n/client';
 
 type PackFileProps = {
   draft: Draft;
@@ -124,10 +125,11 @@ function FileView({ draft, lines, text, issues, activePath, onJump }: Omit<PackF
 }
 
 function ListingView({ draft, pack }: { draft: Draft; pack: Record<string, unknown> }) {
+  const { t } = useI18n();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
-  const name = draft.name.trim() || 'Untitled pack';
+  const name = draft.name.trim() || t('create.file.untitled');
   const detail = {
     photos: (pack.photos as Array<{ url: { default: string } }> | undefined) ?? [],
     quotes: pack.quotes,
@@ -136,13 +138,16 @@ function ListingView({ draft, pack }: { draft: Draft; pack: Record<string, unkno
 
   const lightboxImages = [
     ...(draft.screenshot_url.trim()
-      ? [{ src: draft.screenshot_url.trim(), alt: `${name} screenshot` }]
+      ? [{ src: draft.screenshot_url.trim(), alt: t('create.details.screenshot_alt', { name }) }]
       : []),
     ...draft.photos
       .filter((photo) => photo.url.trim())
       .map((photo) => ({
         src: photo.url.trim(),
-        alt: photo.location.trim() || photo.photographer.trim() || `${name} photo`,
+        alt:
+          photo.location.trim() ||
+          photo.photographer.trim() ||
+          t('create.file.photo_alt', { name }),
       })),
   ];
 
@@ -159,7 +164,7 @@ function ListingView({ draft, pack }: { draft: Draft; pack: Record<string, unkno
           type="button"
           onClick={openLightbox}
           disabled={!lightboxImages.length}
-          aria-label="Open listing image preview"
+          aria-label={t('create.file.open_preview')}
           className="block w-full cursor-zoom-in disabled:cursor-not-allowed"
         >
           <PackCover
@@ -184,8 +189,12 @@ function ListingView({ draft, pack }: { draft: Draft; pack: Record<string, unkno
             <div className="min-w-0">
               <p className="truncate text-lg font-bold tracking-tight">{name}</p>
               <p className="truncate text-sm text-muted-foreground">
-                {TYPE_NOUNS[draft.type]}
-                {draft.author.trim() && <> by {draft.author.trim()}</>}
+                {draft.author.trim()
+                  ? t('create.file.by', {
+                      kind: t(`marketplace.types.${TYPE_FOLDERS[draft.type]}`),
+                      author: draft.author.trim(),
+                    })
+                  : t(`marketplace.types.${TYPE_FOLDERS[draft.type]}`)}
               </p>
             </div>
           </div>
@@ -195,7 +204,9 @@ function ListingView({ draft, pack }: { draft: Draft; pack: Record<string, unkno
               {draft.description.trim()}
             </p>
           ) : (
-            <p className="text-sm text-muted-foreground/70 italic">No description yet.</p>
+            <p className="text-sm text-muted-foreground/70 italic">
+              {t('create.file.no_description')}
+            </p>
           )}
           {draft.keywords.length > 0 && (
             <ul className="flex flex-wrap gap-1.5">
@@ -224,19 +235,20 @@ function ListingView({ draft, pack }: { draft: Draft; pack: Record<string, unkno
 }
 
 export function PackFile(props: PackFileProps) {
+  const { t } = useI18n();
   const [view, setView] = useState<'file' | 'listing'>('file');
 
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl bg-card ring-1 ring-border">
       <div
         role="tablist"
-        aria-label="Pack view"
+        aria-label={t('create.file.view')}
         className="flex gap-1 border-b border-border p-1.5"
       >
         {(
           [
-            ['file', 'Pack file'],
-            ['listing', 'Listing'],
+            ['file', t('create.file.pack_file')],
+            ['listing', t('create.file.listing')],
           ] as const
         ).map(([id, label]) => (
           <button

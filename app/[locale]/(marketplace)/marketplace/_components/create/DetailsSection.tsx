@@ -15,6 +15,7 @@ import { cn } from '@/app/lib/utils';
 import { Field, Section, fieldId, useFieldEvents } from './Field';
 import { CreatorImageLightbox } from './CreatorImageLightbox';
 import type { Draft, WidgetDraft } from './types';
+import { useI18n } from '@/app/lib/i18n/client';
 
 type DetailsSectionProps = {
   draft: Draft;
@@ -22,6 +23,7 @@ type DetailsSectionProps = {
 };
 
 function UrlThumb({ url, square, onOpen }: { url: string; square?: boolean; onOpen?: () => void }) {
+  const { t } = useI18n();
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const failed = failedUrl === url;
 
@@ -30,7 +32,7 @@ function UrlThumb({ url, square, onOpen }: { url: string; square?: boolean; onOp
       type="button"
       onClick={onOpen}
       disabled={!url || failed || !onOpen}
-      aria-label={url ? 'Open image preview' : 'No image URL'}
+      aria-label={t(url ? 'create.details.open_preview' : 'create.details.no_url')}
       className={cn(
         'group grid shrink-0 cursor-zoom-in place-items-center overflow-hidden rounded-lg bg-muted ring-1 ring-border transition-[box-shadow,opacity,transform] duration-200 hover:ring-foreground/40 focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed',
         square ? 'size-9' : 'h-9 w-14',
@@ -47,7 +49,7 @@ function UrlThumb({ url, square, onOpen }: { url: string; square?: boolean; onOp
         />
       ) : (
         <span className="text-[10px] font-medium text-muted-foreground">
-          {failed ? 'Broken' : ''}
+          {failed ? t('create.details.broken') : ''}
         </span>
       )}
     </button>
@@ -61,6 +63,7 @@ function KeywordsInput({
   keywords: string[];
   onChange: (k: string[]) => void;
 }) {
+  const { t } = useI18n();
   const [text, setText] = useState('');
   const events = useFieldEvents('keywords');
 
@@ -89,7 +92,7 @@ function KeywordsInput({
           <button
             type="button"
             onClick={() => onChange(keywords.filter((x) => x !== k))}
-            aria-label={`Remove keyword ${k}`}
+            aria-label={t('create.details.remove_keyword', { keyword: k })}
             className="grid size-4 place-items-center rounded-full text-muted-foreground hover:bg-foreground/10 hover:text-foreground"
           >
             <X className="size-3" />
@@ -115,7 +118,9 @@ function KeywordsInput({
           commit(text);
           events.onBlur();
         }}
-        placeholder={keywords.length ? 'Add another' : 'mountains, sunrise, calm'}
+        placeholder={t(
+          keywords.length ? 'create.details.add_another' : 'create.details.keyword_examples',
+        )}
         className="h-6 min-w-24 flex-1 bg-transparent px-1 text-base outline-none placeholder:text-muted-foreground md:text-sm"
       />
     </div>
@@ -140,17 +145,18 @@ function IconFields({
   widget: WidgetDraft;
   onChange: (widget: WidgetDraft) => void;
 }) {
+  const { t } = useI18n();
   return (
     <div className="grid grid-cols-2 gap-5">
-      <Field path="icon" label="Icon">
+      <Field path="icon" label={t('create.details.icon')}>
         <Select
-          label="Icon"
+          label={t('create.details.icon')}
           value={widget.icon}
           onChange={(icon) => onChange({ ...widget, icon })}
           options={ICONS}
         />
       </Field>
-      <Field path="colour" label="Colour">
+      <Field path="colour" label={t('create.details.colour')}>
         <input
           type="color"
           id={fieldId('colour')}
@@ -164,10 +170,11 @@ function IconFields({
 }
 
 export function DetailsSection({ draft, onChange }: DetailsSectionProps) {
+  const { t } = useI18n();
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
-  const name = useFieldEvents('name');
+  const nameField = useFieldEvents('name');
   const description = useFieldEvents('description');
   const author = useFieldEvents('author');
   const version = useFieldEvents('version');
@@ -175,31 +182,32 @@ export function DetailsSection({ draft, onChange }: DetailsSectionProps) {
   const screenshot = useFieldEvents('screenshot_url');
   const language = useFieldEvents('language');
 
+  const name = draft.name.trim() || t('create.details.pack');
   const lightboxImages = [
     ...(draft.icon_url.trim()
-      ? [{ src: draft.icon_url.trim(), alt: `${draft.name.trim() || 'Pack'} icon` }]
+      ? [{ src: draft.icon_url.trim(), alt: t('create.details.icon_alt', { name }) }]
       : []),
     ...(draft.screenshot_url.trim()
-      ? [{ src: draft.screenshot_url.trim(), alt: `${draft.name.trim() || 'Pack'} screenshot` }]
+      ? [{ src: draft.screenshot_url.trim(), alt: t('create.details.screenshot_alt', { name }) }]
       : []),
   ];
 
   return (
     <>
-      <Section title="Listing">
-        <Field path="name" label="Name">
+      <Section title={t('create.details.listing')}>
+        <Field path="name" label={t('create.details.name')}>
           <Input
-            {...name}
+            {...nameField}
             value={draft.name}
             onChange={(e) => onChange({ name: e.target.value })}
             placeholder={
               draft.type === 'photos'
-                ? 'Coastal Mornings'
+                ? t('create.details.name_photos')
                 : draft.type === 'quotes'
-                  ? 'Lines from Stoic Letters'
+                  ? t('create.details.name_quotes')
                   : draft.type === 'settings'
-                    ? 'Quiet Dark'
-                    : 'Cat fact'
+                    ? t('create.details.name_setup')
+                    : t('create.details.name_widget')
             }
             autoComplete="off"
           />
@@ -207,8 +215,8 @@ export function DetailsSection({ draft, onChange }: DetailsSectionProps) {
 
         <Field
           path="description"
-          label="Description"
-          hint="Shown on its page. Say what it is and where it comes from."
+          label={t('create.details.description')}
+          hint={t('create.details.description_hint')}
         >
           <Textarea
             {...description}
@@ -222,8 +230,8 @@ export function DetailsSection({ draft, onChange }: DetailsSectionProps) {
         <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_9rem]">
           <Field
             path="author"
-            label="Author"
-            hint="Your name or handle, as the marketplace credits you."
+            label={t('create.details.author')}
+            hint={t('create.details.author_hint')}
           >
             <Input
               {...author}
@@ -232,7 +240,7 @@ export function DetailsSection({ draft, onChange }: DetailsSectionProps) {
               autoComplete="nickname"
             />
           </Field>
-          <Field path="version" label="Version">
+          <Field path="version" label={t('create.details.version')}>
             <Input
               {...version}
               value={draft.version}
@@ -249,9 +257,9 @@ export function DetailsSection({ draft, onChange }: DetailsSectionProps) {
           <>
             <Field
               path="icon_url"
-              label="Icon URL"
+              label={t('create.details.icon_url')}
               optional={draft.type !== 'photos'}
-              hint="A square image, 256 px or more."
+              hint={t('create.details.icon_hint')}
             >
               <div className="flex items-center gap-2">
                 <Input
@@ -272,7 +280,12 @@ export function DetailsSection({ draft, onChange }: DetailsSectionProps) {
               </div>
             </Field>
 
-            <Field path="screenshot_url" label="Screenshot URL" optional hint="Mue with it in use.">
+            <Field
+              path="screenshot_url"
+              label={t('create.details.screenshot_url')}
+              optional
+              hint={t('create.details.screenshot_hint')}
+            >
               <div className="flex items-center gap-2">
                 <Input
                   {...screenshot}
@@ -301,8 +314,8 @@ export function DetailsSection({ draft, onChange }: DetailsSectionProps) {
         >
           <Field
             path="keywords"
-            label="Keywords"
-            hint="Press Enter or type a comma after each one."
+            label={t('create.details.keywords')}
+            hint={t('create.details.keywords_hint')}
           >
             <KeywordsInput
               keywords={draft.keywords}
@@ -310,7 +323,11 @@ export function DetailsSection({ draft, onChange }: DetailsSectionProps) {
             />
           </Field>
           {draft.type === 'quotes' && (
-            <Field path="language" label="Language" hint="A code, like en or de.">
+            <Field
+              path="language"
+              label={t('create.details.language')}
+              hint={t('create.details.language_hint')}
+            >
               <Input
                 {...language}
                 value={draft.language}

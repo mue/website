@@ -31,6 +31,23 @@ export function localizedPath(path: string, locale: string, locales = LOCALES) {
   return pathname === '/' ? `/${locale}${path.slice(1)}` : `/${locale}${path}`;
 }
 
+export function languagesOf(path: string, locales = LOCALES) {
+  if (locales.length < 2 || localizedPath(path, '-', []) === path) {
+    return undefined;
+  }
+
+  return Object.fromEntries([
+    ...locales.map((locale) => [htmlLang(locale), localizedPath(path, locale, locales)]),
+    ['x-default', path],
+  ]);
+}
+
+export function alternatesFor(path: string, locale: string) {
+  const languages = languagesOf(path);
+
+  return { canonical: localizedPath(path, locale), ...(languages && { languages }) };
+}
+
 export function plainPath(path: string, locales = LOCALES) {
   const [, prefix = '', ...rest] = path.split('/');
 

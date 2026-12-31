@@ -12,6 +12,7 @@ import { WidgetStage } from '@/app/components/mue/WidgetStage';
 import { fieldId } from './Field';
 import { FIRST_RECIPE, readRecipe, sampleKey, trimSample } from './pack';
 import type { WidgetDraft } from './types';
+import { useI18n } from '@/app/lib/i18n/client';
 
 const FALLBACK = JSON.parse(FIRST_RECIPE) as Recipe;
 
@@ -21,6 +22,7 @@ type WidgetPaneProps = {
 };
 
 function RecipePane({ widget, onChange }: WidgetPaneProps) {
+  const { t } = useI18n();
   const { recipe: found } = useMemo(() => readRecipe(widget.recipe), [widget.recipe]);
 
   const [shown, setShown] = useState<Recipe>(found ?? FALLBACK);
@@ -54,16 +56,16 @@ function RecipePane({ widget, onChange }: WidgetPaneProps) {
           pictures={preview.live}
           empty={
             preview.loading
-              ? 'Loading…'
+              ? t('create.preview.loading')
               : needsLive
-                ? 'Show live data to see it.'
-                : 'Nothing to show yet.'
+                ? t('create.preview.needs_live')
+                : t('create.preview.nothing')
           }
           className="min-h-80"
         />
         {!found && (
           <p className="absolute inset-x-3 top-3 rounded-lg bg-card/95 px-3 py-2 text-center text-sm text-muted-foreground">
-            This is how it last worked. Fix the recipe to see your changes.
+            {t('create.preview.stale')}
           </p>
         )}
       </div>
@@ -91,15 +93,16 @@ function RecipePane({ widget, onChange }: WidgetPaneProps) {
 }
 
 export function WidgetPane(props: WidgetPaneProps) {
+  const { t } = useI18n();
   const { items } = props.widget;
 
   return (
     <section
-      aria-label="Preview"
+      aria-label={t('create.preview.label')}
       className="overflow-hidden rounded-xl bg-card ring-1 ring-border lg:max-h-full lg:overflow-y-auto"
     >
       {items ? (
-        <SetupPicture setup={{ v: 1, widgets: items }} label="Where the widgets go" />
+        <SetupPicture setup={{ v: 1, widgets: items }} label={t('create.preview.where')} />
       ) : (
         <RecipePane {...props} />
       )}

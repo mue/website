@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/app/components/Link';
 import type { IconName } from '@mue/widget-kit/recipe';
 import { WidgetIcon } from '@mue/widget-kit/view';
 
@@ -15,6 +15,7 @@ import { sampleKey } from './pack';
 import { RecipeEditor } from './RecipeEditor';
 import { recipeText } from './recipe-text';
 import type { Draft, WidgetDraft } from './types';
+import { useI18n } from '@/app/lib/i18n/client';
 
 type WidgetSectionProps = {
   draft: Draft;
@@ -22,6 +23,7 @@ type WidgetSectionProps = {
 };
 
 export function WidgetSection({ draft, onChange }: WidgetSectionProps) {
+  const { t } = useI18n();
   const { widget } = draft;
   const { issuesUnder } = useCreator();
   const [examples, setExamples] = useState<Example[]>([]);
@@ -34,14 +36,14 @@ export function WidgetSection({ draft, onChange }: WidgetSectionProps) {
 
   return (
     <Section
-      title={widget.items ? 'Ready-made widget' : 'Recipe'}
+      title={t(widget.items ? 'create.widget.ready' : 'create.widget.recipe')}
       aside={
         <Link
-          href={'/docs/widgets/introduction' as any}
+          href="/docs/widgets/introduction"
           target="_blank"
           className="text-sm font-medium text-brand-ink underline-offset-4 hover:underline"
         >
-          Read the guide
+          {t('create.widget.guide')}
         </Link>
       }
     >
@@ -49,7 +51,7 @@ export function WidgetSection({ draft, onChange }: WidgetSectionProps) {
         <div id={fieldId('items')} className="flex flex-col gap-5">
           <SetupContents
             setup={{ v: 1, widgets: widget.items }}
-            contentNote="Everyone who adds the widget will get this. They can change it."
+            contentNote={t('create.widget.ready_note')}
           />
           <IssueText path="items" />
           <Button
@@ -58,15 +60,17 @@ export function WidgetSection({ draft, onChange }: WidgetSectionProps) {
             className="self-start"
             onClick={() => change({ items: null })}
           >
-            Write a recipe instead
+            {t('create.widget.write')}
           </Button>
         </div>
       ) : (
         <>
-          <div role="group" aria-label="Start from an example" className="flex flex-col gap-2.5">
-            <p className="text-sm text-muted-foreground">
-              Start from an example, then change it. This replaces what is below.
-            </p>
+          <div
+            role="group"
+            aria-label={t('create.widget.examples')}
+            className="flex flex-col gap-2.5"
+          >
+            <p className="text-sm text-muted-foreground">{t('create.widget.examples_note')}</p>
             <div className="flex min-h-19 flex-wrap content-start gap-2">
               {examples.map((example) => (
                 <Button
@@ -97,14 +101,14 @@ export function WidgetSection({ draft, onChange }: WidgetSectionProps) {
 
           <details className="group rounded-xl p-4 ring-1 ring-border">
             <summary className="cursor-pointer text-sm font-medium">
-              Share a widget you set up in Mue instead
+              {t('create.widget.instead')}
             </summary>
             <div className="mt-4">
               <LinkField
-                label="Paste its share link"
-                hint="In Mue 8, right-click the widget and choose Share this widget. This makes a ready-made widget, such as a clock with your cities."
+                label={t('create.widget.link')}
+                hint={t('create.widget.link_hint')}
                 onRead={({ widgets }) => {
-                  if (!widgets?.length) return 'There are no widgets in this link.';
+                  if (!widgets?.length) return t('create.widget.empty_link');
                   change({ items: widgets });
                 }}
               />

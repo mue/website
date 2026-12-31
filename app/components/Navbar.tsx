@@ -95,7 +95,7 @@ export default function Navbar() {
       </div>
 
       <div className="hidden lg:flex">
-        <NavigationMenu viewport={false} className="isolate">
+        <NavigationMenu viewport={false} className="isolate" aria-label={t('nav.main')}>
           <Trail
             item='[data-slot="navigation-menu-item"]'
             className="rounded-(--radius-control) bg-foreground/[0.04] dark:bg-foreground/[0.06]"

@@ -2,23 +2,11 @@ import 'server-only';
 
 import type { Metadata } from 'next';
 
-import { DEFAULT_LOCALE, htmlLang, LOCALES, localizedPath } from './locales';
+import { alternatesFor, DEFAULT_LOCALE, localizedPath } from './locales';
 import { getI18n } from './server';
 import type { Translate } from './translate';
 
 export const ogLocale = (locale: string) => locale.replace('-', '_');
-
-export function alternatesFor(path: string, locale: string) {
-  const languages =
-    LOCALES.length > 1
-      ? Object.fromEntries([
-          ...LOCALES.map((other) => [htmlLang(other), localizedPath(path, other)]),
-          ['x-default', path],
-        ])
-      : undefined;
-
-  return { canonical: localizedPath(path, locale), ...(languages && { languages }) };
-}
 
 type Built = (t: Translate, locale: string) => Metadata;
 

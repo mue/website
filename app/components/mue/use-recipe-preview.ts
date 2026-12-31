@@ -14,17 +14,24 @@ import {
 } from '@mue/widget-kit/recipe';
 
 import type { WidgetSample } from '@/app/lib/marketplace';
+import { useI18n } from '@/app/lib/i18n/client';
+import { DEFAULT_LOCALE } from '@/app/lib/i18n/locales';
+import type { Translate } from '@/app/lib/i18n/translate';
 
 type Answers = Record<string, { data?: unknown; error?: string }>;
 
 const NOWHERE = { language: 'en-GB', timeZone: 'Europe/London' };
 const TYPING = 500;
 
-const sayError = (error: unknown) => {
-  return error instanceof LoadError ? error.message : 'The site could not be read.';
+// The kit only words its errors in English
+const sayError = (error: unknown, t: Translate) => {
+  return error instanceof LoadError && t.locale === DEFAULT_LOCALE
+    ? error.message
+    : t('widget_preview.unreadable');
 };
 
 export function useRecipePreview(recipe: Recipe, sample: WidgetSample | null, openedAt: number) {
+  const { t } = useI18n();
   const [chosen, setChosen] = useState<OptionValues>({});
   const [liveFor, setLiveFor] = useState<string | null>(null);
   const [answers, setAnswers] = useState<Answers>({});
@@ -64,7 +71,7 @@ export function useRecipePreview(recipe: Recipe, sample: WidgetSample | null, op
           .then((data) => setAnswers((all) => ({ ...all, [url]: { data } })))
           .catch((error: unknown) => {
             if (controller.signal.aborted) return;
-            setAnswers((all) => ({ ...all, [url]: { error: sayError(error) } }));
+            setAnswers((all) => ({ ...all, [url]: { error: sayError(error, t) } }));
           });
       }
     }, TYPING);
@@ -73,7 +80,7 @@ export function useRecipePreview(recipe: Recipe, sample: WidgetSample | null, op
       clearTimeout(timer);
       controller.abort();
     };
-  }, [live, wanted]);
+  }, [live, wanted, t]);
 
   const data: Record<string, unknown> = {};
   const stale: string[] = [];
