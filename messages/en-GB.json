@@ -1,0 +1,183 @@
+{
+  "errors": {
+    "not_found": {
+      "meta_title": "Page not found | Mue"
+    }
+  },
+  "marketplace": {
+    "by": "by {author}",
+    "categories": {
+      "all": "All",
+      "collections": "Collections",
+      "photo_packs": "Photo packs",
+      "preset_settings": "Setups",
+      "quote_packs": "Quote packs",
+      "themes": "Themes",
+      "widgets": "Widgets"
+    },
+    "discover": {
+      "authors": {
+        "description_one": "Browse {count} author in the marketplace.",
+        "description_other": "Browse {count} authors in the marketplace.",
+        "note": "Items are matched by author name, so something from another person with the same name may turn up here.",
+        "title": "All authors"
+      },
+      "card": {
+        "add": "Add to Library",
+        "add_named": "Add: {name}",
+        "added": "In your Library",
+        "save": "Save for later",
+        "save_named": "Save for later: {name}",
+        "unsave": "Remove from saved"
+      },
+      "collections": {
+        "announcement": "Read announcement",
+        "description_one": "Browse {count} collection of marketplace items.",
+        "description_other": "Browse {count} collections of marketplace items.",
+        "empty": "Nothing here yet",
+        "empty_description": "Check back later, or look at other collections.",
+        "featured": "Featured collections",
+        "see_all": "See all",
+        "title": "All collections",
+        "updated": "Latest update"
+      },
+      "counts": {
+        "items_one": "{count} item",
+        "items_other": "{count} items",
+        "photos_one": "{count} photo",
+        "photos_other": "{count} photos",
+        "quotes_one": "{count} quote",
+        "quotes_other": "{count} quotes",
+        "themes_one": "{count} theme",
+        "themes_other": "{count} themes"
+      },
+      "item": {
+        "add": "Add to Mue",
+        "added": "Added",
+        "after_setup": "You can add this once Mue is set up",
+        "carousel_view": "Carousel view",
+        "contents": "What’s inside",
+        "details": {
+          "average_length": "Average characters",
+          "created": "Created",
+          "downloads": "Downloads",
+          "language": "Language",
+          "locations": "Locations",
+          "photographers": "Photographers",
+          "photos": "Photos",
+          "quote_authors": "Quote authors",
+          "quotes": "Quotes",
+          "title": "Details",
+          "updated": "Updated",
+          "version": "Version",
+          "views": "Views"
+        },
+        "empty": "No content available yet",
+        "empty_description": "This item has nothing to show at the moment. Check back later.",
+        "grid_view": "Grid view",
+        "needs_internet": "You need an internet connection to use this pack",
+        "needs_key": "You need an API key",
+        "no_description": "This item has no description.",
+        "photo_view": "Photo view",
+        "preview_of": "Preview of {name}",
+        "preview_setup": "Preview setup",
+        "preview_widget": "Preview widget",
+        "related": "You might also like",
+        "remove": "Remove",
+        "remove_named": "Added. Remove from Mue",
+        "report": "Report",
+        "settings": "Settings",
+        "setup_note": "Your notes, todos, name and location won’t change.",
+        "show_less": "Show less",
+        "show_more": "Show {count} more",
+        "sites": {
+          "both": "Data and pictures",
+          "data": "Data",
+          "none": "None. It works without the internet.",
+          "note_one": "Once you add the widget, this site can see your IP address and the options you pick.",
+          "note_other": "Once you add the widget, these sites can see your IP address and the options you pick.",
+          "pictures": "Pictures",
+          "title": "Sites it contacts"
+        },
+        "widget_note": "Everything can be changed after you add it."
+      },
+      "pages": {
+        "next": "Next page",
+        "previous": "Previous page",
+        "title": "Pages"
+      },
+      "search": {
+        "clear": "Clear search",
+        "clear_filters": "Clear filters",
+        "label": "Search the marketplace",
+        "no_matches": "Nothing matches “{query}”. Try another name or an author.",
+        "none": "Nothing matches these filters.",
+        "nothing_found": "Nothing found",
+        "nothing_saved": "Press the bookmark on anything to keep it here.",
+        "show_all": "Show all {count} results",
+        "show_all_one": "Show {count} result",
+        "showing_for": "Showing results for “{query}”",
+        "stop_filtering": "Stop filtering by {name}"
+      },
+      "share": {
+        "copied": "Copied",
+        "copy": "Copy",
+        "description": "Share on social media, or copy the link.",
+        "social": "Share on social media",
+        "title": "Share this item",
+        "tooltip": "Share"
+      },
+      "show": {
+        "options": {
+          "all": "All",
+          "saved": "Saved"
+        },
+        "title": "Show"
+      },
+      "sort": {
+        "options": {
+          "hidden_gems": "Hidden gems",
+          "most_downloaded": "Most downloaded",
+          "most_viewed": "Most viewed",
+          "recommended": "Recommended",
+          "trending": "Trending"
+        }
+      },
+      "themes": {
+        "dark": "Dark",
+        "failed": "Themes couldn’t be loaded.",
+        "in_use": "In use",
+        "light": "Light",
+        "no_matches": "Nothing matches “{query}”.",
+        "nothing_saved": "Press the bookmark on any theme to keep it here.",
+        "search": "Search themes",
+        "type": "Theme",
+        "use": "Use this theme",
+        "use_named": "Use: {name}"
+      }
+    },
+    "library": {
+      "search": "Search packs or authors",
+      "sort": {
+        "title": "Sort"
+      }
+    },
+    "types": {
+      "photo_packs": "Photo pack",
+      "preset_settings": "Setup",
+      "quote_packs": "Quote pack",
+      "widgets": "Widget"
+    }
+  },
+  "old_browser": {
+    "description": "This site needs a newer browser, but Mue Legacy is made for yours. It has a photo, a clock, a quote and the weather, with nothing to install.",
+    "homepage": "To keep it, set legacy.muetab.com as your homepage.",
+    "note": "Want the full extension? Update to the latest Chrome, Edge or Firefox. Photo by Andy Vu.",
+    "open": "Open Mue Legacy",
+    "title": "Mue for older browsers"
+  },
+  "site": {
+    "description": "Mue is a free, open-source new tab extension for Chrome, Edge and Firefox. Photos, a clock, weather, quotes, quick links, notes and a to-do list, with no account.",
+    "title": "Free new tab extension for Chrome, Edge and Firefox"
+  }
+}

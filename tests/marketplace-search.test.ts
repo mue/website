@@ -4,7 +4,7 @@ import { describe, expect, test } from 'bun:test';
 import {
   search,
   type Searchable,
-} from '@/app/(marketplace)/marketplace/_components/explorer/search';
+} from '@/app/[locale]/(marketplace)/marketplace/_components/explorer/search';
 
 function item(name: string, rest: Partial<Searchable> = {}): Searchable {
   const display_name = name.replace(/_/g, ' ');

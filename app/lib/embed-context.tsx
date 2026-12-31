@@ -10,7 +10,8 @@ import {
   type ReactNode,
 } from 'react';
 import type { Route } from 'next';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { usePlainPathname } from '@/app/lib/i18n/client';
 import { showFont, type EmbedFont } from '@/app/lib/embed-font';
 import { embedUrl, type EmbedSearch } from '@/app/lib/embed';
 import type { Words } from '@/app/lib/words/words';
@@ -85,7 +86,7 @@ function SearchParamsSync({ onChange }: { onChange: (search: string) => void }) 
 
 export function EmbedProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = usePlainPathname();
 
   const [search, setSearch] = useState('');
   const searchParams = new URLSearchParams(search);

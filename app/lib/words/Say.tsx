@@ -2,16 +2,14 @@
 
 import { Fragment, type ReactNode } from 'react';
 
-import { useEmbed } from '@/app/lib/embed-context';
-
-import type { WordKey } from './english';
+import { useWordSource } from './use-word-source';
 import { useWords } from './use-words';
-import { formFor, partsOf } from './words';
+import { formFor, partsOf, type WordKey } from './words';
 
 type SayProps = { id: WordKey; values?: Record<string, ReactNode> };
 
 export function Say({ id, values = {} }: SayProps) {
-  const { words } = useEmbed();
+  const words = useWordSource();
   const text = formFor(words, id, typeof values.count === 'number' ? values.count : undefined);
 
   return partsOf(text).map((part, index) => (

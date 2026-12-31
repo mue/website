@@ -1,11 +1,13 @@
-import { useEmbed } from '@/app/lib/embed-context';
+import english from '@/messages/en-GB.json';
 
 import { getMarketplaceTypeLabel, getMarketplaceTypeNoun } from '@/app/lib/marketplace';
 
-import { ENGLISH, type WordKey } from './english';
-import { nameOf, say, type Values } from './words';
+import { lookup } from '@/app/lib/i18n/translate';
 
-const isKey = (key: string): key is WordKey => Object.hasOwn(ENGLISH, key);
+import { useWordSource } from './use-word-source';
+import { nameOf, say, type Values, type WordKey } from './words';
+
+const isKey = (key: string): key is WordKey => lookup(english.marketplace, key) !== undefined;
 
 const FOLDERS: Record<string, string> = {
   photos: 'photo_packs',
@@ -22,7 +24,7 @@ const COUNTED: Record<string, WordKey> = {
 type Counted = { type: string; item_count?: number; api_enabled?: boolean };
 
 export function useWords() {
-  const { words } = useEmbed();
+  const words = useWordSource();
 
   const kind = (group: 'types' | 'categories', type: string, english: string) => {
     const key = `${group}.${FOLDERS[type] ?? type}`;

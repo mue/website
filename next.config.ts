@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import type { NextConfig } from 'next';
 import createBundleAnalyzer from '@next/bundle-analyzer';
 import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
@@ -44,14 +45,59 @@ const OLD_ADDRESSES = {
   '/marketplace/collection': '/marketplace/collections',
 };
 
+const DEFAULT_LOCALE = 'en-GB';
+const OTHER_LOCALES = readdirSync('messages')
+  .filter((file) => file.endsWith('.json'))
+  .map((file) => file.slice(0, -'.json'.length))
+  .filter((locale) => locale !== DEFAULT_LOCALE)
+  .sort();
+const LOCALES = [DEFAULT_LOCALE, ...OTHER_LOCALES];
+
+// The pages are under app/[locale], and English keeps the addresses without a prefix
+const UNPREFIXED = `(?!(?:${[...LOCALES, '_next', 'og', 'marketplace-markdown'].join('|')})(?:/|$))[^/]+`;
+
+const ENGLISH_ONLY = 'docs|blog|privacy|dmca|license';
+
+function languageRedirects() {
+  const own = OTHER_LOCALES.join('|');
+  // Next asks for the page again by its own address when it renews it
+  const missing = [{ type: 'header' as const, key: 'x-prerender-revalidate' }];
+
+  return [
+    { source: `/${DEFAULT_LOCALE}`, destination: '/', permanent: true, missing },
+    {
+      // Link card pictures are named after the folder they are in
+      source: `/${DEFAULT_LOCALE}/:path((?!.*opengraph-image).*)`,
+      destination: '/:path',
+      permanent: true,
+      missing,
+    },
+    ...(own
+      ? [
+          {
+            source: `/:locale(${own})/:section(${ENGLISH_ONLY})/:path*`,
+            destination: '/:section/:path*',
+            permanent: false,
+          },
+          {
+            source: `/:locale(${own})/photography`,
+            destination: '/:locale/showcase?view=photography',
+            permanent: false,
+          },
+        ]
+      : []),
+  ];
+}
+
 const nextConfig: NextConfig = {
+  env: { SITE_LOCALES: LOCALES.join(',') },
   htmlLimitedBots: PLAIN_HTML_BOTS,
   productionBrowserSourceMaps: false,
   poweredByHeader: false,
   reactCompiler: true,
-  typedRoutes: true,
   transpilePackages: ['@mue/ui', '@mue/widget-kit'],
   experimental: {
+    globalNotFound: true,
     optimizePackageImports: ['simple-icons'],
   },
   images: {
@@ -66,11 +112,17 @@ const nextConfig: NextConfig = {
       })),
       { source: '/design/:path*', destination: '/docs/design/:path*', permanent: true },
       { source: '/og/design/:path*', destination: '/og/docs/design/:path*', permanent: true },
+      ...languageRedirects(),
     ];
   },
   async rewrites() {
     return {
       beforeFiles: [
+        // Only the English link card pictures are drawn
+        ...OTHER_LOCALES.map((locale) => ({
+          source: `/${locale}/:path*/:image(opengraph-image[^/]*)`,
+          destination: `/${DEFAULT_LOCALE}/:path*/:image`,
+        })),
         { source: '/marketplace.md', destination: '/marketplace-markdown' },
         { source: '/marketplace/themes.md', destination: '/marketplace-markdown/themes' },
         {
@@ -78,7 +130,13 @@ const nextConfig: NextConfig = {
           destination: '/marketplace-markdown/:category/:id',
         },
       ],
-      afterFiles: [],
+      afterFiles: [
+        { source: '/', destination: `/${DEFAULT_LOCALE}` },
+        {
+          source: `/:first(${UNPREFIXED})/:rest*`,
+          destination: `/${DEFAULT_LOCALE}/:first/:rest*`,
+        },
+      ],
       fallback: [],
     };
   },
@@ -102,7 +160,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/marketplace/opengraph-image:suffix(.*)',
+        source: `/:locale(${LOCALES.join('|')})?/marketplace/opengraph-image:suffix(.*)`,
         headers: [
           {
             key: 'Cloudflare-CDN-Cache-Control',
@@ -111,7 +169,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/marketplace/:path*/opengraph-image:suffix(.*)',
+        source: `/:locale(${LOCALES.join('|')})?/marketplace/:path*/opengraph-image:suffix(.*)`,
         headers: [
           {
             key: 'Cloudflare-CDN-Cache-Control',

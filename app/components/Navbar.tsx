@@ -6,7 +6,7 @@ import type { Route } from 'next';
 import Logo from './Logo';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePlainPathname } from '@/app/lib/i18n/client';
 
 import { glideStyles, Trail, useGlide } from '@mue/ui/motion';
 import {
@@ -77,7 +77,7 @@ const docsQuickLinks: {
 ];
 
 export default function Navbar() {
-  const pathname = usePathname();
+  const pathname = usePlainPathname();
   const glide = useGlide();
   const isDocsActive = pathname.startsWith('/docs');
 

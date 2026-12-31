@@ -1,59 +1,27 @@
-import { ENGLISH, type WordKey } from './english';
+import english from '@/messages/en-GB.json';
+
+import { fill, formOf, lookup, type KeysOf, type Values } from '@/app/lib/i18n/translate';
+
+export type { Values };
+export { partsOf } from '@/app/lib/i18n/translate';
 
 export type Words = { language: string; words: unknown };
-export type Values = Record<string, string | number>;
-
-const PLACEHOLDER = /(\{\w+\})/;
-
-function translated({ words }: Words, key: string) {
-  const found = key
-    .split('.')
-    .reduce<unknown>(
-      (tree, part) =>
-        typeof tree === 'object' && tree !== null && Object.hasOwn(tree, part)
-          ? (tree as Record<string, unknown>)[part]
-          : undefined,
-      words,
-    );
-
-  return typeof found === 'string' && found.trim() ? found : undefined;
-}
-
-function pluralOf(language: string, count: number) {
-  try {
-    return new Intl.PluralRules(language).select(count);
-  } catch {
-    return 'other';
-  }
-}
+export type WordKey = KeysOf<typeof english.marketplace>;
 
 export function formFor(words: Words | null, key: WordKey, count?: string | number): string {
-  const english: Record<string, string> = ENGLISH;
+  const own = words && { language: words.language, tree: words.words };
 
-  if (typeof count !== 'number') {
-    return (words && translated(words, key)) ?? english[key] ?? key;
-  }
-
-  const own =
-    words &&
-    (translated(words, `${key}_${pluralOf(words.language, count)}`) ??
-      translated(words, `${key}_other`));
-
-  return own ?? english[`${key}_${pluralOf('en-GB', count)}`] ?? english[key] ?? key;
+  return formOf(own, english.marketplace, key, count);
 }
 
-export const partsOf = (text: string) => text.split(PLACEHOLDER).filter(Boolean);
-
 export function say(words: Words | null, key: WordKey, values: Values = {}) {
-  return partsOf(formFor(words, key, values.count))
-    .map((part) => values[part.slice(1, -1)] ?? part)
-    .join('');
+  return fill(formFor(words, key, values.count), values);
 }
 
 export function nameOf(words: Words | null, { type, name, display_name }: Named) {
   const own = ['widget', 'widgets'].includes(type ?? '') && words;
 
-  return (own && translated(own, `names.${name}`)) || display_name;
+  return (own && lookup(own.words, `names.${name}`)) || display_name;
 }
 
 type Named = { type?: string; name: string; display_name: string };

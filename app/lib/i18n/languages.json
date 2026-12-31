@@ -1,0 +1,142 @@
+[
+  {
+    "value": "ar",
+    "name": "العربية"
+  },
+  {
+    "value": "arz",
+    "name": "مصرى"
+  },
+  {
+    "value": "az",
+    "name": "Azərbaycan"
+  },
+  {
+    "value": "azb",
+    "name": "تۆرکجه"
+  },
+  {
+    "value": "id-ID",
+    "name": "Bahasa Indonesia"
+  },
+  {
+    "value": "bn",
+    "name": "বাংলা"
+  },
+  {
+    "value": "de-DE",
+    "name": "Deutsch"
+  },
+  {
+    "value": "el",
+    "name": "Ελληνικά"
+  },
+  {
+    "value": "en-GB",
+    "name": "English (UK)"
+  },
+  {
+    "value": "en-US",
+    "name": "English (US)"
+  },
+  {
+    "value": "es",
+    "name": "Español"
+  },
+  {
+    "value": "es-419",
+    "name": "Español (Latinoamérica)"
+  },
+  {
+    "value": "et",
+    "name": "Eesti"
+  },
+  {
+    "value": "fa",
+    "name": "فارسی"
+  },
+  {
+    "value": "fr",
+    "name": "Français"
+  },
+  {
+    "value": "hu",
+    "name": "Magyar"
+  },
+  {
+    "value": "ja",
+    "name": "日本語"
+  },
+  {
+    "value": "ko",
+    "name": "한국어"
+  },
+  {
+    "value": "lt",
+    "name": "Lietuvių"
+  },
+  {
+    "value": "lv",
+    "name": "Latviešu"
+  },
+  {
+    "value": "nl",
+    "name": "Nederlands"
+  },
+  {
+    "value": "no",
+    "name": "Norsk"
+  },
+  {
+    "value": "peo",
+    "name": "𐎱𐎠𐎼𐎿"
+  },
+  {
+    "value": "pl",
+    "name": "Polski"
+  },
+  {
+    "value": "ru",
+    "name": "Русский"
+  },
+  {
+    "value": "pt",
+    "name": "Português"
+  },
+  {
+    "value": "pt-BR",
+    "name": "Português (Brasil)"
+  },
+  {
+    "value": "sl",
+    "name": "Slovenščina"
+  },
+  {
+    "value": "sv",
+    "name": "Svenska"
+  },
+  {
+    "value": "ta",
+    "name": "தமிழ்"
+  },
+  {
+    "value": "tr-TR",
+    "name": "Türkçe"
+  },
+  {
+    "value": "uk",
+    "name": "Українська"
+  },
+  {
+    "value": "vi",
+    "name": "Tiếng Việt"
+  },
+  {
+    "value": "zh-CN",
+    "name": "中文 (简体)"
+  },
+  {
+    "value": "zh-Hant",
+    "name": "中文 (繁體)"
+  }
+]

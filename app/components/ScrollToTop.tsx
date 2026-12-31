@@ -2,10 +2,10 @@
 
 import { useEffect } from 'react';
 
-import { usePathname } from 'next/navigation';
+import { usePlainPathname } from '@/app/lib/i18n/client';
 
 export function ScrollToTop() {
-  const pathname = usePathname();
+  const pathname = usePlainPathname();
 
   useEffect(() => {
     if (!window.location.hash) window.scrollTo(0, 0);
