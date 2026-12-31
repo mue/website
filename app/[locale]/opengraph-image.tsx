@@ -5,10 +5,12 @@ import { Browsers } from '@/app/lib/og/browsers';
 import { OG_FONTS } from '@/app/lib/og/fonts';
 import { localImage } from '@/app/lib/og/local';
 import { showcaseItems } from '@/app/lib/showcase';
+import { inEnglish } from '@/app/lib/i18n/static-params';
 
 export const alt = 'Mue new tabs by Vincente, Alex and David from the community showcase';
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
+export const generateStaticParams = inEnglish();
 
 const tabs = [
   { id: '4', left: 700, top: 388, angle: -10 },
