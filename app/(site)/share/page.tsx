@@ -9,10 +9,17 @@ import { readShared, SHARED } from '@/app/lib/shared-setup';
 
 export const dynamic = 'force-dynamic';
 
-type PageProps = { searchParams: Promise<{ see?: string | string[] }> };
+type Search = Record<string, string | string[] | undefined>;
+type PageProps = { searchParams: Promise<Search> };
+
+const CODE = /^\d[\w-]+$/;
+
+const pictureIn = (search: Search) => {
+  return search.see ?? Object.keys(search).find((key) => search[key] === '' && CODE.test(key));
+};
 
 export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
-  const shared = readShared((await searchParams).see);
+  const shared = readShared(pictureIn(await searchParams));
   const { title, description } = shared ?? SHARED;
 
   const image = {
