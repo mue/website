@@ -9,6 +9,8 @@ import { useSavedContext } from '@/app/lib/saved-context';
 import { EMBED_PARAMS } from '@/app/lib/embed';
 import { useEmbed } from '@/app/lib/embed-context';
 
+import { search as searchItems } from './search';
+
 export const PAGE_SIZE = 24;
 
 const SORT_MIGRATION: Record<string, string> = {
@@ -153,27 +155,22 @@ export function useMarketplaceExplorer(
       );
   }, [items]);
 
-  const matchingItems = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
+  const found = useMemo(
+    () => searchItems(items, query, (item) => nameOf(words, item)),
+    [items, query, words],
+  );
 
-    return items.filter((item) => {
+  const matchingItems = useMemo(() => {
+    return (found?.items ?? items).filter((item) => {
       const matchesType = typeFilter === 'all' || item.type === typeFilter;
       const matchesCollection = !collectionFilter || item.in_collections.includes(collectionFilter);
 
-      if (!matchesType || !matchesCollection) return false;
-      if (!normalizedQuery) return true;
-
-      return [
-        item.display_name,
-        nameOf(words, item),
-        item.name,
-        item.author,
-        ...(item.keywords ?? []),
-      ]
-        .filter(Boolean)
-        .some((value) => value!.toLowerCase().includes(normalizedQuery));
+      return matchesType && matchesCollection;
     });
-  }, [collectionFilter, items, query, typeFilter, words]);
+  }, [collectionFilter, found, items, typeFilter]);
+
+  // What the search finds with the tabs and collection out of the way
+  const everywhereCount = found?.items.length ?? 0;
 
   const savedItems = useMemo(
     () => matchingItems.filter((item) => isSaved(item.type, item.name)),
@@ -206,10 +203,13 @@ export function useMarketplaceExplorer(
 
         case 'recommended':
         default:
+          // A search is already in order of how well each item matches
+          if (found) return 0;
+
           return stableHash(a.name, randomSeed) - stableHash(b.name, randomSeed);
       }
     });
-  }, [matchingItems, savedItems, sortBy, randomSeed, showSavedOnly]);
+  }, [found, matchingItems, savedItems, sortBy, randomSeed, showSavedOnly]);
 
   useEffect(() => {
     if (isEmbed && query) {
@@ -287,7 +287,27 @@ export function useMarketplaceExplorer(
     showSavedOnly
   );
 
+  const popularItems = useMemo(
+    () =>
+      items
+        .filter((item) => !isEmbed || typeFilter === 'all' || item.type === typeFilter)
+        .toSorted((a, b) => (b.downloads || 0) - (a.downloads || 0))
+        .slice(0, 4),
+    [items, isEmbed, typeFilter],
+  );
+
+  const searchEverywhere = () => {
+    setTypeFilter('all');
+    setCollectionFilter(null);
+    setShowSavedOnly(false);
+  };
+
   return {
+    corrected: found?.corrected ?? null,
+    // The extension chooses the type of an embedded page, so there is nowhere wider to look
+    everywhereCount: isEmbed ? 0 : everywhereCount,
+    searchEverywhere,
+    popularItems,
     query,
     setQuery,
     typeFilter,

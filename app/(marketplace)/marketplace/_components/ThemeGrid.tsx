@@ -15,6 +15,7 @@ import { cn } from '@/app/lib/utils';
 import { SaveButton } from './SaveButton';
 import { gridStyles } from './PackGrid';
 import { SearchField } from './SearchField';
+import { search } from './explorer/search';
 
 const isDark = (hex: string) => {
   const [red, green, blue] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
@@ -141,11 +142,20 @@ function Themes({ themes }: { themes: MarketplaceTheme[] }) {
 
   const [query, setQuery] = useState('');
   const [show, setShow] = useState<Show>('all');
-  const wanted = query.trim().toLowerCase();
+  const wanted = query.trim();
 
-  const found = themes.filter(({ name, author }) =>
-    [name, author ?? ''].some((value) => value.toLowerCase().includes(wanted)),
+  const matched = search(
+    themes.map((theme) => ({
+      theme,
+      type: 'themes',
+      name: theme.name,
+      display_name: theme.name,
+      author: theme.author,
+      in_collections: [],
+    })),
+    query,
   );
+  const found = matched ? matched.items.map(({ theme }) => theme) : themes;
 
   const dark = found.filter(({ background }) => isDark(background));
   const light = found.filter(({ background }) => !isDark(background));

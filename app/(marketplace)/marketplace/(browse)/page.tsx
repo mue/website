@@ -66,11 +66,17 @@ async function load(withWidgets: boolean) {
 const DESCRIPTION =
   'Free photo packs, quote packs, setups and widgets for the Mue new tab page, made by the community.';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/marketplace', ...markdownAlternate('/marketplace') },
-  title: 'Photos, quotes and widgets | Mue Marketplace',
-  description: DESCRIPTION,
-};
+export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  const { q } = (await searchParams) as { q?: string };
+
+  return {
+    alternates: { canonical: '/marketplace', ...markdownAlternate('/marketplace') },
+    title: 'Photos, quotes and widgets | Mue Marketplace',
+    description: DESCRIPTION,
+    // Search results stay out of search engines, which would index endless versions
+    robots: q ? { index: false, follow: true } : undefined,
+  };
+}
 export default async function MarketplacePage({ searchParams }: PageProps) {
   const search = await searchParams;
   const loaderData = await load(showsWidgets(search));

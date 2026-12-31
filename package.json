@@ -19,7 +19,8 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
-    "format:check": "oxfmt --check"
+    "format:check": "oxfmt --check",
+    "test": "bun test"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -48,6 +49,7 @@
   },
   "devDependencies": {
     "@next/bundle-analyzer": "^16.5.3",
+    "@types/bun": "^1.5.0",
     "@types/node": "^25.6.2",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",

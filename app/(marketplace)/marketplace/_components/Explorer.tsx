@@ -134,6 +134,12 @@ function MarketplaceExplorerContent({
             <ItemCount x={x} className="mb-3" />
           )}
 
+          {x.corrected && x.filteredItems.length > 0 && (
+            <p className="mb-3 text-sm text-muted-foreground" role="status">
+              {say('discover.search.showing_for', { query: x.corrected })}
+            </p>
+          )}
+
           <PackGrid
             items={x.visibleItems}
             empty={
@@ -150,8 +156,14 @@ function MarketplaceExplorerContent({
                       : say('discover.search.none')}
                 </p>
 
+                {x.everywhereCount > 0 && !x.showSavedOnly && (
+                  <Button onClick={x.searchEverywhere} className="mt-6">
+                    {say('discover.search.show_all', { count: x.everywhereCount })}
+                  </Button>
+                )}
+
                 {x.hasActiveFilters && (
-                  <Button variant="outline" onClick={x.resetFilters} className="mt-6">
+                  <Button variant="outline" onClick={x.resetFilters} className="mt-3">
                     <FunnelX className="h-4 w-4" />
                     {say('discover.search.clear_filters')}
                   </Button>
@@ -159,6 +171,15 @@ function MarketplaceExplorerContent({
               </div>
             }
           />
+
+          {x.isSearching && !x.showSavedOnly && x.filteredItems.length === 0 && (
+            <>
+              <h2 className={cn(sectionTitle, 'mt-10 mb-3')}>
+                {say('discover.sort.options.most_downloaded')}
+              </h2>
+              <PackGrid items={x.popularItems} />
+            </>
+          )}
 
           {x.totalPages > 1 && (
             <div className="mt-10 flex flex-col items-center gap-3">
@@ -317,7 +338,7 @@ function ItemCount({ x, className }: { x: Explorer; className?: string }) {
   return (
     <p className={cn('text-sm text-muted-foreground tabular', className)} aria-live="polite">
       <Say id="discover.counts.items" values={{ count: x.filteredItems.length }} />
-      {!x.isEmbed && x.isSearching && <> matching “{x.query.trim()}”</>}
+      {!x.isEmbed && x.isSearching && !x.corrected && <> matching “{x.query.trim()}”</>}
       {!x.isEmbed && x.collectionFilterLabel && <> in {x.collectionFilterLabel}</>}
     </p>
   );
