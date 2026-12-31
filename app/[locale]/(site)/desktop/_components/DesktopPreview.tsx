@@ -1,12 +1,16 @@
+'use client';
+
 import { Shuffle } from 'lucide-react';
 
 import Logo from '@/app/components/Logo';
 import { FadeImage } from '@/app/components/ui/FadeImage';
 import { COVER_PHOTOS } from '@/app/lib/cover-photos';
+import { useI18n } from '@/app/lib/i18n/client';
 
 const intervals = ['15m', '30m', '1h', '3h', '6h', '1d'];
 
 export function DesktopPreview() {
+  const { t } = useI18n();
   const photo = COVER_PHOTOS[3];
   const glass =
     'absolute bottom-3 h-12 rounded-xl bg-white/70 text-black backdrop-blur-[15px] dark:bg-black/70 dark:text-white';
@@ -14,7 +18,10 @@ export function DesktopPreview() {
   return (
     <figure
       role="img"
-      aria-label={`Mue Desktop open from the tray, with ${photo.location} by ${photo.photographer} as the wallpaper`}
+      aria-label={t('desktop.preview.label', {
+        location: photo.location,
+        photographer: photo.photographer,
+      })}
       className="relative isolate flex min-h-[30rem] flex-col overflow-hidden rounded-xl shadow-[0_40px_80px_-32px_rgb(0_0_0/55%)]"
     >
       <FadeImage
@@ -33,7 +40,7 @@ export function DesktopPreview() {
           <div className={`${glass} left-3 flex flex-col justify-center px-3`}>
             <span className="leading-tight">{photo.location}</span>
             <span className="text-xs leading-tight font-normal opacity-80">
-              Photo by {photo.photographer}
+              {t('widgets.photo_by', { photographer: photo.photographer })}
             </span>
           </div>
           <div className={`${glass} right-3 grid w-12 place-items-center`}>
@@ -42,7 +49,7 @@ export function DesktopPreview() {
         </div>
 
         <div className="px-4 pt-4 pb-4">
-          <p>Change wallpaper every</p>
+          <p>{t('desktop.preview.interval')}</p>
           <div className="mt-2.5 grid grid-cols-6 gap-1.5 text-center text-[0.8125rem]">
             {intervals.map((interval) => (
               <span
@@ -60,8 +67,8 @@ export function DesktopPreview() {
         </div>
 
         <div className="flex justify-between border-t border-[#e7e3e9] px-4 py-3.5 text-[0.8125rem] text-[#5f5f5f] dark:border-[#2e2e2e] dark:text-[#a0a0a0]">
-          <span>Settings</span>
-          <span>Quit</span>
+          <span>{t('desktop.preview.settings')}</span>
+          <span>{t('desktop.preview.quit')}</span>
         </div>
       </div>
 

@@ -6,6 +6,7 @@ import { Copy, Check } from 'lucide-react';
 import { Button } from '@/app/components/ui/Button';
 import { Tooltip, TooltipProvider } from '@/app/components/ui/Tooltip';
 import { cn } from '@/app/lib/utils';
+import { useI18n } from '@/app/lib/i18n/client';
 
 interface CopyButtonProps {
   text: string;
@@ -22,6 +23,7 @@ export function CopyButton({
   variant = 'ghost',
   showText = false,
 }: CopyButtonProps) {
+  const { t } = useI18n();
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -36,7 +38,7 @@ export function CopyButton({
 
   return (
     <TooltipProvider delayDuration={300}>
-      <Tooltip content={copied ? 'Copied!' : 'Copy to clipboard'}>
+      <Tooltip content={copied ? t('common.copied') : t('common.copy_clipboard')}>
         <Button
           variant={variant}
           size={size}
@@ -46,12 +48,12 @@ export function CopyButton({
           {copied ? (
             <>
               <Check className={cn('h-4 w-4', popStyles)} />
-              {showText && <span>Copied!</span>}
+              {showText && <span>{t('common.copied')}</span>}
             </>
           ) : (
             <>
               <Copy className="h-4 w-4" />
-              {showText && <span>Copy</span>}
+              {showText && <span>{t('common.copy')}</span>}
             </>
           )}
         </Button>

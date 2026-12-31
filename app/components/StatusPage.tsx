@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
+import { T } from '@/app/lib/i18n/client';
 
 type StatusPageProps = {
   code: string;
-  title: string;
-  description: string;
+  title: ReactNode;
+  description: ReactNode;
   actions: ReactNode;
   children?: ReactNode;
 };
@@ -12,7 +13,9 @@ export function StatusPage({ code, title, description, actions, children }: Stat
   return (
     <section className="mx-auto flex min-h-[calc(100svh-12rem)] max-w-xl flex-col items-center justify-center px-6 py-24 text-center">
       <p className="tabular font-display text-[7rem] leading-none text-brand sm:text-[10rem]">
-        <span className="sr-only">Error </span>
+        <span className="sr-only">
+          <T id="errors.code" />{' '}
+        </span>
         {code}
       </p>
 

@@ -1,10 +1,10 @@
 export const circleColors = [
-  { name: 'Primary Orange', hex: '#FF5C25' },
-  { name: 'Deep Red', hex: '#D21A11' },
-  { name: 'Pink Accent', hex: '#FF456E' },
-];
+  { id: 'primary', hex: '#FF5C25' },
+  { id: 'deep', hex: '#D21A11' },
+  { id: 'pink', hex: '#FF456E' },
+] as const;
 
 export const markColors = [
-  { name: 'Light Coral', hex: '#F18D91' },
-  { name: 'Warm Beige', hex: '#FBD3C6' },
-];
+  { id: 'coral', hex: '#F18D91' },
+  { id: 'beige', hex: '#FBD3C6' },
+] as const;

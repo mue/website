@@ -2,7 +2,7 @@
 
 import { Suspense, use, useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/app/components/Link';
 import {
   Cloud,
   CloudFog,
@@ -26,6 +26,7 @@ import { blurHashToDataURL } from '@/app/lib/blurhash';
 
 import { MuePhotoInfo } from '@/app/[locale]/(site)/_components/home/MueWidgets';
 import type { HomeCover, HomeQuote } from '@/app/server/api/home-cover';
+import { useI18n } from '@/app/lib/i18n/client';
 
 function WeatherIcon({ code, className }: { code: string; className?: string }) {
   const night = code.endsWith('n');
@@ -43,6 +44,8 @@ function WeatherIcon({ code, className }: { code: string; className?: string }) 
 }
 
 export function Cover({ cover, quote }: { cover: Promise<HomeCover>; quote: Promise<HomeQuote> }) {
+  const { t } = useI18n();
+
   return (
     <section
       aria-labelledby="cover-title"
@@ -63,28 +66,27 @@ export function Cover({ cover, quote }: { cover: Promise<HomeCover>; quote: Prom
             id="cover-title"
             className="font-display text-[clamp(2.75rem,6vw,4.75rem)] text-balance"
           >
-            Stop staring at blank tabs.
+            {t('home.cover.title')}
           </h1>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-white/90">
-            Mue is a free, open-source extension that fills every new tab with a beautiful photo, a
-            quote and the widgets you choose.
+            {t('home.cover.description')}
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 [text-shadow:none]">
             <Button asChild size="lg">
-              <Link href="/download">Get Started</Link>
+              <Link href="/download">{t('home.cover.start')}</Link>
             </Button>
             <Link
               href="/demo"
               className="py-2 text-sm font-medium underline-offset-4 [text-shadow:0_1px_12px_rgb(0_0_0/0.25)] hover:underline"
             >
-              Try the live demo
+              {t('home.cover.demo')}
             </Link>
           </div>
         </div>
 
         <aside
-          aria-label="Example Mue widgets"
+          aria-label={t('home.cover.examples')}
           className="hidden rounded-2xl bg-white/60 text-black shadow-[0_0_0_1px_#e7e3e9] backdrop-blur-xl lg:block dark:bg-black/35 dark:text-white dark:shadow-[0_0_0_1px_rgb(255_255_255/0.12)]"
         >
           <Suspense fallback={<CoverWidgetsSkeleton />}>
@@ -97,6 +99,7 @@ export function Cover({ cover, quote }: { cover: Promise<HomeCover>; quote: Prom
 }
 
 function CoverPhotoLayer({ cover }: { cover: Promise<HomeCover> }) {
+  const { t } = useI18n();
   const initialPhoto = use(cover).photo;
 
   const [photo, setPhoto] = useState(initialPhoto);
@@ -164,7 +167,14 @@ function CoverPhotoLayer({ cover }: { cover: Promise<HomeCover> }) {
         ref={imageRef}
         data-js-fade
         src={photo.src}
-        alt={photo.location ? `${photo.location}, photographed by ${photo.photographer}` : ''}
+        alt={
+          photo.location
+            ? t('home.cover.location_alt', {
+                location: photo.location,
+                photographer: photo.photographer,
+              })
+            : ''
+        }
         fill
         unoptimized
         loading="eager"
@@ -184,14 +194,14 @@ function CoverPhotoLayer({ cover }: { cover: Promise<HomeCover> }) {
         )}
 
         <TooltipProvider delayDuration={300}>
-          <Tooltip content="Show another photo">
+          <Tooltip content={t('home.cover.another_photo')}>
             <button
               data-js-only
               type="button"
               onClick={shuffle}
               disabled={loading}
               className="grid h-12 w-12 shrink-0 cursor-pointer place-items-center rounded-xl bg-white/70 text-black shadow-[0_0_0_1px_#e7e3e9] backdrop-blur-[15px] transition-colors hover:bg-white/90 disabled:cursor-wait disabled:opacity-60 dark:bg-black/70 dark:text-white dark:shadow-[0_0_0_1px_#484848] dark:hover:bg-black/80"
-              aria-label="Show another photo"
+              aria-label={t('home.cover.another_photo')}
             >
               <Shuffle className="h-5 w-5" />
             </button>
@@ -209,6 +219,7 @@ function CoverWidgets({
   cover: Promise<HomeCover>;
   quote: Promise<HomeQuote>;
 }) {
+  const { t } = useI18n();
   const { weather } = use(cover);
   const quote = use(quotePromise);
 
@@ -221,7 +232,9 @@ function CoverWidgets({
             className="h-9 w-9 shrink-0 text-black/80 dark:text-white/90"
           />
           <div className="min-w-0">
-            <p className="tabular text-2xl leading-none font-semibold">{weather.temp}°C</p>
+            <p className="tabular text-2xl leading-none font-semibold">
+              {t('home.cover.temperature', { value: weather.temp })}
+            </p>
             <p className="mt-1.5 truncate text-sm text-[#333] dark:text-white/70 first-letter:uppercase">
               {weather.description}
               {weather.city && <> · {weather.city}</>}
@@ -247,8 +260,10 @@ function CoverWidgets({
 }
 
 function CoverWidgetsSkeleton() {
+  const { t } = useI18n();
+
   return (
-    <div aria-busy="true" aria-label="Loading weather and quote">
+    <div aria-busy="true" aria-label={t('home.cover.loading')}>
       <div className="flex items-center gap-4 border-b border-black/10 px-6 py-5 dark:border-white/10">
         <Skeleton className="h-9 w-9 shrink-0 rounded-full bg-black/10 dark:bg-white/10" />
         <div className="flex-1 space-y-2">

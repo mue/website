@@ -4,7 +4,7 @@ import { nudgeStyles } from '@mue/ui/motion-styles';
 import { cn } from '@/app/lib/utils';
 import * as React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/app/components/Link';
 
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -12,8 +12,10 @@ import { BrowserFrame } from '@/app/[locale]/(site)/_components/BrowserFrame';
 import { Button } from '@/app/components/ui/Button';
 import { FadeImage } from '@/app/components/ui/FadeImage';
 import type { ShowcaseItem } from '@/app/lib/showcase';
+import { useI18n } from '@/app/lib/i18n/client';
 
 export function InAction({ setups }: { setups: ShowcaseItem[] }) {
+  const { t } = useI18n();
   const [index, setIndex] = React.useState(0);
   const current = setups[index];
   const go = (step: number) => setIndex((i) => (i + step + setups.length) % setups.length);
@@ -32,15 +34,15 @@ export function InAction({ setups }: { setups: ShowcaseItem[] }) {
       <div className="mx-auto w-full max-w-6xl px-6 lg:px-12">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h2 className="font-display text-[2.25rem] sm:text-5xl">See Mue in action</h2>
+            <h2 className="font-display text-[2.25rem] sm:text-5xl">{t('home.action.title')}</h2>
             <p className="mt-4 max-w-xl text-lg text-muted-foreground">
-              Explore creative setups from our users. Each tab is a unique expression of how Mue can
-              be customised.
+              {t('home.action.description')}
             </p>
           </div>
           <Button variant="outline" asChild>
             <Link href="/showcase">
-              View the showcase <ArrowRight className={cn('h-4 w-4', nudgeStyles.forward)} />
+              {t('home.action.showcase')}{' '}
+              <ArrowRight className={cn('h-4 w-4', nudgeStyles.forward)} />
             </Link>
           </Button>
         </div>
@@ -51,7 +53,11 @@ export function InAction({ setups }: { setups: ShowcaseItem[] }) {
               <Image
                 key={s.id}
                 src={s.imageUrl}
-                alt={i === index ? `${s.author}'s Mue setup: ${s.description}` : ''}
+                alt={
+                  i === index
+                    ? t('home.action.alt', { author: s.author, description: s.description ?? '' })
+                    : ''
+                }
                 aria-hidden={i !== index}
                 fill
                 sizes="(min-width: 72rem) 72rem, 100vw"
@@ -66,7 +72,7 @@ export function InAction({ setups }: { setups: ShowcaseItem[] }) {
               <button
                 type="button"
                 onClick={() => go(-1)}
-                aria-label="Previous setup"
+                aria-label={t('home.action.previous')}
                 className={arrowButton}
               >
                 <ChevronLeft className="h-6 w-6" aria-hidden="true" />
@@ -77,7 +83,7 @@ export function InAction({ setups }: { setups: ShowcaseItem[] }) {
               <button
                 type="button"
                 onClick={() => go(1)}
-                aria-label="Next setup"
+                aria-label={t('home.action.next')}
                 className={arrowButton}
               >
                 <ChevronRight className="h-6 w-6" aria-hidden="true" />
@@ -95,7 +101,7 @@ export function InAction({ setups }: { setups: ShowcaseItem[] }) {
             <span className="text-muted-foreground"> - {current.description}</span>
           </p>
           <p className="tabular text-sm text-muted-foreground">
-            {index + 1} of {setups.length}
+            {t('home.action.position', { number: index + 1, total: setups.length })}
           </p>
         </div>
 
@@ -105,7 +111,7 @@ export function InAction({ setups }: { setups: ShowcaseItem[] }) {
               <button
                 type="button"
                 onClick={() => setIndex(i)}
-                aria-label={`Show ${s.author}'s setup`}
+                aria-label={t('home.action.show', { author: s.author })}
                 aria-current={i === index}
                 className={`block w-full overflow-hidden rounded-lg transition-[opacity,box-shadow] duration-300 ${
                   i === index

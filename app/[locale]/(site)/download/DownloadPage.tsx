@@ -4,7 +4,7 @@ import { nudgeStyles } from '@mue/ui/motion-styles';
 import { cn } from '@/app/lib/utils';
 import { Suspense, use, useEffect, useState } from 'react';
 import { FadeImage } from '@/app/components/ui/FadeImage';
-import Link from 'next/link';
+import Link from '@/app/components/Link';
 
 import { AlertTriangle, ArrowRight } from 'lucide-react';
 
@@ -25,6 +25,7 @@ import { MuePhotoInfo } from '@/app/[locale]/(site)/_components/home/MueWidgets'
 import Logo from '@/app/components/Logo';
 
 import { BROWSER_STORE_URLS } from '@/app/lib/constants/browser-links';
+import { T, useI18n } from '@/app/lib/i18n/client';
 
 export interface BrowserVersions {
   chrome: string | null;
@@ -64,23 +65,7 @@ const browsers = [
   },
 ];
 
-const steps = [
-  {
-    number: 1,
-    title: 'Install the extension',
-    description: "Add Mue to your browser from its official store. It's free, with no account.",
-  },
-  {
-    number: 2,
-    title: 'Open a new tab',
-    description: 'Launch a new tab and Mue will guide you through the setup process.',
-  },
-  {
-    number: 3,
-    title: 'Customise your space',
-    description: 'Explore settings to tailor backgrounds, widgets, and more to make the tab yours!',
-  },
-];
+const steps = ['install', 'open', 'customise'] as const;
 
 function detectBrowser(): string | null {
   if (typeof window === 'undefined') return null;
@@ -114,13 +99,14 @@ function StoreVersion({
   prefix?: string;
   fallback?: string | null;
 }) {
+  const { t } = useI18n();
   const version = use(versions)[browser];
   if (!version) return fallback;
 
   return (
     <>
       {prefix}
-      <span className="tabular">Version {version}</span>
+      <span className="tabular">{t('download.version', { version })}</span>
     </>
   );
 }
@@ -133,6 +119,7 @@ const versionSkeleton = (
 );
 
 export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> }) {
+  const { t } = useI18n();
   const [detectedBrowser, setDetectedBrowser] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [detected, setDetected] = useState(false);
@@ -158,10 +145,9 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
             >
               <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-brand-ink" />
               <div>
-                <p className="font-semibold">Desktop only</p>
+                <p className="font-semibold">{t('download.mobile.title')}</p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Phone browsers don’t let an extension replace the new tab page. Send yourself the
-                  link and open it on a computer with Chrome, Edge or Firefox.
+                  {t('download.mobile.description')}
                 </p>
               </div>
             </div>
@@ -174,11 +160,10 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
             >
               <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-brand-ink" />
               <div>
-                <p className="font-semibold">Your browser isn't supported</p>
+                <p className="font-semibold">{t('download.unsupported.title')}</p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {isOpera && 'Opera doesn’t let extensions replace its new tab page. '}
-                  Mue is available for Chrome, Edge, Firefox and Whale, and works in Brave and
-                  Vivaldi through the Chrome Web Store. Open this page in one of them to install.
+                  {isOpera && t('download.unsupported.opera')}
+                  {t('download.unsupported.description')}
                 </p>
               </div>
             </div>
@@ -187,11 +172,14 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
           <div className="grid items-start gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
             <div>
               <h1 className="font-display text-balance text-[2.75rem] sm:text-6xl lg:text-[4.25rem]">
-                Get Mue for {isMobile ? 'your computer' : (detectedBrowser ?? 'your browser')}
+                {isMobile
+                  ? t('download.title.computer')
+                  : detectedBrowser
+                    ? t('download.title.named', { browser: detectedBrowser })
+                    : t('download.title.browser')}
               </h1>
               <p className="mt-6 max-w-lg text-lg text-muted-foreground">
-                A new tab page with a beautiful photo, a quote and the widgets you choose. Free,
-                open source, with no account, and set up in under a minute.
+                {t('download.description')}
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -201,7 +189,7 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
                   <Button size="lg" asChild>
                     <a href={primary.url} target="_blank" rel="noreferrer">
                       <primary.Icon className="h-5 w-5" aria-hidden="true" />
-                      Add to {primary.name}
+                      {t('download.add_to', { browser: primary.name })}
                     </a>
                   </Button>
                 )}
@@ -209,7 +197,7 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
                   href="/demo"
                   className="py-2 text-sm font-medium underline-offset-4 hover:underline"
                 >
-                  Try the live demo first
+                  {t('download.demo_first')}
                 </Link>
               </div>
 
@@ -223,7 +211,7 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
                   href="#browsers"
                   className="font-medium text-foreground underline-offset-4 hover:underline"
                 >
-                  Other browsers
+                  {t('download.other_browsers')}
                 </a>
               </p>
             </div>
@@ -235,11 +223,8 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
 
       <section id="browsers" className="scroll-mt-20 py-20 sm:py-24">
         <div className="mx-auto w-full max-w-7xl px-6 lg:px-12">
-          <h2 className="font-display text-3xl sm:text-4xl">Pick your browser</h2>
-          <p className="mt-3 text-muted-foreground">
-            From each browser’s official store. A new version can reach some stores later than
-            others. Brave and Vivaldi use the Chrome Web Store.
-          </p>
+          <h2 className="font-display text-3xl sm:text-4xl">{t('download.pick.title')}</h2>
+          <p className="mt-3 text-muted-foreground">{t('download.pick.description')}</p>
 
           <ul className="mt-10 grid gap-px overflow-hidden rounded-xl bg-border shadow-[0_0_0_1px_var(--border)] sm:grid-cols-2">
             {browsers.map((browser) => {
@@ -255,7 +240,7 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
                       <StoreVersion
                         versions={versions}
                         browser={browser.versionKey}
-                        fallback="Latest version"
+                        fallback={t('download.latest')}
                       />
                     </Suspense>
                   }
@@ -266,33 +251,39 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
           </ul>
 
           <p className="mt-5 text-sm text-muted-foreground">
-            Not sure how to replace your new tab page, or using another browser? Read{' '}
-            <Link
-              href="/blog/change-new-tab-page"
-              className="font-medium text-foreground underline-offset-4 hover:underline"
-            >
-              how to change your new tab page
-            </Link>{' '}
-            or{' '}
-            <Link
-              href="/compare"
-              className="font-medium text-foreground underline-offset-4 hover:underline"
-            >
-              how Mue compares with others
-            </Link>
-            .
+            <T
+              id="download.unsure.text"
+              values={{
+                guide: (
+                  <Link
+                    href="/blog/change-new-tab-page"
+                    className="font-medium text-foreground underline-offset-4 hover:underline"
+                  >
+                    {t('download.unsure.guide')}
+                  </Link>
+                ),
+                compare: (
+                  <Link
+                    href="/compare"
+                    className="font-medium text-foreground underline-offset-4 hover:underline"
+                  >
+                    {t('download.unsure.compare')}
+                  </Link>
+                ),
+              }}
+            />
           </p>
 
           <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
             <GitHubIcon className="h-4 w-4" aria-hidden="true" />
-            Prefer to build it yourself?
+            {t('download.build')}
             <a
               href="https://github.com/mue/mue"
               target="_blank"
               rel="noreferrer"
               className="font-medium text-foreground underline-offset-4 hover:underline"
             >
-              Get the source on GitHub
+              {t('download.source')}
             </a>
           </p>
         </div>
@@ -302,24 +293,24 @@ export function DownloadPage({ versions }: { versions: Promise<BrowserVersions> 
         <div className="mx-auto w-full max-w-7xl px-6 lg:px-12">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="font-display text-3xl sm:text-4xl">What happens next?</h2>
-              <p className="mt-3 text-muted-foreground">Get up and running in under a minute.</p>
+              <h2 className="font-display text-3xl sm:text-4xl">{t('download.next.title')}</h2>
+              <p className="mt-3 text-muted-foreground">{t('download.next.description')}</p>
             </div>
             <Button variant="outline" asChild>
               <Link href="/docs/introduction">
-                View Documentation
+                {t('download.next.docs')}
                 <ArrowRight className={cn('h-4 w-4', nudgeStyles.forward)} />
               </Link>
             </Button>
           </div>
 
           <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
-            {steps.map((step) => (
+            {steps.map((id, index) => (
               <NumberedStep
-                key={step.number}
-                number={step.number}
-                title={step.title}
-                description={step.description}
+                key={id}
+                number={index + 1}
+                title={t(`download.steps.${id}.title`)}
+                description={t(`download.steps.${id}.description`)}
               />
             ))}
           </ol>
@@ -344,11 +335,12 @@ function useNow() {
 }
 
 function NewTabPreview() {
+  const { t } = useI18n();
   const photo = COVER_PHOTOS[0];
 
   const now = useNow();
   const hour = now?.getHours() ?? 12;
-  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const part = hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening';
 
   return (
     <figure className="overflow-hidden rounded-xl bg-[#1b1b1b] shadow-[0_40px_80px_-32px_rgb(0_0_0/55%)]">
@@ -360,14 +352,17 @@ function NewTabPreview() {
         </span>
         <span className="flex h-8 w-44 items-center gap-2 rounded-t-lg bg-[#2a2a2a] px-3 text-xs text-white/80">
           <Logo className="h-3.5 w-3.5 shrink-0" />
-          New Tab
+          {t('widgets.new_tab')}
         </span>
       </div>
 
       <div className="relative isolate aspect-[16/10] text-white">
         <FadeImage
           src={photo.src}
-          alt={`Mue's new tab, showing ${photo.location} photographed by ${photo.photographer}`}
+          alt={t('download.preview.alt', {
+            location: photo.location,
+            photographer: photo.photographer,
+          })}
           fill
           sizes="(min-width: 1024px) 50vw, 100vw"
           preload
@@ -379,10 +374,16 @@ function NewTabPreview() {
           aria-hidden="true"
           className="flex h-full flex-col items-center justify-center text-center [text-shadow:0_0_10px_rgb(0_0_0/30%)]"
         >
-          <p className="text-lg font-semibold sm:text-2xl">{now ? greeting : '\u00a0'}</p>
+          <p className="text-lg font-semibold sm:text-2xl">
+            {now ? t(`download.preview.${part}`) : '\u00a0'}
+          </p>
           <p className="tabular mt-1 text-5xl font-semibold sm:text-7xl">
             {now
-              ? now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
+              ? now.toLocaleTimeString(t.locale, {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                  hour12: false,
+                })
               : '\u00a0'}
           </p>
         </div>

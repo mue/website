@@ -1,5 +1,4 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/app/components/Link';
 
 import { DiscordIcon } from '@/app/components/BrandIcons';
 import { Button } from '@/app/components/ui/Button';
@@ -7,44 +6,29 @@ import { Button } from '@/app/components/ui/Button';
 import { GalleryTabs } from './_components/GalleryTabs';
 import { PhotoShowcase } from './_components/PhotoShowcase';
 import { SetupGallery } from './_components/SetupGallery';
+import { T } from '@/app/lib/i18n/client';
+import { getI18n } from '@/app/lib/i18n/server';
+import { localizedMetadata } from '@/app/lib/i18n/metadata';
+import type { MessageKey } from '@/app/lib/i18n/translate';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/showcase' },
-  title: 'Community showcase | Mue',
-  description:
-    'See how other people set up their new tab page with Mue, and meet the photographers behind its backgrounds.',
-};
+export function generateMetadata() {
+  return localizedMetadata('/showcase', (t) => ({
+    title: t('showcase.meta.title'),
+    description: t('showcase.meta.description'),
+  }));
+}
 
 const setups = {
   id: 'share',
-  action: 'Submit your setup',
-  title: 'Share your setup',
-  description: 'Made a tab you love? Send it in and it could be featured here.',
-  steps: [
-    ['Make it yours', 'Pick a photo pack, quotes and the widgets you want.'],
-    ['Take a screenshot', 'Capture your whole new tab, full screen.'],
-    ['Share it with us', 'Post it on our Discord with a line about your setup.'],
-  ],
-};
+  view: 'setups',
+  steps: ['yours', 'screenshot', 'share'],
+} as const;
 
 const photography = {
   id: 'contribute',
-  action: 'Submit a photo',
-  title: 'Share your photography',
-  description:
-    'Help grow the Mue background collection. Every photo we publish carries your credit.',
-  steps: [
-    [
-      'Choose a photo',
-      'Pick an original photo you own the rights to, from a landscape to a street scene.',
-    ],
-    [
-      'Check the resolution',
-      'Use an image at least 1920 × 1080 pixels so it looks sharp on a full screen.',
-    ],
-    ['Send it to us', 'Get in touch on Discord or GitHub and tell us how to credit you.'],
-  ],
-};
+  view: 'photography',
+  steps: ['choose', 'resolution', 'send'],
+} as const;
 
 export default async function ShowcasePage({
   searchParams,
@@ -53,6 +37,9 @@ export default async function ShowcasePage({
 }) {
   const showPhotos = (await searchParams).view === 'photography';
   const gallery = showPhotos ? photography : setups;
+  const words = `showcase.${gallery.view}` as const;
+
+  const { t } = await getI18n();
 
   return (
     <div className="mx-auto w-full max-w-7xl px-6 pt-16 pb-24 sm:pt-24 sm:pb-32 lg:px-12">
@@ -60,15 +47,14 @@ export default async function ShowcasePage({
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <h1 className="font-display text-[2.75rem] text-balance sm:text-6xl lg:text-7xl">
-              Community showcase
+              {t('showcase.title')}
             </h1>
             <p className="mt-5 max-w-2xl text-base text-pretty text-muted-foreground sm:text-lg">
-              Explore how people set up their new tabs and meet the photographers behind Mue’s
-              backgrounds.
+              {t('showcase.description')}
             </p>
           </div>
           <Button asChild size="lg">
-            <a href={`#${gallery.id}`}>{gallery.action}</a>
+            <a href={`#${gallery.id}`}>{t(`${words}.action`)}</a>
           </Button>
         </div>
 
@@ -83,18 +69,20 @@ export default async function ShowcasePage({
         className="mt-28 scroll-mt-24 rounded-xl bg-brand p-8 text-ink sm:mt-36 sm:p-14"
       >
         <h2 id="share-title" className="font-display text-[2.25rem] sm:text-5xl">
-          {gallery.title}
+          {t(`${words}.title`)}
         </h2>
-        <p className="mt-4 max-w-xl text-lg text-ink/80">{gallery.description}</p>
+        <p className="mt-4 max-w-xl text-lg text-ink/80">{t(`${words}.description`)}</p>
 
         <ol className="mt-10 grid gap-6 sm:grid-cols-3">
-          {gallery.steps.map(([title, body], i) => (
-            <li key={title} className="border-t border-ink/25 pt-4">
+          {gallery.steps.map((step, i) => (
+            <li key={step} className="border-t border-ink/25 pt-4">
               <span className="tabular text-sm font-semibold text-ink/70">
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <h3 className="mt-2 font-bold">{title}</h3>
-              <p className="mt-1 text-[0.9375rem] text-ink/80">{body}</p>
+              <h3 className="mt-2 font-bold">{t(`${words}.steps.${step}.title` as MessageKey)}</h3>
+              <p className="mt-1 text-[0.9375rem] text-ink/80">
+                {t(`${words}.steps.${step}.body` as MessageKey)}
+              </p>
             </li>
           ))}
         </ol>
@@ -107,7 +95,7 @@ export default async function ShowcasePage({
           >
             <a href="https://discord.gg/zv8C9F8" target="_blank" rel="noreferrer">
               <DiscordIcon className="h-4 w-4" />
-              Submit on Discord
+              {t('showcase.discord')}
             </a>
           </Button>
           {showPhotos && (
@@ -118,33 +106,39 @@ export default async function ShowcasePage({
                 rel="noreferrer"
                 className="font-semibold underline underline-offset-4"
               >
-                View on GitHub
+                {t('showcase.github')}
               </a>
               <Link
                 href="/docs/api/endpoints#images"
                 className="font-semibold underline underline-offset-4"
               >
-                Image API documentation
+                {t('showcase.api')}
               </Link>
             </>
           )}
 
           <p className="text-[0.9375rem] text-ink/80">
-            No Mue yet?{' '}
-            <Link
-              href="/download"
-              className="font-semibold text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink"
-            >
-              Download it
-            </Link>{' '}
-            or{' '}
-            <Link
-              href="/demo"
-              className="font-semibold text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink"
-            >
-              try the demo
-            </Link>
-            .
+            <T
+              id="showcase.no_mue.text"
+              values={{
+                download: (
+                  <Link
+                    href="/download"
+                    className="font-semibold text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink"
+                  >
+                    {t('showcase.no_mue.download')}
+                  </Link>
+                ),
+                demo: (
+                  <Link
+                    href="/demo"
+                    className="font-semibold text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink"
+                  >
+                    {t('showcase.no_mue.demo')}
+                  </Link>
+                ),
+              }}
+            />
           </p>
         </div>
       </section>

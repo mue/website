@@ -6,6 +6,7 @@ import { Dialog as DialogPrimitive } from 'radix-ui';
 
 import { Button } from '@/app/components/ui/Button';
 import { cn } from '@/app/lib/utils';
+import { useI18n } from '@/app/lib/i18n/client';
 
 function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />;
@@ -47,6 +48,8 @@ function DialogContent({
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean;
 }) {
+  const { t } = useI18n();
+
   return (
     <DialogPortal data-slot="dialog-portal">
       <DialogOverlay />
@@ -65,7 +68,7 @@ function DialogContent({
               data-slot="dialog-close"
               variant="ghost"
               size="icon"
-              aria-label="Close"
+              aria-label={t('common.close')}
               className="absolute top-4 right-4 size-(--size-control-sm)"
             >
               <XIcon aria-hidden />

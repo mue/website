@@ -1,8 +1,12 @@
 import { FadeImage } from '@/app/components/ui/FadeImage';
 import { type ShowcaseItem, formatShowcaseDate, getShowcaseItems } from '@/app/lib/showcase';
+import { getI18n } from '@/app/lib/i18n/server';
+import type { Translate } from '@/app/lib/i18n/translate';
 
-const altFor = (item: ShowcaseItem) =>
-  `${item.author}'s Mue setup${item.description ? `: ${item.description}` : ''}`;
+const altFor = ({ author, description }: ShowcaseItem, t: Translate) =>
+  description
+    ? t('showcase.gallery.alt_described', { author, description })
+    : t('showcase.gallery.alt', { author });
 
 function pickFeaturedSetup() {
   const rest = getShowcaseItems();
@@ -10,7 +14,8 @@ function pickFeaturedSetup() {
   return { featured, rest };
 }
 
-export function SetupGallery() {
+export async function SetupGallery() {
+  const { t, locale } = await getI18n();
   const { featured, rest } = pickFeaturedSetup();
 
   if (!featured) return null;
@@ -20,7 +25,7 @@ export function SetupGallery() {
       <figure>
         <FadeImage
           src={featured.imageUrl}
-          alt={altFor(featured)}
+          alt={altFor(featured, t)}
           fetchPriority="high"
           className="block h-auto w-full rounded-xl bg-muted"
           width={1920}
@@ -36,7 +41,7 @@ export function SetupGallery() {
             )}
           </p>
           <time dateTime={featured.createdAt} className="plate-caption">
-            {formatShowcaseDate(featured.createdAt)}
+            {formatShowcaseDate(featured.createdAt, locale)}
           </time>
         </figcaption>
       </figure>
@@ -44,7 +49,7 @@ export function SetupGallery() {
       {rest.length > 0 && (
         <section aria-labelledby="community-title" className="mt-24 sm:mt-28">
           <h2 id="community-title" className="font-display text-[2rem] sm:text-4xl">
-            From the community
+            {t('showcase.gallery.community')}
           </h2>
 
           <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -54,7 +59,7 @@ export function SetupGallery() {
                   <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-muted">
                     <FadeImage
                       src={item.thumbnailUrl || item.imageUrl}
-                      alt={altFor(item)}
+                      alt={altFor(item, t)}
                       loading="lazy"
                       className="object-contain"
                       fill
@@ -65,7 +70,7 @@ export function SetupGallery() {
                     <p className="flex items-baseline justify-between gap-4">
                       <span className="truncate font-semibold">{item.author}</span>
                       <time dateTime={item.createdAt} className="plate-caption shrink-0">
-                        {formatShowcaseDate(item.createdAt)}
+                        {formatShowcaseDate(item.createdAt, locale)}
                       </time>
                     </p>
                     {item.description && (

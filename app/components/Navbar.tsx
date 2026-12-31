@@ -1,12 +1,8 @@
 'use client';
 
-import React from 'react';
-import type { Route } from 'next';
-
 import Logo from './Logo';
 
-import Link from 'next/link';
-import { usePlainPathname } from '@/app/lib/i18n/client';
+import Link from '@/app/components/Link';
 
 import { glideStyles, Trail, useGlide } from '@mue/ui/motion';
 import {
@@ -43,71 +39,33 @@ import { Button } from './ui/Button';
 
 import { GitHubIcon } from '@/app/components/BrandIcons';
 import { cn } from '@/app/lib/utils';
+import { useI18n, usePlainPathname } from '@/app/lib/i18n/client';
 
-const docsQuickLinks: {
-  title: string;
-  href: Route;
-  description: string;
-  icon: React.ElementType;
-}[] = [
-  {
-    title: 'Introduction',
-    href: '/docs/introduction' as Route,
-    description: 'Core concepts and setup',
-    icon: BookOpen,
-  },
-  {
-    title: 'Marketplace',
-    href: '/docs/marketplace/introduction' as Route,
-    description: 'Widgets, setups, packs and publishing',
-    icon: Package,
-  },
-  {
-    title: 'API',
-    href: '/docs/api/introduction' as Route,
-    description: 'REST API reference',
-    icon: Code2,
-  },
-  {
-    title: 'Design system',
-    href: '/docs/design' as Route,
-    description: 'Colours, type and components',
-    icon: Palette,
-  },
-];
+const docsQuickLinks = [
+  { id: 'introduction', href: '/docs/introduction', icon: BookOpen },
+  { id: 'marketplace', href: '/docs/marketplace/introduction', icon: Package },
+  { id: 'api', href: '/docs/api/introduction', icon: Code2 },
+  { id: 'design', href: '/docs/design', icon: Palette },
+] as const;
 
 export default function Navbar() {
+  const { t } = useI18n();
   const pathname = usePlainPathname();
   const glide = useGlide();
   const isDocsActive = pathname.startsWith('/docs');
 
-  const navLinks: { href: Route; label: string; isActive: boolean }[] = [
-    {
-      href: '/marketplace',
-      label: 'Marketplace',
-      isActive: pathname.startsWith('/marketplace'),
-    },
-    {
-      href: '/showcase',
-      label: 'Showcase',
-      isActive: pathname.startsWith('/showcase'),
-    },
-    {
-      href: '/blog',
-      label: 'Blog',
-      isActive: pathname.startsWith('/blog'),
-    },
-    {
-      href: '/about',
-      label: 'About',
-      isActive: pathname.startsWith('/about'),
-    },
-    {
-      href: '/contact',
-      label: 'Contact',
-      isActive: pathname.startsWith('/contact'),
-    },
-  ];
+  const quickLinks = docsQuickLinks.map(({ id, href, icon }) => ({
+    title: t(`nav.${id}`),
+    description: t(`nav.${id}_description`),
+    href,
+    icon,
+  }));
+
+  const navLinks = (['marketplace', 'showcase', 'blog', 'about', 'contact'] as const).map((id) => ({
+    href: `/${id}`,
+    label: t(`nav.${id}`),
+    isActive: pathname.startsWith(`/${id}`),
+  }));
 
   const activeMark = (
     <span
@@ -127,7 +85,7 @@ export default function Navbar() {
         <Link
           href="/"
           className="group flex shrink-0 cursor-pointer items-center gap-2.5"
-          aria-label="Mue home"
+          aria-label={t('common.home')}
         >
           <Logo width={100} height={100} className="h-9 w-9" />
           <span className="font-display text-[1.375rem] leading-none" aria-hidden="true">
@@ -147,24 +105,24 @@ export default function Navbar() {
             <NavigationMenuItem>
               <NavigationMenuTrigger data-active={isDocsActive ? 'true' : undefined}>
                 {isDocsActive && activeMark}
-                Docs
+                {t('nav.docs')}
               </NavigationMenuTrigger>
               <NavigationMenuContent className="group-data-[viewport=false]/navigation-menu:rounded-xl group-data-[viewport=false]/navigation-menu:border-0 group-data-[viewport=false]/navigation-menu:shadow-[0_0_0_1px_var(--border),0_12px_32px_-12px_rgba(0,0,0,0.35)]">
                 <ul className="flex w-64 flex-col gap-0.5 p-1">
                   {[
                     {
-                      title: 'All docs',
-                      href: '/docs' as Route,
-                      description: 'Browse everything',
+                      title: t('nav.all_docs'),
+                      href: '/docs',
+                      description: t('nav.all_docs_description'),
                       icon: LayoutGrid,
                     },
-                    ...docsQuickLinks,
+                    ...quickLinks,
                   ].map((item) => {
                     const isActive =
                       item.href === '/docs' ? pathname === '/docs' : pathname.startsWith(item.href);
                     const Icon = item.icon;
                     return (
-                      <li key={item.title}>
+                      <li key={item.href}>
                         <NavigationMenuLink asChild active={isActive}>
                           <Link
                             href={item.href}
@@ -216,7 +174,7 @@ export default function Navbar() {
       <div className="flex shrink-0 items-center justify-end gap-2 lg:justify-start lg:justify-self-start">
         <Button className="hidden lg:inline-flex" asChild>
           <Link href="/download">
-            <Download className="h-4 w-4" /> Download
+            <Download className="h-4 w-4" /> {t('nav.download')}
           </Link>
         </Button>
 
@@ -224,7 +182,7 @@ export default function Navbar() {
           <SheetTrigger asChild>
             <Button variant="outline" size="icon" className="lg:hidden">
               <Menu className="h-4 w-4" />
-              <span className="sr-only">Open navigation menu</span>
+              <span className="sr-only">{t('nav.open')}</span>
             </Button>
           </SheetTrigger>
 
@@ -235,7 +193,7 @@ export default function Navbar() {
           >
             <SheetHeader className="flex h-16 shrink-0 flex-row items-center justify-between gap-0 border-b border-border px-6">
               <SheetClose asChild>
-                <Link href="/" className="flex items-center gap-2.5" aria-label="Mue home">
+                <Link href="/" className="flex items-center gap-2.5" aria-label={t('common.home')}>
                   <Logo width={100} height={100} className="h-9 w-9" />
                   <SheetTitle className="font-display text-[1.375rem] leading-none font-bold">
                     Mue
@@ -246,13 +204,13 @@ export default function Navbar() {
               <SheetClose asChild>
                 <Button variant="outline" size="icon">
                   <X className="h-4 w-4" />
-                  <span className="sr-only">Close navigation menu</span>
+                  <span className="sr-only">{t('nav.close')}</span>
                 </Button>
               </SheetClose>
             </SheetHeader>
 
             <nav className="flex flex-1 flex-col overflow-y-auto px-6 pt-4">
-              {[{ href: '/docs' as Route, label: 'Docs', isActive: isDocsActive }, ...navLinks].map(
+              {[{ href: '/docs', label: t('nav.docs'), isActive: isDocsActive }, ...navLinks].map(
                 ({ href, label, isActive }) => (
                   <div key={href} className="border-b border-border py-1 last:border-b-0">
                     <SheetClose asChild>
@@ -278,7 +236,7 @@ export default function Navbar() {
 
                     {href === '/docs' && (
                       <div className="-mt-1 flex flex-wrap gap-1.5 pb-3">
-                        {docsQuickLinks.map(({ title, href: docHref, icon: Icon }) => (
+                        {quickLinks.map(({ title, href: docHref, icon: Icon }) => (
                           <SheetClose asChild key={docHref}>
                             <Link
                               href={docHref}
@@ -305,7 +263,7 @@ export default function Navbar() {
               <SheetClose asChild>
                 <Button size="lg" asChild>
                   <Link href="/download">
-                    <Download className="h-4 w-4" /> Download
+                    <Download className="h-4 w-4" /> {t('nav.download')}
                   </Link>
                 </Button>
               </SheetClose>

@@ -3,6 +3,7 @@ import { cn } from '@/app/lib/utils';
 import type { ReactNode } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import type { BrandIcon } from '@/app/components/BrandIcons';
+import { T } from '@/app/lib/i18n/client';
 
 type BrowserCardProps = {
   name: string;
@@ -36,7 +37,7 @@ export function BrowserCard({
             {name}
             {isDetected && (
               <span className="rounded-full bg-brand/15 px-2 py-0.5 text-xs font-semibold text-brand-ink">
-                Your browser
+                <T id="download.your_browser" />
               </span>
             )}
           </span>

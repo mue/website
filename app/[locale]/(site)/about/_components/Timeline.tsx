@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/app/components/Link';
 
 import { nudgeStyles } from '@mue/ui/motion-styles';
-import { ArrowRight, House, MousePointerClick } from 'lucide-react';
+import { ArrowRight, House } from 'lucide-react';
 
 import { BrowserFrame } from '@/app/[locale]/(site)/_components/BrowserFrame';
 
@@ -15,6 +15,7 @@ import { type ExhibitId, type Milestone, timeline } from '../timeline';
 import { PHOTOS, photoOf } from './exhibits/archive';
 import { Exhibit } from './exhibits/Exhibit';
 import { GLOWS } from './exhibits/glows';
+import { useI18n } from '@/app/lib/i18n/client';
 
 const WHERE_TEXT_IS_READ = { phone: '-65% 0px -35% 0px', wide: '-50% 0px -50% 0px' };
 const HEADER = 64;
@@ -71,7 +72,7 @@ function frameOf({ tab, icon }: Milestone) {
 }
 
 function Screen({ milestone, turn, onNewTab }: ScreenProps) {
-  const { id, hint } = milestone;
+  const { id } = milestone;
   const changes = PHOTOS[id].length > 1 || id === 'blobbit';
 
   return (
@@ -84,14 +85,7 @@ function Screen({ milestone, turn, onNewTab }: ScreenProps) {
         <Exhibit key={id} id={id} turn={turn} />
       </BrowserFrame>
 
-      <p className="mt-3 flex min-h-5 items-center gap-2 text-[0.8125rem] text-white/75 lg:mt-4 lg:min-h-6 lg:text-sm">
-        {hint && (
-          <>
-            <MousePointerClick className="size-4 shrink-0 text-brand" aria-hidden="true" />
-            {hint}
-          </>
-        )}
-      </p>
+      <p className="mt-3 min-h-5 lg:mt-4 lg:min-h-6" />
     </div>
   );
 }
@@ -143,14 +137,19 @@ function PhoneCurtain({ shown, ...props }: GlowProps & { shown: boolean }) {
 }
 
 function Years({ current }: { current: number }) {
+  const { t } = useI18n();
+
   return (
-    <nav aria-label="Jump to a version" className="mt-1 lg:mt-5">
+    <nav aria-label={t('about.timeline.jump')} className="mt-1 lg:mt-5">
       <ol className="grid auto-cols-fr grid-flow-col gap-1.5">
-        {timeline.map(({ id, year, title }, index) => (
+        {timeline.map(({ id, year }, index) => (
           <li key={id}>
             <a
               href={`#${id}`}
-              aria-label={`${year}: ${title}`}
+              aria-label={t('about.timeline.year', {
+                year,
+                title: t(`about.timeline.milestones.${id}.title`),
+              })}
               aria-current={index === current ? 'step' : undefined}
               className="group block py-2 text-xs font-medium"
             >
@@ -177,6 +176,7 @@ function Years({ current }: { current: number }) {
 }
 
 export function Timeline() {
+  const { t } = useI18n();
   const { list, current } = useCurrentMilestone();
   const { start, pinned } = usePinned();
   const [turns, setTurns] = useState<Turns>({});
@@ -194,11 +194,9 @@ export function Timeline() {
 
       <header className="mx-auto max-w-3xl px-6 pt-24 text-center sm:pt-32">
         <h2 id="timeline" className="font-display text-[2.75rem] text-balance sm:text-7xl">
-          Watch a new tab grow up
+          {t('about.timeline.title')}
         </h2>
-        <p className="mt-6 text-lg text-pretty text-white/75">
-          Try out the milestones of Mue’s development, from its first version to today.
-        </p>
+        <p className="mt-6 text-lg text-pretty text-white/75">{t('about.timeline.description')}</p>
       </header>
 
       <div className="mx-auto w-full max-w-[96rem] px-6 pt-8 lg:-mt-16 lg:grid lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:gap-16 lg:px-12 lg:pt-0 xl:gap-20">
@@ -214,7 +212,7 @@ export function Timeline() {
         </div>
 
         <ol ref={list} data-snaps className="mx-auto max-w-md lg:max-w-none lg:pb-[7.5svh]">
-          {timeline.map(({ id, year, when, title, text, post }, index) => (
+          {timeline.map(({ id, year, post }, index) => (
             <li
               key={id}
               id={id}
@@ -228,24 +226,26 @@ export function Timeline() {
 
               <div>
                 <p className="font-caption text-base font-medium text-white/70 lg:text-lg">
-                  {when}
+                  {t(`about.timeline.milestones.${id}.when`)}
                 </p>
                 <p className="font-display tabular mt-1 text-6xl lg:mt-2 lg:text-8xl">{year}</p>
               </div>
 
               <div className="mt-4 border-t border-white/15 pt-4 lg:mt-6 lg:pt-6">
-                <h3 className="text-xl font-semibold lg:text-2xl">{title}</h3>
+                <h3 className="text-xl font-semibold lg:text-2xl">
+                  {t(`about.timeline.milestones.${id}.title`)}
+                </h3>
                 <p className="mt-2 text-[0.9375rem] text-pretty text-white/80 lg:mt-3 lg:text-base">
-                  {text}
+                  {t(`about.timeline.milestones.${id}.text`)}
                 </p>
               </div>
 
               {post && (
                 <Link
-                  href={post as any}
+                  href={post}
                   className="group mt-3 inline-flex items-center gap-1.5 self-start text-[0.9375rem] font-medium underline-offset-4 hover:underline lg:mt-4"
                 >
-                  Read the post
+                  {t('about.timeline.read')}
                   <ArrowRight
                     className={cn('size-4 text-brand', nudgeStyles.forward)}
                     aria-hidden="true"

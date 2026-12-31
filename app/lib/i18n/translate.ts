@@ -75,8 +75,16 @@ export const fill = (text: string, values: Values) =>
 export function translator(locale: string, messages?: unknown) {
   const own = messages ? { language: locale, tree: messages } : null;
 
-  return (key: MessageKey, values: Values = {}) =>
+  const t = (key: MessageKey, values: Values = {}) =>
     fill(formOf(own, english, key, values.count), values);
+
+  return Object.assign(t, { locale });
+}
+
+export const inEnglish = translator(DEFAULT_LOCALE);
+
+export function listed(t: { locale: string }, items: string[]) {
+  return new Intl.ListFormat(t.locale).format(items);
 }
 
 export type Translate = ReturnType<typeof translator>;

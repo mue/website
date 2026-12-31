@@ -1,17 +1,13 @@
 import { readPicture } from '@mue/widget-kit/link';
 
+import { inEnglish, type Translate } from '@/app/lib/i18n/translate';
 import { describeShared } from '@/app/lib/setup-words';
 
-export const SHARED = {
-  title: 'A Mue setup, shared with you',
-  description: 'See what’s in it, then add it to your new tab.',
-};
-
-export function readShared(see: string | string[] | undefined) {
+export function readShared(see: string | string[] | undefined, t: Translate = inEnglish) {
   if (typeof see !== 'string' || !see) return null;
 
   try {
-    return { code: see, ...describeShared(readPicture(see)) };
+    return { code: see, ...describeShared(readPicture(see), t) };
   } catch {
     return null;
   }

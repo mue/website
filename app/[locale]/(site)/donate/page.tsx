@@ -1,7 +1,5 @@
 import { nudgeStyles } from '@mue/ui/motion-styles';
 import { cn } from '@/app/lib/utils';
-import type { Metadata } from 'next';
-
 import { ArrowUpRight, Heart, Puzzle, Share2, Star } from 'lucide-react';
 
 import { AlipayIcon, GitHubSponsorsIcon } from '@/app/components/BrandIcons';
@@ -10,40 +8,27 @@ import { CopyButton } from '@/app/components/ui/CopyButton';
 import { ContactCard } from '@/app/[locale]/(site)/_components/contact/ContactCard';
 
 import { SPONSORS_URL, type Wallet, isPlaceholder, wallets } from './wallets';
+import { localizedMetadata } from '@/app/lib/i18n/metadata';
+import { getI18n } from '@/app/lib/i18n/server';
+import { T } from '@/app/lib/i18n/client';
 
 const DISCORD_URL = 'https://discord.gg/zv8C9F8';
 const EMAIL_URL = 'mailto:hello@muetab.com';
 
 const otherWays = [
-  {
-    href: 'https://github.com/mue/mue',
-    icon: Star,
-    title: 'Star it on GitHub',
-    description: 'Helps other people find Mue.',
-    external: true,
-  },
-  {
-    href: '/marketplace/create',
-    icon: Puzzle,
-    title: 'Make something',
-    description: 'Share a widget or pack in the marketplace.',
-  },
-  {
-    href: '/share',
-    icon: Share2,
-    title: 'Tell a friend',
-    description: 'Most people hear about Mue from a friend.',
-  },
-];
+  { id: 'star', href: 'https://github.com/mue/mue', icon: Star, external: true },
+  { id: 'make', href: '/marketplace/create', icon: Puzzle },
+  { id: 'tell', href: '/share', icon: Share2 },
+] as const;
 
 const sectionClass = 'grid gap-8 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/donate' },
-  title: 'Donate | Mue',
-  description:
-    'Mue is free, with no ads and no account. Support it through GitHub Sponsors, Alipay, Bitcoin or Ethereum.',
-};
+export function generateMetadata() {
+  return localizedMetadata('/donate', (t) => ({
+    title: t('donate.meta.title'),
+    description: t('donate.meta.description'),
+  }));
+}
 
 function WalletRow({ wallet }: { wallet: Wallet }) {
   const Icon = wallet.icon;
@@ -69,7 +54,7 @@ function WalletRow({ wallet }: { wallet: Wallet }) {
           </span>
           {isPlaceholder(wallet) && (
             <span className="font-caption rounded-md bg-yellow-500/15 px-1.5 text-xs text-yellow-700 dark:text-yellow-300">
-              Placeholder, hidden in production
+              <T id="donate.placeholder" />
             </span>
           )}
         </p>
@@ -83,26 +68,27 @@ function WalletRow({ wallet }: { wallet: Wallet }) {
   );
 }
 
-export default function DonatePage() {
+export default async function DonatePage() {
+  const { t, href: localized } = await getI18n();
+
   return (
     <div className="mx-auto w-full max-w-6xl px-6 pb-24 pt-16 sm:pt-24 lg:px-12">
       <header>
         <h1 className="font-display text-balance text-[2.75rem] text-foreground sm:text-6xl lg:text-7xl">
-          Help keep Mue free
+          {t('donate.title')}
         </h1>
         <p className="mt-6 max-w-2xl text-pretty text-lg text-muted-foreground">
-          Mue has no ads, no account and nothing to pay for. Donations cover the servers behind its
-          photos, quotes and marketplace, and give us more time to work on it.
+          {t('donate.description')}
         </p>
       </header>
 
       <section aria-labelledby="sponsors-heading" className={cn(sectionClass, 'mt-14 sm:mt-16')}>
         <div>
           <h2 id="sponsors-heading" className="font-display text-3xl sm:text-4xl">
-            Sponsor
+            {t('donate.sponsor.title')}
           </h2>
           <p className="mt-4 text-pretty text-muted-foreground">
-            Monthly or one-off payment through cards or PayPal.
+            {t('donate.sponsor.description')}
           </p>
         </div>
 
@@ -123,7 +109,7 @@ export default function DonatePage() {
 
           <span className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-ink px-3.5 text-sm font-medium text-white">
             <Heart className="size-4" aria-hidden="true" />
-            <span className="hidden sm:inline">Sponsor</span>
+            <span className="hidden sm:inline">{t('donate.sponsor.button')}</span>
             <ArrowUpRight className={cn('size-4', nudgeStyles.out)} aria-hidden="true" />
           </span>
         </a>
@@ -136,7 +122,7 @@ export default function DonatePage() {
         >
           <div>
             <h2 id="crypto-heading" className="font-display text-3xl sm:text-4xl">
-              Crypto
+              {t('donate.crypto')}
             </h2>
           </div>
 
@@ -162,23 +148,29 @@ export default function DonatePage() {
           </span>
 
           <p className="text-pretty text-foreground">
-            Want to use Alipay? Send us a message on{' '}
-            <a
-              href={DISCORD_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-            >
-              Discord
-            </a>{' '}
-            or{' '}
-            <a
-              href={EMAIL_URL}
-              className="font-medium underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-            >
-              email
-            </a>
-            !
+            <T
+              id="donate.alipay.description"
+              values={{
+                discord: (
+                  <a
+                    href={DISCORD_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-medium underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                  >
+                    Discord
+                  </a>
+                ),
+                email: (
+                  <a
+                    href={EMAIL_URL}
+                    className="font-medium underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                  >
+                    {t('donate.alipay.email')}
+                  </a>
+                ),
+              }}
+            />
           </p>
         </div>
       </section>
@@ -188,11 +180,17 @@ export default function DonatePage() {
         className={cn(sectionClass, 'mt-14 border-t border-border pt-12 sm:mt-16 sm:pt-14')}
       >
         <h2 id="other-heading" className="font-display text-3xl sm:text-4xl">
-          Other ways to help
+          {t('donate.other.title')}
         </h2>
         <ul className="grid gap-2 sm:grid-cols-3 [&>li>a]:h-full">
-          {otherWays.map((way) => (
-            <ContactCard key={way.title} {...way} />
+          {otherWays.map(({ id, href, ...way }) => (
+            <ContactCard
+              key={id}
+              href={localized(href)}
+              title={t(`donate.other.${id}.title`)}
+              description={t(`donate.other.${id}.description`)}
+              {...way}
+            />
           ))}
         </ul>
       </section>

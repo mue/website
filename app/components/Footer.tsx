@@ -2,48 +2,53 @@
 
 import { useEffect, useState } from 'react';
 
-import Link from 'next/link';
+import Link from '@/app/components/Link';
 
 import Logo from './Logo';
 
 import { ThemeToggle } from './ThemeToggle';
 import { GitHubIcon, XIcon } from '@/app/components/BrandIcons';
+import { T, useI18n } from '@/app/lib/i18n/client';
+import { LanguagePicker } from './LanguagePicker';
 
 const footerLinks = {
-  Product: [
-    { name: 'About', href: '/about' },
-    { name: 'Download', href: '/download' },
-    { name: 'Desktop', href: '/desktop' },
-    { name: 'Demo', href: '/demo' },
-    { name: 'Marketplace', href: '/marketplace' },
-    { name: 'Compare', href: '/compare' },
+  product: [
+    { id: 'about', href: '/about' },
+    { id: 'download', href: '/download' },
+    { id: 'desktop', href: '/desktop' },
+    { id: 'demo', href: '/demo' },
+    { id: 'marketplace', href: '/marketplace' },
+    { id: 'compare', href: '/compare' },
   ],
-  Resources: [
-    { name: 'Documentation', href: '/docs' },
-    { name: 'API', href: '/docs/api/introduction' },
-    { name: 'FAQ', href: '/docs/faq' },
-    { name: 'Changelog', href: '/blog/changelog' },
-    { name: 'GitHub', href: 'https://github.com/mue/mue' },
+  resources: [
+    { id: 'documentation', href: '/docs' },
+    { id: 'api', href: '/docs/api/introduction' },
+    { id: 'faq', href: '/docs/faq' },
+    { id: 'changelog', href: '/blog/changelog' },
+    { id: 'github', href: 'https://github.com/mue/mue' },
   ],
-  Community: [
-    { name: 'Join Discord', href: 'https://discord.gg/zv8C9F8' },
-    { name: 'Showcase', href: '/showcase' },
-    { name: 'Blog', href: '/blog' },
-    { name: 'Contribute Addon', href: '/marketplace/create' },
-    { name: 'Contact', href: '/contact' },
-    { name: 'Donate', href: '/donate' },
+  community: [
+    { id: 'discord', href: 'https://discord.gg/zv8C9F8' },
+    { id: 'showcase', href: '/showcase' },
+    { id: 'blog', href: '/blog' },
+    { id: 'contribute', href: '/marketplace/create' },
+    { id: 'contact', href: '/contact' },
+    { id: 'donate', href: '/donate' },
   ],
-  Legal: [
-    { name: 'Privacy', href: '/privacy' },
-    { name: 'License', href: '/license' },
-    { name: 'DMCA', href: '/dmca' },
-    { name: 'Branding', href: '/branding' },
+  legal: [
+    { id: 'privacy', href: '/privacy' },
+    { id: 'license', href: '/license' },
+    { id: 'dmca', href: '/dmca' },
+    { id: 'branding', href: '/branding' },
   ],
-};
+} as const;
+
+const headings = Object.keys(footerLinks) as (keyof typeof footerLinks)[];
 
 type SystemStatus = 'operational' | 'degraded' | 'loading';
 
 export default function Footer() {
+  const { t } = useI18n();
   const [systemStatus, setSystemStatus] = useState<SystemStatus>('loading');
 
   useEffect(() => {
@@ -66,9 +71,9 @@ export default function Footer() {
   }, []);
 
   const statusConfig = {
-    operational: { text: 'All systems are operational', dotColor: 'bg-emerald-500' },
-    degraded: { text: 'Degraded performance', dotColor: 'bg-yellow-500' },
-    loading: { text: 'Checking status...', dotColor: 'bg-gray-500' },
+    operational: { text: t('footer.status.operational'), dotColor: 'bg-emerald-500' },
+    degraded: { text: t('footer.status.degraded'), dotColor: 'bg-yellow-500' },
+    loading: { text: t('footer.status.loading'), dotColor: 'bg-gray-500' },
   };
 
   const status = statusConfig[systemStatus];
@@ -81,7 +86,7 @@ export default function Footer() {
       <div className="px-6 py-14 lg:px-12">
         <div className="mx-auto grid w-full max-w-7xl gap-12 lg:grid-cols-[1fr_2fr]">
           <div>
-            <Link href="/" className="inline-flex items-center gap-3" aria-label="Mue home">
+            <Link href="/" className="inline-flex items-center gap-3" aria-label={t('common.home')}>
               <Logo className="h-10 w-10" />
               <span className="font-display text-2xl" aria-hidden="true">
                 Mue
@@ -89,7 +94,7 @@ export default function Footer() {
             </Link>
 
             <p className="mt-4 max-w-xs text-[0.9375rem] leading-relaxed text-muted-foreground">
-              A customisable new tab page. Free and open-source.
+              {t('footer.tagline')}
             </p>
 
             <a
@@ -104,12 +109,14 @@ export default function Footer() {
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
-            {Object.entries(footerLinks).map(([category, links]) => (
+            {headings.map((category) => (
               <div key={category}>
-                <h3 className="text-sm font-semibold text-foreground">{category}</h3>
+                <h3 className="text-sm font-semibold text-foreground">
+                  {t(`footer.headings.${category}`)}
+                </h3>
                 <ul className="mt-4 space-y-2.5">
-                  {links.map((link) => (
-                    <li key={link.name}>
+                  {footerLinks[category].map((link) => (
+                    <li key={link.id}>
                       {link.href.startsWith('http') ? (
                         <a
                           href={link.href}
@@ -117,14 +124,14 @@ export default function Footer() {
                           rel="noreferrer"
                           className="cursor-pointer text-[0.9375rem] text-muted-foreground transition-colors hover:text-foreground"
                         >
-                          {link.name}
+                          {t(`footer.links.${link.id}`)}
                         </a>
                       ) : (
                         <Link
-                          href={link.href as any}
+                          href={link.href}
                           className="cursor-pointer text-[0.9375rem] text-muted-foreground transition-colors hover:text-foreground"
                         >
-                          {link.name}
+                          {t(`footer.links.${link.id}`)}
                         </Link>
                       )}
                     </li>
@@ -137,16 +144,21 @@ export default function Footer() {
 
         <div className="mx-auto mt-12 flex w-full max-w-7xl flex-col gap-6 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <p>© 2019-{new Date().getFullYear()} The Mue Authors. © 2018-2019 David Ralph.</p>
+            <p>{t('footer.copyright', { year: String(new Date().getFullYear()) })}</p>
             <p>
-              Licensed under{' '}
-              <Link
-                href="/license"
-                className="cursor-pointer underline decoration-muted-foreground/50 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
-              >
-                BSD-3-Clause
-              </Link>
-              . All rights reserved.
+              <T
+                id="footer.licensed"
+                values={{
+                  license: (
+                    <Link
+                      href="/license"
+                      className="cursor-pointer underline decoration-muted-foreground/50 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
+                    >
+                      BSD-3-Clause
+                    </Link>
+                  ),
+                }}
+              />
             </p>
           </div>
 
@@ -162,8 +174,9 @@ export default function Footer() {
             </a>
             <a href="https://x.com/getmue" target="_blank" rel="noreferrer" className={iconLink}>
               <XIcon className="h-4 w-4" />
-              <span className="sr-only">X (formerly Twitter)</span>
+              <span className="sr-only">{t('footer.x')}</span>
             </a>
+            <LanguagePicker />
             <ThemeToggle />
           </div>
         </div>

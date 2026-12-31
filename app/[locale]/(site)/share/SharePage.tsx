@@ -2,7 +2,7 @@
 
 import { popStyles } from '@mue/ui/motion-styles';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
-import Link from 'next/link';
+import Link from '@/app/components/Link';
 import { Check, Copy, Link2, LoaderCircle, MonitorPlay } from 'lucide-react';
 
 import { Field } from '@mue/ui/field';
@@ -16,32 +16,10 @@ import { SetupPicture } from '@/app/components/mue/SetupPicture';
 import { Button } from '@/app/components/ui/Button';
 import { openInMue } from '@/app/lib/open-in-mue';
 import { describeShared, type PackIcons, type PackNames } from '@/app/lib/setup-words';
+import { useI18n } from '@/app/lib/i18n/client';
+import type { Translate } from '@/app/lib/i18n/translate';
 
 type Shared = { setup: Setup; code: string; leftOut: boolean } | { problem: ShareError['code'] };
-
-const PROBLEMS: Record<ShareError['code'], [title: string, text: string]> = {
-  empty: ['No setup here yet', 'Open a share link, or paste one below to see what’s in it.'],
-  'not-a-link': [
-    'This isn’t a Mue share link',
-    'Share links start with share.muetab.com. Copy the whole link and paste it below.',
-  ],
-  broken: [
-    'This link is broken',
-    'A part of it is probably missing. Copy the whole link again and paste it below.',
-  ],
-  newer: [
-    'This link is from a newer Mue',
-    'This page can’t read it yet. Reload the page, or open the link in the newest version of Mue.',
-  ],
-  'too-long': [
-    'This link is too long',
-    'It isn’t a Mue share link, or something was added to it. Copy it again and paste it below.',
-  ],
-  'too-big': [
-    'This link holds too much',
-    'Ask the person who shared it to leave out some widgets.',
-  ],
-};
 
 function read(text: string): Shared {
   try {
@@ -60,13 +38,14 @@ const listen = (changed: () => void) => {
   return () => window.removeEventListener('hashchange', changed);
 };
 
-const titleOf = (setup: Setup) => setup.name || describeShared(setup).title;
+const titleOf = (setup: Setup, t: Translate) => setup.name || describeShared(setup, t).title;
 
 const addressWithCode = () => window.location.hash || window.location.href;
 
 type Packs = { names: PackNames; icons: PackIcons };
 
 export function SharePage(packs: Packs) {
+  const { t } = useI18n();
   const address = useSyncExternalStore(listen, addressWithCode, () => null);
   const shared = useMemo(() => (address === null ? null : read(address)), [address]);
   const setup = shared && 'setup' in shared ? shared.setup : null;
@@ -74,7 +53,7 @@ export function SharePage(packs: Packs) {
   useEffect(() => {
     if (!setup) return;
 
-    const title = `${describeShared(setup).title} | Mue`;
+    const title = t('share.meta.page', { title: describeShared(setup, t).title });
     const keepTitle = () => {
       if (document.title !== title) document.title = title;
     };
@@ -84,14 +63,14 @@ export function SharePage(packs: Packs) {
     keepTitle();
     observer.observe(document.head, { childList: true, subtree: true, characterData: true });
     return () => observer.disconnect();
-  }, [setup]);
+  }, [setup, t]);
 
   return (
     <div className="mx-auto w-full max-w-6xl px-6 pt-10 pb-24 sm:pt-16 lg:px-12">
       {!shared ? (
         <div className="grid min-h-[60vh] place-items-center" role="status">
           <LoaderCircle className="size-6 animate-spin text-muted-foreground motion-reduce:animate-none" />
-          <span className="sr-only">Reading the link</span>
+          <span className="sr-only">{t('share.reading')}</span>
         </div>
       ) : 'problem' in shared ? (
         <Problem problem={shared.problem} />
@@ -103,7 +82,7 @@ export function SharePage(packs: Packs) {
 }
 
 function Problem({ problem }: { problem: ShareError['code'] }) {
-  const [title, text] = PROBLEMS[problem];
+  const { t } = useI18n();
   const [pasted, setPasted] = useState('');
   const [error, setError] = useState<string>();
 
@@ -113,7 +92,7 @@ function Problem({ problem }: { problem: ShareError['code'] }) {
     if (!value.trim()) return;
 
     const next = read(value);
-    if ('problem' in next) setError(PROBLEMS[next.problem][1].replace(' and paste it below', ''));
+    if ('problem' in next) setError(t(`share.problems.${next.problem}.error`));
     else window.location.hash = next.code;
   };
 
@@ -122,15 +101,15 @@ function Problem({ problem }: { problem: ShareError['code'] }) {
       <span className="grid size-14 place-items-center rounded-2xl bg-muted text-brand-ink">
         <Link2 aria-hidden className="size-6" />
       </span>
-      <h1 className="mt-6 font-display text-[2.25rem] text-balance sm:text-5xl">{title}</h1>
-      <p className="mt-4 text-lg text-pretty text-muted-foreground">{text}</p>
+      <h1 className="mt-6 font-display text-[2.25rem] text-balance sm:text-5xl">
+        {t(`share.problems.${problem}.title`)}
+      </h1>
+      <p className="mt-4 text-lg text-pretty text-muted-foreground">
+        {t(`share.problems.${problem}.text`)}
+      </p>
 
       <div className="mt-8">
-        <Field
-          label="Share link"
-          hint="What you paste is read in your browser and sent nowhere."
-          error={error}
-        >
+        <Field label={t('share.link_label')} hint={t('share.link_hint')} error={error}>
           <Input
             value={pasted}
             onChange={({ target }) => paste(target.value)}
@@ -143,10 +122,10 @@ function Problem({ problem }: { problem: ShareError['code'] }) {
 
       <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         <Button asChild>
-          <Link href="/download">Get Mue</Link>
+          <Link href="/download">{t('share.get')}</Link>
         </Button>
         <Button asChild variant="outline">
-          <Link href={'/marketplace?type=preset_settings' as any}>Browse setups</Link>
+          <Link href="/marketplace?type=preset_settings">{t('share.browse')}</Link>
         </Button>
       </div>
     </section>
@@ -154,13 +133,6 @@ function Problem({ problem }: { problem: ShareError['code'] }) {
 }
 
 type Added = 'opened' | 'copied' | 'failed';
-
-const ADDED: Record<Added, string> = {
-  opened: 'Mue is open in a new tab, showing what will change.',
-  copied: 'Link copied. In Mue 8, open Library, choose Add from a link and paste it.',
-  failed:
-    'Copy the link from the address bar, then open Library in Mue 8 and choose Add from a link.',
-};
 
 const copy = async (text: string) => {
   try {
@@ -178,10 +150,11 @@ function SharedSetup({
   names,
   icons,
 }: Extract<Shared, { setup: Setup }> & Packs) {
+  const { t } = useI18n();
   const [added, setAdded] = useState<Added>();
   const [copied, setCopied] = useState(false);
 
-  const title = titleOf(setup);
+  const title = titleOf(setup, t);
   const link = shareUrl(code, pictureCode(setup));
   const isWidget = !setup.look && (setup.widgets?.length ?? 0) === 1;
 
@@ -200,14 +173,14 @@ function SharedSetup({
   return (
     <article className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
       <div className="min-w-0">
-        <p className="plate-caption">Shared with you</p>
+        <p className="plate-caption">{t('share.with_you')}</p>
         <h1 className="mt-2 font-display text-[2.25rem] text-balance wrap-anywhere sm:text-5xl">
           {title}
         </h1>
 
         <SetupPicture
           setup={setup}
-          label={`How ${title} looks`}
+          label={t('share.looks', { title })}
           names={names}
           icons={icons}
           className="mt-8 overflow-hidden rounded-2xl ring-1 ring-border"
@@ -217,7 +190,7 @@ function SharedSetup({
         <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
           <Button size="lg" onClick={add}>
             <LogoMark className="size-5" />
-            Add to Mue
+            {t('share.add')}
           </Button>
           <Button asChild size="lg" variant="outline">
             <a
@@ -226,58 +199,41 @@ function SharedSetup({
               rel="noopener noreferrer"
             >
               <MonitorPlay />
-              Try it in the demo
+              {t('share.demo')}
             </a>
           </Button>
           <Button size="lg" variant="outline" onClick={copyLink}>
             {copied ? <Check className={popStyles} /> : <Copy />}
-            {copied ? 'Copied' : 'Copy link'}
+            {copied ? t('share.copied') : t('share.copy')}
           </Button>
         </div>
 
         <p aria-live="polite" className="mt-4 min-h-6 max-w-2xl text-[0.9375rem] text-foreground">
-          {added && ADDED[added]}
+          {added && t(`share.added.${added}`)}
         </p>
 
         <div className="mt-4 max-w-2xl space-y-3 text-[0.9375rem] text-muted-foreground">
-          <p>
-            {isWidget
-              ? 'Mue adds this next to what you already have.'
-              : 'Your notes, todos, name and location won’t change.'}
-          </p>
-          <p>
-            What is in the widgets is an example. What someone chose to share with the link is read
-            in your browser and never sent to us. Newer links also tell us the layout and look, so
-            chats can show a picture of it.
-          </p>
-          {leftOut && (
-            <p>
-              Some of this link was left out, because this page doesn’t know it or it isn’t allowed
-              in a link.
-            </p>
-          )}
+          <p>{isWidget ? t('share.beside') : t('share.kept')}</p>
+          <p>{t('share.privacy')}</p>
+          {leftOut && <p>{t('share.left_out')}</p>}
         </div>
 
         <section className="mt-10 flex flex-col gap-5 rounded-xl bg-muted/60 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-lg font-semibold">New to Mue?</h2>
+            <h2 className="text-lg font-semibold">{t('share.new.title')}</h2>
             <p className="mt-1 text-[0.9375rem] text-muted-foreground">
-              Mue is a free new tab page with photos, widgets and no tracking.
+              {t('share.new.description')}
             </p>
           </div>
           <Button asChild variant="outline" className="shrink-0 max-sm:w-full">
-            <Link href="/download">Get Mue</Link>
+            <Link href="/download">{t('share.get')}</Link>
           </Button>
         </section>
       </div>
 
       <aside className="lg:sticky lg:top-24">
-        <h2 className="mb-6 border-b border-border pb-4 text-2xl font-bold">What’s inside</h2>
-        <SetupContents
-          setup={setup}
-          names={names}
-          contentNote="Written by the person who shared this, not by Mue."
-        />
+        <h2 className="mb-6 border-b border-border pb-4 text-2xl font-bold">{t('share.inside')}</h2>
+        <SetupContents setup={setup} names={names} contentNote={t('share.written_by')} />
       </aside>
     </article>
   );

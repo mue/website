@@ -1,6 +1,7 @@
 'use client';
 
 import { type KeyboardEvent, type PointerEvent, type ReactNode, useRef, useState } from 'react';
+import { useI18n } from '@/app/lib/i18n/client';
 
 const ARROWS: Record<string, [number, number]> = {
   ArrowLeft: [-2, 0],
@@ -14,6 +15,7 @@ const within = (value: number, most: number) => Math.min(Math.max(value, 0), mos
 type MovableProps = { label: string; start: [x: number, y: number]; children: ReactNode };
 
 export function Movable({ label, start, children }: MovableProps) {
+  const { t } = useI18n();
   const [[x, y], setPlace] = useState(start);
   const grip = useRef({ x: 0, y: 0 });
 
@@ -59,7 +61,7 @@ export function Movable({ label, start, children }: MovableProps) {
     <div
       role="button"
       tabIndex={0}
-      aria-label={`${label}. Drag it, or move it with the arrow keys`}
+      aria-label={t('about.exhibits.movable', { label })}
       onPointerDown={pickUp}
       onPointerMove={drag}
       onKeyDown={nudge}

@@ -1,17 +1,15 @@
-import type { Metadata } from 'next';
-
 import { getHomeCover, getHomeQuote } from '@/app/server/api/home-cover';
 import { COVER_PHOTOS } from '@/app/lib/cover-photos';
 import { showcaseItems } from '@/app/lib/showcase';
 
 import { HomePage } from './HomePage';
+import { localizedMetadata } from '@/app/lib/i18n/metadata';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/' },
-  title: 'Mue | Free new tab extension for Chrome, Edge and Firefox',
-};
+export function generateMetadata() {
+  return localizedMetadata('/', (t) => ({ title: t('home.meta.title') }));
+}
 
 function shuffled<T>(items: readonly T[]): T[] {
   const out = [...items];

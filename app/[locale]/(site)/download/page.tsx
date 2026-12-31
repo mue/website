@@ -1,19 +1,18 @@
-import type { Metadata } from 'next';
-
 import { getBrowserVersions } from '@/app/server/api/browser-versions';
 
 import { SoftwareApplicationJsonLd } from '@/app/components/JsonLd';
 
 import { DownloadPage } from './DownloadPage';
+import { localizedMetadata } from '@/app/lib/i18n/metadata';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/download' },
-  title: 'Download Mue for Chrome, Edge and Firefox | Mue',
-  description:
-    'Add Mue to Chrome, Edge, Firefox or Whale from the official store. A free, open-source new tab page that needs no account and takes under a minute to set up.',
-};
+export function generateMetadata() {
+  return localizedMetadata('/download', (t) => ({
+    title: t('download.meta.title'),
+    description: t('download.meta.description'),
+  }));
+}
 
 export default function Page() {
   const versions = getBrowserVersions().catch(() => ({

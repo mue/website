@@ -1,8 +1,7 @@
 import { nudgeStyles } from '@mue/ui/motion-styles';
 import { cn } from '@/app/lib/utils';
-import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/app/components/Link';
 
 import { ArrowRight, Check, Download, LayoutGrid, Palette, Ruler, Type, X } from 'lucide-react';
 
@@ -12,61 +11,33 @@ import Logo from '@/app/components/Logo';
 import { Button } from '@/app/components/ui/Button';
 
 import { circleColors, markColors } from './palette';
+import { localizedMetadata } from '@/app/lib/i18n/metadata';
+import { getI18n } from '@/app/lib/i18n/server';
+import { T } from '@/app/lib/i18n/client';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/branding' },
-  title: 'Mue logo and brand guidelines | Mue',
-  description:
-    'Download the official Mue logo as SVG or PNG, with its colours, its font and a few rules for using them.',
-};
+export function generateMetadata() {
+  return localizedMetadata('/branding', (t) => ({
+    title: t('branding.meta.title'),
+    description: t('branding.meta.description'),
+  }));
+}
 
 const weights = [
-  { label: 'Regular', value: 400 },
-  { label: 'Medium', value: 500 },
-  { label: 'SemiBold', value: 600 },
-  { label: 'Bold', value: 700 },
-];
+  { id: 'regular', value: 400 },
+  { id: 'medium', value: 500 },
+  { id: 'semibold', value: 600 },
+  { id: 'bold', value: 700 },
+] as const;
 
-const dos = [
-  'Use the logo with adequate spacing around it',
-  "Maintain the logo's aspect ratio when scaling",
-  'Use the provided colour palette consistently',
-  'Credit Mue when featuring our brand',
-];
-
-const donts = [
-  'Modify the logo colours or gradient',
-  'Distort, rotate, or alter the logo in any way',
-  'Use the logo on busy or conflicting backgrounds',
-  'Recreate or modify the logo yourself',
-];
+const dos = ['spacing', 'ratio', 'palette', 'credit'] as const;
+const donts = ['colours', 'distort', 'busy', 'recreate'] as const;
 
 const designPages = [
-  {
-    title: 'Colour',
-    description: 'Every colour, in light and dark.',
-    href: '/docs/design/foundations/colour',
-    Icon: Palette,
-  },
-  {
-    title: 'Type',
-    description: 'Text sizes and weights.',
-    href: '/docs/design/foundations/type',
-    Icon: Type,
-  },
-  {
-    title: 'Size and shape',
-    description: 'Heights, corners and spacing.',
-    href: '/docs/design/foundations/size-and-shape',
-    Icon: Ruler,
-  },
-  {
-    title: 'Components',
-    description: 'Buttons, menus, dialogs and more.',
-    href: '/docs/design',
-    Icon: LayoutGrid,
-  },
-];
+  { id: 'colour', href: '/docs/design/foundations/colour', Icon: Palette },
+  { id: 'type', href: '/docs/design/foundations/type', Icon: Type },
+  { id: 'size', href: '/docs/design/foundations/size-and-shape', Icon: Ruler },
+  { id: 'components', href: '/docs/design', Icon: LayoutGrid },
+] as const;
 
 function BrandSection({
   id,
@@ -95,29 +66,38 @@ function BrandSection({
   );
 }
 
-export default function BrandingPage() {
+export default async function BrandingPage() {
+  const { t } = await getI18n();
+
   return (
     <div className="mx-auto w-full max-w-6xl px-6 pb-24 pt-16 sm:pt-24 lg:px-12">
       <header>
         <h1 className="font-display text-balance text-[2.75rem] text-foreground sm:text-6xl lg:text-7xl">
-          Brand Guidelines
+          {t('branding.title')}
         </h1>
         <p className="mt-6 max-w-2xl text-pretty text-lg text-muted-foreground">
-          Logos, colours, and usage guidelines for representing Mue consistently across all
-          contexts. For our story and screenshots, see{' '}
-          <Link href="/about" className="font-medium text-foreground underline underline-offset-4">
-            about Mue
-          </Link>
-          .
+          <T
+            id="branding.description"
+            values={{
+              about: (
+                <Link
+                  href="/about"
+                  className="font-medium text-foreground underline underline-offset-4"
+                >
+                  {t('branding.about')}
+                </Link>
+              ),
+            }}
+          />
         </p>
       </header>
 
       <div className="animate-fade-up mt-14 grid gap-3 sm:grid-cols-2">
         <div className="flex aspect-[4/3] items-center justify-center rounded-xl bg-[#f5f5f5] shadow-[0_0_0_1px_var(--border)]">
-          <Logo className="h-auto w-[42%]" role="img" aria-label="Mue logo on a light background" />
+          <Logo className="h-auto w-[42%]" role="img" aria-label={t('branding.logo_light')} />
         </div>
         <div className="flex aspect-[4/3] items-center justify-center rounded-xl bg-ink shadow-[0_0_0_1px_var(--border)]">
-          <Logo className="h-auto w-[42%]" role="img" aria-label="Mue logo on a dark background" />
+          <Logo className="h-auto w-[42%]" role="img" aria-label={t('branding.logo_dark')} />
         </div>
       </div>
 
@@ -125,23 +105,23 @@ export default function BrandingPage() {
         <Button asChild>
           <a href="/branding/mue-logo.svg" download>
             <Download />
-            Download SVG
+            {t('branding.svg')}
           </a>
         </Button>
         <Button variant="outline" asChild>
           <a href="/branding/mue-logo.png" download>
             <Download />
-            Download PNG
+            {t('branding.png')}
           </a>
         </Button>
-        <p className="plate-caption">PNG is 500 × 500 with a transparent background.</p>
+        <p className="plate-caption">{t('branding.png_note')}</p>
       </div>
 
       <div className="mt-24 space-y-20">
         <BrandSection
           id="name-heading"
-          title="The name"
-          intro="Mue stands for the three ideas behind it. The taglines are fixed: please quote them as written."
+          title={t('branding.name.title')}
+          intro={t('branding.name.intro')}
         >
           <p className="font-display text-[clamp(2.25rem,7vw,4.5rem)] leading-[1.05]">
             <span className="text-brand-ink">M</span>odifiable.
@@ -155,48 +135,51 @@ export default function BrandingPage() {
 
         <BrandSection
           id="colour-heading"
-          title="Colour"
-          intro="Our palette is inspired by sunrises and new beginnings. Every colour comes from the logo. Click a swatch to copy its hex code."
+          title={t('branding.colour.title')}
+          intro={t('branding.colour.intro')}
         >
-          <h3 className="plate-caption">Circle gradient</h3>
+          <h3 className="plate-caption">{t('branding.colour.circle')}</h3>
           <div
             className="mt-3 h-24 rounded-xl"
             style={{ backgroundImage: 'linear-gradient(90deg, #FF5C25, #D21A11 48%, #FF456E)' }}
           />
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            {circleColors.map((color) => (
-              <ColorSwatch key={color.hex} {...color} />
+            {circleColors.map(({ id, hex }) => (
+              <ColorSwatch key={hex} name={t(`branding.colours.${id}`)} hex={hex} />
             ))}
           </div>
 
-          <h3 className="plate-caption mt-10">Mark gradient</h3>
+          <h3 className="plate-caption mt-10">{t('branding.colour.mark')}</h3>
           <div
             className="mt-3 h-24 rounded-xl"
             style={{ backgroundImage: 'linear-gradient(90deg, #F18D91, #FBD3C6)' }}
           />
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            {markColors.map((color) => (
-              <ColorSwatch key={color.hex} {...color} />
+            {markColors.map(({ id, hex }) => (
+              <ColorSwatch key={hex} name={t(`branding.colours.${id}`)} hex={hex} />
             ))}
           </div>
         </BrandSection>
 
         <BrandSection
           id="type-heading"
-          title="Typography"
+          title={t('branding.type.title')}
           intro={
-            <>
-              Mue is set in{' '}
-              <a
-                href="https://fonts.google.com/specimen/Lexend+Deca"
-                target="_blank"
-                rel="noreferrer"
-                className="font-medium text-brand-ink underline decoration-brand/40 hover:decoration-brand"
-              >
-                Lexend Deca
-              </a>
-              , in the extension and on this site: bold for headings, regular for body text.
-            </>
+            <T
+              id="branding.type.intro"
+              values={{
+                font: (
+                  <a
+                    href="https://fonts.google.com/specimen/Lexend+Deca"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-medium text-brand-ink underline decoration-brand/40 hover:decoration-brand"
+                  >
+                    Lexend Deca
+                  </a>
+                ),
+              }}
+            />
           }
         >
           <div className="rounded-xl bg-muted/60 p-6 sm:p-8">
@@ -217,7 +200,7 @@ export default function BrandingPage() {
                     Stop staring at blank tabs.
                   </span>
                   <span className="plate-caption shrink-0 tabular">
-                    {weight.label} {weight.value}
+                    {t(`branding.weights.${weight.id}`)} {weight.value}
                   </span>
                 </li>
               ))}
@@ -227,28 +210,28 @@ export default function BrandingPage() {
 
         <BrandSection
           id="usage-heading"
-          title="Usage"
-          intro="Follow these guidelines to keep the Mue brand consistent and recognisable."
+          title={t('branding.usage.title')}
+          intro={t('branding.usage.intro')}
         >
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl bg-muted/60 p-6">
-              <h3 className="text-lg font-semibold">Do</h3>
+              <h3 className="text-lg font-semibold">{t('branding.usage.do')}</h3>
               <ul className="mt-4 space-y-3">
                 {dos.map((item) => (
                   <li key={item} className="flex gap-3 text-[0.9375rem] text-muted-foreground">
                     <Check className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                    {item}
+                    {t(`branding.dos.${item}`)}
                   </li>
                 ))}
               </ul>
             </div>
             <div className="rounded-xl bg-muted/60 p-6">
-              <h3 className="text-lg font-semibold">Don&apos;t</h3>
+              <h3 className="text-lg font-semibold">{t('branding.usage.dont')}</h3>
               <ul className="mt-4 space-y-3">
                 {donts.map((item) => (
                   <li key={item} className="flex gap-3 text-[0.9375rem] text-muted-foreground">
                     <X className="mt-0.5 size-4 shrink-0 text-destructive" />
-                    {item}
+                    {t(`branding.donts.${item}`)}
                   </li>
                 ))}
               </ul>
@@ -258,20 +241,20 @@ export default function BrandingPage() {
 
         <BrandSection
           id="design-heading"
-          title="Design system"
-          intro="The components, sizes and colours used in the extension, on this site and in the photo library."
+          title={t('branding.design.title')}
+          intro={t('branding.design.intro')}
         >
           <ul className="grid gap-3 sm:grid-cols-2">
-            {designPages.map(({ title, description, href, Icon }) => (
+            {designPages.map(({ id, href, Icon }) => (
               <li key={href}>
                 <Link
-                  href={href as any}
+                  href={href}
                   className="group flex h-full items-start gap-4 rounded-xl bg-muted/60 p-6 transition-colors hover:bg-muted"
                 >
                   <Icon className="mt-1 size-5 shrink-0 text-brand-ink" aria-hidden="true" />
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center justify-between gap-3 text-lg font-semibold">
-                      {title}
+                      {t(`branding.pages.${id}.title`)}
                       <ArrowRight
                         className={cn(
                           'size-4 text-muted-foreground group-hover:text-foreground',
@@ -281,7 +264,7 @@ export default function BrandingPage() {
                       />
                     </span>
                     <span className="mt-1 block text-[0.9375rem] text-muted-foreground">
-                      {description}
+                      {t(`branding.pages.${id}.description`)}
                     </span>
                   </span>
                 </Link>
@@ -290,9 +273,7 @@ export default function BrandingPage() {
           </ul>
         </BrandSection>
 
-        <LegalContact>
-          If you need additional brand assets or have questions about using our brand, reach out.
-        </LegalContact>
+        <LegalContact>{t('branding.contact')}</LegalContact>
       </div>
     </div>
   );

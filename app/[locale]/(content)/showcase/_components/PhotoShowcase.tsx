@@ -6,6 +6,7 @@ import { FadeImage } from '@/app/components/ui/FadeImage';
 import { Camera, MapPin, X, ChevronLeft, ChevronRight, AlertCircle } from 'lucide-react';
 
 import { Skeleton } from '@/app/components/ui/Skeleton';
+import { useI18n } from '@/app/lib/i18n/client';
 
 type PhotoData = {
   category: string;
@@ -16,12 +17,13 @@ type PhotoData = {
 };
 
 export function PhotoShowcase() {
+  const { t } = useI18n();
   const [photos, setPhotos] = useState<PhotoData[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
   const [photographers, setPhotographers] = useState<string[]>([]);
 
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
 
   const [selectedCategory, setSelectedCategory] = useState('all');
 
@@ -67,7 +69,7 @@ export function PhotoShowcase() {
       } catch (err) {
         if (signal.aborted) return;
         console.error('Error fetching photos:', err);
-        setError('Failed to load photos. Please try again later.');
+        setFailed(true);
       } finally {
         if (!signal.aborted) setLoading(false);
       }
@@ -120,7 +122,7 @@ export function PhotoShowcase() {
 
   if (loading) {
     return (
-      <div className="space-y-10" aria-busy="true" aria-label="Loading photography">
+      <div className="space-y-10" aria-busy="true" aria-label={t('showcase.photos.loading')}>
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
           <div className="flex flex-wrap gap-1.5">
             {Array.from({ length: 6 }).map((_, i) => (
@@ -145,12 +147,12 @@ export function PhotoShowcase() {
     );
   }
 
-  if (error) {
+  if (failed) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
         <div className="text-center">
           <AlertCircle className="mx-auto h-12 w-12 text-destructive" />
-          <p className="mt-4 text-sm text-muted-foreground">{error}</p>
+          <p className="mt-4 text-sm text-muted-foreground">{t('showcase.photos.failed')}</p>
         </div>
       </div>
     );
@@ -162,7 +164,7 @@ export function PhotoShowcase() {
         <div
           className="flex flex-wrap items-center gap-1.5"
           role="group"
-          aria-label="Filter by category"
+          aria-label={t('showcase.photos.filter')}
         >
           {['all', ...categories.slice(0, 8)].map((category) => (
             <button
@@ -176,13 +178,14 @@ export function PhotoShowcase() {
                   : 'border-border text-foreground/75 hover:border-foreground/50 hover:text-foreground'
               }`}
             >
-              {category === 'all' ? 'All Categories' : category}
+              {category === 'all' ? t('showcase.photos.all') : category}
             </button>
           ))}
         </div>
 
         <p className="plate-caption tabular">
-          {photographers.length}+ photographers · {categories.length} categories
+          {t('showcase.photos.photographers', { count: photographers.length })} ·{' '}
+          {t('showcase.photos.categories', { count: categories.length })}
         </p>
       </div>
 
@@ -193,12 +196,17 @@ export function PhotoShowcase() {
               <button
                 type="button"
                 onClick={() => openLightbox(index)}
-                aria-label={`Open photo by ${photo.photographer}${photo.location ? `, ${photo.location}` : ''}`}
+                aria-label={t(photo.location ? 'showcase.photos.open_at' : 'showcase.photos.open', {
+                  photographer: photo.photographer,
+                  location: photo.location ?? '',
+                })}
                 className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-sm bg-muted"
               >
                 <FadeImage
                   src={photo.file}
-                  alt={photo.location || `Photo by ${photo.photographer}`}
+                  alt={
+                    photo.location || t('showcase.photos.by', { photographer: photo.photographer })
+                  }
                   loading="lazy"
                   className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                   fill
@@ -217,9 +225,7 @@ export function PhotoShowcase() {
       ) : (
         <div className="border-y border-border py-16 text-center">
           <Camera className="mx-auto h-12 w-12 text-muted-foreground/50" />
-          <p className="mt-4 text-sm text-muted-foreground">
-            No photos found in this category. Try selecting a different one.
-          </p>
+          <p className="mt-4 text-sm text-muted-foreground">{t('showcase.photos.none')}</p>
         </div>
       )}
 
@@ -229,12 +235,12 @@ export function PhotoShowcase() {
           onClick={closeLightbox}
           role="dialog"
           aria-modal="true"
-          aria-label="Image lightbox"
+          aria-label={t('showcase.photos.lightbox')}
         >
           <button
             onClick={closeLightbox}
             className="absolute top-2 right-2 sm:top-4 sm:right-4 z-10 rounded-full bg-black/50 p-2 text-white transition hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white"
-            aria-label="Close lightbox"
+            aria-label={t('showcase.photos.close')}
           >
             <X className="h-5 w-5 sm:h-6 sm:w-6" />
           </button>
@@ -247,7 +253,7 @@ export function PhotoShowcase() {
                   prevImage();
                 }}
                 className="absolute left-2 sm:left-4 z-10 rounded-full bg-black/50 p-2 text-white transition hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white"
-                aria-label="Previous image"
+                aria-label={t('showcase.photos.previous')}
               >
                 <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
               </button>
@@ -258,7 +264,7 @@ export function PhotoShowcase() {
                   nextImage();
                 }}
                 className="absolute right-2 sm:right-4 z-10 rounded-full bg-black/50 p-2 text-white transition hover:bg-black/70 focus:outline-none focus:ring-2 focus:ring-white"
-                aria-label="Next image"
+                aria-label={t('showcase.photos.next')}
               >
                 <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
               </button>
@@ -269,7 +275,10 @@ export function PhotoShowcase() {
             <div className="relative w-full h-full" onClick={(e) => e.stopPropagation()}>
               <FadeImage
                 src={currentPhoto.file}
-                alt={currentPhoto.location || `Photo by ${currentPhoto.photographer}`}
+                alt={
+                  currentPhoto.location ||
+                  t('showcase.photos.by', { photographer: currentPhoto.photographer })
+                }
                 className="object-contain"
                 fill
                 sizes="90vw"

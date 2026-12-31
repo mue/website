@@ -1,7 +1,705 @@
 {
+  "about": {
+    "breadcrumb": {
+      "about": "About",
+      "home": "Home"
+    },
+    "contact": "Ask us anything about Mue.",
+    "description": "Mue began as a page to motivate a small writing team. Today, more than 5,000 people open it every month and more than 50 have helped to make it so far.",
+    "download": "Download Mue",
+    "exhibits": {
+      "afternoon": "Good Afternoon",
+      "clock": "Clock",
+      "evening": "Good Evening",
+      "forecast": "A weather forecast for London",
+      "greeting": "Greeting",
+      "morning": "Good Morning",
+      "movable": "{label}. Drag it, or move it with the arrow keys",
+      "note_label": "Your note",
+      "note_placeholder": "Type here...",
+      "notes": "Notes",
+      "quick_links": "Quick links",
+      "quote": "Quote",
+      "search": "Search",
+      "search_bar": "Search Bar",
+      "settings": "Settings",
+      "tasks": {
+        "list": "Add a to-do list",
+        "redraw": "Redraw every widget",
+        "tell": "Tell everyone"
+      },
+      "time": "Time",
+      "todo": "Todo",
+      "velon": "The admin page of Velon Times, with a menu, the time and “Good Evening, Demo.” over a mountain"
+    },
+    "facts": {
+      "intro": "Mue is short for Modifiable, User-centric, Experience.",
+      "licence": {
+        "code": "code on GitHub",
+        "detail": "Open source, with the {code}.",
+        "headline": "BSD 3-Clause",
+        "label": "Licence"
+      },
+      "price": {
+        "detail": "No paid version, no account and no advertising in the extension.",
+        "headline": "Completely free",
+        "label": "Price"
+      },
+      "privacy": {
+        "detail": "The {policy} lists every service it contacts.",
+        "headline": "No analytics",
+        "label": "Privacy",
+        "policy": "privacy policy"
+      },
+      "title": "The facts",
+      "what": {
+        "detail": "For Chrome, Edge, Firefox and Whale on a computer.",
+        "headline": "New tab extension",
+        "label": "What it is"
+      }
+    },
+    "find": {
+      "intro": "Only get Mue from these pages. Files offered anywhere else aren’t ours.",
+      "title": "Where to find us"
+    },
+    "help": "Help make it",
+    "meta": {
+      "description": "How Mue went from a homepage for writers to a free, open-source new tab extension. Its history, the facts and its official pages.",
+      "page": "{title} | Mue",
+      "title": "About the extension"
+    },
+    "timeline": {
+      "description": "Try out the milestones of Mue’s development, from its first version to today.",
+      "jump": "Jump to a version",
+      "milestones": {
+        "blobbit": {
+          "text": "Lead designer Alex takes that page out of the admin and turns it into Blobbit as a fun experiment.",
+          "title": "Blobbit",
+          "when": "April"
+        },
+        "first": {
+          "text": "David takes the experiment, makes it a browser extension and calls it Mue.",
+          "title": "The first Mue",
+          "when": "8 August"
+        },
+        "mue-8": {
+          "text": "Put widgets anywhere, keep your settings in sync, and add widgets and whole setups made by other people. It has come a long way from one quote.",
+          "title": "Mue 8",
+          "when": "December"
+        },
+        "velon-times": {
+          "text": "Velon Times was a small tech news site. To motivate writers, a page was created for them with backgrounds and a friendly greeting.",
+          "title": "A page for writers",
+          "when": "Before it had a name"
+        },
+        "version-1": {
+          "text": "Bigger, bolder and counting every second. There more photos and quotes, and the first design of the Mue logo from the community.",
+          "title": "Version 1.0",
+          "when": "June"
+        },
+        "version-2": {
+          "text": "Version 2.0 is built again from nothing in React. The search box and the rounded font arrive, and the photos start to come from the people who make it.",
+          "title": "Everything, rewritten",
+          "when": "September"
+        },
+        "version-3": {
+          "text": "Alex returns as designer, with settings finally arriving in 3.0. Along with a launch on Product Hunt, five weeks after 3.0 brings the marketplace for the first time.",
+          "title": "Make it yours",
+          "when": "July"
+        },
+        "version-5": {
+          "text": "In six months, the team delivers 5.0 with weather, quick links, notes and a whole new settings window. Mue can now do more than look nice.",
+          "title": "The big one",
+          "when": "April"
+        },
+        "version-7": {
+          "text": "Version 7.0 redesigns every widget. Quotes say more about who said them, photos show where they were taken, and there is a to-do list.",
+          "title": "The look you know",
+          "when": "September"
+        },
+        "version-7-5": {
+          "text": "After more than a year without a release, 7.5 arrives with cleaned code, a new marketplace and 13 more languages, from Japanese to Arabic.",
+          "title": "The comeback",
+          "when": "January"
+        }
+      },
+      "read": "Read the post",
+      "title": "Watch a new tab grow up",
+      "year": "{year}: {title}"
+    },
+    "title": "A better new tab, made by volunteers."
+  },
+  "branding": {
+    "about": "about Mue",
+    "colour": {
+      "circle": "Circle gradient",
+      "copy": "Copy {name} ({hex})",
+      "intro": "Our palette is inspired by sunrises and new beginnings. Every colour comes from the logo. Click a swatch to copy its hex code.",
+      "mark": "Mark gradient",
+      "title": "Colour"
+    },
+    "colours": {
+      "beige": "Warm Beige",
+      "coral": "Light Coral",
+      "deep": "Deep Red",
+      "pink": "Pink Accent",
+      "primary": "Primary Orange"
+    },
+    "contact": "If you need additional brand assets or have questions about using our brand, reach out.",
+    "description": "Logos, colours, and usage guidelines for representing Mue consistently across all contexts. For our story and screenshots, see {about}.",
+    "design": {
+      "intro": "The components, sizes and colours used in the extension, on this site and in the photo library.",
+      "title": "Design system"
+    },
+    "donts": {
+      "busy": "Use the logo on busy or conflicting backgrounds",
+      "colours": "Modify the logo colours or gradient",
+      "distort": "Distort, rotate, or alter the logo in any way",
+      "recreate": "Recreate or modify the logo yourself"
+    },
+    "dos": {
+      "credit": "Credit Mue when featuring our brand",
+      "palette": "Use the provided colour palette consistently",
+      "ratio": "Maintain the logo's aspect ratio when scaling",
+      "spacing": "Use the logo with adequate spacing around it"
+    },
+    "logo_dark": "Mue logo on a dark background",
+    "logo_light": "Mue logo on a light background",
+    "meta": {
+      "description": "Download the official Mue logo as SVG or PNG, with its colours, its font and a few rules for using them.",
+      "title": "Mue logo and brand guidelines | Mue"
+    },
+    "name": {
+      "intro": "Mue stands for the three ideas behind it. The taglines are fixed: please quote them as written.",
+      "title": "The name"
+    },
+    "pages": {
+      "colour": {
+        "description": "Every colour, in light and dark.",
+        "title": "Colour"
+      },
+      "components": {
+        "description": "Buttons, menus, dialogs and more.",
+        "title": "Components"
+      },
+      "size": {
+        "description": "Heights, corners and spacing.",
+        "title": "Size and shape"
+      },
+      "type": {
+        "description": "Text sizes and weights.",
+        "title": "Type"
+      }
+    },
+    "png": "Download PNG",
+    "png_note": "PNG is 500 × 500 with a transparent background.",
+    "svg": "Download SVG",
+    "title": "Brand Guidelines",
+    "type": {
+      "intro": "Mue is set in {font}, in the extension and on this site: bold for headings, regular for body text.",
+      "title": "Typography"
+    },
+    "usage": {
+      "do": "Do",
+      "dont": "Don't",
+      "intro": "Follow these guidelines to keep the Mue brand consistent and recognisable.",
+      "title": "Usage"
+    },
+    "weights": {
+      "bold": "Bold",
+      "medium": "Medium",
+      "regular": "Regular",
+      "semibold": "SemiBold"
+    }
+  },
+  "common": {
+    "breadcrumb": "breadcrumb",
+    "close": "Close",
+    "copied": "Copied!",
+    "copy": "Copy",
+    "copy_clipboard": "Copy to clipboard",
+    "get_in_touch": "Get in touch",
+    "home": "Mue home",
+    "link_copied": "Link copied",
+    "more": "More",
+    "next_slide": "Next slide",
+    "previous_slide": "Previous slide",
+    "question": "Have a question?",
+    "send_link": "Send the link to my computer",
+    "share_title": "Mue | A free, open-source new tab page",
+    "toggle_theme": "Toggle theme"
+  },
+  "compare": {
+    "answers": {
+      "account": "With an account",
+      "free": "Free",
+      "inside_notes": "Inside notes",
+      "momentum_price": "Free, or {price} a year for Plus",
+      "not_plus": "Not for Plus",
+      "plus": "Plus only",
+      "rating": "{score} from {count}",
+      "unsplash_collections": "Unsplash collections",
+      "unsplash_searches": "Unsplash searches",
+      "videos": "Videos too"
+    },
+    "best": {
+      "bonjourr": "You want a calm, minimal page in your own language.",
+      "momentum": "You want a site blocker or tasks from other apps, and don’t mind paying.",
+      "mue": "You want photos and quotes chosen by people, with everything free.",
+      "tabliss": "You like Tabliss, and want a version that is still updated."
+    },
+    "breadcrumb": {
+      "compare": "Compare",
+      "home": "Home"
+    },
+    "checked": "We make Mue and have no connection to the other extensions. Last checked {date}.",
+    "demo": "Try the demo",
+    "download": "Download Mue",
+    "feature": "Feature",
+    "groups": {
+      "basics": "The basics",
+      "store": "In the Chrome Web Store",
+      "tab": "On your new tab"
+    },
+    "heading": "How Mue compares",
+    "meta": {
+      "description": "A comparison of Mue with Momentum, Bonjourr and Tabliss, some of the most popular new tab extensions.",
+      "page": "{title} | Mue",
+      "title": "Mue vs the competition"
+    },
+    "mistake": "Spot a mistake? Tell us",
+    "no": "No",
+    "pick": "Which one should you pick?",
+    "rows": {
+      "account": "Works without an account",
+      "calendar": "Calendar",
+      "clocks": "World clocks",
+      "notes": "Notes",
+      "packs": "Packs made by other people",
+      "photos": "Your own photos",
+      "pomodoro": "Pomodoro timer",
+      "price": "Price",
+      "rating": "Rating",
+      "source": "Open source",
+      "sync": "Sync between computers",
+      "todo": "To-do list",
+      "updated": "Last update",
+      "users": "Users",
+      "widgets": "Clock, weather, search and links"
+    },
+    "source_names": {
+      "bonjourr": "Bonjourr’s documentation",
+      "momentum": "Momentum’s plans",
+      "store": "Chrome Web Store",
+      "tabliss": "Tabliss’s code"
+    },
+    "sources": "Sources:",
+    "table": "Comparison",
+    "yes": "Yes"
+  },
+  "contact": {
+    "before": {
+      "description": "You might find what you need right away without waiting for a reply.",
+      "title": "Before reaching out"
+    },
+    "description": "Need support? Have feedback or suggestions? We'd love to hear from you!",
+    "discord": {
+      "description": "Real-time support and community discussions with the Mue team. The community can usually help faster than email.",
+      "join": "Join the Discord",
+      "title": "Discord Server"
+    },
+    "docs": {
+      "browse": "Browse docs",
+      "description": "Check our guides and answers to the most common questions about Mue.",
+      "title": "Read the documentation"
+    },
+    "issues": {
+      "description": "See if your bug or feature request has already been reported or discussed.",
+      "search": "Search open issues",
+      "title": "Search GitHub Issues"
+    },
+    "meta": {
+      "description": "Get help with Mue, report a problem or ask a question. Write to us, or find the people who make it on GitHub and Discord.",
+      "title": "Contact | Mue"
+    },
+    "methods": {
+      "email": {
+        "description": "General inquiries, partnerships, or security issues.",
+        "title": "Email"
+      },
+      "github": {
+        "description": "Report bugs, request features, or see what others have reported.",
+        "title": "GitHub Issues"
+      },
+      "x": {
+        "description": "Updates, tips, and news about Mue.",
+        "title": "X"
+      }
+    },
+    "other": "Other ways to reach us",
+    "title": "Get in touch with us"
+  },
+  "demo": {
+    "description": "The full experience. Open the settings menu to customise.",
+    "frame": "Mue demo",
+    "like": {
+      "description": "Install Mue as your new tab page and get a fresh one every day.",
+      "docs": "Read the docs",
+      "download": "Download Mue",
+      "title": "Like what you see?"
+    },
+    "meta": {
+      "description": "Use the real Mue new tab page here, with nothing to install. Change the photo, clock and widgets, then add it to your browser if you like it.",
+      "title": "Try the Mue new tab page in your browser | Mue"
+    },
+    "new_tab": "Open in new tab",
+    "title": "Try Mue"
+  },
+  "desktop": {
+    "description": "A tray app to set your wallpaper to Mue photos. Free and open source, for Windows, macOS and Linux.",
+    "download": "Download",
+    "features": {
+      "photos": {
+        "description": "Choose from architecture, landscapes, plants and animals, in full quality or a smaller size to save data.",
+        "title": "Photos you like"
+      },
+      "schedule": {
+        "description": "Pick anything from every 15 minutes to once a day, or change your wallpaper straight away from the tray.",
+        "title": "Changes on your schedule"
+      },
+      "tray": {
+        "description": "Mue Desktop lives in your tray and can start when you log in. The next few photos are downloaded ahead of time.",
+        "title": "Out of the way"
+      }
+    },
+    "features_title": "A fresh view, all day",
+    "gnome": "On GNOME, you'll need the {extension} to see the tray icon.",
+    "gnome_extension": "AppIndicator extension",
+    "meta": {
+      "description": "A free, open-source tray app for Windows, macOS and Linux that sets your wallpaper to a new Mue photo every so often.",
+      "title": "Desktop Application | Mue"
+    },
+    "preview": {
+      "interval": "Change wallpaper every",
+      "label": "Mue Desktop open from the tray, with {location} by {photographer} as the wallpaper",
+      "quit": "Quit",
+      "settings": "Settings"
+    },
+    "source": "View source",
+    "systems": {
+      "linux": {
+        "format": ".deb or AppImage",
+        "versions": "x64 and ARM64"
+      },
+      "mac": {
+        "format": ".dmg",
+        "versions": "Apple Silicon and Intel"
+      },
+      "windows": {
+        "format": ".exe installer",
+        "versions": "Windows 10 and 11, x64 and ARM64"
+      }
+    },
+    "systems_title": "Supported systems",
+    "title": "Mue for your desktop"
+  },
+  "donate": {
+    "alipay": {
+      "description": "Want to use Alipay? Send us a message on {discord} or {email}!",
+      "email": "email"
+    },
+    "crypto": "Crypto",
+    "description": "Mue has no ads, no account and nothing to pay for. Donations cover the servers behind its photos, quotes and marketplace, and give us more time to work on it.",
+    "meta": {
+      "description": "Mue is free, with no ads and no account. Support it through GitHub Sponsors, Alipay, Bitcoin or Ethereum.",
+      "title": "Donate | Mue"
+    },
+    "other": {
+      "make": {
+        "description": "Share a widget or pack in the marketplace.",
+        "title": "Make something"
+      },
+      "star": {
+        "description": "Helps other people find Mue.",
+        "title": "Star it on GitHub"
+      },
+      "tell": {
+        "description": "Most people hear about Mue from a friend.",
+        "title": "Tell a friend"
+      },
+      "title": "Other ways to help"
+    },
+    "placeholder": "Placeholder, hidden in production",
+    "sponsor": {
+      "button": "Sponsor",
+      "description": "Monthly or one-off payment through cards or PayPal.",
+      "title": "Sponsor"
+    },
+    "title": "Help keep Mue free"
+  },
+  "download": {
+    "add_to": "Add to {browser}",
+    "build": "Prefer to build it yourself?",
+    "demo_first": "Try the live demo first",
+    "description": "A new tab page with a beautiful photo, a quote and the widgets you choose. Free, open source, with no account, and set up in under a minute.",
+    "latest": "Latest version",
+    "meta": {
+      "description": "Add Mue to Chrome, Edge, Firefox or Whale from the official store. A free, open-source new tab page that needs no account and takes under a minute to set up.",
+      "title": "Download Mue for Chrome, Edge and Firefox | Mue"
+    },
+    "mobile": {
+      "description": "Phone browsers don’t let an extension replace the new tab page. Send yourself the link and open it on a computer with Chrome, Edge or Firefox.",
+      "title": "Desktop only"
+    },
+    "next": {
+      "description": "Get up and running in under a minute.",
+      "docs": "View Documentation",
+      "title": "What happens next?"
+    },
+    "other_browsers": "Other browsers",
+    "pick": {
+      "description": "From each browser’s official store. A new version can reach some stores later than others. Brave and Vivaldi use the Chrome Web Store.",
+      "title": "Pick your browser"
+    },
+    "places": {
+      "cli": {
+        "action": "View on GitHub",
+        "body": "A new tab in your terminal, with photos, quotes, weather and marketplace packs."
+      },
+      "description": "On your desktop, in your terminal and on your retro PC.",
+      "desktop": {
+        "action": "See Mue Desktop",
+        "body": "A tray app to set your wallpaper to Mue photos. Available on Windows, macOS and Linux."
+      },
+      "legacy": {
+        "action": "Open Mue Legacy",
+        "body": "A custom version of Mue for older browsers, such as Internet Explorer 11 and earlier."
+      },
+      "title": "Mue in other places"
+    },
+    "preview": {
+      "afternoon": "Good afternoon",
+      "alt": "Mue's new tab, showing {location} photographed by {photographer}",
+      "evening": "Good evening",
+      "morning": "Good morning"
+    },
+    "source": "Get the source on GitHub",
+    "steps": {
+      "customise": {
+        "description": "Explore settings to tailor backgrounds, widgets, and more to make the tab yours!",
+        "title": "Customise your space"
+      },
+      "install": {
+        "description": "Add Mue to your browser from its official store. It's free, with no account.",
+        "title": "Install the extension"
+      },
+      "open": {
+        "description": "Launch a new tab and Mue will guide you through the setup process.",
+        "title": "Open a new tab"
+      }
+    },
+    "title": {
+      "browser": "Get Mue for your browser",
+      "computer": "Get Mue for your computer",
+      "named": "Get Mue for {browser}"
+    },
+    "unsupported": {
+      "description": "Mue is available for Chrome, Edge, Firefox and Whale, and works in Brave and Vivaldi through the Chrome Web Store. Open this page in one of them to install.",
+      "opera": "Opera doesn’t let extensions replace its new tab page. ",
+      "title": "Your browser isn't supported"
+    },
+    "unsure": {
+      "compare": "how Mue compares with others",
+      "guide": "how to change your new tab page",
+      "text": "Not sure how to replace your new tab page, or using another browser? Read {guide} or {compare}."
+    },
+    "version": "Version {version}",
+    "your_browser": "Your browser"
+  },
   "errors": {
+    "code": "Error",
     "not_found": {
-      "meta_title": "Page not found | Mue"
+      "description": "The page you're looking for doesn't exist or has moved.",
+      "meta_title": "Page not found | Mue",
+      "title": "Page not found"
+    },
+    "return_home": "Return home",
+    "something_wrong": {
+      "description": "We're on it. Try again in a moment.",
+      "retry": "Try again",
+      "title": "Something went wrong"
+    }
+  },
+  "footer": {
+    "copyright": "© 2019-{year} The Mue Authors. © 2018-2019 David Ralph.",
+    "headings": {
+      "community": "Community",
+      "legal": "Legal",
+      "product": "Product",
+      "resources": "Resources"
+    },
+    "language": "Language",
+    "licensed": "Licensed under {license}. All rights reserved.",
+    "links": {
+      "about": "About",
+      "api": "API",
+      "blog": "Blog",
+      "branding": "Branding",
+      "changelog": "Changelog",
+      "compare": "Compare",
+      "contact": "Contact",
+      "contribute": "Contribute Addon",
+      "demo": "Demo",
+      "desktop": "Desktop",
+      "discord": "Join Discord",
+      "dmca": "DMCA",
+      "documentation": "Documentation",
+      "donate": "Donate",
+      "download": "Download",
+      "faq": "FAQ",
+      "github": "GitHub",
+      "license": "License",
+      "marketplace": "Marketplace",
+      "privacy": "Privacy",
+      "showcase": "Showcase"
+    },
+    "status": {
+      "degraded": "Degraded performance",
+      "loading": "Checking status...",
+      "operational": "All systems are operational"
+    },
+    "tagline": "A customisable new tab page. Free and open-source.",
+    "x": "X (formerly Twitter)"
+  },
+  "home": {
+    "action": {
+      "alt": "{author}'s Mue setup: {description}",
+      "description": "Explore creative setups from our users. Each tab is a unique expression of how Mue can be customised.",
+      "next": "Next setup",
+      "position": "{number} of {total}",
+      "previous": "Previous setup",
+      "show": "Show {author}'s setup",
+      "showcase": "View the showcase",
+      "title": "See Mue in action"
+    },
+    "backgrounds": {
+      "community": "Community submitted packs available in the Marketplace",
+      "description": "Use our own photo library, add your own pictures and videos, or find community packs in the marketplace.",
+      "photographers": "Meet the photographers",
+      "team": "Hand-picked selection from our in-house photography team",
+      "title": "Beautiful backgrounds that inspire"
+    },
+    "closing": {
+      "experience": "Experience.",
+      "free": "Free for Chrome, Edge, Firefox and Whale.",
+      "modifiable": "Modifiable.",
+      "start": "Get Started",
+      "try": "Try it now",
+      "user_centric": "User-centric."
+    },
+    "community": {
+      "description": "Developed in the open with a community of users from around the world.",
+      "donate": "Donate",
+      "facts": {
+        "collaborators": "Collaborators",
+        "forks": "Forks",
+        "since": "In the open since",
+        "stars": "GitHub stars",
+        "tabs": "Tabs opened",
+        "users": "Monthly users"
+      },
+      "so_far": "The project so far",
+      "story": "Read our story",
+      "title": "Built by you, for you.",
+      "ways": {
+        "code": {
+          "body": "Browse the source and open a pull request.",
+          "title": "Contribute code"
+        },
+        "issues": {
+          "body": "Found a bug or want something new? Open an issue.",
+          "title": "Report issues and ideas"
+        },
+        "share": {
+          "body": "Post your tab on Discord for the showcase.",
+          "title": "Share your setup"
+        },
+        "translate": {
+          "body": "Help bring Mue to your language.",
+          "title": "Translate Mue"
+        }
+      }
+    },
+    "cover": {
+      "another_photo": "Show another photo",
+      "demo": "Try the live demo",
+      "description": "Mue is a free, open-source extension that fills every new tab with a beautiful photo, a quote and the widgets you choose.",
+      "examples": "Example Mue widgets",
+      "loading": "Loading weather and quote",
+      "location_alt": "{location}, photographed by {photographer}",
+      "start": "Get Started",
+      "temperature": "{value}°C",
+      "title": "Stop staring at blank tabs."
+    },
+    "features": {
+      "description": "With widgets such as a clock, weather and quotes,",
+      "title": "Features that make a difference."
+    },
+    "meta": {
+      "title": "Mue | Free new tab extension for Chrome, Edge and Firefox"
+    },
+    "privacy": {
+      "advanced": "Advanced",
+      "code": "Read the code",
+      "description": "Mue is open source, with no accounts and no analytics in the extension. Your settings, notes and tasks stay in your browser.",
+      "listed": "Every service it contacts is listed in the privacy policy",
+      "no_account": "No account to create",
+      "offline": "Offline mode",
+      "offline_description": "When enabled, all requests to online services will be disabled.",
+      "title": "Keeping your data secure"
+    },
+    "questions": {
+      "account": {
+        "answer": "No. Your settings, notes and tasks stay in your browser.",
+        "question": "Do I need an account?"
+      },
+      "different": {
+        "answer": "Unlike Momentum, Mue is completely free to use. It is also actively maintained. See them {compare}.",
+        "compare": "side by side",
+        "question": "How is it different from Momentum or Bonjourr?"
+      },
+      "free": {
+        "answer": "Yes, Mue is completely free to use. It also contains no advertising, tracking or paid features.",
+        "question": "Is it really free?"
+      },
+      "minimal": {
+        "answer": "Yes. For example, you can turn off everything but the clock, or keep only the photo. Here are {setups}.",
+        "question": "Can I make it minimalist?",
+        "setups": "six setups to copy"
+      },
+      "read_faq": "Read full FAQ",
+      "title": "Common questions",
+      "try": {
+        "answer": "Yes. The {demo} allows you to try Mue in your browser without installing it.",
+        "demo": "demo",
+        "question": "Can I try it before I install it?"
+      }
+    },
+    "quotes": {
+      "browse": "Browse quote packs",
+      "description": "Get inspiration, humour or wisdom from our massive library of quote packs in multiple languages.",
+      "loading": "Loading quote",
+      "more": "Movie quotes, memes and more options in the Marketplace",
+      "picked": "Hand-picked quotes that inspire and motivate",
+      "title": "Quotes to keep you motivated"
+    },
+    "stats": {
+      "available": "Available for",
+      "more_than": "{value}+",
+      "since": "Maintained since",
+      "tabs": "Tabs opened",
+      "users": "Monthly active users",
+      "users_short": "Active users"
     }
   },
   "marketplace": {
@@ -169,6 +867,26 @@
       "widgets": "Widget"
     }
   },
+  "nav": {
+    "about": "About",
+    "all_docs": "All docs",
+    "all_docs_description": "Browse everything",
+    "api": "API",
+    "api_description": "REST API reference",
+    "blog": "Blog",
+    "close": "Close navigation menu",
+    "contact": "Contact",
+    "design": "Design system",
+    "design_description": "Colours, type and components",
+    "docs": "Docs",
+    "download": "Download",
+    "introduction": "Introduction",
+    "introduction_description": "Core concepts and setup",
+    "marketplace": "Marketplace",
+    "marketplace_description": "Widgets, setups, packs and publishing",
+    "open": "Open navigation menu",
+    "showcase": "Showcase"
+  },
   "old_browser": {
     "description": "This site needs a newer browser, but Mue Legacy is made for yours. It has a photo, a clock, a quote and the weather, with nothing to install.",
     "homepage": "To keep it, set legacy.muetab.com as your homepage.",
@@ -176,8 +894,290 @@
     "open": "Open Mue Legacy",
     "title": "Mue for older browsers"
   },
+  "setup": {
+    "a_group": "a group",
+    "a_pack": "A pack from the marketplace",
+    "clocks": {
+      "analogue": "Analogue clock",
+      "percentageComplete": "Day progress",
+      "verticalClock": "Vertical clock",
+      "world": "World clock"
+    },
+    "contents": {
+      "looks": "Looks",
+      "packs": "Packs",
+      "widgets": "Widgets"
+    },
+    "filters": {
+      "contrast": "More contrast",
+      "grayscale": "Black and white",
+      "invert": "Inverted",
+      "saturate": "More colour",
+      "sepia": "Sepia"
+    },
+    "in_group": "in {group}",
+    "looks": {
+      "accent": "Accent colour",
+      "animations": "Animations",
+      "background": "Background",
+      "blur": "Blur",
+      "brightness": "Brightness",
+      "classic": "Classic",
+      "drifts": "Drifts slowly",
+      "fade": "Fade between photos",
+      "filter": "Filter",
+      "font": "Font",
+      "gradient": "A gradient",
+      "hidden": "Hidden",
+      "movement": "Movement",
+      "new_colour": "A new colour each time",
+      "new_gradient": "A new gradient each time",
+      "off": "Off",
+      "one_colour": "One colour",
+      "outline": "Outline",
+      "percent": "{value}%",
+      "photo_information": "Photo information",
+      "text_colour": "Text colour",
+      "text_shadow": "Text shadow",
+      "texture": "Texture",
+      "theme": "Theme",
+      "widget_background": "Widget background",
+      "widget_size": "Widget size",
+      "widget_style": "Widget style"
+    },
+    "more": "{count} more",
+    "shared": {
+      "a_look": "A look for your new tab",
+      "a_widget": "A widget",
+      "font": "{font} font",
+      "from_mue": "Shared with you from Mue",
+      "named_look": "“{name}”, a look for Mue",
+      "named_setup": "“{name}”, a setup for Mue",
+      "new_tab_with": "A new tab with {widgets}",
+      "see": "See how it looks and add it to Mue.",
+      "sentence": "{text}. ",
+      "theme": "{theme} theme",
+      "widget_title": "{name} for your new tab"
+    },
+    "surfaces": {
+      "glass": "Glass",
+      "none": "None",
+      "solid": "Solid"
+    },
+    "textures": {
+      "dots": "Dots",
+      "grain": "Grain",
+      "grid": "Grid",
+      "lines": "Lines",
+      "vignette": "Darker edges"
+    },
+    "themes": {
+      "auto": "Matches the browser",
+      "custom": "Its own colours",
+      "dark": "Dark",
+      "light": "Light"
+    },
+    "widgets": {
+      "countdown": "Countdown",
+      "custom": "Marketplace widget",
+      "date": "Date",
+      "embed": "Website",
+      "greeting": "Greeting",
+      "group": "Group",
+      "maximise": "Hide widgets button",
+      "message": "Message",
+      "news": "News",
+      "notes": "Notes",
+      "photoArrows": "Photo arrows",
+      "pomodoro": "Pomodoro timer",
+      "quicklinks": "Quick links",
+      "quicklinks_button": "Quick links button",
+      "quote": "Quote",
+      "quoteInfo": "Quote author",
+      "refresh": "Refresh button",
+      "search": "Search bar",
+      "settingsButton": "Settings button",
+      "time": "Clock",
+      "todo": "Todo list",
+      "weather": "Weather"
+    }
+  },
+  "share": {
+    "add": "Add to Mue",
+    "added": {
+      "copied": "Link copied. In Mue 8, open Library, choose Add from a link and paste it.",
+      "failed": "Copy the link from the address bar, then open Library in Mue 8 and choose Add from a link.",
+      "opened": "Mue is open in a new tab, showing what will change."
+    },
+    "beside": "Mue adds this next to what you already have.",
+    "browse": "Browse setups",
+    "copied": "Copied",
+    "copy": "Copy link",
+    "demo": "Try it in the demo",
+    "get": "Get Mue",
+    "inside": "What’s inside",
+    "kept": "Your notes, todos, name and location won’t change.",
+    "left_out": "Some of this link was left out, because this page doesn’t know it or it isn’t allowed in a link.",
+    "link_hint": "What you paste is read in your browser and sent nowhere.",
+    "link_label": "Share link",
+    "looks": "How {title} looks",
+    "meta": {
+      "fallback_description": "See what’s in it, then add it to your new tab.",
+      "fallback_title": "A Mue setup, shared with you",
+      "page": "{title} | Mue",
+      "title": "Shared setup"
+    },
+    "new": {
+      "description": "Mue is a free new tab page with photos, widgets and no tracking.",
+      "title": "New to Mue?"
+    },
+    "privacy": "What is in the widgets is an example. What someone chose to share with the link is read in your browser and never sent to us. Newer links also tell us the layout and look, so chats can show a picture of it.",
+    "problems": {
+      "broken": {
+        "error": "A part of it is probably missing. Copy the whole link again.",
+        "text": "A part of it is probably missing. Copy the whole link again and paste it below.",
+        "title": "This link is broken"
+      },
+      "empty": {
+        "error": "Open a share link, or paste one below to see what’s in it.",
+        "text": "Open a share link, or paste one below to see what’s in it.",
+        "title": "No setup here yet"
+      },
+      "newer": {
+        "error": "This page can’t read it yet. Reload the page, or open the link in the newest version of Mue.",
+        "text": "This page can’t read it yet. Reload the page, or open the link in the newest version of Mue.",
+        "title": "This link is from a newer Mue"
+      },
+      "not-a-link": {
+        "error": "Share links start with share.muetab.com. Copy the whole link.",
+        "text": "Share links start with share.muetab.com. Copy the whole link and paste it below.",
+        "title": "This isn’t a Mue share link"
+      },
+      "too-big": {
+        "error": "Ask the person who shared it to leave out some widgets.",
+        "text": "Ask the person who shared it to leave out some widgets.",
+        "title": "This link holds too much"
+      },
+      "too-long": {
+        "error": "It isn’t a Mue share link, or something was added to it. Copy it again.",
+        "text": "It isn’t a Mue share link, or something was added to it. Copy it again and paste it below.",
+        "title": "This link is too long"
+      }
+    },
+    "reading": "Reading the link",
+    "requires_js": "This page requires JavaScript.",
+    "with_you": "Shared with you",
+    "written_by": "Written by the person who shared this, not by Mue."
+  },
+  "showcase": {
+    "api": "Image API documentation",
+    "description": "Explore how people set up their new tabs and meet the photographers behind Mue’s backgrounds.",
+    "discord": "Submit on Discord",
+    "gallery": {
+      "alt": "{author}'s Mue setup",
+      "alt_described": "{author}'s Mue setup: {description}",
+      "community": "From the community"
+    },
+    "github": "View on GitHub",
+    "meta": {
+      "description": "See how other people set up their new tab page with Mue, and meet the photographers behind its backgrounds.",
+      "title": "Community showcase | Mue"
+    },
+    "no_mue": {
+      "demo": "try the demo",
+      "download": "Download it",
+      "text": "No Mue yet? {download} or {demo}."
+    },
+    "photography": {
+      "action": "Submit a photo",
+      "description": "Help grow the Mue background collection. Every photo we publish carries your credit.",
+      "steps": {
+        "choose": {
+          "body": "Pick an original photo you own the rights to, from a landscape to a street scene.",
+          "title": "Choose a photo"
+        },
+        "resolution": {
+          "body": "Use an image at least 1920 × 1080 pixels so it looks sharp on a full screen.",
+          "title": "Check the resolution"
+        },
+        "send": {
+          "body": "Get in touch on Discord or GitHub and tell us how to credit you.",
+          "title": "Send it to us"
+        }
+      },
+      "title": "Share your photography"
+    },
+    "photos": {
+      "all": "All Categories",
+      "by": "Photo by {photographer}",
+      "categories_one": "{count} category",
+      "categories_other": "{count} categories",
+      "close": "Close lightbox",
+      "failed": "Failed to load photos. Please try again later.",
+      "filter": "Filter by category",
+      "lightbox": "Image lightbox",
+      "loading": "Loading photography",
+      "next": "Next image",
+      "none": "No photos found in this category. Try selecting a different one.",
+      "open": "Open photo by {photographer}",
+      "open_at": "Open photo by {photographer}, {location}",
+      "photographers": "{count}+ photographers",
+      "previous": "Previous image"
+    },
+    "setups": {
+      "action": "Submit your setup",
+      "description": "Made a tab you love? Send it in and it could be featured here.",
+      "steps": {
+        "screenshot": {
+          "body": "Capture your whole new tab, full screen.",
+          "title": "Take a screenshot"
+        },
+        "share": {
+          "body": "Post it on our Discord with a line about your setup.",
+          "title": "Share it with us"
+        },
+        "yours": {
+          "body": "Pick a photo pack, quotes and the widgets you want.",
+          "title": "Make it yours"
+        }
+      },
+      "title": "Share your setup"
+    },
+    "tabs": {
+      "label": "Showcase galleries",
+      "photography": "Photography",
+      "setups": "Setups"
+    },
+    "title": "Community showcase"
+  },
   "site": {
     "description": "Mue is a free, open-source new tab extension for Chrome, Edge and Firefox. Photos, a clock, weather, quotes, quick links, notes and a to-do list, with no account.",
     "title": "Free new tab extension for Chrome, Edge and Firefox"
+  },
+  "uninstall": {
+    "changed": {
+      "description": "Mue is always improving. If you'd like to give it another shot, you can reinstall it in seconds.",
+      "news": "Read what's new",
+      "reinstall": "Reinstall Mue",
+      "title": "Changed your mind?"
+    },
+    "description": "We're sorry to see you go. Please take a moment to share your feedback below so we can continue to improve Mue for everyone.",
+    "feedback": {
+      "discord": "Talk it through with the Mue team and community.",
+      "github": "Report a bug or request a feature, and follow it as it gets fixed.",
+      "title": "Other ways to give feedback"
+    },
+    "meta": {
+      "description": "Help us improve Mue by sharing your feedback",
+      "title": "Uninstall Survey | Mue"
+    },
+    "survey": "Uninstall survey",
+    "thanks": "Thank you for using Mue.",
+    "title": "Successfully Uninstalled"
+  },
+  "widgets": {
+    "new_tab": "New Tab",
+    "open_tab": "Open a new tab",
+    "photo_by": "Photo by {photographer}"
   }
 }

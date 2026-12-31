@@ -1,98 +1,131 @@
+import { inEnglish, type MessageKey, type Translate } from '@/app/lib/i18n/translate';
+
 export const COMPARE_CHECKED = '2026-12-28';
 
-export const COMPARE_TITLE = 'Mue vs the competition';
-export const COMPARE_HEADING = 'How Mue compares';
-export const COMPARE_DESCRIPTION =
-  'A comparison of Mue with Momentum, Bonjourr and Tabliss, some of the most popular new tab extensions.';
+export const COMPARE_HEADING = inEnglish('compare.heading');
 
-export type Answer = boolean | string;
+type Answers = keyof (typeof import('@/messages/en-GB.json'))['compare']['answers'];
+
+export type Answer =
+  | boolean
+  | Exclude<Answers, 'momentum_price' | 'rating'>
+  | { price: number }
+  | { users: number }
+  | { score: number; count: number }
+  | { month: string };
 
 type CompareGroup = {
-  title: string;
-  rows: { label: string; answers: [mue: Answer, ...others: Answer[]] }[];
+  id: 'basics' | 'tab' | 'store';
+  rows: { id: string & RowId; answers: [mue: Answer, ...others: Answer[]] }[];
 };
+
+type RowId = keyof (typeof import('@/messages/en-GB.json'))['compare']['rows'];
 
 export const PRODUCTS = ['Mue', 'Momentum', 'Bonjourr', 'Tabliss'] as const;
 
 export const COMPARE_GROUPS: CompareGroup[] = [
   {
-    title: 'The basics',
+    id: 'basics',
     rows: [
-      { label: 'Price', answers: ['Free', 'Free, or $39.95 a year for Plus', 'Free', 'Free'] },
-      { label: 'Works without an account', answers: [true, 'Not for Plus', true, true] },
-      { label: 'Open source', answers: [true, false, true, true] },
+      { id: 'price', answers: ['free', { price: 39.95 }, 'free', 'free'] },
+      { id: 'account', answers: [true, 'not_plus', true, true] },
+      { id: 'source', answers: [true, false, true, true] },
     ],
   },
   {
-    title: 'On your new tab',
+    id: 'tab',
     rows: [
-      { label: 'Clock, weather, search and links', answers: [true, true, true, true] },
-      { label: 'Your own photos', answers: ['Videos too', 'Plus only', true, true] },
-      {
-        label: 'Packs made by other people',
-        answers: [true, false, 'Unsplash collections', 'Unsplash searches'],
-      },
-      { label: 'Notes', answers: [true, 'Plus only', true, true] },
-      { label: 'To-do list', answers: [true, true, 'Inside notes', true] },
-      { label: 'World clocks', answers: [true, 'Plus only', true, true] },
-      { label: 'Pomodoro timer', answers: [true, 'Plus only', true, false] },
-      {
-        label: 'Sync between computers',
-        answers: [true, 'With an account', true, true],
-      },
-      { label: 'Calendar', answers: [false, true, false, false] },
+      { id: 'widgets', answers: [true, true, true, true] },
+      { id: 'photos', answers: ['videos', 'plus', true, true] },
+      { id: 'packs', answers: [true, false, 'unsplash_collections', 'unsplash_searches'] },
+      { id: 'notes', answers: [true, 'plus', true, true] },
+      { id: 'todo', answers: [true, true, 'inside_notes', true] },
+      { id: 'clocks', answers: [true, 'plus', true, true] },
+      { id: 'pomodoro', answers: [true, 'plus', true, false] },
+      { id: 'sync', answers: [true, 'account', true, true] },
+      { id: 'calendar', answers: [false, true, false, false] },
     ],
   },
   {
-    title: 'In the Chrome Web Store',
+    id: 'store',
     rows: [
-      { label: 'Users', answers: ['3,000', '2 million', '300,000', '90,000'] },
       {
-        label: 'Rating',
-        answers: ['4.5 from 25', '4.2 from 13,700', '4.9 from 25,200', '4.6 from 393'],
+        id: 'users',
+        answers: [{ users: 3000 }, { users: 2_000_000 }, { users: 300_000 }, { users: 90_000 }],
       },
       {
-        label: 'Last update',
-        answers: ['January 2026', 'December 2026', 'July 2026', 'April 2022'],
+        id: 'rating',
+        answers: [
+          { score: 4.5, count: 25 },
+          { score: 4.2, count: 13_700 },
+          { score: 4.9, count: 25_200 },
+          { score: 4.6, count: 393 },
+        ],
+      },
+      {
+        id: 'updated',
+        answers: [
+          { month: '2026-01' },
+          { month: '2026-12' },
+          { month: '2026-07' },
+          { month: '2022-04' },
+        ],
       },
     ],
   },
 ];
 
 export const BEST_FOR = [
-  {
-    name: 'Mue',
-    reason: 'You want photos and quotes chosen by people, with everything free.',
-    href: '/download',
-  },
-  {
-    name: 'Momentum',
-    reason: 'You want a site blocker or tasks from other apps, and don’t mind paying.',
-    href: 'https://momentumdash.com/',
-  },
-  {
-    name: 'Bonjourr',
-    reason: 'You want a calm, minimal page in your own language.',
-    href: 'https://bonjourr.fr/',
-  },
-  {
-    name: 'TablissNG',
-    reason: 'You like Tabliss, and want a version that is still updated.',
-    href: 'https://github.com/BookCatKid/TablissNG',
-  },
+  { id: 'mue', name: 'Mue', href: '/download' },
+  { id: 'momentum', name: 'Momentum', href: 'https://momentumdash.com/' },
+  { id: 'bonjourr', name: 'Bonjourr', href: 'https://bonjourr.fr/' },
+  { id: 'tabliss', name: 'TablissNG', href: 'https://github.com/BookCatKid/TablissNG' },
 ] as const;
 
 export const COMPARE_SOURCES = [
-  { name: 'Chrome Web Store', href: 'https://chromewebstore.google.com/' },
-  { name: 'Momentum’s plans', href: 'https://momentumdash.com/plus' },
-  { name: 'Bonjourr’s documentation', href: 'https://bonjourr.fr/docs/' },
-  { name: 'Tabliss’s code', href: 'https://github.com/joelshepherd/tabliss' },
+  { id: 'store', href: 'https://chromewebstore.google.com/' },
+  { id: 'momentum', href: 'https://momentumdash.com/plus' },
+  { id: 'bonjourr', href: 'https://bonjourr.fr/docs/' },
+  { id: 'tabliss', href: 'https://github.com/joelshepherd/tabliss' },
 ] as const;
 
-const inWords = (answer: Answer) => {
-  if (typeof answer === 'string') return answer;
-  return answer ? 'Yes' : 'No';
-};
+export function sayAnswer(answer: Answer, t: Translate = inEnglish): string {
+  if (typeof answer === 'boolean') return t(answer ? 'compare.yes' : 'compare.no');
+
+  if (typeof answer === 'string') return t(`compare.answers.${answer}` as MessageKey);
+
+  const number = (value: number, options?: Intl.NumberFormatOptions) =>
+    new Intl.NumberFormat(t.locale, options).format(value);
+
+  if ('price' in answer) {
+    const price = number(answer.price, {
+      style: 'currency',
+      currency: 'USD',
+      currencyDisplay: 'narrowSymbol',
+    });
+
+    return t('compare.answers.momentum_price', { price });
+  }
+
+  if ('users' in answer) {
+    const long = { notation: 'compact', compactDisplay: 'long' } as const;
+
+    return number(answer.users, answer.users >= 1_000_000 ? long : undefined);
+  }
+
+  if ('score' in answer) {
+    return t('compare.answers.rating', {
+      score: number(answer.score),
+      count: number(answer.count),
+    });
+  }
+
+  return new Date(`${answer.month}-01T00:00:00Z`).toLocaleDateString(t.locale, {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
 
 const asRow = (cells: readonly string[]) => `| ${cells.join(' | ')} |`;
 
@@ -101,19 +134,25 @@ export function compareAsMarkdown() {
     asRow(['', ...PRODUCTS]),
     asRow(['---', ...PRODUCTS.map(() => '---')]),
     ...COMPARE_GROUPS.flatMap(({ rows }) =>
-      rows.map(({ label, answers }) => asRow([label, ...answers.map(inWords)])),
+      rows.map(({ id, answers }) =>
+        asRow([inEnglish(`compare.rows.${id}`), ...answers.map((answer) => sayAnswer(answer))]),
+      ),
     ),
   ];
 
-  const reasons = BEST_FOR.map(({ name, reason }) => `- **${name}:** ${reason}`);
-  const links = COMPARE_SOURCES.map(({ name, href }) => `- [${name}](${href})`);
+  const reasons = BEST_FOR.map(
+    ({ id, name }) => `- **${name}:** ${inEnglish(`compare.best.${id}`)}`,
+  );
+  const links = COMPARE_SOURCES.map(
+    ({ id, href }) => `- [${inEnglish(`compare.source_names.${id}`)}](${href})`,
+  );
 
   return [
-    `# ${COMPARE_TITLE}`,
-    `> ${COMPARE_DESCRIPTION}`,
+    `# ${inEnglish('compare.meta.title')}`,
+    `> ${inEnglish('compare.meta.description')}`,
     `We make Mue. Facts checked on ${COMPARE_CHECKED}. The last group is from the Chrome Web Store.`,
     table.join('\n'),
-    '## Which one should you pick?',
+    `## ${inEnglish('compare.pick')}`,
     reasons.join('\n'),
     '## Sources',
     links.join('\n'),

@@ -1,3 +1,5 @@
+'use client';
+
 import type { Setup } from '@mue/widget-kit/setup';
 import { UserRound } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -10,6 +12,8 @@ import {
   widgetTitle,
   type PackNames,
 } from '@/app/lib/setup-words';
+import { useI18n } from '@/app/lib/i18n/client';
+import { listed } from '@/app/lib/i18n/translate';
 
 const Heading = ({ children }: { children: ReactNode }) => (
   <h3 className="mb-3 text-base font-bold text-foreground">{children}</h3>
@@ -25,27 +29,32 @@ type SetupContentsProps = {
 };
 
 export function SetupContents({ setup, names = {}, contentNote }: SetupContentsProps) {
-  const parts = partsOf(setup.widgets);
+  const { t } = useI18n();
+  const parts = partsOf(setup.widgets, t);
   const buttons = parts.filter(({ widget }) => BUTTONS.includes(widget.type));
   const widgets = parts.filter(({ widget }) => !BUTTONS.includes(widget.type));
 
-  const looks = looksOf(setup);
+  const looks = looksOf(setup, t);
   const packs = setup.packs ?? [];
 
   return (
     <div className="grid gap-8">
       {parts.length > 0 && (
         <section>
-          <Heading>Widgets</Heading>
+          <Heading>{t('setup.contents.widgets')}</Heading>
           <ul role="list" className={list}>
             {widgets.map(({ widget, group }, index) => {
-              const content = widgetContent(widget);
+              const content = widgetContent(widget, t.locale);
               const hidden = content.length - MOST_SHOWN;
 
               return (
                 <li key={index} className="px-4 py-3 text-sm">
-                  <span className="font-medium text-foreground">{widgetTitle(widget, names)}</span>
-                  {group && <span className="text-muted-foreground"> in {group}</span>}
+                  <span className="font-medium text-foreground">
+                    {widgetTitle(widget, names, t)}
+                  </span>
+                  {group && (
+                    <span className="text-muted-foreground"> {t('setup.in_group', { group })}</span>
+                  )}
 
                   {content.length > 0 && (
                     <span className="mt-1 flex gap-1.5 text-muted-foreground">
@@ -57,8 +66,12 @@ export function SetupContents({ setup, names = {}, contentNote }: SetupContentsP
                         />
                       )}
                       <span className="min-w-0 wrap-anywhere">
-                        {content.slice(0, MOST_SHOWN).join(', ')}
-                        {hidden > 0 && ` and ${hidden} more`}
+                        {hidden > 0
+                          ? listed(t, [
+                              content.slice(0, MOST_SHOWN).join(', '),
+                              t('setup.more', { count: hidden }),
+                            ])
+                          : content.slice(0, MOST_SHOWN).join(', ')}
                       </span>
                     </span>
                   )}
@@ -68,7 +81,7 @@ export function SetupContents({ setup, names = {}, contentNote }: SetupContentsP
 
             {buttons.length > 0 && (
               <li className="px-4 py-3 text-sm text-muted-foreground">
-                {buttons.map(({ widget }) => widgetTitle(widget)).join(', ')}
+                {buttons.map(({ widget }) => widgetTitle(widget, {}, t)).join(', ')}
               </li>
             )}
           </ul>
@@ -84,7 +97,7 @@ export function SetupContents({ setup, names = {}, contentNote }: SetupContentsP
 
       {looks.length > 0 && (
         <section>
-          <Heading>Looks</Heading>
+          <Heading>{t('setup.contents.looks')}</Heading>
           <dl className={list}>
             {looks.map(([name, value]) => (
               <div key={name} className="flex justify-between gap-4 px-4 py-2.5 text-sm">
@@ -98,11 +111,11 @@ export function SetupContents({ setup, names = {}, contentNote }: SetupContentsP
 
       {packs.length > 0 && (
         <section>
-          <Heading>Packs</Heading>
+          <Heading>{t('setup.contents.packs')}</Heading>
           <ul role="list" className={list}>
             {packs.map((id) => (
               <li key={id} className="px-4 py-3 text-sm font-medium text-foreground">
-                {names[id] ?? 'A pack from the marketplace'}
+                {names[id] ?? t('setup.a_pack')}
               </li>
             ))}
           </ul>

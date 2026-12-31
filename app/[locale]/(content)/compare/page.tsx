@@ -1,6 +1,5 @@
-import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/app/components/Link';
 
 import { nudgeStyles } from '@mue/ui/motion-styles';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
@@ -9,29 +8,27 @@ import { CompareTable } from '@/app/[locale]/(content)/compare/_components/Compa
 import { BreadcrumbJsonLd } from '@/app/components/JsonLd';
 import { Button } from '@/app/components/ui/Button';
 
-import {
-  BEST_FOR,
-  COMPARE_CHECKED,
-  COMPARE_DESCRIPTION,
-  COMPARE_HEADING,
-  COMPARE_SOURCES,
-  COMPARE_TITLE,
-} from '@/app/lib/compare';
+import { BEST_FOR, COMPARE_CHECKED, COMPARE_SOURCES } from '@/app/lib/compare';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 import { markdownAlternate } from '@/app/lib/markdown';
 import { cn, formatDate } from '@/app/lib/utils';
+import { T } from '@/app/lib/i18n/client';
+import { getI18n } from '@/app/lib/i18n/server';
+import { localizedMetadata } from '@/app/lib/i18n/metadata';
 
-export const metadata: Metadata = {
-  title: `${COMPARE_TITLE} | Mue`,
-  description: COMPARE_DESCRIPTION,
-  alternates: { canonical: '/compare', ...markdownAlternate('/compare') },
-  openGraph: {
-    ...OG_DEFAULTS,
-    title: COMPARE_TITLE,
-    description: COMPARE_DESCRIPTION,
-    url: '/compare',
-  },
-};
+export function generateMetadata() {
+  return localizedMetadata('/compare', (t) => {
+    const title = t('compare.meta.title');
+    const description = t('compare.meta.description');
+
+    return {
+      title: t('compare.meta.page', { title }),
+      description,
+      alternates: markdownAlternate('/compare'),
+      openGraph: { ...OG_DEFAULTS, title, description, url: '/compare' },
+    };
+  });
+}
 
 const REPORT_URL =
   'https://github.com/mue/website/issues/new?title=' +
@@ -53,7 +50,9 @@ function OutLink({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-function Suggestion({ name, reason, href }: (typeof BEST_FOR)[number]) {
+type SuggestionProps = { name: string; reason: string; href: string };
+
+function Suggestion({ name, reason, href }: SuggestionProps) {
   const external = href.startsWith('http');
   const Arrow = external ? ArrowUpRight : ArrowRight;
 
@@ -84,30 +83,36 @@ function Suggestion({ name, reason, href }: (typeof BEST_FOR)[number]) {
   );
 }
 
-export default function ComparePage() {
+export default async function ComparePage() {
+  const { t, locale, href } = await getI18n();
+
   return (
     <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-24 sm:pt-24 sm:pb-32 lg:px-12">
       <BreadcrumbJsonLd
         items={[
-          { position: 1, name: 'Home', item: `${SITE_URL}/` },
-          { position: 2, name: 'Compare', item: `${SITE_URL}/compare` },
+          { position: 1, name: t('compare.breadcrumb.home'), item: `${SITE_URL}${href('/')}` },
+          {
+            position: 2,
+            name: t('compare.breadcrumb.compare'),
+            item: `${SITE_URL}${href('/compare')}`,
+          },
         ]}
       />
 
       <header className="mx-auto max-w-4xl text-center">
         <h1 className="font-display text-4xl text-balance sm:text-5xl lg:text-6xl">
-          {COMPARE_HEADING}
+          {t('compare.heading')}
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg text-pretty text-muted-foreground">
-          {COMPARE_DESCRIPTION}
+          {t('compare.meta.description')}
         </p>
 
         <div className="mt-8 flex flex-wrap justify-center gap-2">
           <Button size="lg" asChild>
-            <Link href="/download">Download Mue</Link>
+            <Link href="/download">{t('compare.download')}</Link>
           </Button>
           <Button size="lg" variant="outline" asChild>
-            <Link href="/demo">Try the demo</Link>
+            <Link href="/demo">{t('compare.demo')}</Link>
           </Button>
         </div>
       </header>
@@ -118,13 +123,13 @@ export default function ComparePage() {
 
       <section aria-labelledby="suits-you" className="mt-24">
         <h2 id="suits-you" className="font-display text-3xl sm:text-4xl">
-          Which one should you pick?
+          {t('compare.pick')}
         </h2>
 
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {BEST_FOR.map((suggestion) => (
-            <li key={suggestion.name}>
-              <Suggestion {...suggestion} />
+          {BEST_FOR.map(({ id, ...suggestion }) => (
+            <li key={id}>
+              <Suggestion {...suggestion} reason={t(`compare.best.${id}`)} />
             </li>
           ))}
         </ul>
@@ -133,19 +138,23 @@ export default function ComparePage() {
       <footer className="mt-16 flex flex-col gap-4 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-start sm:justify-between sm:gap-8">
         <div className="space-y-1.5">
           <p className="text-pretty">
-            We make Mue and have no connection to the other extensions. Last checked{' '}
-            <time dateTime={COMPARE_CHECKED}>{formatDate(COMPARE_CHECKED)}</time>.
+            <T
+              id="compare.checked"
+              values={{
+                date: <time dateTime={COMPARE_CHECKED}>{formatDate(COMPARE_CHECKED, locale)}</time>,
+              }}
+            />
           </p>
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span>Sources:</span>
-            {COMPARE_SOURCES.map(({ name, href }, index) => (
+            <span>{t('compare.sources')}</span>
+            {COMPARE_SOURCES.map(({ id, href }, index) => (
               <span key={href} className="inline-flex items-center gap-2">
                 {index > 0 && (
                   <span aria-hidden="true" className="text-muted-foreground/40">
                     ·
                   </span>
                 )}
-                <OutLink href={href}>{name}</OutLink>
+                <OutLink href={href}>{t(`compare.source_names.${id}`)}</OutLink>
               </span>
             ))}
           </p>
@@ -157,7 +166,7 @@ export default function ComparePage() {
           rel="noreferrer"
           className="group inline-flex shrink-0 items-center gap-1.5 font-medium text-foreground transition-colors hover:text-brand-ink"
         >
-          Spot a mistake? Tell us
+          {t('compare.mistake')}
           <ArrowUpRight className={cn('size-4', nudgeStyles.out)} aria-hidden="true" />
         </a>
       </footer>

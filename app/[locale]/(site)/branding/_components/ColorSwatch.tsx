@@ -4,8 +4,10 @@ import { popStyles } from '@mue/ui/motion-styles';
 import { useState } from 'react';
 
 import { Check, Copy } from 'lucide-react';
+import { useI18n } from '@/app/lib/i18n/client';
 
 export function ColorSwatch({ name, hex }: { name: string; hex: string }) {
+  const { t } = useI18n();
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -18,7 +20,7 @@ export function ColorSwatch({ name, hex }: { name: string; hex: string }) {
     <button
       type="button"
       onClick={copy}
-      aria-label={`Copy ${name} (${hex})`}
+      aria-label={t('branding.colour.copy', { name, hex })}
       className="group block w-full rounded-xl bg-card p-2 text-left shadow-[0_0_0_1px_var(--border)] transition-[box-shadow,transform] hover:shadow-[0_0_0_1px_var(--input)] active:scale-[0.98]"
     >
       <span className="block h-20 rounded-lg" style={{ backgroundColor: hex }} />

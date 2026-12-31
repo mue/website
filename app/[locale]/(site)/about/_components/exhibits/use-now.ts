@@ -28,8 +28,9 @@ export type Now = ReturnType<typeof useNow>;
 export const two = (value: number) => String(value).padStart(2, '0');
 export const partOfDay = ({ hours }: Now) => (hours < 12 ? 0 : hours < 18 ? 1 : 2);
 
-export const greeting = (now: Now) =>
-  ['Good Morning', 'Good Afternoon', 'Good Evening'][partOfDay(now)];
+const GREETINGS = ['morning', 'afternoon', 'evening'] as const;
+
+export const greetingKey = (now: Now) => `about.exhibits.${GREETINGS[partOfDay(now)]!}` as const;
 
 export const twelveHours = ({ hours, minutes }: Now) => ({
   time: `${two(hours % 12 || 12)}:${two(minutes)}`,

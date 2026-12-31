@@ -1,9 +1,10 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/app/components/Link';
 
 import { Button } from '@/app/components/ui/Button';
 import { StatusPage } from '@/app/components/StatusPage';
+import { useI18n } from '@/app/lib/i18n/client';
 
 type ErrorPageProps = {
   error: Error & { digest?: string };
@@ -11,18 +12,20 @@ type ErrorPageProps = {
 };
 
 export function ErrorPage({ error, reset }: ErrorPageProps) {
+  const { t } = useI18n();
+
   return (
     <StatusPage
       code="500"
-      title="Something went wrong"
-      description="We're on it. Try again in a moment."
+      title={t('errors.something_wrong.title')}
+      description={t('errors.something_wrong.description')}
       actions={
         <>
           <Button size="lg" onClick={reset}>
-            Try again
+            {t('errors.something_wrong.retry')}
           </Button>
           <Button size="lg" variant="outline" asChild>
-            <Link href="/">Return home</Link>
+            <Link href="/">{t('errors.return_home')}</Link>
           </Button>
         </>
       }

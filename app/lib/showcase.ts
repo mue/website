@@ -82,8 +82,8 @@ export function getShowcaseItems(): ShowcaseItem[] {
   );
 }
 
-export function formatShowcaseDate(date: string): string {
-  return new Date(date).toLocaleDateString('en-GB', {
+export function formatShowcaseDate(date: string, locale = 'en-GB'): string {
+  return new Date(date).toLocaleDateString(locale, {
     month: 'long',
     year: 'numeric',
     timeZone: 'UTC',

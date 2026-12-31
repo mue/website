@@ -25,9 +25,11 @@ import type { ExhibitId } from '../../timeline';
 
 import { LANGUAGES, type Photo, photoOf, pick, QUOTES } from './archive';
 import { Movable } from './Movable';
-import { greeting, type Now, partOfDay, twelveHours, two, useNow } from './use-now';
+import { greetingKey, type Now, partOfDay, twelveHours, two, useNow } from './use-now';
 
 import './history.css';
+import { useI18n } from '@/app/lib/i18n/client';
+import { DEFAULT_LOCALE } from '@/app/lib/i18n/locales';
 
 type EraProps = { turn: number; now: Now; photo: Photo | null };
 
@@ -38,14 +40,12 @@ const card =
   'rounded-[0.75em] bg-black/70 shadow-[0_0_0_1px_#484848] backdrop-blur-[0.9em] [text-shadow:none]';
 
 function VelonTimes() {
-  return (
-    <span className="sr-only">
-      The admin page of Velon Times, with a menu, the time and “Good Evening, Demo.” over a mountain
-    </span>
-  );
+  const { t } = useI18n();
+  return <span className="sr-only">{t('about.exhibits.velon')}</span>;
 }
 
 function BlobbIt() {
+  const { t } = useI18n();
   return (
     <>
       <div className="absolute inset-0 grid animate-[page-out_1ms_1s_forwards] place-items-center">
@@ -55,7 +55,7 @@ function BlobbIt() {
       <div className="absolute inset-x-0 top-0 flex animate-[fade-up_0.6s_1s_both] justify-center">
         <Image
           src="/history/forecast.webp"
-          alt="A weather forecast for London"
+          alt={t('about.exhibits.forecast')}
           width={460}
           height={590}
           className="h-auto w-[28.75em]"
@@ -66,12 +66,15 @@ function BlobbIt() {
 }
 
 function First({ now }: EraProps) {
+  const { t } = useI18n();
   return (
     <div style={roboto} className="absolute inset-0 text-center font-light">
       <p className="absolute inset-x-0 top-[21%] text-[8.3em] leading-none">
         {now.hours}:{two(now.minutes)}
       </p>
-      <p className="absolute inset-x-0 top-[53%] text-[5.6em] leading-none">{greeting(now)}</p>
+      <p className="absolute inset-x-0 top-[53%] text-[5.6em] leading-none">
+        {t(greetingKey(now))}
+      </p>
       <p className="absolute inset-x-[8%] bottom-[4%] text-[1.4em]">
         &quot;{QUOTES[2].text}&quot; - {QUOTES[2].author}
       </p>
@@ -80,12 +83,15 @@ function First({ now }: EraProps) {
 }
 
 function VersionOne({ turn, now }: EraProps) {
+  const { t } = useI18n();
   const { text, author } = pick(QUOTES, turn);
 
   return (
     <div style={roboto} className="absolute inset-0 flex flex-col items-center justify-around">
       <p className="text-[2.9em] drop-shadow-[0.06em_0.06em_0_#111111cc]">
-        {greeting(now).replace(/ ./, (letter) => letter.toLowerCase())}
+        {t.locale === DEFAULT_LOCALE
+          ? t(greetingKey(now)).replace(/ ./, (letter) => letter.toLowerCase())
+          : t(greetingKey(now))}
       </p>
       <p className="tabular text-[10em] leading-none drop-shadow-[0.035em_0.035em_0_#111111cc]">
         {two(now.hours)}:{two(now.minutes)}:{two(now.seconds)}
@@ -99,17 +105,20 @@ function VersionOne({ turn, now }: EraProps) {
 }
 
 function SearchBox() {
+  const { t } = useI18n();
   return (
     <span className="absolute top-[1.6em] left-[1.6em] w-[12em] border-[0.14em] border-white px-[0.8em] py-[0.6em] text-[1.05em] leading-none shadow-[0_0_1.5em_rgb(0_0_0/0.3)]">
-      Search
+      {t('about.exhibits.search')}
     </span>
   );
 }
 
 function Credit({ photo }: { photo: Photo | null }) {
+  const { t } = useI18n();
   return (
     <p className="absolute bottom-[1.4em] left-[1.4em] flex items-center gap-[0.5em] text-[1.25em]">
-      <MapPin className="size-[1.1em] fill-current" /> Photo by {photo?.photographer}
+      <MapPin className="size-[1.1em] fill-current" />{' '}
+      {t('widgets.photo_by', { photographer: photo?.photographer ?? '' })}
     </p>
   );
 }
@@ -119,6 +128,7 @@ type Parts = { time: boolean; greeting: boolean; quote: boolean; search: boolean
 const EVERYTHING: Parts = { time: true, greeting: true, quote: true, search: true };
 
 function RoundedPage({ turn, now, photo, parts }: EraProps & { parts: Parts }) {
+  const { t } = useI18n();
   const { text, author } = pick(QUOTES, turn + 1);
   const { time, half } = twelveHours(now);
 
@@ -127,7 +137,7 @@ function RoundedPage({ turn, now, photo, parts }: EraProps & { parts: Parts }) {
       {parts.search && <SearchBox />}
 
       <div className={middle}>
-        {parts.greeting && <p className="text-[2.5em]">{greeting(now)}</p>}
+        {parts.greeting && <p className="text-[2.5em]">{t(greetingKey(now))}</p>}
         {parts.time && (
           <p className="tabular text-[6em] leading-[1.2]">
             {time}
@@ -147,14 +157,15 @@ function RoundedPage({ turn, now, photo, parts }: EraProps & { parts: Parts }) {
   );
 }
 
-const SWITCHES: [part: keyof Parts, label: string][] = [
-  ['time', 'Time'],
-  ['greeting', 'Greeting'],
-  ['quote', 'Quote'],
-  ['search', 'Search Bar'],
-];
+const SWITCHES = [
+  ['time', 'about.exhibits.time'],
+  ['greeting', 'about.exhibits.greeting'],
+  ['quote', 'about.exhibits.quote'],
+  ['search', 'about.exhibits.search_bar'],
+] as const;
 
 function VersionThree(props: EraProps) {
+  const { t } = useI18n();
   const [parts, setParts] = useState(EVERYTHING);
   const [open, setOpen] = useState(true);
 
@@ -165,14 +176,18 @@ function VersionThree(props: EraProps) {
       <div className="absolute top-[1.5em] right-[1.8em] flex items-center gap-[1.2em] drop-shadow-[0_3px_3px_rgb(0_0_0/0.4)]">
         <Info className="size-[1.8em]" aria-hidden="true" />
         <RotateCw className="size-[1.8em]" aria-hidden="true" />
-        <button type="button" aria-label="Settings" onClick={() => setOpen(!open)}>
+        <button
+          type="button"
+          aria-label={t('about.exhibits.settings')}
+          onClick={() => setOpen(!open)}
+        >
           <Settings className="size-[2.2em]" />
         </button>
       </div>
 
       {open && (
         <div className="absolute top-[5.5em] right-[1.8em] w-[23em] animate-page-in rounded-[0.4em] bg-[#2f3542] p-[1.8em] shadow-2xl">
-          <p className="text-[2em] leading-tight font-semibold">Settings</p>
+          <p className="text-[2em] leading-tight font-semibold">{t('about.exhibits.settings')}</p>
 
           {SWITCHES.map(([part, label]) => (
             <button
@@ -183,7 +198,7 @@ function VersionThree(props: EraProps) {
               onClick={() => setParts({ ...parts, [part]: !parts[part] })}
               className="mt-[1.1em] flex w-full items-center justify-between"
             >
-              <span className="text-[1.45em]">{label}</span>
+              <span className="text-[1.45em]">{t(label)}</span>
               <span
                 aria-hidden="true"
                 className={cn(
@@ -207,13 +222,16 @@ function VersionThree(props: EraProps) {
 }
 
 function VersionFive({ turn, now, photo }: EraProps) {
+  const { t } = useI18n();
   const { text, author } = pick(QUOTES, turn + 1);
 
   return (
     <div className={cn('absolute inset-0', softShadow)}>
       <p className="absolute top-[1.5em] left-[1.5em] flex items-center gap-[0.8em] text-[1.1em]">
         <Search className="size-[1.4em]" aria-hidden="true" />
-        <span className="w-[9em] rounded-full bg-white/35 px-[1em] py-[0.4em]">Search</span>
+        <span className="w-[9em] rounded-full bg-white/35 px-[1em] py-[0.4em]">
+          {t('about.exhibits.search')}
+        </span>
       </p>
 
       <div className="absolute top-[1.5em] right-[1.6em] flex gap-[1.1em]" aria-hidden="true">
@@ -225,18 +243,18 @@ function VersionFive({ turn, now, photo }: EraProps) {
       <div className="absolute top-[4.6em] right-[1.6em] w-[17em] rounded-[0.8em] bg-white p-[1em] text-black shadow-xl [text-shadow:none]">
         <p className="flex items-center gap-[0.5em] text-[1.3em] font-semibold">
           <NotebookPen className="size-[1.1em]" aria-hidden="true" />
-          Notes
+          {t('about.exhibits.notes')}
         </p>
         <textarea
-          aria-label="Your note"
-          placeholder="Type here..."
+          aria-label={t('about.exhibits.note_label')}
+          placeholder={t('about.exhibits.note_placeholder')}
           rows={4}
           className="mt-[0.5em] block w-full resize-none bg-transparent text-[1.15em] outline-none placeholder:text-black/50"
         />
       </div>
 
       <div className={middle}>
-        <p className="text-[2.5em]">{greeting(now)}</p>
+        <p className="text-[2.5em]">{t(greetingKey(now))}</p>
         <p className="tabular text-[5.6em] leading-[1.25] font-semibold">
           {two(now.hours)}:{two(now.minutes)}
         </p>
@@ -263,6 +281,7 @@ function VersionFive({ turn, now, photo }: EraProps) {
 }
 
 function ModernCorners({ photo }: { photo: Photo | null }) {
+  const { t } = useI18n();
   return (
     <>
       <div className="absolute top-[1.5em] left-[1.5em] flex gap-[0.6em]" aria-hidden="true">
@@ -270,7 +289,7 @@ function ModernCorners({ photo }: { photo: Photo | null }) {
           <Search className="size-[1.3em]" />
         </span>
         <span className={cn(card, 'flex h-[3em] w-[17em] items-center px-[1.2em]')}>
-          <span className="text-[1.15em]">Search</span>
+          <span className="text-[1.15em]">{t('about.exhibits.search')}</span>
         </span>
       </div>
 
@@ -293,7 +312,9 @@ function ModernCorners({ photo }: { photo: Photo | null }) {
         </span>
         <span>
           <span className="block text-[1.2em] leading-tight">{photo?.location}</span>
-          <span className="block text-[0.95em] text-white/60">Photo by {photo?.photographer}</span>
+          <span className="block text-[0.95em] text-white/60">
+            {t('widgets.photo_by', { photographer: photo?.photographer ?? '' })}
+          </span>
         </span>
       </div>
     </>
@@ -314,7 +335,7 @@ function AuthorCard({ author }: { author: string }) {
 function ModernMiddle({
   turn,
   now,
-  words = greeting(now),
+  words,
   lang,
 }: {
   turn: number;
@@ -322,12 +343,13 @@ function ModernMiddle({
   words?: string;
   lang?: string;
 }) {
+  const { t } = useI18n();
   const { text, author } = pick(QUOTES, turn + 1);
 
   return (
     <div className={cn(middle, softShadow)}>
       <p lang={lang} className="text-[2.7em] font-semibold">
-        {words}
+        {words ?? t(greetingKey(now))}
       </p>
       <p className="tabular text-[6.4em] leading-[1.2] font-bold">
         {two(now.hours)}:{two(now.minutes)}
@@ -338,9 +360,10 @@ function ModernMiddle({
   );
 }
 
-const TASKS = ['Redraw every widget', 'Add a to-do list', 'Tell everyone'];
+const TASKS = ['redraw', 'list', 'tell'] as const;
 
 function VersionSeven({ turn, now, photo }: EraProps) {
+  const { t } = useI18n();
   const [done, setDone] = useState([true, true, false]);
 
   return (
@@ -349,7 +372,7 @@ function VersionSeven({ turn, now, photo }: EraProps) {
       <ModernMiddle turn={turn} now={now} />
 
       <div className={cn(card, 'absolute top-[5.4em] right-[1.5em] w-[20em] p-[1.2em]')}>
-        <p className="text-[1.35em] font-semibold">Todo</p>
+        <p className="text-[1.35em] font-semibold">{t('about.exhibits.todo')}</p>
 
         {TASKS.map((task, index) => (
           <button
@@ -370,7 +393,7 @@ function VersionSeven({ turn, now, photo }: EraProps) {
               {done[index] && <Check className="size-[1.1em]" strokeWidth={3} />}
             </span>
             <span className={cn('text-[1.15em]', done[index] && 'text-white/50 line-through')}>
-              {task}
+              {t(`about.exhibits.tasks.${task}`)}
             </span>
           </button>
         ))}
@@ -391,16 +414,17 @@ function VersionSevenFive({ turn, now, photo }: EraProps) {
 }
 
 function MueEight({ now }: EraProps) {
+  const { t } = useI18n();
   return (
     <div className={cn('absolute inset-0', softShadow)}>
-      <Movable label="Clock" start={[4, 13]}>
+      <Movable label={t('about.exhibits.clock')} start={[4, 13]}>
         <p className="tabular text-[8.5em] leading-none font-bold">
           {two(now.hours)}:{two(now.minutes)}
         </p>
-        <p className="mt-[0.4em] text-[2.3em] leading-none">{greeting(now)}</p>
+        <p className="mt-[0.4em] text-[2.3em] leading-none">{t(greetingKey(now))}</p>
       </Movable>
 
-      <Movable label="Quick links" start={[4, 57]}>
+      <Movable label={t('about.exhibits.quick_links')} start={[4, 57]}>
         <span className="flex gap-[0.8em]" aria-hidden="true">
           {[Logo, DiscordIcon, GitHubIcon, RedditIcon].map((Icon, index) => (
             <span
@@ -413,7 +437,7 @@ function MueEight({ now }: EraProps) {
         </span>
       </Movable>
 
-      <Movable label="Quote" start={[63, 63]}>
+      <Movable label={t('about.exhibits.quote')} start={[63, 63]}>
         <p className={cn(card, 'w-[17em] p-[1em] text-[1.35em] leading-snug')}>
           “It does not matter how slowly you go as long as you do not stop.”
           <span className="mt-[0.4em] block text-white/60">Confucius</span>

@@ -1,13 +1,12 @@
-import type { Metadata } from 'next';
-
 import { DemoPage } from './DemoPage';
+import { localizedMetadata } from '@/app/lib/i18n/metadata';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/demo' },
-  title: 'Try the Mue new tab page in your browser | Mue',
-  description:
-    'Use the real Mue new tab page here, with nothing to install. Change the photo, clock and widgets, then add it to your browser if you like it.',
-};
+export function generateMetadata() {
+  return localizedMetadata('/demo', (t) => ({
+    title: t('demo.meta.title'),
+    description: t('demo.meta.description'),
+  }));
+}
 
 export default function Page() {
   return <DemoPage />;

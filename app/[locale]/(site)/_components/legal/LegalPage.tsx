@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import Link from '@/app/components/Link';
 
 import { DiscordIcon } from '@/app/components/BrandIcons';
 import { Button } from '@/app/components/ui/Button';
 
 import { cn } from '@/app/lib/utils';
+import { T } from '@/app/lib/i18n/client';
 
 const LEGAL_PAGES = [
   { href: '/privacy', label: 'Privacy policy' },
@@ -96,13 +97,17 @@ export function LegalContact({ children }: { children: ReactNode }) {
   return (
     <LegalCard className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
       <div>
-        <h2 className="text-lg font-semibold">Have a question?</h2>
+        <h2 className="text-lg font-semibold">
+          <T id="common.question" />
+        </h2>
         <p className="mt-1 text-[0.9375rem] text-muted-foreground">{children}</p>
       </div>
 
       <div className="flex shrink-0 flex-wrap gap-2">
         <Button asChild>
-          <Link href="/contact">Get in touch</Link>
+          <Link href="/contact">
+            <T id="common.get_in_touch" />
+          </Link>
         </Button>
         <Button asChild variant="outline">
           <a href="https://discord.gg/zv8C9F8" target="_blank" rel="noreferrer">

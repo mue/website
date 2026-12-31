@@ -1,6 +1,9 @@
+'use client';
+
 import { Copy, Share, UserRound, Star } from 'lucide-react';
 
 import { cn } from '@/app/lib/utils';
+import { useI18n } from '@/app/lib/i18n/client';
 
 const glass =
   'rounded-xl bg-white/70 text-black shadow-[0_0_0_1px_#e7e3e9] backdrop-blur-[15px] [text-shadow:none] dark:bg-black/70 dark:text-white dark:shadow-[0_0_0_1px_#484848]';
@@ -75,6 +78,8 @@ export function MuePhotoInfo({
   mapPath?: string;
   className?: string;
 }) {
+  const { t } = useI18n();
+
   return (
     <div className={cn(glass, 'flex min-w-0 items-center gap-3.5 px-[18px] py-[14px]', className)}>
       {mapPath && <CompactMap path={mapPath} />}
@@ -82,7 +87,7 @@ export function MuePhotoInfo({
         <span className="truncate text-[18px] leading-tight font-medium">{location}</span>
         {photographer && (
           <span className={cn('truncate text-sm leading-tight font-light', subText)}>
-            Photo by {photographer}
+            {t('widgets.photo_by', { photographer })}
           </span>
         )}
       </span>

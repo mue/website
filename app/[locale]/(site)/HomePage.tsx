@@ -3,7 +3,7 @@
 import { nudgeStyles } from '@mue/ui/motion-styles';
 import { cn } from '@/app/lib/utils';
 import { FadeImage } from '@/app/components/ui/FadeImage';
-import Link from 'next/link';
+import Link from '@/app/components/Link';
 
 import { ArrowRight } from 'lucide-react';
 
@@ -24,12 +24,7 @@ import Logo from '@/app/components/Logo';
 import { SoftwareApplicationJsonLd } from '@/app/components/JsonLd';
 import { BROWSER_STORE_URLS } from '@/app/lib/constants/browser-links';
 import type { ShowcaseItem } from '@/app/lib/showcase';
-
-const stats = [
-  { value: '2018', label: 'Maintained since' },
-  { value: '5,000+', label: 'Monthly active users', shortLabel: 'Active users' },
-  { value: '10M+', label: 'Tabs opened' },
-];
+import { useI18n } from '@/app/lib/i18n/client';
 
 const browsers = [
   { name: 'Chrome', Icon: ChromeIcon, url: BROWSER_STORE_URLS.chrome },
@@ -47,6 +42,21 @@ export function HomePage({
   quote: Promise<HomeQuote>;
   setups: ShowcaseItem[];
 }) {
+  const { t } = useI18n();
+
+  const many = (value: number) =>
+    t('home.stats.more_than', {
+      value: new Intl.NumberFormat(t.locale, {
+        notation: value < 1e6 ? 'standard' : 'compact',
+      }).format(value),
+    });
+
+  const stats = [
+    { value: '2018', label: t('home.stats.since') },
+    { value: many(5000), label: t('home.stats.users'), shortLabel: t('home.stats.users_short') },
+    { value: many(10_000_000), label: t('home.stats.tabs') },
+  ];
+
   return (
     <div className="relative">
       <SoftwareApplicationJsonLd />
@@ -74,7 +84,7 @@ export function HomePage({
           </dl>
 
           <div>
-            <p className="text-sm text-muted-foreground">Available for</p>
+            <p className="text-sm text-muted-foreground">{t('home.stats.available')}</p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {browsers.map(({ name, Icon, url }) => (
                 <li key={name}>
@@ -94,12 +104,8 @@ export function HomePage({
       <section className="py-24 sm:py-32">
         <div className="mx-auto w-full max-w-7xl px-6 lg:px-12">
           <header className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-[2.5rem] sm:text-6xl">
-              Features that make a difference.
-            </h2>
-            <p className="mt-5 text-lg text-muted-foreground">
-              With widgets such as a clock, weather and quotes,
-            </p>
+            <h2 className="font-display text-[2.5rem] sm:text-6xl">{t('home.features.title')}</h2>
+            <p className="mt-5 text-lg text-muted-foreground">{t('home.features.description')}</p>
           </header>
 
           <div className="mt-20 flex flex-col gap-24 lg:mt-24 lg:gap-32">
@@ -130,15 +136,16 @@ export function HomePage({
         <div className="mx-auto flex max-w-4xl flex-col items-center px-6 py-20 text-center text-white sm:py-24">
           <Logo className="h-12 w-12" aria-hidden="true" />
           <h2 className="font-display mt-5 text-[clamp(2rem,3.6vw,3rem)] [text-shadow:0_2px_24px_rgba(0,0,0,0.25)]">
-            <span className="whitespace-nowrap">Modifiable.</span>{' '}
-            <span className="whitespace-nowrap">User-centric.</span>{' '}
-            <span className="whitespace-nowrap">Experience.</span>
+            <span className="whitespace-nowrap">{t('home.closing.modifiable')}</span>{' '}
+            <span className="whitespace-nowrap">{t('home.closing.user_centric')}</span>{' '}
+            <span className="whitespace-nowrap">{t('home.closing.experience')}</span>
           </h2>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button size="lg" asChild>
               <Link href="/download">
-                Get Started <ArrowRight className={cn('h-4 w-4', nudgeStyles.forward)} />
+                {t('home.closing.start')}{' '}
+                <ArrowRight className={cn('h-4 w-4', nudgeStyles.forward)} />
               </Link>
             </Button>
             <Button
@@ -147,10 +154,10 @@ export function HomePage({
               className="bg-white/10 text-white ring-white/30 backdrop-blur-md hover:bg-white/20"
               asChild
             >
-              <Link href="/demo">Try it now</Link>
+              <Link href="/demo">{t('home.closing.try')}</Link>
             </Button>
           </div>
-          <p className="mt-5 text-sm text-white/70">Free for Chrome, Edge, Firefox and Whale.</p>
+          <p className="mt-5 text-sm text-white/70">{t('home.closing.free')}</p>
         </div>
       </section>
     </div>
