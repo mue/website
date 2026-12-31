@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import type { NextConfig } from 'next';
 import createBundleAnalyzer from '@next/bundle-analyzer';
 import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
@@ -48,6 +48,8 @@ const OLD_ADDRESSES = {
 const DEFAULT_LOCALE = 'en-GB';
 const OTHER_LOCALES = readdirSync('messages')
   .filter((file) => file.endsWith('.json'))
+  // Weblate adds a language as an empty file, which shouldn't list it until something is translated
+  .filter((file) => /:\s*"[^"]/.test(readFileSync(`messages/${file}`, 'utf8')))
   .map((file) => file.slice(0, -'.json'.length))
   .filter((locale) => locale !== DEFAULT_LOCALE)
   .sort();
