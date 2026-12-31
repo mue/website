@@ -1,0 +1,17 @@
+{
+  "marketplace": {
+    "by": "autorius {author}",
+    "categories": {
+      "all": "Visi",
+      "collections": "Kolekcijos",
+      "photo_packs": "Nuotraukų rinkiniai",
+      "preset_settings": "Iš anksto nustatyti nustatymai",
+      "quote_packs": "Citatų rinkiniai"
+    },
+    "library": {
+      "sort": {
+        "title": "Rūšiuoti"
+      }
+    }
+  }
+}

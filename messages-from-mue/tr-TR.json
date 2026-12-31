@@ -1,0 +1,164 @@
+{
+  "marketplace": {
+    "by": "{author}",
+    "categories": {
+      "all": "Tümü",
+      "collections": "Koleksiyonlar",
+      "photo_packs": "Fotoğraf Paketleri",
+      "preset_settings": "Ön Ayarlar",
+      "quote_packs": "Alıntı Paketleri",
+      "themes": "Temalar",
+      "widgets": "Araçlar"
+    },
+    "discover": {
+      "authors": {
+        "description_one": "Market'teki {count} yazara göz atın.",
+        "description_other": "Market'teki {count} yazara göz atın.",
+        "note": "Öğeler yazar adına göre eşleştirilir. Bu yüzden aynı adı taşıyan başka birinin öğeleri de burada görünebilir.",
+        "title": "Tüm yazarlar"
+      },
+      "card": {
+        "add": "Eklentilerim bölümüne ekle",
+        "add_named": "Ekle: {name}",
+        "added": "Eklentilerim bölümünde",
+        "save": "Sonrası için kaydet",
+        "save_named": "Sonrası için kaydet: {name}",
+        "unsave": "Kaydedilenlerden çıkar"
+      },
+      "collections": {
+        "announcement": "Duyuruyu oku",
+        "description_one": "Market'teki {count} koleksiyona göz atın.",
+        "description_other": "Market'teki {count} koleksiyona göz atın.",
+        "empty": "Henüz bir şey yok",
+        "empty_description": "Daha sonra yeniden bakın veya diğer koleksiyonlara göz atın.",
+        "featured": "Öne çıkan koleksiyonlar",
+        "see_all": "Tümünü gör",
+        "title": "Tüm koleksiyonlar",
+        "updated": "Son güncelleme"
+      },
+      "counts": {
+        "items_one": "{count} öğe",
+        "items_other": "{count} öğe",
+        "photos_one": "{count} fotoğraf",
+        "photos_other": "{count} fotoğraf",
+        "quotes_one": "{count} alıntı",
+        "quotes_other": "{count} alıntı",
+        "themes_one": "{count} tema",
+        "themes_other": "{count} tema"
+      },
+      "item": {
+        "add": "Mue'ye ekle",
+        "added": "Eklendi",
+        "after_setup": "Bunu Mue'nin kurulumunu tamamladıktan sonra ekleyebilirsiniz",
+        "carousel_view": "Kaydırmalı görünüm",
+        "contents": "İçindekiler",
+        "details": {
+          "average_length": "Ortalama karakter sayısı",
+          "created": "Oluşturulma tarihi",
+          "downloads": "İndirme",
+          "language": "Dil",
+          "locations": "Konumlar",
+          "photographers": "Fotoğrafçılar",
+          "photos": "Fotoğraflar",
+          "quote_authors": "Alıntı yazarları",
+          "quotes": "Alıntılar",
+          "title": "Ayrıntılar",
+          "updated": "Güncellenme tarihi",
+          "version": "Sürüm",
+          "views": "Görüntülenme"
+        },
+        "empty": "Henüz içerik yok",
+        "empty_description": "Bu öğede şu anda gösterilecek bir şey yok. Daha sonra yeniden bakın.",
+        "grid_view": "Izgara görünümü",
+        "needs_internet": "Bu paketi kullanmak için internet bağlantısı gerekir",
+        "needs_key": "API anahtarı gerekir",
+        "no_description": "Bu öğenin açıklaması yok.",
+        "photo_view": "Fotoğraf görünümü",
+        "preview_of": "Ön izleme: {name}",
+        "preview_setup": "Ön ayarı ön izle",
+        "preview_widget": "Aracı ön izle",
+        "related": "Bunları da beğenebilirsiniz",
+        "remove": "Kaldır",
+        "remove_named": "Eklendi. Mue'den kaldır",
+        "report": "Bildir",
+        "settings": "Ayarlar",
+        "setup_note": "Notlarınız, yapılacaklarınız, adınız ve konumunuz değişmez.",
+        "show_less": "Daha az göster",
+        "show_more": "{count} tane daha göster",
+        "sites": {
+          "both": "Veriler ve görseller",
+          "data": "Veriler",
+          "none": "Yok. İnternet olmadan çalışır.",
+          "note_one": "Aracı eklediğinizde bu site IP adresinizi ve seçtiğiniz seçenekleri görebilir.",
+          "note_other": "Aracı eklediğinizde bu siteler IP adresinizi ve seçtiğiniz seçenekleri görebilir.",
+          "pictures": "Görseller",
+          "title": "Bağlandığı siteler"
+        },
+        "widget_note": "Ekledikten sonra her şeyi değiştirebilirsiniz."
+      },
+      "pages": {
+        "next": "Sonraki sayfa",
+        "previous": "Önceki sayfa",
+        "title": "Sayfalar"
+      },
+      "search": {
+        "clear": "Aramayı temizle",
+        "clear_filters": "Filtreleri temizle",
+        "label": "Market'te arayın",
+        "no_matches": "“{query}” ile eşleşen bir şey yok. Başka bir ad veya yazar deneyin.",
+        "none": "Bu filtrelerle eşleşen bir şey yok.",
+        "nothing_found": "Sonuç bulunamadı",
+        "nothing_saved": "Bir öğeyi burada saklamak için üzerindeki yer imi simgesine basın.",
+        "stop_filtering": "Filtreyi kaldır: {name}"
+      },
+      "share": {
+        "copied": "Kopyalandı",
+        "copy": "Kopyala",
+        "description": "Sosyal medyada paylaşın veya bağlantıyı kopyalayın.",
+        "social": "Sosyal medyada paylaş",
+        "title": "Bu öğeyi paylaş",
+        "tooltip": "Paylaş"
+      },
+      "show": {
+        "options": {
+          "all": "Tümü",
+          "saved": "Kaydedilenler"
+        },
+        "title": "Göster"
+      },
+      "sort": {
+        "options": {
+          "hidden_gems": "Keşfedilmeyi bekleyenler",
+          "most_downloaded": "En çok indirilenler",
+          "most_viewed": "En çok görüntülenenler",
+          "recommended": "Önerilenler",
+          "trending": "Gündemdekiler"
+        }
+      },
+      "themes": {
+        "dark": "Koyu",
+        "failed": "Temalar yüklenemedi.",
+        "in_use": "Kullanılıyor",
+        "light": "Açık",
+        "no_matches": "“{query}” ile eşleşen bir şey yok.",
+        "nothing_saved": "Bir temayı burada saklamak için üzerindeki yer imi simgesine basın.",
+        "search": "Tema arayın",
+        "type": "Tema",
+        "use": "Bu temayı kullan",
+        "use_named": "Kullan: {name}"
+      }
+    },
+    "library": {
+      "search": "Paket veya yazar arayın",
+      "sort": {
+        "title": "Sırala"
+      }
+    },
+    "types": {
+      "photo_packs": "Fotoğraf paketi",
+      "preset_settings": "Ön ayar",
+      "quote_packs": "Alıntı paketi",
+      "widgets": "Araç"
+    }
+  }
+}

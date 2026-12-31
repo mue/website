@@ -1,0 +1,17 @@
+{
+  "marketplace": {
+    "by": "von {author}",
+    "categories": {
+      "all": "Alle",
+      "collections": "Sammlungen",
+      "photo_packs": "Fotopakete",
+      "preset_settings": "Voreingestellte Einstellungen",
+      "quote_packs": "Zitat-Pakete"
+    },
+    "library": {
+      "sort": {
+        "title": "Sortieren"
+      }
+    }
+  }
+}

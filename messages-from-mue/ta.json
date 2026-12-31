@@ -1,0 +1,17 @@
+{
+  "marketplace": {
+    "by": "எழுதியவர் {author}",
+    "categories": {
+      "all": "அனைத்தும்",
+      "collections": "சேகரிப்புகள்",
+      "photo_packs": "புகைப்பட பொதிகள்",
+      "preset_settings": "முன்னமைக்கப்பட்ட அமைப்புகள்",
+      "quote_packs": "மேற்கோள் பொதிகள்"
+    },
+    "library": {
+      "sort": {
+        "title": "வரிசைப்படுத்து"
+      }
+    }
+  }
+}

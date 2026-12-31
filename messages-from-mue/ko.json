@@ -1,0 +1,16 @@
+{
+  "marketplace": {
+    "by": "제작 {author}",
+    "categories": {
+      "all": "전체",
+      "collections": "컬렉션",
+      "photo_packs": "사진 팩",
+      "quote_packs": "명언 팩"
+    },
+    "library": {
+      "sort": {
+        "title": "정렬"
+      }
+    }
+  }
+}

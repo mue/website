@@ -1,0 +1,17 @@
+{
+  "marketplace": {
+    "by": "بواسطة {author}",
+    "categories": {
+      "all": "الكل",
+      "collections": "المجموعات",
+      "photo_packs": "حزم الصور",
+      "preset_settings": "إعدادات مسبقة",
+      "quote_packs": "حزم الاقتباسات"
+    },
+    "library": {
+      "sort": {
+        "title": "ترتيب"
+      }
+    }
+  }
+}

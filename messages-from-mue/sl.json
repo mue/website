@@ -1,0 +1,17 @@
+{
+  "marketplace": {
+    "by": "avtor {author}",
+    "categories": {
+      "all": "Vse",
+      "collections": "Zbirke",
+      "photo_packs": "Paketi fotografij",
+      "preset_settings": "Prednastavljene nastavitve",
+      "quote_packs": "Paketi citatov"
+    },
+    "library": {
+      "sort": {
+        "title": "Razvrsti"
+      }
+    }
+  }
+}

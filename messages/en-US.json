@@ -1,0 +1,89 @@
+{
+  "about": {
+    "facts": {
+      "licence": {
+        "label": "License"
+      }
+    }
+  },
+  "branding": {
+    "colour": {
+      "intro": "Our palette is inspired by sunrises and new beginnings. Every color comes from the logo. Click a swatch to copy its hex code.",
+      "title": "Color"
+    },
+    "description": "Logos, colors, and usage guidelines for representing Mue consistently across all contexts. For our story and screenshots, see {about}.",
+    "design": {
+      "intro": "The components, sizes and colors used in the extension, on this site and in the photo library."
+    },
+    "donts": {
+      "colours": "Modify the logo colors or gradient"
+    },
+    "dos": {
+      "palette": "Use the provided color palette consistently"
+    },
+    "meta": {
+      "description": "Download the official Mue logo as SVG or PNG, with its colors, its font and a few rules for using them."
+    },
+    "pages": {
+      "colour": {
+        "description": "Every color, in light and dark.",
+        "title": "Color"
+      }
+    },
+    "usage": {
+      "intro": "Follow these guidelines to keep the Mue brand consistent and recognizable."
+    }
+  },
+  "create": {
+    "details": {
+      "colour": "Color"
+    }
+  },
+  "demo": {
+    "description": "The full experience. Open the settings menu to customize."
+  },
+  "download": {
+    "steps": {
+      "customise": {
+        "title": "Customize your space"
+      }
+    }
+  },
+  "footer": {
+    "tagline": "A customizable new tab page. Free and open-source."
+  },
+  "home": {
+    "action": {
+      "description": "Explore creative setups from our users. Each tab is a unique expression of how Mue can be customized."
+    },
+    "quotes": {
+      "description": "Get inspiration, humor or wisdom from our massive library of quote packs in multiple languages."
+    }
+  },
+  "market": {
+    "themes": {
+      "description": "Free color themes for the Mue new tab page, dark and light. Pick one and its settings, menus and widgets change to match.",
+      "heading": "Colors for the whole of Mue. To use one, open Discover in Mue and choose Themes."
+    }
+  },
+  "nav": {
+    "design_description": "Colors, type and components"
+  },
+  "setup": {
+    "clocks": {
+      "analogue": "Analog clock"
+    },
+    "filters": {
+      "saturate": "More color"
+    },
+    "looks": {
+      "accent": "Accent color",
+      "new_colour": "A new color each time",
+      "one_colour": "One color",
+      "text_colour": "Text color"
+    },
+    "themes": {
+      "custom": "Its own colors"
+    }
+  }
+}

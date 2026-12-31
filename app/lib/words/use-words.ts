@@ -1,4 +1,4 @@
-import english from '@/messages/en-GB.json';
+import english from '@/app/lib/i18n/english';
 
 import { getMarketplaceTypeLabel, getMarketplaceTypeNoun } from '@/app/lib/marketplace';
 

@@ -1,0 +1,14 @@
+{
+  "marketplace": {
+    "categories": {
+      "photo_packs": "Paquetes de fotos",
+      "preset_settings": "Ajustes preestablecidos",
+      "quote_packs": "Paquetes de citas"
+    },
+    "library": {
+      "sort": {
+        "title": "Ordenar"
+      }
+    }
+  }
+}

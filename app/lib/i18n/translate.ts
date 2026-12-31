@@ -1,4 +1,4 @@
-import english from '@/messages/en-GB.json';
+import english from './english';
 
 import { DEFAULT_LOCALE } from './locales';
 

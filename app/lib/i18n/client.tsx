@@ -3,7 +3,7 @@
 import { createContext, Fragment, useContext, useMemo, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 
-import english from '@/messages/en-GB.json';
+import english from './english';
 
 import { DEFAULT_LOCALE, localizedPath, plainPath } from './locales';
 import { formOf, partsOf, translator, type MessageKey } from './translate';

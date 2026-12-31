@@ -1,0 +1,14 @@
+{
+  "marketplace": {
+    "categories": {
+      "photo_packs": "图片包",
+      "preset_settings": "预设设定",
+      "quote_packs": "名言包"
+    },
+    "library": {
+      "sort": {
+        "title": "排序"
+      }
+    }
+  }
+}

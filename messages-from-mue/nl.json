@@ -1,0 +1,12 @@
+{
+  "marketplace": {
+    "by": "Door {author}",
+    "categories": {
+      "all": "Alles",
+      "collections": "Collecties",
+      "photo_packs": "Fotoverzamelingen",
+      "preset_settings": "Voorinstellingen",
+      "quote_packs": "Citaatverzamelingen"
+    }
+  }
+}

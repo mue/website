@@ -1,0 +1,17 @@
+{
+  "marketplace": {
+    "by": "autors {author}",
+    "categories": {
+      "all": "Visi",
+      "collections": "Kolekcijas",
+      "photo_packs": "Fotogrāfiju pakotnes",
+      "preset_settings": "Iepriekš iestatīti iestatījumi",
+      "quote_packs": "Citātu pakotnes"
+    },
+    "library": {
+      "sort": {
+        "title": "Kārtot"
+      }
+    }
+  }
+}

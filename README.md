@@ -46,11 +46,17 @@ Translations come from Weblate, which writes `messages/<locale>.json` with the s
 
 The Weblate component still needs creating: file mask `messages/*.json`, template `messages/en-GB.json`.
 
+US English (`messages/en-US.json`) holds only what is spelt differently. Add to it when new English needs it.
+
 The pages are under `app/[locale]`, and `next.config.ts` rewrites addresses without a prefix to English, so there is no middleware.
 
 ## Words in Discover
 
-The marketplace is also Discover in Mue, in a frame. Mue sends its translations there, so write words people see in the frame with `<Say id>` or `useWords()` from `app/lib/words`. The English is under `marketplace` in `messages/en-GB.json`, and again under `marketplace` in Mue's `en-GB.json`, which is what Mue translates: change both. Outside Mue the same keys are translated here.
+The marketplace is also Discover in Mue, in a frame, so its words are only translated in Mue. Mue sends them to the frame, and `scripts/sync-mue-words.mjs` copies them into `messages-from-mue/` for people reading muetab.com. A GitHub workflow runs it every day and commits what changed. Don't add `messages-from-mue/` to Weblate, and don't edit the translations there.
+
+Write words people see in the frame with `<Say id>` or `useWords()` from `app/lib/words`. The English is under `marketplace` in `messages-from-mue/en-GB.json`, and again under `marketplace` in Mue's `en-GB.json`: change both, or the new words are never translated.
+
+A language isn't offered until something in `messages/` is translated, so the marketplace words alone don't add one.
 
 ## Help and contributing
 

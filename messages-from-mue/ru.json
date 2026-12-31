@@ -1,0 +1,17 @@
+{
+  "marketplace": {
+    "by": "от {author}",
+    "categories": {
+      "all": "Все",
+      "collections": "Коллекции",
+      "photo_packs": "Наборы фото",
+      "preset_settings": "Пресеты настроек",
+      "quote_packs": "Наборы цитат"
+    },
+    "library": {
+      "sort": {
+        "title": "Сортировка"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "marketplace": {
+    "by": "par {author}",
+    "categories": {
+      "all": "Tout",
+      "photo_packs": "Packs de photos",
+      "preset_settings": "Paramètres prédéfinis",
+      "quote_packs": "Packs de citations"
+    },
+    "library": {
+      "sort": {
+        "title": "Trier"
+      }
+    }
+  }
+}

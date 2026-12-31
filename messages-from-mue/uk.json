@@ -1,0 +1,17 @@
+{
+  "marketplace": {
+    "by": "від {author}",
+    "categories": {
+      "all": "Усе",
+      "collections": "Колекції",
+      "photo_packs": "Набори фото",
+      "preset_settings": "Пресети налаштувань",
+      "quote_packs": "Набори цитат"
+    },
+    "library": {
+      "sort": {
+        "title": "Сортування"
+      }
+    }
+  }
+}

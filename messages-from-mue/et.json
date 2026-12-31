@@ -1,0 +1,17 @@
+{
+  "marketplace": {
+    "by": "autor: {author}",
+    "categories": {
+      "all": "Kõik",
+      "collections": "Kollektsioonid",
+      "photo_packs": "Fotokomplektid",
+      "preset_settings": "Eelseadistatud seaded",
+      "quote_packs": "Tsitaadikomplektid"
+    },
+    "library": {
+      "sort": {
+        "title": "Sorteeri"
+      }
+    }
+  }
+}

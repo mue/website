@@ -1,0 +1,17 @@
+{
+  "marketplace": {
+    "by": "{author} tərəfindən",
+    "categories": {
+      "all": "Hamısı",
+      "collections": "Kolleksiyalar",
+      "photo_packs": "Foto Paketləri",
+      "preset_settings": "Hazır Parametrlər",
+      "quote_packs": "Sitat Paketləri"
+    },
+    "library": {
+      "sort": {
+        "title": "Sırala"
+      }
+    }
+  }
+}

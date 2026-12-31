@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 
-import english from '../messages/en-GB.json';
+import english from '../app/lib/i18n/english';
 import { localizedPath, plainPath } from '../app/lib/i18n/locales';
 import { fill, formOf, translator } from '../app/lib/i18n/translate';
 
@@ -87,8 +87,14 @@ test('no translation has a placeholder English doesn’t', () => {
   const known = new Map(strings(english));
   const base = (key: string) => key.replace(/_(zero|one|two|few|many|other)$/, '');
 
-  for (const file of readdirSync('messages').filter((name) => name !== 'en-GB.json')) {
-    const translated = JSON.parse(readFileSync(`messages/${file}`, 'utf8'));
+  const files = ['messages', 'messages-from-mue'].flatMap((folder) =>
+    readdirSync(folder)
+      .filter((name) => name !== 'en-GB.json')
+      .map((name) => `${folder}/${name}`),
+  );
+
+  for (const file of files) {
+    const translated = JSON.parse(readFileSync(file, 'utf8'));
 
     for (const [key, text] of strings(translated)) {
       const source =

@@ -2,6 +2,7 @@ import 'server-only';
 
 import { locale as rootLocale } from 'next/root-params';
 
+import { loadTranslation } from './load';
 import { DEFAULT_LOCALE, isLocale, localizedPath } from './locales';
 import { translator } from './translate';
 
@@ -10,7 +11,7 @@ export async function loadMessages(locale: string): Promise<Record<string, unkno
     return undefined;
   }
 
-  return (await import(`@/messages/${locale}.json`)).default;
+  return loadTranslation(locale);
 }
 
 export async function getI18n() {
