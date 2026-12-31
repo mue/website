@@ -163,6 +163,7 @@ export default function Footer() {
           </div>
 
           <div className="flex items-center gap-2">
+            <LanguagePicker />
             <a
               href="https://github.com/mue/mue"
               target="_blank"
@@ -176,7 +177,6 @@ export default function Footer() {
               <XIcon className="h-4 w-4" />
               <span className="sr-only">{t('footer.x')}</span>
             </a>
-            <LanguagePicker />
             <ThemeToggle />
           </div>
         </div>

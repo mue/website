@@ -1,15 +1,9 @@
 'use client';
 
-import { Languages } from 'lucide-react';
+import { Select } from '@mue/ui/select';
 
 import { useI18n, usePlainPathname } from '@/app/lib/i18n/client';
-import {
-  DEFAULT_LOCALE,
-  htmlLang,
-  LOCALES,
-  localizedPath,
-  nameOfLocale,
-} from '@/app/lib/i18n/locales';
+import { DEFAULT_LOCALE, LOCALES, localizedPath, nameOfLocale } from '@/app/lib/i18n/locales';
 
 export function LanguagePicker() {
   const { locale, t } = useI18n();
@@ -31,23 +25,15 @@ export function LanguagePicker() {
   };
 
   return (
-    <label
-      data-js-only
-      className="flex h-9 items-center gap-2 rounded-lg bg-card ps-3 pe-2 text-muted-foreground shadow-[0_0_0_1px_var(--border)]"
-    >
-      <Languages className="h-4 w-4" aria-hidden="true" />
-      <span className="sr-only">{t('footer.language')}</span>
-      <select
+    <div data-js-only>
+      <Select
+        label={t('footer.language')}
         value={locale}
-        onChange={({ target }) => open(target.value)}
-        className="cursor-pointer bg-transparent text-sm text-foreground"
-      >
-        {LOCALES.map((other) => (
-          <option key={other} value={other} lang={htmlLang(other)} className="bg-card">
-            {nameOfLocale(other)}
-          </option>
-        ))}
-      </select>
-    </label>
+        onChange={open}
+        options={LOCALES.map((value) => ({ value, label: nameOfLocale(value) }))}
+        // Looks like the buttons beside it, and is only as wide as the language's name
+        className="w-auto bg-card ring-border hover:bg-secondary"
+      />
+    </div>
   );
 }
