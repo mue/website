@@ -16,6 +16,7 @@ import {
 import { FacebookIcon, RedditIcon, XIcon } from '@/app/components/BrandIcons';
 import { Button } from '@/app/components/ui/Button';
 import { Tooltip } from '@/app/components/ui/Tooltip';
+import { useI18n } from '@/app/lib/i18n/client';
 
 interface ShareModalProps {
   url: string;
@@ -35,6 +36,7 @@ export function ShareModal({
   isEmbed = false,
 }: ShareModalProps) {
   const { say } = useWords();
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -112,7 +114,7 @@ export function ShareModal({
       {trigger || (
         <Button variant="outline" size="sm" className="gap-2">
           <Share2 className="h-4 w-4" />
-          Share
+          {t('market.share.button')}
         </Button>
       )}
     </DialogTrigger>
@@ -134,7 +136,7 @@ export function ShareModal({
           {hasNativeShare && !isEmbed && (
             <Button onClick={handleNativeShare} className="w-full gap-2" variant="default">
               <Share2 className="h-4 w-4" />
-              Share via...
+              {t('market.share.via')}
             </Button>
           )}
 

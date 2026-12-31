@@ -339,6 +339,13 @@
     "other": "Other ways to reach us",
     "title": "Get in touch with us"
   },
+  "create": {
+    "meta": {
+      "description": "Make a widget without code, or share your setup, photos and quotes with everyone who uses Mue.",
+      "title": "Create – Marketplace | Mue"
+    },
+    "requires_js": "This page requires JavaScript."
+  },
   "demo": {
     "description": "The full experience. Open the settings menu to customise.",
     "frame": "Mue demo",
@@ -700,6 +707,116 @@
       "tabs": "Tabs opened",
       "users": "Monthly active users",
       "users_short": "Active users"
+    }
+  },
+  "market": {
+    "author": {
+      "many_one": "{count} free item for the Mue new tab page by {author}, including {names}.",
+      "many_other": "{count} free items for the Mue new tab page by {author}, including {names}.",
+      "one": "{name}, made by {author} for the Mue new tab page.",
+      "share_title": "{author} – Marketplace",
+      "title": "{author} – New tab packs and widgets | Mue"
+    },
+    "authors": "Authors",
+    "authors_page": {
+      "description": "Everyone who has made a photo pack, quote pack, setup or widget for the Mue new tab page.",
+      "share_title": "Authors - Marketplace",
+      "title": "Marketplace authors | Mue"
+    },
+    "back": "Back to {name}",
+    "breadcrumb": "Breadcrumb",
+    "collection": {
+      "all": "View All Items",
+      "browse": "Browse Collections",
+      "expand": "Want to expand this collection? Contribute on the {github}.",
+      "github": "Mue GitHub",
+      "packs_one": "{count} free pack for your new tab, including {names}.",
+      "packs_other": "{count} free packs for your new tab, including {names}.",
+      "title": "{name} | Mue Marketplace"
+    },
+    "collections": "Collections",
+    "collections_page": {
+      "description": "Photo and quote packs for your new tab page, grouped by theme: cities, seasons, supercars, wonders of the world and more.",
+      "share_title": "Collections – Marketplace",
+      "title": "Photo and quote collections for your new tab | Mue"
+    },
+    "create": "Create an addon",
+    "create_item": "Create Item",
+    "describe": {
+      "free": "Free {kind} for the Mue new tab page.",
+      "free_by": "Free {kind} by {author} for the Mue new tab page.",
+      "free_by_contents": "Free {kind} by {author} for the Mue new tab page: {contents}.",
+      "free_contents": "Free {kind} for the Mue new tab page: {contents}.",
+      "key": "A {kind} for the Mue new tab page.",
+      "key_by": "A {kind} by {author} for the Mue new tab page.",
+      "key_by_contents": "A {kind} by {author} for the Mue new tab page: {contents}.",
+      "key_contents": "A {kind} for the Mue new tab page: {contents}."
+    },
+    "explorer": {
+      "authors_one": "{count} author",
+      "authors_other": "{count} authors",
+      "filter": "Filter by type",
+      "items_one": "{count} item",
+      "items_other": "{count} items",
+      "matching": "{items} matching “{query}”",
+      "matching_within": "{items} matching “{query}” in {name}",
+      "search": "Search by name, author or keyword",
+      "sort": "Sort",
+      "title": "Marketplace",
+      "totals": "{items} · {authors}",
+      "within": "{items} in {name}"
+    },
+    "home": "Home",
+    "item": {
+      "check_out": "Check out {name} on Mue Marketplace",
+      "contribute": "Want to contribute?",
+      "discover": "Discover",
+      "get": "Get Mue",
+      "install": "add Mue to your browser",
+      "looks": "How {name} looks",
+      "looks_with": "How a page looks with {name}",
+      "more_widgets": "More widgets for your new tab",
+      "open": "Open in Mue",
+      "overview": "Overview",
+      "pack_how": "To use this, {install}, open {discover} in its settings and search for {name}. It’s free.",
+      "page": "{title} | Mue",
+      "preview_alt": "{name} preview",
+      "report": "[Item Report] {name}",
+      "see": "Add it to Mue to see it.",
+      "share_title": "{name} - Mue Marketplace",
+      "similar": "Similar items from the same collections",
+      "similar_by": "Similar items by {author} or from the same collections",
+      "title": "{name} – {kind} for your new tab",
+      "visit": "Visit Mue on GitHub",
+      "widget_how": "Widgets require Mue 8. Open {discover} in Mue and search for {name} to add it."
+    },
+    "lightbox": {
+      "close": "Close lightbox",
+      "next": "Next image",
+      "previous": "Previous image",
+      "title": "Image lightbox"
+    },
+    "loading": {
+      "authors": "Loading authors",
+      "collections": "Loading collections",
+      "marketplace": "Loading marketplace",
+      "other": "Loading"
+    },
+    "meta": {
+      "description": "Free photo packs, quote packs, setups and widgets for the Mue new tab page, made by the community.",
+      "title": "Photos, quotes and widgets | Mue Marketplace"
+    },
+    "name": "Marketplace",
+    "share": {
+      "button": "Share",
+      "via": "Share via..."
+    },
+    "themes": {
+      "crumb": "Themes",
+      "description": "Free colour themes for the Mue new tab page, dark and light. Pick one and its settings, menus and widgets change to match.",
+      "heading": "Colours for the whole of Mue. To use one, open Discover in Mue and choose Themes.",
+      "page": "{title} | Mue",
+      "title": "New tab themes"
     }
   },
   "marketplace": {

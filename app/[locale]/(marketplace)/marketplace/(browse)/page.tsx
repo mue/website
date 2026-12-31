@@ -9,6 +9,7 @@ import { COLLECTION_WIDTH, sizedPhoto } from '@/app/lib/image-size';
 import { markdownAlternate } from '@/app/lib/markdown';
 import { isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
 import { getMarketplaceCollections, getMarketplaceItems } from '@/app/lib/marketplace';
+import { localizedMetadata } from '@/app/lib/i18n/metadata';
 
 function hashString(str: string) {
   let h = 2166136261 >>> 0;
@@ -63,20 +64,18 @@ async function load(withWidgets: boolean) {
   return { collections, items, randomCollections };
 }
 
-const DESCRIPTION =
-  'Free photo packs, quote packs, setups and widgets for the Mue new tab page, made by the community.';
-
 export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
   const { q } = (await searchParams) as { q?: string };
 
-  return {
-    alternates: { canonical: '/marketplace', ...markdownAlternate('/marketplace') },
-    title: 'Photos, quotes and widgets | Mue Marketplace',
-    description: DESCRIPTION,
+  return localizedMetadata('/marketplace', (t) => ({
+    alternates: markdownAlternate('/marketplace'),
+    title: t('market.meta.title'),
+    description: t('market.meta.description'),
     // Search results stay out of search engines, which would index endless versions
     robots: q ? { index: false, follow: true } : undefined,
-  };
+  }));
 }
+
 export default async function MarketplacePage({ searchParams }: PageProps) {
   const search = await searchParams;
   const loaderData = await load(showsWidgets(search));

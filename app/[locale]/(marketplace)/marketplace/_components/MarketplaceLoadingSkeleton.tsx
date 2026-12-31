@@ -1,11 +1,20 @@
+'use client';
+
 import type { ReactNode } from 'react';
 
 import { Skeleton } from '@/app/components/ui/Skeleton';
 import { cn } from '@/app/lib/utils';
+import { useI18n } from '@/app/lib/i18n/client';
 
 export function MarketplaceLoadingSkeleton() {
+  const { t } = useI18n();
+
   return (
-    <div className="flex flex-col gap-10" aria-busy="true" aria-label="Loading marketplace">
+    <div
+      className="flex flex-col gap-10"
+      aria-busy="true"
+      aria-label={t('market.loading.marketplace')}
+    >
       <div className="space-y-3">
         <Skeleton className="h-(--size-control-lg) w-full rounded-(--radius-control)" />
         <div className="flex gap-3">
@@ -94,8 +103,10 @@ export function PackGridSkeleton({ count = 8, className }: { count?: number; cla
 }
 
 export function ItemSkeleton({ className }: { className?: string }) {
+  const { t } = useI18n();
+
   return (
-    <MarketplacePageSkeleton label="Loading" className={cn('min-h-0', className)}>
+    <MarketplacePageSkeleton label={t('market.loading.other')} className={cn('min-h-0', className)}>
       <div className="flex items-center gap-4">
         <Skeleton className="h-14 w-14 shrink-0 rounded-xl" />
         <div className="flex flex-1 flex-col gap-2">

@@ -1,8 +1,7 @@
 import { CategoriesOf, Say } from '@/app/lib/words/Say';
 import { nudgeStyles } from '@mue/ui/motion-styles';
 import { cn } from '@/app/lib/utils';
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/app/components/Link';
 import { ArrowRight } from 'lucide-react';
 
 import { MarketplaceBreadcrumb } from '@/app/[locale]/(marketplace)/marketplace/_components/MarketplaceBreadcrumb';
@@ -13,6 +12,8 @@ import { CollectionImage } from '@/app/[locale]/(marketplace)/marketplace/_compo
 import { getMarketplaceCollections, getMarketplaceItems } from '@/app/lib/marketplace';
 import { embedUrl, isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
+import { localizedMetadata } from '@/app/lib/i18n/metadata';
+import { getI18n } from '@/app/lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
 
@@ -44,27 +45,27 @@ async function load(withWidgets: boolean) {
   return { sortedCollections };
 }
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/marketplace/collections' },
-  title: 'Photo and quote collections for your new tab | Mue',
-  description:
-    'Photo and quote packs for your new tab page, grouped by theme: cities, seasons, supercars, wonders of the world and more.',
-  openGraph: {
-    ...OG_DEFAULTS,
-    title: 'Collections – Marketplace',
-    description:
-      'Photo and quote packs for your new tab page, grouped by theme: cities, seasons, supercars, wonders of the world and more.',
-    url: `${SITE_URL}/marketplace/collections`,
-  },
-};
+export function generateMetadata() {
+  return localizedMetadata('/marketplace/collections', (t) => ({
+    title: t('market.collections_page.title'),
+    description: t('market.collections_page.description'),
+    openGraph: {
+      ...OG_DEFAULTS,
+      title: t('market.collections_page.share_title'),
+      description: t('market.collections_page.description'),
+      url: `${SITE_URL}/marketplace/collections`,
+    },
+  }));
+}
 
 export default async function CollectionsPage({ searchParams }: PageProps) {
   const search = await searchParams;
   const { sortedCollections } = await load(showsWidgets(search));
   const isEmbed = isEmbedded(search);
+  const { t } = await getI18n();
 
   const href = (name: string) => {
-    return embedUrl(`/marketplace/collection/${encodeURIComponent(name)}`, search) as any;
+    return embedUrl(`/marketplace/collection/${encodeURIComponent(name)}`, search);
   };
 
   const meta = (c: (typeof sortedCollections)[number]) => (
@@ -84,7 +85,10 @@ export default async function CollectionsPage({ searchParams }: PageProps) {
       <div className="flex flex-col gap-8">
         {!isEmbed && <MarketplaceBreadcrumb type="collections" />}
         <BreadcrumbTracker
-          breadcrumbs={[{ label: 'Marketplace', href: '/marketplace' }, { label: 'Collections' }]}
+          breadcrumbs={[
+            { label: t('market.name'), href: '/marketplace' },
+            { label: t('market.collections') },
+          ]}
         />
 
         <MarketplaceHeader

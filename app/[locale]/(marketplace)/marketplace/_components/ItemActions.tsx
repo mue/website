@@ -3,7 +3,7 @@
 import { useWords } from '@/app/lib/words/use-words';
 import { useState, useEffect } from 'react';
 
-import Link from 'next/link';
+import Link from '@/app/components/Link';
 import { Eye, Flag, Bookmark, Settings, Share2 } from 'lucide-react';
 
 import Logo from '@/app/components/Logo';
@@ -16,6 +16,7 @@ import { useSavedContext } from '@/app/lib/saved-context';
 import { EMBED_PARAMS } from '@/app/lib/embed';
 import { useEmbed } from '@/app/lib/embed-context';
 import { cn } from '@/app/lib/utils';
+import { useI18n } from '@/app/lib/i18n/client';
 
 interface ItemActionsProps {
   itemId: string;
@@ -40,6 +41,7 @@ export function ItemActions({
   const { isEmbed, sendMessage } = useEmbed();
 
   const { say } = useWords();
+  const { t } = useI18n();
 
   const opensInMue = itemType === 'settings' || itemType === 'widget';
   const isItemSaved = isSaved(category, itemId);
@@ -80,7 +82,7 @@ export function ItemActions({
   };
 
   const handleReport = () => {
-    const reportUrl = `https://github.com/mue/marketplace/issues/new?assignees=&labels=item%2Creport&projects=&template=item_issue_report.yml&title=%5BItem+Report%5D+${encodeURIComponent(displayName)}`;
+    const reportUrl = `https://github.com/mue/marketplace/issues/new?assignees=&labels=item%2Creport&projects=&template=item_issue_report.yml&title=${encodeURIComponent(t('market.item.report', { name: displayName }))}`;
     window.open(reportUrl, '_blank', 'noopener,noreferrer');
   };
 
@@ -124,7 +126,7 @@ export function ItemActions({
           <Button asChild size="lg" className={primary}>
             <Link href="/download">
               <Logo width={16} height={16} className="h-4 w-4" />
-              Get Mue
+              {t('market.item.get')}
             </Link>
           </Button>
         ) : (
@@ -135,7 +137,7 @@ export function ItemActions({
               rel="noopener noreferrer"
             >
               <Logo width={16} height={16} className="h-4 w-4" />
-              Open in Mue
+              {t('market.item.open')}
             </a>
           </Button>
         )}
@@ -168,8 +170,8 @@ export function ItemActions({
 
         <ShareModal
           url={url}
-          title={`${displayName} - Mue Marketplace`}
-          description={description || `Check out ${displayName} on Mue Marketplace`}
+          title={t('market.item.share_title', { name: displayName })}
+          description={description || t('market.item.check_out', { name: displayName })}
           isEmbed={isEmbed}
           tooltip={say('discover.share.tooltip')}
           trigger={

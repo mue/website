@@ -17,6 +17,8 @@ import {
 import { SavedProvider } from '@/app/lib/saved-context';
 import { embedUrl, isEmbedded, showsWidgets, type EmbedSearch } from '@/app/lib/embed';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
+import { localizedMetadata } from '@/app/lib/i18n/metadata';
+import { getI18n } from '@/app/lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
 
@@ -42,32 +44,38 @@ async function load(params: { author: string }, withWidgets = true) {
 
 export async function generateMetadata({ params }: Pick<PageProps, 'params'>): Promise<Metadata> {
   const resolved = await params;
-  const { items, authorName } = await load(resolved);
+  const { items, authorName: author } = await load(resolved);
   const names = items.map((item) => item.display_name);
+  const path = `/marketplace/author/${encodeURIComponent(resolved.author.toLowerCase())}`;
 
-  const description =
-    names.length === 1
-      ? `${names[0]}, made by ${authorName} for the Mue new tab page.`
-      : `${names.length} free items for the Mue new tab page by ${authorName}, including ${names.slice(0, 3).join(', ')}.`;
+  return localizedMetadata(path, (t) => {
+    const description =
+      names.length === 1
+        ? t('market.author.one', { name: names[0]!, author })
+        : t('market.author.many', {
+            count: names.length,
+            author,
+            names: names.slice(0, 3).join(', '),
+          });
 
-  return {
-    title: `${authorName} – New tab packs and widgets | Mue`,
-    description,
-    alternates: {
-      canonical: `/marketplace/author/${encodeURIComponent(resolved.author.toLowerCase())}`,
-    },
-    openGraph: {
-      ...OG_DEFAULTS,
-      title: `${authorName} – Marketplace`,
+    return {
+      title: t('market.author.title', { author }),
       description,
-      url: `${SITE_URL}/marketplace/author/${encodeURIComponent(resolved.author.toLowerCase())}`,
-    },
-  };
+      openGraph: {
+        ...OG_DEFAULTS,
+        title: t('market.author.share_title', { author }),
+        description,
+        url: `${SITE_URL}${path}`,
+      },
+    };
+  });
 }
+
 export default async function AuthorPage({ params, searchParams }: PageProps) {
   const search = await searchParams;
   const { items, authorName } = await load(await params, showsWidgets(search));
   const isEmbed = isEmbedded(search);
+  const { t } = await getI18n();
 
   return (
     <SavedProvider>
@@ -80,8 +88,8 @@ export default async function AuthorPage({ params, searchParams }: PageProps) {
           {!isEmbed && <MarketplaceBreadcrumb type="author" authorName={authorName} />}
           <BreadcrumbTracker
             breadcrumbs={[
-              { label: 'Marketplace', href: '/marketplace' },
-              { label: 'Authors', href: embedUrl('/marketplace/authors', search) },
+              { label: t('market.name'), href: '/marketplace' },
+              { label: t('market.authors'), href: embedUrl('/marketplace/authors', search) },
               { label: authorName },
             ]}
           />

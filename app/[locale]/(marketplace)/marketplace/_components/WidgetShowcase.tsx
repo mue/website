@@ -6,6 +6,7 @@ import { useRecipePreview } from '@/app/components/mue/use-recipe-preview';
 import { WidgetStage } from '@/app/components/mue/WidgetStage';
 import { useWords } from '@/app/lib/words/use-words';
 import type { WidgetSample } from '@/app/lib/marketplace';
+import { useI18n } from '@/app/lib/i18n/client';
 
 type WidgetShowcaseProps = {
   recipe: Recipe;
@@ -16,6 +17,7 @@ type WidgetShowcaseProps = {
 
 export function WidgetShowcase({ recipe, sample, openedAt, name }: WidgetShowcaseProps) {
   const { say } = useWords();
+  const { t } = useI18n();
   const preview = useRecipePreview(recipe, sample, openedAt);
 
   return (
@@ -27,7 +29,7 @@ export function WidgetShowcase({ recipe, sample, openedAt, name }: WidgetShowcas
         card={preview.card}
         view={preview.needsLive ? null : preview.view}
         pictures={false}
-        empty="Add it to Mue to see it."
+        empty={t('market.item.see')}
         className="min-h-80 sm:min-h-96"
       />
     </section>

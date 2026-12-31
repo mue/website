@@ -7,6 +7,7 @@ import { PackSwatch } from './PackSwatch';
 import { shownPhoto } from '@/app/lib/image-size';
 import { cn } from '@/app/lib/utils';
 import type { MarketplaceItemDetail } from '@/app/lib/marketplace';
+import { useI18n } from '@/app/lib/i18n/client';
 
 function tintedField(colour?: string) {
   return {
@@ -37,12 +38,14 @@ export function PackCover({
 }: PackCoverProps) {
   const [screenshotFailed, setScreenshotFailed] = useState(false);
 
+  const { t } = useI18n();
+
   if (screenshotUrl && !screenshotFailed) {
     return (
       <div className={cn('bg-muted', className)}>
         <FadeImage
           src={shownPhoto(screenshotUrl)}
-          alt={`${name} preview`}
+          alt={t('market.item.preview_alt', { name })}
           className="h-full w-full object-cover"
           width={0}
           height={0}

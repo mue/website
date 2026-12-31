@@ -1,22 +1,23 @@
 import type { ReactNode } from 'react';
 import { Say } from '@/app/lib/words/Say';
-import Link from 'next/link';
+import Link from '@/app/components/Link';
 
 import type { LucideIcon } from 'lucide-react';
 import { PackageOpen, Library, Sparkles } from 'lucide-react';
 
 import { Button } from '@/app/components/ui/Button';
+import { T } from '@/app/lib/i18n/client';
 
 type EmptyStateProps = {
   icon?: LucideIcon;
   title: ReactNode;
   description: ReactNode;
   action?: {
-    label: string;
+    label: ReactNode;
     href: string;
   };
   secondaryAction?: {
-    label: string;
+    label: ReactNode;
     href: string;
   };
 };
@@ -41,13 +42,13 @@ export function MarketplaceEmptyState({
         <div className="flex flex-wrap items-center justify-center gap-3">
           {action && (
             <Button asChild>
-              <Link href={action.href as any}>{action.label}</Link>
+              <Link href={action.href}>{action.label}</Link>
             </Button>
           )}
 
           {secondaryAction && (
             <Button asChild variant="outline">
-              <Link href={secondaryAction.href as any}>{secondaryAction.label}</Link>
+              <Link href={secondaryAction.href}>{secondaryAction.label}</Link>
             </Button>
           )}
         </div>
@@ -63,11 +64,11 @@ export function NoCollectionItemsEmptyState() {
       title={<Say id="discover.collections.empty" />}
       description={<Say id="discover.collections.empty_description" />}
       action={{
-        label: 'Browse Collections',
+        label: <T id="market.collection.browse" />,
         href: '/marketplace#collections',
       }}
       secondaryAction={{
-        label: 'View All Items',
+        label: <T id="market.collection.all" />,
         href: '/marketplace',
       }}
     />

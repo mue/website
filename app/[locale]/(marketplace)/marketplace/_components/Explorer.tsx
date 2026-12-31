@@ -1,10 +1,9 @@
 'use client';
 
-import { Say } from '@/app/lib/words/Say';
 import { useWords } from '@/app/lib/words/use-words';
 import { nudgeStyles } from '@mue/ui/motion-styles';
 import { useRef } from 'react';
-import Link from 'next/link';
+import Link from '@/app/components/Link';
 import { Segmented } from '@mue/ui/segmented';
 import { ArrowRight, FunnelX, Bookmark, Plus, Search, X } from 'lucide-react';
 
@@ -24,6 +23,7 @@ import {
   PAGE_SIZE,
   SORT_OPTIONS,
 } from './explorer/use-marketplace-explorer';
+import { useI18n } from '@/app/lib/i18n/client';
 
 const sectionTitle = 'text-[17px] leading-[1.35] font-semibold tracking-[-0.01em] text-foreground';
 
@@ -53,6 +53,7 @@ function MarketplaceExplorerContent({
   const x = useMarketplaceExplorer(items, collections);
   const { buildEmbedUrl } = useEmbed();
   const { say } = useWords();
+  const { t } = useI18n();
 
   const authorCount = new Set(items.map((i) => i.author).filter(Boolean)).size;
   const gridTop = useRef<HTMLDivElement>(null);
@@ -72,25 +73,30 @@ function MarketplaceExplorerContent({
       {!x.isEmbed && (
         <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="font-display text-[2.5rem] text-foreground sm:text-5xl">Marketplace</h1>
+            <h1 className="font-display text-[2.5rem] text-foreground sm:text-5xl">
+              {t('market.explorer.title')}
+            </h1>
             <p className="mt-2 text-sm text-muted-foreground tabular">
-              {items.length} items · {authorCount} authors
+              {t('market.explorer.totals', {
+                items: t('market.explorer.items', { count: items.length }),
+                authors: t('market.explorer.authors', { count: authorCount }),
+              })}
             </p>
           </div>
 
           <div className="flex shrink-0 flex-wrap items-center gap-2">
             {randomCollections.length === 0 && (
               <Button asChild variant="outline">
-                <Link href={'/marketplace/collections' as any}>Collections</Link>
+                <Link href="/marketplace/collections">{t('market.collections')}</Link>
               </Button>
             )}
             <Button asChild variant="outline">
-              <Link href={'/marketplace/authors' as any}>Authors</Link>
+              <Link href="/marketplace/authors">{t('market.authors')}</Link>
             </Button>
             <Button asChild>
-              <Link href={'/marketplace/create' as any}>
+              <Link href="/marketplace/create">
                 <Plus className="h-4 w-4" />
-                Create an addon
+                {t('market.create')}
               </Link>
             </Button>
           </div>
@@ -104,7 +110,7 @@ function MarketplaceExplorerContent({
               {say('discover.collections.featured')}
             </h2>
             <Link
-              href={buildEmbedUrl('/marketplace/collections') as any}
+              href={buildEmbedUrl('/marketplace/collections')}
               className="group shrink-0 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               {say('discover.collections.see_all')}
@@ -200,6 +206,7 @@ type Explorer = ReturnType<typeof useMarketplaceExplorer>;
 
 function Toolbar({ x }: { x: Explorer }) {
   const { say, categoryOf } = useWords();
+  const { t } = useI18n();
   const total = x.typeCounts.reduce((n, t) => n + t.count, 0);
   const tabs = [
     { type: 'all', label: say('discover.show.options.all'), count: total },
@@ -217,7 +224,7 @@ function Toolbar({ x }: { x: Explorer }) {
       <SearchField
         value={x.query}
         onChange={x.setQuery}
-        placeholder={x.isEmbed ? say('library.search') : 'Search by name, author or keyword'}
+        placeholder={x.isEmbed ? say('library.search') : t('market.explorer.search')}
         label={say('discover.search.label')}
         className={x.isEmbed ? 'min-w-0 flex-1 basis-60' : undefined}
       />
@@ -261,7 +268,7 @@ function Toolbar({ x }: { x: Explorer }) {
         ) : (
           <div
             role="group"
-            aria-label="Filter by type"
+            aria-label={t('market.explorer.filter')}
             className="flex min-w-0 basis-full flex-wrap items-center gap-1 sm:-mb-px sm:basis-0 sm:flex-1 sm:flex-nowrap sm:overflow-x-auto sm:[scrollbar-width:none]"
           >
             {tabs.map((t) => (
@@ -309,7 +316,11 @@ function Toolbar({ x }: { x: Explorer }) {
                 'ml-auto bg-transparent px-2 hover:bg-muted hover:ring-transparent max-sm:order-first',
             )}
           >
-            {!x.isEmbed && <span className="hidden text-muted-foreground sm:inline">Sort</span>}
+            {!x.isEmbed && (
+              <span className="hidden text-muted-foreground sm:inline">
+                {t('market.explorer.sort')}
+              </span>
+            )}
             <span>{sortLabel}</span>
           </SelectTrigger>
           <SelectContent align="end">
@@ -335,11 +346,24 @@ function CountedLabel({ label, count }: { label: string; count: number }) {
 }
 
 function ItemCount({ x, className }: { x: Explorer; className?: string }) {
+  const { say } = useWords();
+  const { t } = useI18n();
+
+  const items = say('discover.counts.items', { count: x.filteredItems.length });
+  const query = !x.isEmbed && x.isSearching && !x.corrected ? x.query.trim() : '';
+  const name = (!x.isEmbed && x.collectionFilterLabel) || '';
+
+  const text = query
+    ? name
+      ? t('market.explorer.matching_within', { items, query, name })
+      : t('market.explorer.matching', { items, query })
+    : name
+      ? t('market.explorer.within', { items, name })
+      : items;
+
   return (
     <p className={cn('text-sm text-muted-foreground tabular', className)} aria-live="polite">
-      <Say id="discover.counts.items" values={{ count: x.filteredItems.length }} />
-      {!x.isEmbed && x.isSearching && !x.corrected && <> matching “{x.query.trim()}”</>}
-      {!x.isEmbed && x.collectionFilterLabel && <> in {x.collectionFilterLabel}</>}
+      {text}
     </p>
   );
 }
@@ -417,7 +441,7 @@ function CollectionTile({
 
   return (
     <Link
-      href={buildEmbedUrl(`/marketplace/collection/${encodeURIComponent(collection.name)}`) as any}
+      href={buildEmbedUrl(`/marketplace/collection/${encodeURIComponent(collection.name)}`)}
       className="group relative flex h-24 overflow-hidden rounded-xl bg-muted sm:h-28"
     >
       <CollectionImage

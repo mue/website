@@ -27,15 +27,19 @@ import {
   getMarketplaceItem,
   getMarketplaceItems,
   getMarketplaceTypeLabel,
-  getMarketplaceTypeNoun,
   getWidgetSample,
   isMissing,
   marketplaceFilterPath,
   normalizeTypeForFilter,
+  typeNoun,
 } from '@/app/lib/marketplace';
 import { SavedProvider } from '@/app/lib/saved-context';
 import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 import { markdownAlternate } from '@/app/lib/markdown';
+import { localizedMetadata } from '@/app/lib/i18n/metadata';
+import { getI18n } from '@/app/lib/i18n/server';
+import { DEFAULT_LOCALE } from '@/app/lib/i18n/locales';
+import type { MessageKey } from '@/app/lib/i18n/translate';
 
 export const dynamic = 'force-dynamic';
 
@@ -90,22 +94,21 @@ async function load({ id }: { id: string }, withWidgets = true) {
 
 export async function generateMetadata({ params }: Pick<PageProps, 'params'>): Promise<Metadata> {
   const { data, type, category, id } = await load(await params);
-  const title = `${data.display_name} – ${getMarketplaceTypeNoun(type)} for your new tab`;
-  const description = describeItem(data, type);
-  const url = `${SITE_URL}/marketplace/${encodeURIComponent(category)}/${encodeURIComponent(id)}`;
+  const path = `/marketplace/${encodeURIComponent(category)}/${encodeURIComponent(id)}`;
 
-  return {
-    title: `${title} | Mue`,
-    description,
-    alternates: { canonical: url, ...markdownAlternate(new URL(url).pathname) },
-    openGraph: {
-      ...OG_DEFAULTS,
-      title,
+  return localizedMetadata(path, (t) => {
+    const title = t('market.item.title', { name: data.display_name, kind: typeNoun(type, t) });
+    const description = describeItem(data, type, t);
+
+    return {
+      title: t('market.item.page', { title }),
       description,
-      url,
-    },
-  };
+      alternates: markdownAlternate(path),
+      openGraph: { ...OG_DEFAULTS, title, description, url: `${SITE_URL}${path}` },
+    };
+  });
 }
+
 export default async function MarketplaceItemPage({ params, searchParams }: PageProps) {
   const search = await searchParams;
   const isEmbed = isEmbedded(search);
@@ -113,9 +116,11 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
     await params,
     showsWidgets(search),
   );
+  const { t, locale, href } = await getI18n();
+  const itemUrl = `${SITE_URL}${href(`/marketplace/${encodeURIComponent(category)}/${encodeURIComponent(id)}`)}`;
 
   const formattedUpdatedAt = data.updated_at
-    ? new Date(data.updated_at).toLocaleDateString(undefined, {
+    ? new Date(data.updated_at).toLocaleDateString(locale, {
         year: 'numeric',
         month: 'long',
         day: 'numeric',
@@ -123,7 +128,7 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
     : null;
 
   const formattedCreatedAt = data.created_at
-    ? new Date(data.created_at).toLocaleDateString(undefined, {
+    ? new Date(data.created_at).toLocaleDateString(locale, {
         year: 'numeric',
         month: 'long',
         day: 'numeric',
@@ -135,7 +140,10 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
   const headed = showsHeading(search);
   const countedAbove = headed && (isPhotoPack || isQuotePack) && !data.api_enabled;
   const setup = data.setup ?? (data.items && { v: 1, widgets: data.items });
-  const label = getMarketplaceTypeLabel(type);
+  const label =
+    locale === DEFAULT_LOCALE
+      ? getMarketplaceTypeLabel(type)
+      : t(`marketplace.categories.${type}` as MessageKey);
 
   const cover = data.recipe ? (
     <WidgetShowcase
@@ -147,11 +155,9 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
   ) : setup ? (
     <SetupPicture
       setup={setup}
-      label={
-        setup.widgets?.length
-          ? `How ${data.display_name} looks`
-          : `How a page looks with ${data.display_name}`
-      }
+      label={t(setup.widgets?.length ? 'market.item.looks' : 'market.item.looks_with', {
+        name: data.display_name,
+      })}
       names={names}
       icons={icons}
       className="overflow-hidden rounded-2xl ring-1 ring-border"
@@ -168,30 +174,28 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
       >
         <MarketplaceItemJsonLd
           name={data.display_name}
-          description={describeItem(data, type)}
+          description={describeItem(data, type, t)}
           image={data.icon_url || data.screenshot_url}
-          url={`${SITE_URL}/marketplace/${encodeURIComponent(category)}/${encodeURIComponent(id)}`}
+          url={itemUrl}
           author={data.author}
-          genre={getMarketplaceTypeNoun(type)}
+          genre={typeNoun(type, t)}
           keywords={data.keywords}
           datePublished={data.created_at}
           dateModified={data.updated_at}
         />
         <BreadcrumbJsonLd
           items={[
-            { position: 1, name: 'Home', item: `${SITE_URL}/` },
-            { position: 2, name: 'Marketplace', item: `${SITE_URL}/marketplace` },
+            { position: 1, name: t('market.home'), item: `${SITE_URL}${href('/')}` },
+            { position: 2, name: t('market.name'), item: `${SITE_URL}${href('/marketplace')}` },
             {
               position: 3,
               name: label,
-              item: `${SITE_URL}${marketplaceFilterPath(type)}`,
+              item: `${SITE_URL}${href(marketplaceFilterPath(type))}`,
             },
             {
               position: 4,
               name: data.display_name,
-              item: `${SITE_URL}/marketplace/${encodeURIComponent(category)}/${encodeURIComponent(
-                id,
-              )}`,
+              item: itemUrl,
             },
           ]}
         />
@@ -203,7 +207,7 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
           headed={headed}
           item={{ type: data.type, name: data.name, display_name: data.display_name }}
           breadcrumbs={[
-            { label: 'Marketplace', href: '/marketplace' },
+            { label: t('market.name'), href: '/marketplace' },
             {
               label,
               href: embedUrl(`/marketplace?type=${type}`, search),
@@ -238,8 +242,10 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
               </h2>
               <p className="mt-2 text-sm text-muted-foreground embed:hidden">
                 {type === 'widgets'
-                  ? 'More widgets for your new tab'
-                  : `Similar items ${data.author ? `by ${data.author} or ` : ''}from the same collections`}
+                  ? t('market.item.more_widgets')
+                  : data.author
+                    ? t('market.item.similar_by', { author: data.author })
+                    : t('market.item.similar')}
               </p>
             </div>
             <PackGrid items={relatedItems} />
@@ -252,10 +258,10 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-ink text-white dark:bg-background dark:ring-1 dark:ring-border">
                 <GitHubIcon className="h-6 w-6" />
               </span>
-              <p className="text-lg font-bold text-foreground">Want to contribute?</p>
+              <p className="text-lg font-bold text-foreground">{t('market.item.contribute')}</p>
             </div>
             <a href="https://github.com/mue" className={buttonVariants({ variant: 'outline' })}>
-              Visit Mue on GitHub
+              {t('market.item.visit')}
             </a>
           </aside>
         )}

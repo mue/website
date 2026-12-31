@@ -1,19 +1,21 @@
-import type { Metadata } from 'next';
-
 import { RequiresJs } from '@/app/components/RequiresJs';
 
 import { CreateAddonPage } from './CreatePage';
+import { localizedMetadata } from '@/app/lib/i18n/metadata';
+import { getI18n } from '@/app/lib/i18n/server';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/marketplace/create' },
-  title: 'Create – Marketplace | Mue',
-  description:
-    'Make a widget without code, or share your setup, photos and quotes with everyone who uses Mue.',
-};
+export function generateMetadata() {
+  return localizedMetadata('/marketplace/create', (t) => ({
+    title: t('create.meta.title'),
+    description: t('create.meta.description'),
+  }));
+}
 
-export default function Page() {
+export default async function Page() {
+  const { t } = await getI18n();
+
   return (
-    <RequiresJs message="This page requires JavaScript.">
+    <RequiresJs message={t('create.requires_js')}>
       <CreateAddonPage />
     </RequiresJs>
   );

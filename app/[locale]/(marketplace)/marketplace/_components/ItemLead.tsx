@@ -1,7 +1,7 @@
 import type { WordKey } from '@/app/lib/words/words';
 import { ContentsOf, DateOf, ItemName, Say, TypeOf } from '@/app/lib/words/Say';
 import type React from 'react';
-import Link from 'next/link';
+import Link from '@/app/components/Link';
 import { Key, Wifi } from 'lucide-react';
 
 import {
@@ -18,6 +18,7 @@ import { ItemActions } from './ItemActions';
 import { PackCover } from './PackCover';
 import { PackSwatch } from './PackSwatch';
 import { ViewTracker } from './ViewTracker';
+import { T } from '@/app/lib/i18n/client';
 
 type ItemLeadProps = {
   data: MarketplaceItemDetail;
@@ -142,6 +143,12 @@ export function ItemLead({
     ]);
   }
 
+  const discover = (
+    <strong>
+      <T id="market.item.discover" />
+    </strong>
+  );
+
   const description = data.description ? <Description text={data.description} /> : null;
 
   const requirements = data.api_enabled && (
@@ -210,12 +217,10 @@ export function ItemLead({
                       values={{
                         author: (
                           <Link
-                            href={
-                              embedUrl(
-                                `/marketplace/author/${slugifyAuthor(data.author)}`,
-                                search,
-                              ) as any
-                            }
+                            href={embedUrl(
+                              `/marketplace/author/${slugifyAuthor(data.author)}`,
+                              search,
+                            )}
                             className="font-medium text-foreground hover:text-brand-ink hover:underline"
                           >
                             {data.author}
@@ -235,7 +240,7 @@ export function ItemLead({
                 </span>
               ) : (
                 <Link
-                  href={marketplaceFilterPath(type) as any}
+                  href={marketplaceFilterPath(type)}
                   className="hover:text-foreground hover:underline"
                 >
                   <TypeOf type={type} />
@@ -293,24 +298,33 @@ export function ItemLead({
               {cover}
 
               <section>
-                <h2 className="text-2xl font-bold text-foreground embed:sr-only">Overview</h2>
-                {type === 'widgets' && !isEmbed && (
+                <h2 className="text-2xl font-bold text-foreground embed:sr-only">
+                  <T id="market.item.overview" />
+                </h2>
+                {!isEmbed && (
                   <p className="mt-5 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
-                    Widgets require Mue 8. Open <strong>Discover</strong> in Mue and search for{' '}
-                    {data.display_name} to add it.
-                  </p>
-                )}
-                {type !== 'widgets' && !isEmbed && (
-                  <p className="mt-5 rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">
-                    To use this,{' '}
-                    <Link
-                      href="/download"
-                      className="font-medium text-foreground underline underline-offset-4"
-                    >
-                      add Mue to your browser
-                    </Link>
-                    , open <strong>Discover</strong> in its settings and search for{' '}
-                    {data.display_name}. It’s free.
+                    {type === 'widgets' ? (
+                      <T
+                        id="market.item.widget_how"
+                        values={{ discover, name: data.display_name }}
+                      />
+                    ) : (
+                      <T
+                        id="market.item.pack_how"
+                        values={{
+                          discover,
+                          name: data.display_name,
+                          install: (
+                            <Link
+                              href="/download"
+                              className="font-medium text-foreground underline underline-offset-4"
+                            >
+                              <T id="market.item.install" />
+                            </Link>
+                          ),
+                        }}
+                      />
+                    )}
                   </p>
                 )}
                 {requirements}
@@ -359,12 +373,10 @@ export function ItemLead({
                 {data.in_collections.map((collection) => (
                   <li key={collection.name}>
                     <Link
-                      href={
-                        embedUrl(
-                          `/marketplace/collection/${encodeURIComponent(collection.name)}`,
-                          search,
-                        ) as any
-                      }
+                      href={embedUrl(
+                        `/marketplace/collection/${encodeURIComponent(collection.name)}`,
+                        search,
+                      )}
                       className="inline-flex h-8 items-center rounded-full bg-muted px-3 text-sm font-medium text-foreground transition-colors hover:bg-foreground hover:text-background"
                     >
                       {collection.display_name}

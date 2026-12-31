@@ -1,13 +1,18 @@
+'use client';
+
 import {
   MarketplaceBreadcrumbSkeleton,
   MarketplaceHeaderSkeleton,
   MarketplacePageSkeleton,
 } from '@/app/[locale]/(marketplace)/marketplace/_components/MarketplaceLoadingSkeleton';
 import { Skeleton } from '@/app/components/ui/Skeleton';
+import { useI18n } from '@/app/lib/i18n/client';
 
 export default function Loading() {
+  const { t } = useI18n();
+
   return (
-    <MarketplacePageSkeleton label="Loading authors" className="gap-12 pt-4 sm:pt-8">
+    <MarketplacePageSkeleton label={t('market.loading.authors')} className="gap-12 pt-4 sm:pt-8">
       <div className="flex flex-col gap-8">
         <MarketplaceBreadcrumbSkeleton />
         <MarketplaceHeaderSkeleton />

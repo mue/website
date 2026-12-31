@@ -8,6 +8,7 @@ import { useEmbed } from '@/app/lib/embed-context';
 import { trackMarketplaceView } from '@/app/server/api/marketplace-view';
 
 import { DetailRow } from './DetailRow';
+import { useI18n } from '@/app/lib/i18n/client';
 
 interface ViewTrackerProps {
   itemId: string;
@@ -31,7 +32,8 @@ export function ViewTracker({
   const [hasTracked, setHasTracked] = useState(false);
 
   const { isEmbed, sendMessage } = useEmbed();
-  const { say } = useWords();
+  const { say, language } = useWords();
+  const { locale } = useI18n();
 
   useEffect(() => {
     if (hasTracked) return;
@@ -76,12 +78,15 @@ export function ViewTracker({
   return (
     <>
       {views !== null && (
-        <DetailRow label={say('discover.item.details.views')} value={views.toLocaleString()} />
+        <DetailRow
+          label={say('discover.item.details.views')}
+          value={views.toLocaleString(language ?? locale)}
+        />
       )}
       {downloads !== null && (
         <DetailRow
           label={say('discover.item.details.downloads')}
-          value={downloads.toLocaleString()}
+          value={downloads.toLocaleString(language ?? locale)}
         />
       )}
     </>

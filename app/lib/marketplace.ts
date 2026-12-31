@@ -3,8 +3,11 @@ import { cache } from 'react';
 import type { Recipe } from '@mue/widget-kit/recipe';
 import type { Setup, SetupWidget } from '@mue/widget-kit/setup';
 
+import { DEFAULT_LOCALE } from '@/app/lib/i18n/locales';
+import { inEnglish, type MessageKey, type Translate } from '@/app/lib/i18n/translate';
 import { cachedJson, HOUR, MINUTE, UpstreamError } from '@/app/lib/edge-cache';
 
+const COUNTABLE = ['photo_packs', 'quote_packs', 'preset_settings', 'widgets'];
 const MARKETPLACE_BASE_URL = 'https://api.muetab.com/v2/marketplace';
 const MARKETPLACE_DATA_URL = 'https://marketplace-data.muetab.com';
 
@@ -173,7 +176,19 @@ export function getMarketplaceTypeNoun(type: string): string {
   return getMarketplaceTypeLabel(type);
 }
 
-export function describeItem(item: MarketplaceItemDetail, type: string): string {
+export function typeNoun(type: string, t: Translate) {
+  const wanted = normalizeTypeForFilter(type);
+
+  return t.locale !== DEFAULT_LOCALE && COUNTABLE.includes(wanted)
+    ? t(`marketplace.types.${wanted}` as MessageKey)
+    : getMarketplaceTypeNoun(type);
+}
+
+export function describeItem(
+  item: MarketplaceItemDetail,
+  type: string,
+  t: Translate = inEnglish,
+): string {
   const own = (item.description ?? '')
     .replace(/\\n/g, '\n')
     .replace(/^.*https?:\/\/.*$/gm, '')
@@ -181,16 +196,26 @@ export function describeItem(item: MarketplaceItemDetail, type: string): string 
     .trim()
     .replace(/[^.!?…]$/, '$&.');
 
-  const contents = item.photos
-    ? describePackContents({ type, item_count: item.photos.length, api_enabled: item.api_enabled })
-    : item.quotes
-      ? describePackContents({ type, item_count: item.quotes.length })
+  const count = item.photos?.length ?? item.quotes?.length;
+  const counted = item.photos ? 'photos' : 'quotes';
+
+  const contents =
+    count !== undefined && !(item.photos && item.api_enabled)
+      ? t(`marketplace.discover.counts.${counted}`, { count })
       : '';
 
-  const noun = getMarketplaceTypeNoun(type).toLowerCase();
-  const by = item.author ? ` by ${item.author}` : '';
-  const start = item.requires_api_key ? `A ${noun}` : `Free ${noun}`;
-  const kind = `${start}${by} for the Mue new tab page${contents ? `: ${contents.toLowerCase()}` : ''}.`;
+  const noun = typeNoun(type, t);
+  const english = t.locale === DEFAULT_LOCALE;
+
+  const start = item.requires_api_key ? 'key' : 'free';
+  const by = item.author ? '_by' : '';
+  const listing = contents ? '_contents' : '';
+
+  const kind = t(`market.describe.${start}${by}${listing}` as MessageKey, {
+    kind: english ? noun.toLowerCase() : noun,
+    author: item.author ?? '',
+    contents,
+  });
 
   return [own, kind].filter(Boolean).join(' ');
 }

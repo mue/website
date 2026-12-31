@@ -4,7 +4,7 @@ import { Say } from '@/app/lib/words/Say';
 import { useWords } from '@/app/lib/words/use-words';
 import type { ReactNode } from 'react';
 
-import Link, { useLinkStatus } from 'next/link';
+import { useLinkStatus } from 'next/link';
 import { createPortal } from 'react-dom';
 import { packActionStyles, PackCard as UIPackCard, packTitleStyles } from '@mue/ui/pack-card';
 import { Check, Plus } from 'lucide-react';
@@ -17,6 +17,7 @@ import { useEmbed } from '@/app/lib/embed-context';
 import { SaveButton } from './SaveButton';
 import { ItemSkeleton } from './MarketplaceLoadingSkeleton';
 import { packArt } from './PackSwatch';
+import Link from '@/app/components/Link';
 
 type PackGridProps = {
   items: MarketplaceItemSummary[];

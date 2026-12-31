@@ -1,5 +1,3 @@
-import type { Metadata } from 'next';
-
 import { BreadcrumbTracker } from '@/app/[locale]/(marketplace)/marketplace/_components/BreadcrumbTracker';
 import { MarketplaceBreadcrumb } from '@/app/[locale]/(marketplace)/marketplace/_components/MarketplaceBreadcrumb';
 import { MarketplaceHeader } from '@/app/[locale]/(marketplace)/marketplace/_components/MarketplaceHeader';
@@ -9,24 +7,31 @@ import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
 import { markdownAlternate } from '@/app/lib/markdown';
 import { isEmbedded, type EmbedSearch } from '@/app/lib/embed';
 import { getMarketplaceThemes } from '@/app/lib/marketplace';
+import { localizedMetadata } from '@/app/lib/i18n/metadata';
+import { getI18n } from '@/app/lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
 
-const title = 'New tab themes';
-const description =
-  'Free colour themes for the Mue new tab page, dark and light. Pick one and its settings, menus and widgets change to match.';
 const url = `${SITE_URL}/marketplace/themes`;
 
-export const metadata: Metadata = {
-  title: `${title} | Mue`,
-  description,
-  alternates: { canonical: url, ...markdownAlternate('/marketplace/themes') },
-  openGraph: { ...OG_DEFAULTS, title, description, url },
-};
+export function generateMetadata() {
+  return localizedMetadata('/marketplace/themes', (t) => {
+    const title = t('market.themes.title');
+    const description = t('market.themes.description');
+
+    return {
+      title: t('market.themes.page', { title }),
+      description,
+      alternates: markdownAlternate('/marketplace/themes'),
+      openGraph: { ...OG_DEFAULTS, title, description, url },
+    };
+  });
+}
 
 export default async function ThemesPage({ searchParams }: { searchParams: Promise<EmbedSearch> }) {
   const isEmbed = isEmbedded(await searchParams);
   const themes = await getMarketplaceThemes().catch(() => []);
+  const { t, href } = await getI18n();
 
   return (
     <div
@@ -36,21 +41,28 @@ export default async function ThemesPage({ searchParams }: { searchParams: Promi
     >
       <BreadcrumbJsonLd
         items={[
-          { position: 1, name: 'Home', item: `${SITE_URL}/` },
-          { position: 2, name: 'Marketplace', item: `${SITE_URL}/marketplace` },
-          { position: 3, name: 'Themes', item: url },
+          { position: 1, name: t('market.home'), item: `${SITE_URL}${href('/')}` },
+          { position: 2, name: t('market.name'), item: `${SITE_URL}${href('/marketplace')}` },
+          {
+            position: 3,
+            name: t('market.themes.crumb'),
+            item: `${SITE_URL}${href('/marketplace/themes')}`,
+          },
         ]}
       />
       <BreadcrumbTracker
-        breadcrumbs={[{ label: 'Marketplace', href: '/marketplace' }, { label: 'Themes' }]}
+        breadcrumbs={[
+          { label: t('market.name'), href: '/marketplace' },
+          { label: t('market.themes.crumb') },
+        ]}
       />
 
       {!isEmbed && (
         <div className="flex flex-col gap-8">
           <MarketplaceBreadcrumb type="category" categoryType="themes" />
           <MarketplaceHeader
-            title={title}
-            description="Colours for the whole of Mue. To use one, open Discover in Mue and choose Themes."
+            title={t('market.themes.title')}
+            description={t('market.themes.heading')}
           />
         </div>
       )}

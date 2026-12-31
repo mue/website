@@ -1,7 +1,12 @@
-import Link from 'next/link';
+'use client';
+
+import Link from '@/app/components/Link';
 import { ArrowLeft } from 'lucide-react';
 
-import { getMarketplaceTypeLabel, marketplaceFilterPath } from '@/app/lib/marketplace';
+import { marketplaceFilterPath } from '@/app/lib/marketplace';
+import { useI18n } from '@/app/lib/i18n/client';
+import { useWords } from '@/app/lib/words/use-words';
+import type { Translate } from '@/app/lib/i18n/translate';
 
 type BreadcrumbProps =
   | {
@@ -33,51 +38,54 @@ type BreadcrumbProps =
 
 type Crumb = { label: string; href?: string };
 
-function crumbsFor(props: BreadcrumbProps): Crumb[] {
-  const root: Crumb = { label: 'Marketplace', href: '/marketplace' };
+type Words = { t: Translate; categoryOf: (type: string) => string };
+
+function crumbsFor(props: BreadcrumbProps, { t, categoryOf }: Words): Crumb[] {
+  const root: Crumb = { label: t('market.name'), href: '/marketplace' };
+  const collections = t('market.collections');
+  const authors = t('market.authors');
 
   switch (props.type) {
     case 'collections':
-      return [root, { label: 'Collections' }];
+      return [root, { label: collections }];
     case 'collection':
       return [
         root,
-        { label: 'Collections', href: '/marketplace/collections' },
+        { label: collections, href: '/marketplace/collections' },
         { label: props.collectionName },
       ];
     case 'item':
       return [
         root,
         {
-          label: getMarketplaceTypeLabel(props.itemType),
+          label: categoryOf(props.itemType),
           href: marketplaceFilterPath(props.itemType),
         },
         { label: props.itemName },
       ];
     case 'authors':
-      return [root, { label: 'Authors' }];
+      return [root, { label: authors }];
     case 'author':
-      return [
-        root,
-        { label: 'Authors', href: '/marketplace/authors' },
-        { label: props.authorName },
-      ];
+      return [root, { label: authors, href: '/marketplace/authors' }, { label: props.authorName }];
     case 'category':
-      return [root, { label: getMarketplaceTypeLabel(props.categoryType) }];
+      return [root, { label: categoryOf(props.categoryType) }];
     case 'create':
-      return [root, { label: 'Create Item' }];
+      return [root, { label: t('market.create_item') }];
   }
 }
 
 export function MarketplaceBreadcrumb(props: BreadcrumbProps) {
-  const crumbs = crumbsFor(props);
+  const { t } = useI18n();
+  const { categoryOf } = useWords();
+
+  const crumbs = crumbsFor(props, { t, categoryOf });
   const parent = [...crumbs].reverse().find((c, i) => i > 0 && c.href) ?? crumbs[0];
 
   return (
-    <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-3 text-sm">
+    <nav aria-label={t('market.breadcrumb')} className="flex min-w-0 items-center gap-3 text-sm">
       <Link
-        href={parent.href as any}
-        aria-label={`Back to ${parent.label}`}
+        href={parent.href!}
+        aria-label={t('market.back', { name: parent.label })}
         className="group flex shrink-0 items-center gap-2 text-muted-foreground transition-colors hover:text-foreground"
       >
         <span className="grid h-8 w-8 place-items-center rounded-full ring-1 ring-border transition-colors group-hover:bg-muted group-hover:ring-foreground/25">
@@ -100,7 +108,7 @@ export function MarketplaceBreadcrumb(props: BreadcrumbProps) {
 
               {crumb.href && !last ? (
                 <Link
-                  href={crumb.href as any}
+                  href={crumb.href}
                   className="shrink-0 text-muted-foreground transition-colors hover:text-foreground"
                 >
                   {crumb.label}

@@ -19,6 +19,7 @@ import { useEmbed } from '@/app/lib/embed-context';
 import { shownPhoto } from '@/app/lib/image-size';
 
 import { Pagination } from './explorer/Pagination';
+import { useI18n } from '@/app/lib/i18n/client';
 
 type Photo = {
   url?: Record<string, string>;
@@ -37,6 +38,7 @@ const PAGE_SIZE = 12;
 export function PhotoGallery({ photos, itemName, showCount }: PhotoGalleryProps) {
   const { isEmbed, sendMessage } = useEmbed();
   const { say } = useWords();
+  const { t } = useI18n();
   const top = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(1);
   const first = (page - 1) * PAGE_SIZE;
@@ -328,12 +330,12 @@ export function PhotoGallery({ photos, itemName, showCount }: PhotoGalleryProps)
           onTouchEnd={onTouchEnd}
           role="dialog"
           aria-modal="true"
-          aria-label="Image lightbox"
+          aria-label={t('market.lightbox.title')}
         >
           <button
             onClick={closeLightbox}
             className="absolute top-2 right-2 sm:top-4 sm:right-4 z-10 cursor-pointer rounded-full bg-black/50 p-2 text-white transition-all hover:bg-black/70 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-white"
-            aria-label="Close lightbox"
+            aria-label={t('market.lightbox.close')}
           >
             <X className="h-5 w-5 sm:h-6 sm:w-6" />
           </button>
@@ -346,7 +348,7 @@ export function PhotoGallery({ photos, itemName, showCount }: PhotoGalleryProps)
                   prevImage();
                 }}
                 className="absolute left-2 sm:left-4 z-10 cursor-pointer rounded-full bg-black/50 p-2 text-white transition-all hover:bg-black/70 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-white"
-                aria-label="Previous image"
+                aria-label={t('market.lightbox.previous')}
               >
                 <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
               </button>
@@ -357,7 +359,7 @@ export function PhotoGallery({ photos, itemName, showCount }: PhotoGalleryProps)
                   nextImage();
                 }}
                 className="absolute right-2 sm:right-4 z-10 cursor-pointer rounded-full bg-black/50 p-2 text-white transition-all hover:bg-black/70 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-white"
-                aria-label="Next image"
+                aria-label={t('market.lightbox.next')}
               >
                 <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
               </button>
