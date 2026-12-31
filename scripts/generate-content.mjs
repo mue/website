@@ -20,7 +20,7 @@ import { asMarkdownPage, clearMarkdown, writeFullText, writeMarkdown } from './m
 import { forMueVersion } from './mue-8-text.mjs';
 import { addWidgetExamples } from './widget-examples.tsx';
 import { compareAsMarkdown } from '../app/lib/compare.ts';
-import { COVER_PHOTOS } from '../app/lib/cover-photos.ts';
+import { COVER_PHOTOS, SETUP_PHOTO } from '../app/lib/cover-photos.ts';
 import { showcaseItems } from '../app/lib/showcase.ts';
 
 const root = process.cwd();
@@ -133,6 +133,11 @@ await Promise.all(
       .toFile(output);
   }),
 );
+
+await sharp(join(root, 'public', COVER_PHOTOS[3].src))
+  .resize(1200, 750)
+  .jpeg({ quality: 82 })
+  .toFile(join(root, 'public', SETUP_PHOTO));
 
 const textMask = Buffer.from(`
   <svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">

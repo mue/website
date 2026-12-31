@@ -16,6 +16,10 @@ export type Artwork = {
   icon?: boolean;
 };
 
+export type ImageFont = NonNullable<
+  NonNullable<ConstructorParameters<typeof ImageResponse>[1]>['fonts']
+>[number];
+
 export type OgCardProps = {
   label?: string;
   title: string;
@@ -23,6 +27,7 @@ export type OgCardProps = {
   path: string;
   dark?: boolean;
   illustration?: ReactNode;
+  fonts?: ImageFont[];
   image?: Artwork;
   quote?: { text: string; author?: string };
 };
@@ -79,6 +84,7 @@ export function ogCard({
   quote,
   dark,
   illustration,
+  fonts = [],
 }: OgCardProps) {
   const cover = image?.icon ? undefined : image;
   const photographer = cover?.photographer;
@@ -267,6 +273,6 @@ export function ogCard({
         )}
       </div>
     </div>,
-    { ...OG_SIZE, fonts: OG_FONTS },
+    { ...OG_SIZE, fonts: [...OG_FONTS, ...fonts] },
   );
 }

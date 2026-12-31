@@ -93,7 +93,7 @@ const addedIn8: Feature[] = [
   ],
   [
     'Share links',
-    'A share link holds the whole setup after the # in the link, a part that browsers never send. We do not receive, store or count what is in it, and it is read only in the browser of the person who opens it.',
+    'A share link holds the whole setup after the # in the link, a part that browsers never send. It is read only in the browser of the person who opens it. Newer links also have a part before the # with only the layout, the look, the kinds of widget and the name you gave the setup. That part is sent to muetab.com when someone opens the link or posts it in a chat, so we can draw a picture of it. It never has what you wrote or chose to include. We do not store it, apart from in the logs and copies of pictures described below.',
   ],
 ];
 
@@ -109,6 +109,10 @@ const website: Feature[] = [
   [
     'Pictures',
     'Pictures in the marketplace load from the sites that host them, such as Unsplash. Those on Imgur load through DuckDuckGo, because Imgur blocks some countries, so DuckDuckGo sees that request instead of Imgur.',
+  ],
+  [
+    'Pictures of setups',
+    'The picture of a setup shows its fonts, which your browser loads from Bunny Fonts. The picture a chat shows for a share link is drawn by us, and a copy is kept for up to a week.',
   ],
   [
     'Status',

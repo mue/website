@@ -2,31 +2,49 @@ import type { Metadata } from 'next';
 
 import { SharePage } from '@/app/(site)/share/SharePage';
 import { RequiresJs } from '@/app/components/RequiresJs';
-import { OG_DEFAULTS, SITE_URL } from '@/app/lib/constants/site';
+import { OG_DEFAULTS, SITE_URL, TWITTER_DEFAULTS } from '@/app/lib/constants/site';
 import { getMarketplaceItems } from '@/app/lib/marketplace';
-
-const TITLE = 'A Mue setup, shared with you';
-const DESCRIPTION = 'See what’s in it and add it to your new tab.';
+import { OG_CONTENT_TYPE, OG_SIZE } from '@/app/lib/og/card';
+import { readShared, SHARED } from '@/app/lib/shared-setup';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: 'Shared setup | Mue',
-  description: DESCRIPTION,
-  alternates: { canonical: '/share' },
-  robots: { index: false, follow: false },
-  openGraph: { ...OG_DEFAULTS, title: TITLE, description: DESCRIPTION, url: `${SITE_URL}/share` },
-};
+type PageProps = { searchParams: Promise<{ see?: string | string[] }> };
 
-const loadNames = async () => {
+export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  const shared = readShared((await searchParams).see);
+  const { title, description } = shared ?? SHARED;
+
+  const image = {
+    url: `${SITE_URL}/share/card${shared ? `?see=${shared.code}` : '/plain'}`,
+    ...OG_SIZE,
+    type: OG_CONTENT_TYPE,
+    alt: title,
+  };
+
+  return {
+    title: `${shared ? title : 'Shared setup'} | Mue`,
+    description,
+    alternates: { canonical: '/share' },
+    robots: { index: false, follow: false },
+    openGraph: { ...OG_DEFAULTS, title, description, url: `${SITE_URL}/share`, images: [image] },
+    twitter: { ...TWITTER_DEFAULTS, images: [image] },
+  };
+}
+
+const loadPacks = async () => {
   const items = await getMarketplaceItems().catch(() => []);
-  return Object.fromEntries(items.map((item) => [item.id, item.display_name]));
+
+  return {
+    names: Object.fromEntries(items.map((item) => [item.id, item.display_name])),
+    icons: Object.fromEntries(items.flatMap(({ id, icon }) => (icon ? [[id, icon]] : []))),
+  };
 };
 
 export default async function Page() {
   return (
     <RequiresJs message="This page requires JavaScript.">
-      <SharePage names={await loadNames()} />
+      <SharePage {...await loadPacks()} />
     </RequiresJs>
   );
 }

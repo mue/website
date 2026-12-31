@@ -1,109 +1,83 @@
-import { SetupSketch } from '@mue/widget-kit/sketch-view';
-import { sketchSetup } from '@mue/widget-kit/sketch';
+import { ICON_NAMES, type IconName } from '@mue/widget-kit/recipe';
 import type { Look, Setup } from '@mue/widget-kit/setup';
+import { backdropOf } from '@mue/widget-kit/sketch';
+import { SetupSketch } from '@mue/widget-kit/sketch-view';
+import { WidgetIcon } from '@mue/widget-kit/view';
 import type { CSSProperties } from 'react';
 
-import { uiTokens } from '@/app/lib/design-tokens.generated';
-
-import { widgetTitle } from '@/app/lib/setup-words';
+import { fontSheet, fontsOf } from '@/app/lib/setup-fonts';
+import type { PackIcons, PackNames } from '@/app/lib/setup-words';
 
 import { PhotoStage } from './PhotoStage';
+import { SetupFonts } from './SetupFonts';
 
-const FILTERS: Record<string, (amount: number) => string> = {
-  grayscale: (amount) => `grayscale(${amount}%)`,
-  sepia: (amount) => `sepia(${amount}%)`,
-  invert: (amount) => `invert(${amount}%)`,
-  saturate: (amount) => `saturate(${amount}%)`,
-  contrast: (amount) => `contrast(${amount}%)`,
-};
+const FONT = 'var(--font-lexend-deca), sans-serif';
+const ICONS = new Set<string>(ICON_NAMES);
 
-const SEE_THROUGH = 'color-mix(in srgb, var(--card-solid) 78%, transparent)';
-
-const COLOURS: Record<string, string> = {
-  random_colour: 'linear-gradient(135deg, #7a5bb5, #6a4aa8)',
-  random_gradient: 'linear-gradient(135deg, #ffb032, #dd3b67)',
-};
-
-function backgroundOf({ background = {} }: Look) {
-  const { enabled, type, colour } = background;
-
-  if (enabled === false) return 'var(--background)';
-  if (type === 'colour') return colour ?? '#000';
-
-  return type ? COLOURS[type] : undefined;
-}
-
-function photoStyleOf({ background = {} }: Look): CSSProperties {
-  const { blur = 0, brightness = 90, filter = 'none', filterAmount = 0 } = background;
-  const effect = Object.hasOwn(FILTERS, filter) ? FILTERS[filter](filterAmount) : '';
+function photoStyleOf(look: Look): CSSProperties {
+  const { filter, blur } = backdropOf(look);
 
   return {
-    filter: `blur(${blur / 6}px) brightness(${brightness}%) ${effect}`.trim(),
+    filter: `${blur ? `blur(${blur / 2}px)` : ''} ${filter}`.trim() || undefined,
     scale: blur ? 1.06 : undefined,
   };
 }
 
-const themeStyle = (theme = 'auto') => {
-  const tokens = theme === 'dark' || theme === 'light' ? Object.entries(uiTokens[theme]) : [];
-  return Object.fromEntries(tokens.map(([name, value]) => [`--${name}`, value])) as CSSProperties;
+const iconOf = (icon: string | undefined) => {
+  if (!icon || !ICONS.has(icon)) return undefined;
+
+  return (size: string) => (
+    <span className="flex [&_svg]:size-full" style={{ width: size, height: size }}>
+      <WidgetIcon name={icon as IconName} />
+    </span>
+  );
 };
 
-const NARROWEST_LABEL = 150;
+type SetupPictureProps = {
+  setup: Setup;
+  label: string;
+  names?: PackNames;
+  icons?: PackIcons;
+  className?: string;
+  eager?: boolean;
+};
 
-function Labels({ setup }: { setup: Setup }) {
-  const { width, height, boxes } = sketchSetup(setup);
-  const names = boxes.filter(
-    (box) =>
-      (box.kind === 'card' || box.kind === 'field') &&
-      box.type !== 'group' &&
-      box.width >= NARROWEST_LABEL,
-  );
-
-  return (
-    <svg
-      aria-hidden
-      viewBox={`0 0 ${width} ${height}`}
-      className="absolute inset-0 size-full fill-foreground text-[21px] font-medium max-sm:hidden"
-    >
-      {names.map((box, index) => (
-        <text
-          key={index}
-          x={box.x + box.width / 2}
-          y={box.y + box.height / 2}
-          textAnchor="middle"
-          dominantBaseline="central"
-        >
-          {widgetTitle({ type: box.type })}
-        </text>
-      ))}
-    </svg>
-  );
-}
-
-type SetupPictureProps = { setup: Setup; label: string; className?: string; eager?: boolean };
-
-export function SetupPicture({ setup, label, className, eager }: SetupPictureProps) {
+export function SetupPicture({
+  setup,
+  label,
+  names = {},
+  icons = {},
+  className,
+  eager,
+}: SetupPictureProps) {
   const { look = {} } = setup;
+  const { photo } = backdropOf(look);
+  const fonts = fontsOf(setup);
+
+  const sketch = (
+    <SetupSketch
+      setup={setup}
+      label={label}
+      font={FONT}
+      custom={(recipe) => {
+        return Object.hasOwn(names, recipe)
+          ? { title: names[recipe], icon: iconOf(icons[recipe]) }
+          : undefined;
+      }}
+    />
+  );
 
   return (
-    <div style={themeStyle(look.theme)} className={className}>
-      <div className="[--card-solid:var(--card)]">
-        <PhotoStage
-          className="aspect-[16/10] w-full"
-          background={backgroundOf(look)}
-          photoStyle={photoStyleOf(look)}
-          eager={eager}
-        >
-          <SetupSketch
-            setup={setup}
-            label={label}
-            background="transparent"
-            className="drop-shadow-[0_2px_10px_rgb(0_0_0/18%)]"
-            style={{ borderRadius: 0, '--card': SEE_THROUGH } as CSSProperties}
-          />
-          <Labels setup={setup} />
+    <div className={className}>
+      {fonts.length > 0 && <SetupFonts href={fontSheet(fonts)} />}
+
+      {photo ? (
+        <PhotoStage photoStyle={photoStyleOf(look)} eager={eager}>
+          {sketch}
         </PhotoStage>
-      </div>
+      ) : (
+        sketch
+      )}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import type { GroupMember, Setup } from '@mue/widget-kit/setup';
+import { kindOf, type GroupMember, type Setup } from '@mue/widget-kit/setup';
 
 type Values = Record<string, unknown>;
 
@@ -9,6 +9,7 @@ const WIDGETS: Record<string, string> = {
   date: 'Date',
   quicklinks: 'Quick links',
   quote: 'Quote',
+  quoteInfo: 'Quote author',
   message: 'Message',
   weather: 'Weather',
   notes: 'Notes',
@@ -22,6 +23,7 @@ const WIDGETS: Record<string, string> = {
   refresh: 'Refresh button',
   maximise: 'Hide widgets button',
   settingsButton: 'Settings button',
+  photoArrows: 'Photo arrows',
 };
 
 const CLOCKS: Record<string, string> = {
@@ -54,6 +56,7 @@ function humanise(type: string) {
 }
 
 export type PackNames = Record<string, string>;
+export type PackIcons = Record<string, string>;
 
 export function widgetTitle(widget: GroupMember, names: PackNames = {}) {
   const { type, recipe, show } = settingsOf(widget);
@@ -110,7 +113,7 @@ export function widgetContent(widget: GroupMember): string[] {
   return [...new Set(paths.flatMap((path) => sayValue(settings[path])))];
 }
 
-export const BUTTONS = ['refresh', 'maximise', 'settingsButton'];
+export const BUTTONS = ['refresh', 'maximise', 'settingsButton', 'photoArrows'];
 
 export type SetupPart = { widget: GroupMember; group?: string };
 
@@ -127,6 +130,7 @@ const THEMES: Record<string, string> = {
   dark: 'Dark',
   light: 'Light',
   auto: 'Matches the browser',
+  custom: 'Its own colours',
 };
 
 const FILTERS: Record<string, string> = {
@@ -150,7 +154,7 @@ const TEXTURES: Record<string, string> = {
 export function looksOf({ look }: Setup): Array<[name: string, value: string]> {
   if (!look) return [];
 
-  const { theme, accent, widgetFont, widgetColour, animations } = look;
+  const { theme, accent, widgetFont, widgetColour, widgetSize, animations } = look;
   const { widgetStyle, textShadow, surface, background = {} } = look;
   const { type, blur, brightness, filter, transition, photoInformation } = background;
 
@@ -159,6 +163,7 @@ export function looksOf({ look }: Setup): Array<[name: string, value: string]> {
     ['Accent colour', accent],
     ['Font', widgetFont?.family],
     ['Text colour', widgetColour],
+    ['Widget size', widgetSize !== undefined && `${widgetSize}%`],
     ['Widget background', surface?.background && SURFACES[surface.background]],
     ['Background', background.enabled === false && 'Off'],
     [
@@ -184,4 +189,75 @@ export function looksOf({ look }: Setup): Array<[name: string, value: string]> {
   ];
 
   return found.filter((row): row is [string, string] => Boolean(row[1]));
+}
+
+const ADDRESS = /:\/\/|www\.|[\p{L}\p{N}-]\.\p{L}{2,}/iu;
+const HIDDEN = /[\p{Cc}\p{Cf}]/gu;
+
+export function safeName(name = '') {
+  const clean = name.replace(HIDDEN, '').trim();
+  return ADDRESS.test(clean) ? '' : clean;
+}
+
+const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+
+const listed = (names: string[]) => {
+  return names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+};
+
+const inSentence = ([first = '', ...rest]: string[]) => {
+  return listed([first, ...rest.map(lowerFirst)].filter(Boolean));
+};
+
+const MOST_NAMED = 4;
+
+function widgetNames(setup: Setup) {
+  const names = partsOf(setup.widgets)
+    .map(({ widget }) => widget)
+    .filter(({ type }) => Object.hasOwn(WIDGETS, type) && !BUTTONS.includes(type))
+    .map((widget) => widgetTitle(widget));
+
+  return [...new Set(names)].sort(
+    (a, b) => Number(a === WIDGETS.search) - Number(b === WIDGETS.search),
+  );
+}
+
+function lookWords({ look = {} }: Setup) {
+  const { theme, widgetFont } = look;
+
+  return [
+    (theme === 'dark' || theme === 'light') && `${THEMES[theme]} theme`,
+    widgetFont?.family && `${widgetFont.family} font`,
+  ].filter((part): part is string => Boolean(part));
+}
+
+export function describeShared(setup: Setup): { title: string; description: string } {
+  const names = widgetNames(setup);
+  const more = names.length - MOST_NAMED;
+  const name = safeName(setup.name);
+
+  const some = inSentence([
+    ...names.slice(0, more > 1 ? MOST_NAMED : names.length),
+    ...(more > 1 ? [`${more} more`] : []),
+  ]);
+
+  const isWidget = kindOf(setup) === 'widgets';
+  const only = names.length ? inSentence(names.slice(0, 3)) : 'A widget';
+
+  const title = isWidget
+    ? `${name || only} for your new tab`
+    : name
+      ? `“${name}”, a ${names.length ? 'setup' : 'look'} for Mue`
+      : names.length
+        ? `A new tab with ${lowerFirst(inSentence(names.slice(0, 3)))}`
+        : 'A look for your new tab';
+
+  const details = isWidget
+    ? ['Shared with you from Mue']
+    : [some, listed(lookWords(setup))].filter(Boolean);
+
+  return {
+    title,
+    description: `${details.map((part) => `${part}. `).join('')}See how it looks and add it to Mue.`,
+  };
 }

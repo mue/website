@@ -10,3 +10,5 @@ export const COVER_PHOTOS = [
   { src: '/home/cover/cover-5.webp', location: 'Dublin, Ireland', photographer: 'David Ralph' },
   { src: '/home/cover/cover-6.webp', location: 'Dovedale, UK', photographer: 'Isaac Saunders' },
 ] as const;
+
+export const SETUP_PHOTO = '/home/cover/setup.jpg';

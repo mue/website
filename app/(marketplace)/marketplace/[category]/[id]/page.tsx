@@ -65,6 +65,7 @@ async function load({ id }: { id: string }, withWidgets = true) {
   ]);
 
   const names = Object.fromEntries(allItems.map((item) => [item.id, item.display_name]));
+  const icons = Object.fromEntries(allItems.flatMap(({ id, icon }) => (icon ? [[id, icon]] : [])));
 
   const relatedItems = allItems
     .filter((item) => {
@@ -84,7 +85,7 @@ async function load({ id }: { id: string }, withWidgets = true) {
     .sort(() => Math.random() - 0.5)
     .slice(0, 4);
 
-  return { data, type, relatedItems, category, id, sample, names };
+  return { data, type, relatedItems, category, id, sample, names, icons };
 }
 
 export async function generateMetadata({ params }: Pick<PageProps, 'params'>): Promise<Metadata> {
@@ -108,7 +109,7 @@ export async function generateMetadata({ params }: Pick<PageProps, 'params'>): P
 export default async function MarketplaceItemPage({ params, searchParams }: PageProps) {
   const search = await searchParams;
   const isEmbed = isEmbedded(search);
-  const { data, type, relatedItems, category, id, sample, names } = await load(
+  const { data, type, relatedItems, category, id, sample, names, icons } = await load(
     await params,
     showsWidgets(search),
   );
@@ -148,9 +149,11 @@ export default async function MarketplaceItemPage({ params, searchParams }: Page
       setup={setup}
       label={
         setup.widgets?.length
-          ? `Where everything goes in ${data.display_name}`
+          ? `How ${data.display_name} looks`
           : `How a page looks with ${data.display_name}`
       }
+      names={names}
+      icons={icons}
       className="overflow-hidden rounded-2xl ring-1 ring-border"
       eager
     />
