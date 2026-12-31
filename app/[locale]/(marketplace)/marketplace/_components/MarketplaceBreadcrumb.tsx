@@ -3,10 +3,11 @@
 import Link from '@/app/components/Link';
 import { ArrowLeft } from 'lucide-react';
 
-import { marketplaceFilterPath } from '@/app/lib/marketplace';
+import { getMarketplaceTypeLabel, marketplaceFilterPath } from '@/app/lib/marketplace';
 import { useI18n } from '@/app/lib/i18n/client';
 import { useWords } from '@/app/lib/words/use-words';
 import type { Translate } from '@/app/lib/i18n/translate';
+import { DEFAULT_LOCALE } from '@/app/lib/i18n/locales';
 
 type BreadcrumbProps =
   | {
@@ -78,7 +79,9 @@ export function MarketplaceBreadcrumb(props: BreadcrumbProps) {
   const { t } = useI18n();
   const { categoryOf } = useWords();
 
-  const crumbs = crumbsFor(props, { t, categoryOf });
+  // English here has always written these with capitals
+  const label = t.locale === DEFAULT_LOCALE ? getMarketplaceTypeLabel : categoryOf;
+  const crumbs = crumbsFor(props, { t, categoryOf: label });
   const parent = [...crumbs].reverse().find((c, i) => i > 0 && c.href) ?? crumbs[0];
 
   return (

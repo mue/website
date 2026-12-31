@@ -9,6 +9,7 @@ import { ArrowRight, ArrowUpRight, CircleDot, Heart, Languages } from 'lucide-re
 import { DiscordIcon, GitHubIcon } from '@/app/components/BrandIcons';
 import { Button } from '@/app/components/ui/Button';
 import { useI18n } from '@/app/lib/i18n/client';
+import { htmlLang } from '@/app/lib/i18n/locales';
 
 const waysIn = [
   {
@@ -51,7 +52,7 @@ export function Community() {
     const notation = value < 1e6 ? 'standard' : 'compact';
 
     return t('home.stats.more_than', {
-      value: new Intl.NumberFormat(t.locale, { notation }).format(value),
+      value: new Intl.NumberFormat(htmlLang(t.locale), { notation }).format(value),
     });
   };
 

@@ -25,6 +25,7 @@ import { SoftwareApplicationJsonLd } from '@/app/components/JsonLd';
 import { BROWSER_STORE_URLS } from '@/app/lib/constants/browser-links';
 import type { ShowcaseItem } from '@/app/lib/showcase';
 import { useI18n } from '@/app/lib/i18n/client';
+import { htmlLang } from '@/app/lib/i18n/locales';
 
 const browsers = [
   { name: 'Chrome', Icon: ChromeIcon, url: BROWSER_STORE_URLS.chrome },
@@ -46,7 +47,7 @@ export function HomePage({
 
   const many = (value: number) =>
     t('home.stats.more_than', {
-      value: new Intl.NumberFormat(t.locale, {
+      value: new Intl.NumberFormat(htmlLang(t.locale), {
         notation: value < 1e6 ? 'standard' : 'compact',
       }).format(value),
     });
