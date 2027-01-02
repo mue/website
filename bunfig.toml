@@ -1,0 +1,25 @@
+[fmt]
+printWidth = 100
+singleQuote = true
+ignorePatterns = [".impeccable/**", "public/**/*.webp.json"]
+
+[lint]
+typeAware = false
+ignorePatterns = [".next/**", ".open-next/**", ".wrangler/**", "dist/**", "build/**"]
+
+[lint.categories]
+correctness = "warn"
+
+[lint.rules]
+"import/*" = "off"
+"jsx-a11y/*" = "off"
+"oxc/*" = "off"
+"promise/*" = "off"
+"unicorn/*" = "off"
+"prefer-const" = "error"
+"no-var" = "error"
+"no-unused-vars" = "warn"
+"no-empty" = "off"
+"@typescript-eslint/ban-ts-comment" = "off"
+"@typescript-eslint/no-explicit-any" = "off"
+"@next/next/no-img-element" = "error"

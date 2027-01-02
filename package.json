@@ -2,7 +2,7 @@
   "name": "website",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.3.14",
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "content": "bun scripts/generate-content.mjs",
     "predev": "bun scripts/generate-content.mjs",
@@ -16,10 +16,10 @@
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "indexnow": "bun scripts/indexnow.mjs",
     "stores": "bun scripts/stores.mjs",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
-    "format": "oxfmt",
-    "format:check": "oxfmt --check",
+    "lint": "bun lint",
+    "lint:fix": "bun lint --fix",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
     "test": "bun test"
   },
   "dependencies": {
@@ -55,8 +55,6 @@
     "@types/react-dom": "19.3.0",
     "babel-plugin-react-compiler": "^1.0.0",
     "hast-util-to-string": "^3.0.1",
-    "oxfmt": "^0.83.0",
-    "oxlint": "^1.98.0",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-raw": "^7.0.0",
     "rehype-slug": "^6.0.0",
